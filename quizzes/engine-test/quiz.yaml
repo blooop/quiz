@@ -68,10 +68,10 @@ questions:
   round: order
   prompt: (Fake 1) Put these made-up outbreaks in order, earliest first.
   items:
-  - The Drabbit Sniffles of 1129
-  - The Drabbit Sniffles of 1196
-  - The Tazzle Sniffles of 1599
-  - The Zorbit Sniffles of 1955
+  - The Plonk Sniffles
+  - The Quellan Itch
+  - The Wezzle Sniffles
+  - The Glimp Pox
   labels:
   - '1129'
   - '1196'
@@ -196,10 +196,10 @@ questions:
   round: order
   prompt: (Fake 2) Put these made-up outbreaks in order, earliest first.
   items:
-  - The Quellan Sniffles of 1526
-  - The Mibble Sniffles of 1669
-  - The Plonk Sniffles of 1757
-  - The Quellan Sniffles of 1957
+  - The Zorbit Fever
+  - The Zorbit Itch
+  - The Drabbit Itch
+  - The Quellan Pox
   labels:
   - '1526'
   - '1669'
@@ -324,10 +324,10 @@ questions:
   round: order
   prompt: (Fake 3) Put these made-up outbreaks in order, earliest first.
   items:
-  - The Snorvel Sniffles of 1130
-  - The Zorbit Sniffles of 1479
-  - The Plonk Sniffles of 1601
-  - The Tazzle Sniffles of 1850
+  - The Plonk Fever
+  - The Snorvel Wobbles
+  - The Zorbit Fever
+  - The Drabbit Wobbles
   labels:
   - '1130'
   - '1479'
@@ -451,10 +451,10 @@ questions:
   round: order
   prompt: (Fake 4) Put these made-up outbreaks in order, earliest first.
   items:
-  - The Wezzle Sniffles of 1465
-  - The Zorbit Sniffles of 1524
-  - The Glimp Sniffles of 1596
-  - The Glimp Sniffles of 1932
+  - The Mibble Fever
+  - The Zorbit Wobbles
+  - The Quellan Sniffles
+  - The Wezzle Wobbles
   labels:
   - '1465'
   - '1524'
@@ -578,10 +578,10 @@ questions:
   round: order
   prompt: (Fake 5) Put these made-up outbreaks in order, earliest first.
   items:
-  - The Glimp Sniffles of 1171
-  - The Mibble Sniffles of 1263
-  - The Plonk Sniffles of 1271
-  - The Plonk Sniffles of 1361
+  - The Wezzle Pox
+  - The Zorbit Itch
+  - The Frastic Sniffles
+  - The Quellan Sniffles
   labels:
   - '1171'
   - '1263'
@@ -705,10 +705,10 @@ questions:
   round: order
   prompt: (Fake 6) Put these made-up outbreaks in order, earliest first.
   items:
-  - The Glimp Sniffles of 1136
-  - The Drabbit Sniffles of 1264
-  - The Glimp Sniffles of 1556
-  - The Frastic Sniffles of 1836
+  - The Snorvel Sniffles
+  - The Wezzle Wobbles
+  - The Zorbit Fever
+  - The Snorvel Pox
   labels:
   - '1136'
   - '1264'
@@ -832,10 +832,10 @@ questions:
   round: order
   prompt: (Fake 7) Put these made-up outbreaks in order, earliest first.
   items:
-  - The Tazzle Sniffles of 1108
-  - The Frastic Sniffles of 1138
-  - The Tazzle Sniffles of 1674
-  - The Snorvel Sniffles of 1970
+  - The Quellan Wobbles
+  - The Mibble Itch
+  - The Glimp Sniffles
+  - The Snorvel Wobbles
   labels:
   - '1108'
   - '1138'
@@ -959,10 +959,10 @@ questions:
   round: order
   prompt: (Fake 8) Put these made-up outbreaks in order, earliest first.
   items:
-  - The Tazzle Sniffles of 1260
-  - The Mibble Sniffles of 1305
-  - The Wezzle Sniffles of 1435
-  - The Drabbit Sniffles of 1978
+  - The Zorbit Fever
+  - The Snorvel Pox
+  - The Snorvel Wobbles
+  - The Wezzle Sniffles
   labels:
   - '1260'
   - '1305'
