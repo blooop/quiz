@@ -50,6 +50,17 @@ rounds:
   type: bluff
   how: Hold up 1, 2 or 3 fingers for the one you think is real.
   count: 3
+- id: mixed
+  title: Mixed round
+  mix:
+  - kind: choice
+    count: 1
+  - kind: mythfact
+    count: 1
+  - kind: picture
+    count: 1
+  - kind: mystery
+    count: 1
 questions:
 - id: fake-choice-1
   round: choice
@@ -149,7 +160,7 @@ questions:
   - Charlie
   - Delta
   answer: Alpha
-  image:
+  image: &id002
     src: img/graphic.svg
     alt: A brown blob that stands in for a graphic photo
     credit: Test image made for this repo. CC0.
@@ -1471,3 +1482,83 @@ questions:
     url: https://example.org/fake-map-8/b
   tags:
   - fake
+- id: fake-mix-choice-1
+  type: choice
+  prompt: 'FAKE mixed choice 1: which colour is the fake flag?'
+  options:
+  - Red
+  - Green
+  - Blue
+  - Grey
+  answer: Green
+  explanation: FAKE.
+  references: &id001
+  - title: Fake reference A
+    url: https://example.org/a
+  - title: Fake reference B
+    url: https://example.org/b
+- id: fake-mix-myth-1
+  type: mythfact
+  prompt: 'FAKE mixed statement 1: the moon is made of cheese.'
+  answer: myth
+  explanation: FAKE.
+  references: *id001
+- id: fake-mix-pic-1
+  type: choice
+  prompt: 'FAKE mixed picture 1: which bar is tallest?'
+  options:
+  - First
+  - Second
+  - Third
+  answer: Second
+  explanation: FAKE.
+  references: *id001
+  image: *id002
+- id: fake-mix-mystery-1
+  type: mystery
+  prompt: 'FAKE mixed mystery 1: name the fake thing.'
+  clues:
+  - It is fake.
+  - It is made up.
+  - It begins with Z.
+  answer: Zorblax
+  explanation: FAKE.
+  references: *id001
+- id: fake-mix-choice-2
+  type: choice
+  prompt: 'FAKE mixed choice 2: which colour is the fake flag?'
+  options:
+  - Red
+  - Green
+  - Blue
+  - Grey
+  answer: Green
+  explanation: FAKE.
+  references: *id001
+- id: fake-mix-myth-2
+  type: mythfact
+  prompt: 'FAKE mixed statement 2: the moon is made of cheese.'
+  answer: myth
+  explanation: FAKE.
+  references: *id001
+- id: fake-mix-pic-2
+  type: choice
+  prompt: 'FAKE mixed picture 2: which bar is tallest?'
+  options:
+  - First
+  - Second
+  - Third
+  answer: Second
+  explanation: FAKE.
+  references: *id001
+  image: *id002
+- id: fake-mix-mystery-2
+  type: mystery
+  prompt: 'FAKE mixed mystery 2: name the fake thing.'
+  clues:
+  - It is fake.
+  - It is made up.
+  - It begins with Z.
+  answer: Zorblax
+  explanation: FAKE.
+  references: *id001

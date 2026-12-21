@@ -9,6 +9,7 @@ const sequence = (q, ctx) => {
 
 export default {
   label: 'Put them in order',
+  how: 'Write the letters in order on your paper, for example C A D B. Only the whole order scores.',
   validate(q) {
     const e = [];
     if (!Array.isArray(q.items) || q.items.length < 3) e.push('needs 3 or more items, in the correct order');

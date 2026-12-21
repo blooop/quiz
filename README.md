@@ -41,6 +41,21 @@ can set `count`, the number of questions it asks in one game (default:
 needs an `id`, a `round`, a `prompt`, an `explanation` and **at least two
 `references`** (`title` + `url`). The check refuses a question with fewer.
 
+A round can also be **mixed**: in place of `type` it has `mix`, a list of
+`{kind, count}` in the order the round asks them. A kind is a type name, or `picture`
+(a `choice` question with an `image`). Questions for mixed rounds have a `type` and no
+`round`; each kind has one deck for the whole quiz, so one game never asks a question
+twice. Each question in a mixed round shows its type and how to answer.
+
+```yaml
+rounds:
+  - id: r1
+    title: Round 1
+    mix: [{kind: choice, count: 2}, {kind: mythfact, count: 2}, {kind: picture, count: 1}]
+questions:
+  - {id: q1, type: choice, prompt: ..., options: [...], answer: ..., explanation: ..., references: [...]}
+```
+
 | Type | Fields |
 | --- | --- |
 | `choice` | `options`, `answer` (one of the options). Add an `image` for a picture round. |

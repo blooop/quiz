@@ -2,22 +2,51 @@
 // No DOM, so node can test it.
 import { shuffled } from './rng.js';
 
-// Each round asks round.count questions (default: perRound).
-// Game N takes the N-th slice of a fixed, seeded deck for each round.
-// Consecutive games never repeat a question until the round's pool runs out;
-// then the next cycle reshuffles. Same quiz + game number => same game on every device.
+// A question's kind: its type, except that a multiple-choice question with an image is a
+// "picture". Mixed rounds ask for questions by kind.
+export const kindOf = (q, type) => (type === 'choice' && q.image ? 'picture' : type);
+
+// The type of a question: its own `type` (questions for mixed rounds), else its round's type.
+export const typeOf = (quiz, q) => q.type ?? quiz.rounds.find((r) => r.id === q.round)?.type;
+
+// Game N takes the N-th slice of a fixed, seeded deck. Consecutive games never repeat a
+// question until the deck runs out; then the next cycle reshuffles.
+// Same quiz + game number => same game on every device.
+function slice(ids, n, gameNo, seed) {
+  ids = [...ids].sort();
+  n = Math.min(n, ids.length);
+  if (n === 0) return [];
+  const gamesPerCycle = Math.floor(ids.length / n);
+  const idx = gameNo - 1;
+  const cycle = Math.floor(idx / gamesPerCycle);
+  const deck = shuffled(ids, `${seed}|${cycle}`);
+  const slot = idx % gamesPerCycle;
+  return deck.slice(slot * n, slot * n + n);
+}
+
+// Two kinds of round:
+// - single-type: `type`; asks round.count (default perRound) of the questions with `round: <id>`.
+// - mixed: `mix: [{kind, count}, ...]`; takes questions that have their own `type` (and no
+//   `round`), in the order of the list. Each kind has one deck for the whole quiz, so the
+//   rounds of one game never share a question.
 export function pickGame(quiz, gameNo, perRound) {
+  const need = new Map(); // kind -> questions per game across all mixed rounds
+  for (const round of quiz.rounds) for (const m of round.mix ?? []) need.set(m.kind, (need.get(m.kind) ?? 0) + m.count);
+  const taken = new Map(); // kind -> this game's ids, consumed round by round
+  for (const [kind, n] of need) {
+    const ids = quiz.questions.filter((q) => !q.round && q.type && kindOf(q, q.type) === kind).map((q) => q.id);
+    taken.set(kind, slice(ids, n, gameNo, `${quiz.id}|kind:${kind}`));
+  }
   const rounds = [];
   for (const round of quiz.rounds) {
-    const ids = quiz.questions.filter((q) => q.round === round.id).map((q) => q.id).sort();
-    const n = Math.min(round.count ?? perRound, ids.length);
-    if (n === 0) continue;
-    const gamesPerCycle = Math.floor(ids.length / n);
-    const idx = gameNo - 1;
-    const cycle = Math.floor(idx / gamesPerCycle);
-    const slot = idx % gamesPerCycle;
-    const deck = shuffled(ids, `${quiz.id}|${round.id}|${cycle}`);
-    rounds.push({ roundId: round.id, questionIds: deck.slice(slot * n, slot * n + n) });
+    let questionIds;
+    if (round.mix) {
+      questionIds = round.mix.flatMap((m) => taken.get(m.kind).splice(0, m.count));
+    } else {
+      const ids = quiz.questions.filter((q) => q.round === round.id).map((q) => q.id);
+      questionIds = slice(ids, round.count ?? perRound, gameNo, `${quiz.id}|${round.id}`);
+    }
+    if (questionIds.length) rounds.push({ roundId: round.id, questionIds });
   }
   return rounds;
 }

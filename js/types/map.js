@@ -111,6 +111,7 @@ function draw(q, revealed, svg, base) {
 
 export default {
   label: 'Map',
+  how: 'Which pin is it? Hold up the number of fingers for the pin.',
   validate(q) {
     const e = [];
     if (!Array.isArray(q.pins) || q.pins.length < 2 || q.pins.some((p) => !p.name || typeof p.lat !== 'number' || typeof p.lon !== 'number'))

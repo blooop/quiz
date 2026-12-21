@@ -5,6 +5,7 @@ const withUnit = (n, q) => (q.unit ? `${fmt(n)} ${q.unit}` : fmt(n));
 
 export default {
   label: 'Closest number wins',
+  how: 'Write your number on your paper. The closest player gets the point.',
   validate(q) {
     const e = [];
     if (typeof q.answer !== 'number') e.push('answer must be a number');

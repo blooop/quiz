@@ -15,6 +15,7 @@ export function calibrationTable(n, confidence) {
 
 export default {
   label: 'Confidence',
+  how: 'Write a low and a high: a range you are sure holds the answer.',
   validate(q) {
     return typeof q.answer === 'number' ? [] : ['answer must be a number'];
   },

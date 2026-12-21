@@ -23,23 +23,29 @@ a fair guess. Chart and number questions need reading, never calculation.
 
 ## Round mix
 
-One game has 24 questions, like the Life in the UK test, with a 75% pass mark.
+One game has 24 questions, like the Life in the UK test, with a 75% pass mark. It has 3
+mixed rounds of 8, one for each host. Each round is a `mix` (a list of `{kind, count}`);
+each question has a `type` and no `round`. The counts follow the cost of making a kind:
+cheap kinds get more questions.
 
-| Round | Type | `count` |
-| --- | --- | --- |
-| Multiple choice | `choice` | 7 |
-| Myth or fact | `mythfact` | 4 |
-| Read the picture (charts, maps, old prints, photos) | `choice` with `image` | 3 |
-| Closest number wins | `number` | 3 |
-| Real or bluff | `bluff` | 3 |
-| Mystery disease (no race: a final written answer scores) | `mystery` | 3 |
-| Put them in order | `order` | 1 |
+| Kind | Cost | Round 1 | Round 2 | Round 3 | Per game |
+| --- | --- | --- | --- | --- | --- |
+| `choice` | easy | 2 | 2 | 2 | 6 |
+| `mythfact` | easy | 2 | 2 | 1 | 5 |
+| `picture` (`choice` with `image`: charts, maps, old prints, photos) | medium | 1 | 1 | 1 | 3 |
+| `number` | medium | 1 | | 1 | 2 |
+| `timeline` | medium | | 1 | 1 | 2 |
+| `bluff` | hard | 1 | 1 | | 2 |
+| `mystery` (no race: a final written answer scores) | hard | 1 | | 1 | 2 |
+| `map` | hard | | 1 | | 1 |
+| `order` | medium | | | 1 | 1 |
 
-The Confidence round (`range`) is paused: it waits for details of the calibration
-game it copies. Write no confidence questions until this brief adds the round.
+The Confidence kind (`range`) is paused: it waits for details of the calibration game
+it copies. Write no confidence questions until this brief adds it.
 
-The first batch is one game plus one spare for each round (31 questions), for a test
-evening. Later batches add whole games: each game needs `count` more questions per round.
+`quiz.yaml` lists only the rounds that have questions for one full game. The first batch
+is Round 1 alone (8 questions), for a test evening. Later batches add Rounds 2 and 3,
+then whole games: each game needs the "Per game" column again.
 
 ## Pack settings
 

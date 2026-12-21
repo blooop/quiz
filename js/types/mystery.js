@@ -2,6 +2,7 @@ import { h } from '../dom.js';
 
 export default {
   label: 'Mystery disease',
+  how: 'The clues come one at a time, as slowly as you like. Write a guess when you are ready; you can change it until the answer shows.',
   validate(q) {
     const e = [];
     if (!Array.isArray(q.clues) || q.clues.length < 2) e.push('needs 2 or more clues, hardest first');

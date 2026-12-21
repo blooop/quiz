@@ -13,6 +13,7 @@
 import { readFileSync } from 'node:fs';
 import { load, dump } from '../vendor/js-yaml.mjs';
 import { shuffled } from '../js/rng.js';
+import { typeOf as questionType } from '../js/game.js';
 
 const [cmd, quizPath, ...rest] = process.argv.slice(2);
 if (!['sheet', 'score'].includes(cmd) || !quizPath) {
@@ -20,7 +21,7 @@ if (!['sheet', 'score'].includes(cmd) || !quizPath) {
   process.exit(2);
 }
 const quiz = load(readFileSync(quizPath, 'utf8'));
-const typeOf = new Map(quiz.rounds.map((r) => [r.id, r.type]));
+const typeOfQ = (q) => questionType(quiz, q);
 const LETTERS = 'ABCDEFGHIJ';
 
 // The option list the panel sees, in a fixed shuffled order (so position does not leak).
@@ -50,7 +51,7 @@ function answerText(q, type) {
 }
 
 function sheetItem(q, blind, predict) {
-  const type = typeOf.get(q.round);
+  const type = typeOfQ(q);
   const item = { id: q.id, type, mode: predict ? 'predict' : blind ? 'blind' : 'full' };
   if (!blind) item.question = q.prompt;
   if (type === 'timeline' && !blind) item.known_events = q.events.map((e) => `${e.year}: ${e.label}`);
@@ -83,7 +84,7 @@ function isRight(q, type, answer) {
 if (cmd === 'sheet') {
   const blind = rest.includes('--blind'), predict = rest.includes('--predict');
   const items = quiz.questions
-    .filter((q) => !blind || ['choice', 'bluff'].includes(typeOf.get(q.round)))
+    .filter((q) => !blind || ['choice', 'bluff'].includes(typeOfQ(q)))
     .map((q) => sheetItem(q, blind, predict));
   process.stdout.write(dump({ sheet: quiz.title, mode: predict ? 'predict' : blind ? 'blind' : 'full', items }, { lineWidth: 120 }));
   process.exit(0);
@@ -104,7 +105,7 @@ for (const r of replies) {
 const pct = (x) => (x == null ? '  —' : `${Math.round(x * 100)}%`.padStart(4));
 const rows = [];
 for (const q of quiz.questions) {
-  const type = typeOf.get(q.round);
+  const type = typeOfQ(q);
   const f = full.get(q.id) ?? [], b = blindMap.get(q.id) ?? [];
   const right = f.length ? f.filter((a) => isRight(q, type, a.answer)).length / f.length : null;
   const conf = f.length ? f.reduce((s, a) => s + Number(a.confidence) / 100, 0) / f.length : null;

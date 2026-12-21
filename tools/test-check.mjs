@@ -43,5 +43,20 @@ import('../js/types/range.js').then(({ calibrationTable }) => {
   assert.equal(t[8], 2); assert.equal(t[7], 1); assert.equal(t[6], undefined);
   assert.equal(Object.entries(Object.fromEntries(calibrationTable(5, 0.8).map((r) => [r.hits, r.points]))).find(([, p]) => p === 3)[0], '4', '80% of 5: 4 hits best');
   assert.ok(check({ round: 'range', prompt: 'How tall?', answer: 5 }).length === 0);
-  console.log('quiz check: all tests passed');
+  // Mixed rounds
+{
+  const refs = [{ title: 'a', url: 'https://example.org/a' }, { title: 'b', url: 'https://example.org/b' }];
+  const base = { title: 't', rounds: [{ id: 'r1', title: 'R', mix: [{ kind: 'choice', count: 1 }, { kind: 'mythfact', count: 1 }] }] };
+  const ok = { ...base, questions: [
+    { id: 'c', type: 'choice', prompt: 'Which?', options: ['Aa', 'Bb', 'Cc'], answer: 'Bb', explanation: 'x', references: refs },
+    { id: 'm', type: 'mythfact', prompt: 'Sky is green.', answer: 'myth', explanation: 'x', references: refs }] };
+  assert.deepEqual(validateQuiz(ok), [], 'a valid mixed quiz passes');
+  const bad = (patch, re, msg) => assert.ok(validateQuiz({ ...ok, ...patch }).some((e) => re.test(e)), msg);
+  bad({ rounds: [{ id: 'r1', title: 'R', mix: [{ kind: 'nope', count: 1 }] }] }, /unknown kind/, 'unknown kind in mix');
+  bad({ questions: [{ ...ok.questions[0], round: 'r1' }] }, /is mixed/, 'question with a round that is mixed');
+  bad({ questions: [{ ...ok.questions[0], type: 'number', answer: 5 }] }, /no mixed round asks for kind "number"/, 'kind not in any mix');
+  bad({ questions: [{ ...ok.questions[0], type: undefined }] }, /needs a round .* or a type/, 'question with neither round nor type');
+}
+
+console.log('quiz check: all tests passed');
 });

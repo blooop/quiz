@@ -5,6 +5,7 @@ const order = (q, ctx) => shuffled(q.options, `${ctx.seed}|${q.id}`);
 
 export default {
   label: 'Multiple choice',
+  how: 'On the count of three, hold up the number of fingers for your answer.',
   validate(q) {
     const e = [];
     if (!Array.isArray(q.options) || q.options.length < 2) e.push('needs 2 or more options');

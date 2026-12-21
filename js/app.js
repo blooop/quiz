@@ -4,7 +4,7 @@ import { load as loadYaml } from '../vendor/js-yaml.mjs';
 import { h } from './dom.js';
 import { TYPES } from './types/index.js';
 import { validateQuiz } from './validate.js';
-import { pickGame, passScore } from './game.js';
+import { pickGame, passScore, typeOf } from './game.js';
 
 const app = document.getElementById('app');
 const STORE = 'tq:game:v2';
@@ -41,7 +41,8 @@ const loadSaved = () => JSON.parse(localStorage.getItem(STORE) || 'null');
 const nextGameNo = (quizId) => Number(localStorage.getItem(nextKey(quizId)) || 1);
 const unfinished = (g) => g && g.pos.phase !== 'done' && catalogue.some((c) => c.id === g.quizId);
 // Questions that count towards the pass mark: rounds with their own scoring (roundEnd) are left out.
-const total = () => game.rounds.reduce((n, r) => (TYPES[quiz.roundById.get(r.roundId).type].roundEnd ? n : n + r.questionIds.length), 0);
+const qType = (q) => TYPES[typeOf(quiz, q)];
+const total = () => game.rounds.reduce((n, r) => n + r.questionIds.filter((id) => !qType(quiz.byId.get(id)).roundEnd).length, 0);
 
 // ---------- shared bits ----------
 
@@ -148,7 +149,7 @@ function renderIntro() {
     h('main.intro',
       h('p.kicker', `Round ${r + 1} of ${game.rounds.length} · ${game.rounds[r].questionIds.length} questions`),
       h('h1', round.title),
-      round.how ? h('p.how', round.how) : null,
+      round.how ? h('p.how', round.how) : round.mix ? h('p.how', 'A mix of question types. Each question says how to answer.') : null,
       r > 0 ? h('p.hint', 'Pass the tablet to the next host.') : null,
       h('button.primary.big', { onclick: () => { game.pos = { r, q: 0, phase: 'ask', step: 1 }; save(); route(); } }, 'Start round')));
 }
@@ -156,16 +157,17 @@ function renderIntro() {
 function renderQuestion() {
   const { r, q, phase, step } = game.pos;
   const round = curRound();
-  const type = TYPES[round.type];
   const question = curQuestion();
+  const type = qType(question);
   const revealed = phase === 'reveal';
   const ctx = { seed: `${game.quizId}|${game.gameNo}`, step, revealed, round, base: quiz.base };
   const steps = type.steps ? type.steps(question) : 1;
   const moreClues = !revealed && step < steps;
 
   const body = [
-    h('p.kicker', `Round ${r + 1} · ${round.title} · Question ${q + 1} of ${game.rounds[r].questionIds.length}`),
+    h('p.kicker', `Round ${r + 1} · ${round.mix ? type.label : round.title} · Question ${q + 1} of ${game.rounds[r].questionIds.length}`),
     h('h1.prompt', question.prompt),
+    round.mix && !revealed ? h('p.how', type.how) : null,
     imageBlock(question, revealed),
     type.render(question, ctx),
   ];
@@ -189,7 +191,7 @@ function next() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   const round = curRound();
   if (q + 1 < game.rounds[r].questionIds.length) game.pos = { r, q: q + 1, phase: 'ask', step: 1 };
-  else if (game.pos.phase !== 'outro' && TYPES[round.type].roundEnd) game.pos = { r, q, phase: 'outro', step: 1 };
+  else if (game.pos.phase !== 'outro' && !round.mix && TYPES[round.type].roundEnd) game.pos = { r, q, phase: 'outro', step: 1 };
   else if (r + 1 < game.rounds.length) game.pos = { r: r + 1, q: 0, phase: 'intro', step: 1 };
   else {
     game.pos = { r, q, phase: 'done', step: 1 };
@@ -253,13 +255,12 @@ async function hostSheet(quizId, gameNo) {
       h('h1', `${quiz.title} — game ${gameNo}`),
       rounds.map((rd, r) => {
         const round = quiz.roundById.get(rd.roundId);
-        const type = TYPES[round.type];
         ctx.round = round;
         return h('section',
           h('h2', `Round ${r + 1}: ${round.title}`),
           h('ol', rd.questionIds.map((id) => {
             const q = quiz.byId.get(id);
-            return h('li', h('p', q.prompt), h('p.answer', '→ ', type.answerText(q, ctx)));
+            return h('li', h('p', q.prompt), h('p.answer', '→ ', qType(q).answerText(q, ctx)));
           })));
       })));
 }

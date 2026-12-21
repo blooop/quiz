@@ -5,6 +5,7 @@ const all = (q, ctx) => shuffled([q.answer, ...q.bluffs], `${ctx.seed}|${q.id}`)
 
 export default {
   label: 'Real or bluff',
+  how: 'Only one of these is real. Hold up the number of fingers for the one you think is real.',
   validate(q) {
     const e = [];
     if (typeof q.answer !== 'string' || !q.answer) e.push('answer must be the real description');

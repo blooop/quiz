@@ -1,7 +1,9 @@
 // Quiz checks, shared by the browser and tools/check.mjs.
 import { TYPES } from './types/index.js';
+import { kindOf } from './game.js';
 
 export const MIN_REFERENCES = 2;
+const KINDS = [...Object.keys(TYPES), 'picture'];
 
 export function validateQuiz(quiz) {
   const errors = [];
@@ -15,7 +17,14 @@ export function validateQuiz(quiz) {
   const roundIds = new Map();
   for (const r of quiz.rounds) {
     if (!r.id || !r.title) err(`round ${r.id ?? '?'}`, 'needs id and title');
-    if (!TYPES[r.type]) err(`round ${r.id}`, `unknown type "${r.type}" (known: ${Object.keys(TYPES).join(', ')})`);
+    if (r.mix != null) {
+      if (r.type != null) err(`round ${r.id}`, 'a mixed round has mix, not type');
+      if (!Array.isArray(r.mix) || !r.mix.length) err(`round ${r.id}`, 'mix must be a list of {kind, count}');
+      else for (const m of r.mix) {
+        if (!KINDS.includes(m?.kind)) err(`round ${r.id}`, `unknown kind "${m?.kind}" in mix (known: ${KINDS.join(', ')})`);
+        if (!(Number.isInteger(m?.count) && m.count >= 1)) err(`round ${r.id}`, `mix count for ${m?.kind} must be a whole number, 1 or more`);
+      }
+    } else if (!TYPES[r.type]) err(`round ${r.id}`, `unknown type "${r.type}" (known: ${Object.keys(TYPES).join(', ')})`);
     if (roundIds.has(r.id)) err(`round ${r.id}`, 'duplicate id');
     if (r.confidence != null && !(r.confidence > 0 && r.confidence < 1)) err(`round ${r.id}`, 'confidence must be between 0 and 1, for example 0.9');
     if (r.count != null && !(Number.isInteger(r.count) && r.count >= 1)) err(`round ${r.id}`, 'count must be a whole number, 1 or more');
@@ -28,8 +37,18 @@ export function validateQuiz(quiz) {
     if (!q.id) err(where, 'needs an id');
     else if (seen.has(q.id)) err(where, 'duplicate id');
     seen.add(q.id);
-    const round = roundIds.get(q.round);
-    if (!round) { err(where, `unknown round "${q.round}"`); continue; }
+    let typeName;
+    if (q.round != null) {
+      const round = roundIds.get(q.round);
+      if (!round) { err(where, `unknown round "${q.round}"`); continue; }
+      if (round.mix) { err(where, `round "${q.round}" is mixed: give the question a type and no round`); continue; }
+      if (q.type != null) err(where, 'give a question a round or a type, not both');
+      typeName = round.type;
+    } else if (q.type != null) {
+      if (!TYPES[q.type]) { err(where, `unknown type "${q.type}"`); continue; }
+      typeName = q.type;
+      if (!quiz.rounds.some((r) => r.mix?.some((m) => m.kind === kindOf(q, q.type)))) err(where, `no mixed round asks for kind "${kindOf(q, q.type)}"`);
+    } else { err(where, 'needs a round (single-type rounds) or a type (mixed rounds)'); continue; }
     if (!q.prompt) err(where, 'needs a prompt');
     if (!q.explanation) err(where, 'needs an explanation');
     const refs = Array.isArray(q.references) ? q.references : [];
@@ -41,7 +60,7 @@ export function validateQuiz(quiz) {
     if (q.image) {
       for (const k of ['src', 'alt', 'credit']) if (!q.image[k]) err(where, `image needs ${k}`);
     }
-    const type = TYPES[round.type];
+    const type = TYPES[typeName];
     if (type) {
       const typeErrors = type.validate(q);
       for (const m of typeErrors) err(where, m);

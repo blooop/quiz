@@ -45,6 +45,7 @@ function draw(q, revealed) {
 
 export default {
   label: 'Timeline',
+  how: 'Where on the timeline does the event go? Hold up the number of fingers for the pin.',
   validate(q) {
     const e = [];
     if (!Array.isArray(q.events) || !q.events.length || q.events.some((x) => typeof x.year !== 'number' || !x.label))

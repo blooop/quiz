@@ -2,6 +2,7 @@ import { h } from '../dom.js';
 
 export default {
   label: 'Myth or fact',
+  how: 'On the count of three: thumbs down for myth, thumbs up for fact.',
   validate(q) {
     return ['myth', 'fact'].includes(q.answer) ? [] : ['answer must be "myth" or "fact"'];
   },
