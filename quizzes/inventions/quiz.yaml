@@ -139,32 +139,31 @@ questions:
   - title: Hagley Museum and Library, By 1930, almost 41% of American housing units featured a telephone
     url: https://www.hagley.org/research/news/hagley-vault/1930-almost-41-american-housing-units-featured-telephone
   tags: [impact, telephone]
-- id: watt-separate-condenser
+- id: penny-red-corner-letters
   type: compare
-  prompt: Engine A cools its steam by spraying cold water inside the hot cylinder. Engine B cools its steam somewhere else and burns far less coal. Which marker shows the change?
+  prompt: 'The 1864 design (B) was made to stop people gluing the clean top half of one used stamp to the clean bottom half of another. Which marker shows the change?'
   images:
   - src: img/r1-q8-a.webp
-    alt: A simple diagram of a beam engine with a chimney, a boiler over a fire, a cylinder under one end of a rocking beam, a blue water tank and a pump rod into a shaft
-    credit: Diagram drawn for this quiz, simplified and not to scale. CC0.
-    label: Engine A
+    alt: The top part of a red-brown stamp with a queen's head in profile, a star pattern in each top corner, black postmark bars across it and plain cut edges
+    credit: British penny stamp (Penny Red), plate 141, used; printed by Perkins Bacon for the Post Office; scan via Wikimedia Commons. Public domain. Scaled to line up with B, cropped to the top part; file metadata removed.
+    label: 1841 design
   - src: img/r1-q8-b.webp
-    alt: The same beam engine with a taller chimney (top left), a straight beam end (top), a window (middle right), a small vessel and pipe in the water tank (lower middle), and a band on the boiler (lower left)
-    credit: Diagram drawn for this quiz, simplified and not to scale. CC0.
-    label: Engine B
+    alt: The top part of a red stamp with the same queen's head, a letter in each top corner, no postmark and a toothed edge
+    credit: British penny stamp (Penny Red), plate 196, unused; General Post Office; scan of a block of four via Wikimedia Commons. Public domain. One stamp cut from the block, scaled to line up with A and cropped to the top part; file metadata removed.
+    label: 1864 design
   markers:
-  - {x: 0.12, y: 0.29, note: 'A taller chimney. It helps the fire draw, but the fuel saving came from elsewhere.'}
-  - {x: 0.26, y: 0.27, note: 'A straight beam end in place of a curved arch head. Both kinds were built.'}
-  - {x: 0.4, y: 0.72, note: 'The separate condenser: B cools the steam in a vessel in the cold-water tank, while A sprays cold water inside its cylinder.'}
-  - {x: 0.51, y: 0.57, note: 'A window in the engine house wall. It does nothing for the engine.'}
-  - {x: 0.25, y: 0.75, note: 'An extra iron band on the boiler.'}
+  - {x: 0.78, y: 0.47, note: 'A postmark. A was used and B was not; this is not a change to the design.'}
+  - {x: 0.25, y: 0.27, note: 'A different shade of ink. The printers used many shades of red over the years; it does not stop the cheat.'}
+  - {x: 0.108, y: 0.155, note: 'Letters in the top corners. B repeats its bottom-corner letters in reverse at the top, so all four corners must match.'}
+  - {x: 0.965, y: 0.62, note: 'Perforations: rows of holes so that a sheet tears apart without scissors, used from 1854. Handy, but they do not stop the cheat.'}
   answer: 3
-  explanation: Newcomen's engine (A, 1712) turned its steam back into water by spraying cold water inside the cylinder, so the cylinder had to be heated up again on every stroke. James Watt's separate condenser (B, his idea of 1765) cooled the steam in a vessel outside, so the cylinder stayed hot, and his engines used about three-quarters less fuel.
+  explanation: Both designs had letters in the bottom corners that gave each stamp its place on a sheet of 240, but the old top corners held only stars, so the clean top of one used stamp could be glued to the clean bottom of another. From 1 April 1864 the top corners carried the bottom letters in reverse, so a patched stamp had to be built from two stamps printed at the same place on the sheet, and its corners showed the join at once. The same design also put the number of the printing plate into the pattern down each side, which helps collectors date the stamp today.
   references:
-  - title: EBSCO Research Starters, Watt's steam engine
-    url: https://www.ebsco.com/research-starters/history/watts-steam-engine
-  - title: Lumen Learning (SUNY), Boulton and Watt
-    url: https://courses.lumenlearning.com/suny-worldhistory/chapter/25-3-2-boulton-and-watt/
-  tags: [how, impact, steam]
+  - title: The Penny Red Collector, The Penny Red
+    url: http://www.pennyreds.co.uk/
+  - title: Paleophilatelie.eu, The Penny Red stamp and the first dinosaur discovery, part 5
+    url: https://www.paleophilatelie.eu/articles/1840s_p5.html
+  tags: [how, history, stamps]
 - id: transport-firsts-place
   type: timeline
   prompt: Put the three transport firsts on the timeline.

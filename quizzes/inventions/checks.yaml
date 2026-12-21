@@ -670,3 +670,24 @@
     - >-
       https://www.brunel.ac.uk/news-and-events/news/articles/Myth-about-how-science-progresses-is-built-on-a-misreading-of-the-story-of-penicillin
     - https://press.asimov.com/articles/penicillin-myth
+- id: penny-red-corner-letters
+  hash: 25bb13f29f5b
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Facts hold; markers right; no leak. RCP reference dates four-corner letters from 1858 and lacks the cheat; replace
+    it. pennyreds.co.uk timed out for the checker.
+  opened:
+    - https://www.paleophilatelie.eu/articles/1840s_p5.html
+    - https://history.rcp.ac.uk/blog/penny-reds-archives-stamp-collectors-surprise
+    - https://en.wikipedia.org/wiki/Penny_Red
+- id: penny-red-corner-letters
+  hash: 78ae7c311ff2
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Both references confirm 1 April 1864 four-corner letters against rebuilt stamps; markers sit on their features; no
+    leak in pictures or alt.
+  opened:
+    - http://www.pennyreds.co.uk/
+    - https://www.paleophilatelie.eu/articles/1840s_p5.html

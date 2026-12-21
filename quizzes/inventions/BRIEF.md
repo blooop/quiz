@@ -37,7 +37,7 @@ question has a `type` and no `round`. Every set has one of each kind:
 | `bayes` | a detector: count the true positives | 1 |
 | `flaw` | spot the flaw in a claim | 1 |
 | `chart` | what comes next (`mode: next`) | 1 |
-| `compare` | spot the difference between two diagrams | 1 |
+| `compare` | spot the difference between two real pictures (photos, scans, patent drawings) | 1 |
 | `timeline` | place three | 1 |
 | `map` | pin map | 1 |
 | `order` | picture order | 1 |
