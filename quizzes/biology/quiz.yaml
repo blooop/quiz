@@ -1,0 +1,291 @@
+title: The living world
+description: Animals, plants, fungi and microbes, how life works, and the people who found it out.
+pass_mark: 0.75
+require_checks: true
+rounds:
+- {id: r1, title: Round 1, mix: [{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]}
+questions:
+- id: hooke-cells-material
+  type: choice
+  prompt: >-
+    In 1665 the English scientist Robert Hooke looked through his microscope at a thin slice of something and saw
+    rows of tiny empty boxes. He called them "cells", the name biologists still use. What was he looking at?
+  options:
+  - Cork
+  - Onion skin
+  - Pond water
+  - Fish scale
+  answer: Cork
+  explanation: >-
+    The little boxes reminded him of the small rooms that monks lived in, called cells. He was seeing only the empty
+    walls of dead plant cells; nobody yet knew that every living thing is made of cells.
+  references:
+  - title: UC Berkeley Museum of Paleontology — Robert Hooke (1635–1703)
+    url: https://ucmp.berkeley.edu/history/hooke.html
+  - title: University of Glasgow Special Collections — Robert Hooke, Micrographia
+    url: https://www.gla.ac.uk/myglasgow/archivespecialcollections/digitisedcollections/birdsbeesandblooms/bees/roberthookemicrographia
+  - title: US National Library of Medicine, Circulating Now — Hooke's books, influences around Micrographia
+    url: https://circulatingnow.nlm.nih.gov/2020/07/23/hookes-books-influences-around-robert-hookes-micrographia/
+  tags: [history, microscope]
+
+- id: whale-closest-relative
+  type: choice
+  prompt: >-
+    Whales and dolphins are mammals whose distant ancestors walked on land. Which of these animals alive today is
+    their closest relative?
+  options:
+  - Hippopotamus
+  - Seal
+  - Manatee
+  - Otter
+  answer: Hippopotamus
+  explanation: >-
+    DNA and fossils show that whales and hippos share an ancestor that lived more than 50 million years ago. Seals,
+    manatees and otters took to the water separately, from other branches of the mammal family tree.
+  references:
+  - title: Penn State — Gene study shows whales are kin to hippos
+    url: https://science.psu.edu/news/gene-study-shows-whales-are-kin-hippos
+  - title: Peer-reviewed paper (PubMed Central) — molecular phylogeny of cetaceans and hippopotamids
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8154672
+  tags: [life, whales]
+
+- id: oldest-tree-kind
+  type: choice
+  prompt: >-
+    The oldest known living trees that each grew from a single seed are high in the mountains of California. Some
+    are nearly 5,000 years old, counted from their growth rings. What kind of tree are they?
+  options:
+  - Pine
+  - Sequoia
+  - Redwood
+  - Yew
+  answer: Pine
+  explanation: >-
+    They are Great Basin bristlecone pines in the White Mountains, where it is cold, dry and windy, and they grow
+    very slowly. Giant sequoias are far bigger but younger: the oldest known lived about 3,000 years.
+  references:
+  - title: US Forest Service, Inyo National Forest — Ancient Bristlecone Pine Forest
+    url: https://www.fs.usda.gov/r05/inyo/recreation/ancient-bristlecone-pine-forest
+  - title: US Forest Service, Inyo National Forest — Frequently asked questions
+    url: https://www.fs.usda.gov/r05/inyo/about-area/faqs
+  - title: Guinness World Records — Oldest living individual tree
+    url: https://www.guinnessworldrecords.com/world-records/oldest-living-individual-tree
+  tags: [life, records-trees]
+
+- id: fungi-closer-to-animals
+  type: mythfact
+  prompt: >-
+    Mushrooms and other fungi are more closely related to animals than they are to plants.
+  answer: fact
+  explanation: >-
+    Fungi were once grouped with plants, but DNA shows that fungi and animals share a more recent common ancestor.
+    Like animals, fungi cannot make their own food from sunlight.
+  references:
+  - title: American Society for Microbiology — Three reasons fungi are not plants
+    url: https://asm.org/articles/2021/january/three-reasons-fungi-are-not-plants
+  - title: Baldauf and Palmer (1993), PNAS — Animals and fungi are each other's closest relatives
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC48023
+  tags: [life, fungi]
+
+- id: mendel-famous-in-life
+  type: mythfact
+  prompt: >-
+    Gregor Mendel's experiments with pea plants, which showed how features pass from parents to offspring, made
+    him famous among scientists while he was alive.
+  answer: myth
+  explanation: >-
+    Mendel published in 1866, and few people took notice. He died in 1884, and in 1900 three botanists found his
+    work again, which started the science of genetics.
+  references:
+  - title: Fairbanks and Abbott (2016), Genetics — Darwin's influence on Mendel
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5068835
+  - title: National Human Genome Research Institute — 1900, rediscovery of Mendel's work
+    url: https://www.genome.gov/25520238/online-education-kit-1900-rediscovery-of-mendels-work
+  - title: National Geographic — Gregor Mendel
+    url: https://www.nationalgeographic.com/science/article/gregor-mendel-genetics
+  tags: [history, genetics]
+
+- id: tardigrade-nickname
+  type: choice
+  prompt: >-
+    This tiny animal, seen through a microscope, is less than a millimetre long. In 2007 thousands of its kind rode
+    on the outside of a satellite, and some survived the airless cold of space. What is its nickname?
+  image:
+    src: img/r1-picture.jpg
+    alt: A pale, see-through, plump curved creature resting on orange-brown grains against a dark background
+    credit: Macrobiotid tardigrade. Photo by Thomas Shahan, CC BY 2.0, via Wikimedia Commons.
+  options:
+  - Water bear
+  - Sea monkey
+  - Wheel animal
+  - Glass worm
+  answer: Water bear
+  explanation: >-
+    Tardigrades, or water bears, live in moss and damp soil and can dry out and wake up again years later. On the
+    2007 space mission most of them survived the vacuum, but few survived the full sunlight of space as well.
+  references:
+  - title: Jönsson et al. (2008), Current Biology — Tardigrades survive exposure to space in low Earth orbit
+    url: https://doi.org/10.1016/j.cub.2008.06.048
+  - title: European Space Agency — Tiny animals survive exposure to space
+    url: https://www.esa.int/Our_Activities/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space
+  - title: Public Domain Review — The first tardigrade (Goeze, 1773, "little water bear")
+    url: https://publicdomainreview.org/collection/tardigrade/
+  tags: [life, tardigrades]
+
+- id: beagle-voyage-years
+  type: number
+  prompt: >-
+    In 1831 the young Charles Darwin set off round the world on the survey ship HMS Beagle. What he saw on the voyage
+    led him to his theory of evolution. How many years went by before he was back in England?
+  answer: 5
+  unit: years
+  range: [4, 5]
+  explanation: >-
+    The Beagle sailed from Plymouth on 27 December 1831 and was back on 2 October 1836, nearly five years later.
+    Darwin spent much of that time on land, in South America.
+  references:
+  - title: Darwin Correspondence Project, University of Cambridge — The voyage of HMS Beagle
+    url: https://www.darwinproject.ac.uk/commentary/voyage-hms-beagle
+  - title: Royal Museums Greenwich — Beaglemania, treasures of HMS Beagle
+    url: https://www.rmg.co.uk/stories/maritime-history/beaglemania-treasures-hms-beagle
+  tags: [history, darwin]
+
+- id: dolly-born-year
+  type: timeline
+  prompt: >-
+    Dolly the sheep was the first mammal cloned from a cell of an adult animal: she was a genetic copy of another
+    sheep. Where on the timeline does her birth go?
+  events:
+  - year: 1953
+    label: Shape of DNA worked out
+  - year: 1969
+    label: First people walk on the Moon
+  - year: 2003
+    label: Human Genome Project completed
+  options:
+  - 1976
+  - 1986
+  - 1996
+  - 2009
+  answer: 1996
+  label: Dolly the sheep is born
+  explanation: >-
+    Dolly was born on 5 July 1996 at the Roslin Institute near Edinburgh, made from a cell taken from a six-year-old
+    ewe's udder. The world heard about her in February 1997.
+  references:
+  - title: National Museums Scotland — Dolly the sheep
+    url: https://www.nms.ac.uk/explore-our-collections/stories/natural-sciences/dolly-the-sheep/
+  - title: University of Edinburgh, Our History — Cloning of Dolly the Sheep, 1996
+    url: https://ourhistory.is.ed.ac.uk/index.php/Cloning_of_Dolly_the_Sheep,_1996
+  - title: National Human Genome Research Institute — 2003 release, consortium completes the Human Genome Project
+    url: https://www.genome.gov/11006929/2003-release-international-consortium-completes-hgp
+  tags: [history, cloning]
+
+- id: first-appearance-order
+  type: order
+  prompt: >-
+    Put these living things in the order in which they first appear in the fossil record, earliest first.
+  items:
+  - Fish
+  - Plants on land
+  - Dinosaurs
+  - Flowering plants
+  labels:
+  - About 520 million years ago
+  - About 470 million years ago
+  - About 230 million years ago
+  - About 130 million years ago
+  explanation: >-
+    Fish swam in the sea long before anything grew on land. Dinosaurs walked for about 100 million years before
+    the first flowers opened, so most dinosaurs never saw a flower.
+  references:
+  - title: Natural History Museum — Prehistoric fish timeline
+    url: https://www.nhm.ac.uk/discover/prehistoric-fish-timeline.html
+  - title: Peer-reviewed review (PubMed Central) — the origin of land plants in the Ordovician
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3248713/
+  - title: Natural History Museum, Dino Directory — Eoraptor (Late Triassic, 228 million years ago)
+    url: https://www.nhm.ac.uk/discover/dino-directory/eoraptor.html
+  - title: UC Berkeley Museum of Paleontology — Introduction to the Dinosauria
+    url: https://ucmp.berkeley.edu/diapsids/dinosaur.html
+  - title: Peer-reviewed review (PubMed Central) — early angiosperm fossils of the Early Cretaceous
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3529080
+  tags: [life, deep-time]
+
+- id: wombat-droppings
+  type: bluff
+  prompt: >-
+    The wombat is a sturdy, burrowing animal from Australia. Which one of these is true of it?
+  answer: Its droppings come out shaped like cubes.
+  bluffs:
+  - Its pouch opens upwards, towards its head.
+  - Its teeth stop growing when it is grown up.
+  explanation: >-
+    The cubes form inside its gut, where the wall is stiffer in some places than in others. Its pouch in fact opens
+    backwards, so it does not fill with soil when the mother digs, and its teeth grow all its life.
+  references:
+  - title: Yang et al. (2021), Soft Matter — Intestines of non-uniform stiffness mold the corners of wombat feces
+    url: https://doi.org/10.1039/D0SM01230K
+  - title: Georgia Tech School of Chemistry — Why wombats have cube-shaped poop
+    url: https://chemistry.gatech.edu/news/why-wombats-have-cubed-shaped-poop
+  - title: NSW Department of Climate Change, Energy, the Environment and Water — Wombats
+    url: https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/native-animal-facts/land-mammals/wombats
+  - title: Australian Museum — Common wombat
+    url: https://australian.museum/learn/animals/mammals/common-wombat/
+  tags: [life, wombats]
+
+- id: mystery-fossil-hunter
+  type: mystery
+  prompt: Name this person.
+  clues:
+  - As a baby in 1800 she survived a lightning strike that killed the woman who was holding her.
+  - The Geological Society of London discussed her finds, but as a woman she could never become one of its Fellows.
+  - In 1823 she found the first complete skeleton of a plesiosaur, a long-necked reptile of the ancient seas.
+  - She and her brother dug an ichthyosaur, a fossil "sea dragon", out of the cliffs at Lyme Regis in Dorset, and she sold fossils to tourists.
+  answer: Mary Anning
+  explanation: >-
+    She had little schooling and no money, but the leading geologists of her day came to Lyme to learn from her.
+    Women were first made Fellows of the Geological Society in 1919, more than seventy years after she died.
+  references:
+  - title: Lyme Regis Museum — The Mary Anning experts
+    url: https://www.lymeregismuseum.co.uk/about-us/the-mary-anning-experts/
+  - title: British Geological Survey — Mary Anning, a remarkable fossil collector
+    url: https://www.bgs.ac.uk/news/mary-anning-a-remarkable-fossil-collector
+  - title: Dorset History Centre — Inquest into the death of Elizabeth Hoskins, 1800
+    url: https://news.dorsetcouncil.gov.uk/dorset-history-centre-blog/?p=2306
+  - title: Geological Society of London blog — 100 years of female Fellowship
+    url: https://blog.geolsoc.org.uk/2019/05/21/100-years-of-female-fellowship/
+  - title: Geological Society of London, online exhibition — Mary Anning and the Geological Society, Plesiosaurus dolichodeirus
+    url: https://www.geolsoc.org.uk/the-library/online-exhibitions/mary-anning-and-the-geological-society/reconstruction-of-life/plesiosaurus-dolichodeirus/
+  tags: [history, fossils]
+
+- id: largest-fungus-map
+  type: map
+  prompt: >-
+    The largest known fungus is a single honey fungus whose threads spread through the soil under a forest in the
+    United States. It covers more than 9 square kilometres. Where is it?
+  pins:
+  - name: Blue Mountains, Oregon
+    lat: 44.45
+    lon: -118.5
+  - name: Crystal Falls, Michigan
+    lat: 46.1
+    lon: -88.33
+  - name: Fishlake National Forest, Utah
+    lat: 38.52
+    lon: -111.75
+  - name: Great Smoky Mountains, Tennessee
+    lat: 35.6
+    lon: -83.5
+  answer: Blue Mountains, Oregon
+  region: [-126, 24, -66, 50]
+  explanation: >-
+    It grows in the Malheur National Forest, about 11 miles east of Prairie City, and covers about 965 hectares. A
+    smaller honey fungus near Crystal Falls, Michigan, made the news in 1992 as one of the largest living things.
+  references:
+  - title: Ferguson et al. (2003), Canadian Journal of Forest Research — Armillaria genets in the Blue Mountains of Oregon (US Forest Service)
+    url: https://research.fs.usda.gov/treesearch/20135
+  - title: The Oregon Encyclopedia — Humongous fungus (Armillaria ostoyae)
+    url: https://www.oregonencyclopedia.org/articles/humongous-fungus-armillaria-ostoyae/
+  - title: University of Wisconsin, Tom Volk's Fungus of the Month — Armillaria gallica, the humongous fungus
+    url: https://botit.botany.wisc.edu/toms_fungi/apr2002
+  tags: [life, records-fungus]

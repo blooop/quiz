@@ -16,3 +16,7 @@ quizzes:
     path: quizzes/robotics/quiz.yaml
     title: Robots and robotics
     description: From ancient automata to rovers on Mars, and how machines sense, move and decide.
+  - id: biology
+    path: quizzes/biology/quiz.yaml
+    title: The living world
+    description: Animals, plants, fungi and microbes, the human body, and the people who worked out how life works.

@@ -1,0 +1,255 @@
+# Fact-check log: one entry per check, newest last. Written by tools/record-check.mjs.
+- id: hooke-cells-material
+  hash: 5c22c52eb73b
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    All three references say that Hooke named "cells" after the boxes in cork, and UCMP and NLM give 1665 and the
+    monastery-room comparison. The prompt does not name the answer, and "Onion skin" is a sensible wrong guess.
+  opened:
+    - https://ucmp.berkeley.edu/history/hooke.html
+    - >-
+      https://www.gla.ac.uk/myglasgow/archivespecialcollections/digitisedcollections/birdsbeesandblooms/bees/roberthookemicrographia
+    - https://circulatingnow.nlm.nih.gov/2020/07/23/hookes-books-influences-around-robert-hookes-micrographia/
+- id: whale-closest-relative
+  hash: 8e223392c430
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Penn State (1999) and Springer et al. (2021, Current Biology) both say that whales and hippos are each other's
+    closest living relatives. Neither reference gives the ">50 million years" in the explanation, but molecular
+    estimates put the split near 55 Ma (PMC4593674), so the explanation is true; add that paper as a reference if every
+    number must have a source.
+  opened:
+    - https://science.psu.edu/news/gene-study-shows-whales-are-kin-hippos
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC8154672
+- id: oldest-tree-kind
+  hash: 69cb6e7a6851
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The USFS FAQ says "nearly 5,000 years old", and Guinness names Methuselah (Pinus longaeva, White Mountains, about
+    4,856 years, not a clone). The Chilean alerce "Gran Abuelo" age (about 5,400 years) is an estimate, not a ring
+    count, so the words "counted from their growth rings" keep the prompt true.
+  opened:
+    - https://www.fs.usda.gov/r05/inyo/recreation/ancient-bristlecone-pine-forest
+    - https://www.fs.usda.gov/r05/inyo/about-area/faqs
+    - https://www.guinnessworldrecords.com/world-records/oldest-living-individual-tree
+- id: fungi-closer-to-animals
+  hash: 93c0320fe655
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    ASM says that "fungi are more closely related to animals than to plants", and Baldauf and Palmer (PNAS 1993) find
+    that animals and fungi are sister groups. The statement has no hedge, so it does not leak.
+  opened:
+    - https://asm.org/articles/2021/january/three-reasons-fungi-are-not-plants
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC48023
+- id: mendel-famous-in-life
+  hash: 26d35113599c
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Fairbanks and Abbott say that the work "languished in near obscurity for 35 years", and National Geographic gives
+    1866, his death in 1884 and the 1900 rediscovery. NHGRI confirms the 1900 rediscovery by de Vries, Correns and
+    Tschermak. Some historians say "ignored" goes too far, but nobody says that he was famous in his lifetime.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC5068835
+    - https://www.genome.gov/25520238/online-education-kit-1900-rediscovery-of-mendels-work
+    - https://www.nationalgeographic.com/science/article/gregor-mendel-genetics
+- id: tardigrade-nickname
+  hash: 5fa90edaf6b5
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    ESA says that about 3,000 water bears flew on Foton-M3 in September 2007. The Jönsson et al. abstract (DOI redirect
+    failed; DLR record read) says that they survived vacuum "without loss in survival" and that "some specimens"
+    recovered after vacuum plus solar radiation. The image is a tardigrade and has no text in it, the alt text does not
+    name the animal, and Goeze's 1773 "kleiner Wasserbär" is confirmed.
+  opened:
+    - https://doi.org/10.1016/j.cub.2008.06.048
+    - https://linkinghub.elsevier.com/retrieve/pii/S0960982208008051
+    - https://elib.dlr.de/55523/
+    - https://www.esa.int/Our_Activities/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space
+    - https://publicdomainreview.org/collection/tardigrade/
+- id: beagle-voyage-years
+  hash: ec43f438bceb
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Darwin Correspondence Project gives 27 Dec 1831 to 2 Oct 1836 (4 years 9 months) and calls it "the five years of the
+    voyage"; RMG says "a five-year expedition", 1831-36. Answer 5 with range 4-5 covers the exact span. No leak.
+  opened:
+    - https://www.darwinproject.ac.uk/commentary/voyage-hms-beagle
+    - https://www.rmg.co.uk/stories/maritime-history/beaglemania-treasures-hms-beagle
+- id: dolly-born-year
+  hash: bb6d5d1eabff
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Dolly's 5 July 1996 birth, the six-year-old ewe and the 1997 announcement check out (NMS, Edinburgh). But the 2003
+    event "Human genome fully read" is false: the genome.gov release says the 2003 sequence covers about 99 percent of
+    the gene-containing regions, with gaps left (the first gap-free genome came in 2022). Change the label to "Human
+    Genome Project completed".
+  opened:
+    - https://www.nms.ac.uk/explore-our-collections/stories/natural-sciences/dolly-the-sheep/
+    - https://ourhistory.is.ed.ac.uk/index.php/Cloning_of_Dolly_the_Sheep,_1996
+    - https://www.genome.gov/11006929/2003-release-international-consortium-completes-hgp
+- id: first-appearance-order
+  hash: fd0e977ce54f
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    NHM gives the oldest fish (Haikouichthys) at 518 Ma; Kenrick et al. 2012 put the earliest land-plant spores in the
+    Middle Ordovician, 461-472 Ma; Eoraptor 228 Ma (NHM), dinosaurs from about 225 Ma (UCMP); earliest angiosperm pollen
+    Barremian, about 130 Ma. All labels match at "about" precision, and the 100-million-year gap in the explanation
+    holds. The items carry no dates, so there is no leak.
+  opened:
+    - https://www.nhm.ac.uk/discover/prehistoric-fish-timeline.html
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3248713/
+    - https://www.nhm.ac.uk/discover/dino-directory/eoraptor.html
+    - https://ucmp.berkeley.edu/diapsids/dinosaur.html
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3529080
+- id: wombat-droppings
+  hash: f742d1c1052a
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Georgia Tech and the Yang et al. 2021 Soft Matter abstract (RSC page returned 403; the citation and abstract are
+    confirmed through ADS and search) support cube-shaped droppings formed by the intestine. NSW says the pouch "faces
+    backwards" and the front teeth "grow continuously"; the Australian Museum confirms the teeth grow throughout life.
+    The true option and the bluffs are the same length and style, so there is no leak.
+  opened:
+    - https://doi.org/10.1039/D0SM01230K
+    - https://pubs.rsc.org/sm/article/17/3/475-488/708006
+    - https://chemistry.gatech.edu/news/why-wombats-have-cubed-shaped-poop
+    - >-
+      https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/native-animal-facts/land-mammals/wombats
+    - https://australian.museum/learn/animals/mammals/common-wombat/
+- id: mystery-fossil-hunter
+  hash: 242b1b08802d
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    All four clues check out (lightning: Lyme Regis Museum plus the Dorset inquest record of 20 Aug 1800; 1823
+    plesiosaur: NHM, BGS, Lyme Regis Museum; ichthyosaur with Joseph: NHM, Lyme Regis Museum). NHM says women became
+    Fellows in 1908, but the Geological Society itself says its first women Fellows were elected on 21 May 1919, so 1919
+    is right. She died in 1847, so the gap is 72 years: change "seventy years after she died" to "more than seventy
+    years after she died".
+  opened:
+    - https://www.nhm.ac.uk/discover/mary-anning-unsung-hero.html
+    - https://www.lymeregismuseum.co.uk/about-us/the-mary-anning-experts/
+    - https://www.bgs.ac.uk/news/mary-anning-a-remarkable-fossil-collector
+    - https://news.dorsetcouncil.gov.uk/dorset-history-centre-blog/?p=2306
+    - https://blog.geolsoc.org.uk/2019/05/21/100-years-of-female-fellowship/
+- id: largest-fungus-map
+  hash: e810cd6d0d52
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The Treesearch and Oregon Encyclopedia pages returned 403. Search results confirm Ferguson et al. 2003 (Can. J. For.
+    Res. 33:612-623): the largest A. ostoyae genet is about 965 ha, in the Malheur NF east of Prairie City. The Oregon
+    Encyclopedia gives about 11 miles east and 2,385 acres. Volk's page confirms Crystal Falls (15 ha, 1992) and the
+    larger Oregon fungus. 965 ha is more than 9 square km. The Utah pin (Pando) is a fair decoy, and pin names are not a
+    leak.
+  opened:
+    - https://research.fs.usda.gov/treesearch/20135
+    - https://www.oregonencyclopedia.org/articles/humongous-fungus-armillaria-ostoyae/
+    - https://botit.botany.wisc.edu/toms_fungi/apr2002
+- id: dolly-born-year
+  hash: 0f4b76aa1629
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    NMS and Edinburgh both give 5 July 1996 at Roslin, from a mammary cell; Edinburgh gives the six-year-old Finn Dorset
+    donor, and NMS confirms "first mammal to be cloned from an adult cell". The two sources give different announcement
+    dates (NMS 22 Feb 1997, Nature paper 27 Feb 1997), and "February 1997" covers both. NHGRI confirms the HGP finished
+    in April 2003. No leak, and the options are fair.
+  opened:
+    - https://www.nms.ac.uk/explore-our-collections/stories/natural-sciences/dolly-the-sheep/
+    - https://ourhistory.is.ed.ac.uk/index.php/Cloning_of_Dolly_the_Sheep,_1996
+    - https://www.genome.gov/11006929/2003-release-international-consortium-completes-hgp
+- id: mystery-fossil-hunter
+  hash: 938f3b16d217
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    All four clues check out (Lyme Regis Museum: lightning at 15 months killed her nurse, plesiosaur 1823, ichthyosaur
+    with Joseph, sold to tourists; Dorset inquest record of 20 Aug 1800 names Elizabeth Hoskins). But the NHM reference
+    says women became Fellows in 1908, which conflicts with the explanation's 1919. The Geological Society itself says
+    the first women were elected on 21 May 1919, so 1919 is right. Fix: add the reference "Geological Society Blog — 100
+    years of female Fellowship" (https://blog.geolsoc.org.uk/2019/05/21/100-years-of-female-fellowship/) so that the
+    1919 claim has a primary source that outweighs the NHM page.
+  opened:
+    - https://www.nhm.ac.uk/discover/mary-anning-unsung-hero.html
+    - https://www.lymeregismuseum.co.uk/about-us/the-mary-anning-experts/
+    - https://www.bgs.ac.uk/news/mary-anning-a-remarkable-fossil-collector
+    - https://news.dorsetcouncil.gov.uk/dorset-history-centre-blog/?p=2306
+    - https://blog.geolsoc.org.uk/2019/05/21/100-years-of-female-fellowship/
+- id: mystery-fossil-hunter
+  hash: 68cce0ae8c43
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Every clue and the explanation hold up (inquest 20 Aug 1800; first complete plesiosaur 1823; first women Fellows 21
+    May 1919), and no clue leaks the name. Remove the NHM reference: it says women could become Fellows from 1908, which
+    contradicts the explanation and the Society's own record, and the Lyme Regis Museum page covers every fact it
+    supported.
+  opened:
+    - https://www.nhm.ac.uk/discover/mary-anning-unsung-hero.html
+    - https://www.lymeregismuseum.co.uk/about-us/the-mary-anning-experts/
+    - https://www.bgs.ac.uk/news/mary-anning-a-remarkable-fossil-collector
+    - https://news.dorsetcouncil.gov.uk/dorset-history-centre-blog/?p=2306
+    - https://blog.geolsoc.org.uk/2019/05/21/100-years-of-female-fellowship/
+- id: mystery-fossil-hunter
+  hash: 6cb732130dad
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The facts hold: lightning on 19-20 Aug 1800 at about 15 months, nurse Elizabeth Hoskins/Haskings killed (Dorset
+    inquest record); Joseph found the ichthyosaur skull and Mary dug out the rest; first complete plesiosaur on 10 Dec
+    1823; women became Fellows only in 1919. There are no leaks, and the clues go from hard to easy. But no listed
+    reference supports clue 2 (that the Society discussed her finds). Add the Geological Society's own exhibition page,
+    which records that Conybeare presented her plesiosaur at the meeting of 20 Feb 1824:
+    https://www.geolsoc.org.uk/the-library/online-exhibitions/mary-anning-and-the-geological-society/reconstruction-of-life/plesiosaurus-dolichodeirus/
+    (Also note: the BGS page supports only the 1823 plesiosaur, and the Dorset page supports the lightning only through
+    a linked catalogue entry, D-LRM/T/18.)
+  opened:
+    - https://www.lymeregismuseum.co.uk/about-us/the-mary-anning-experts/
+    - https://www.bgs.ac.uk/news/mary-anning-a-remarkable-fossil-collector
+    - https://news.dorsetcouncil.gov.uk/dorset-history-centre-blog/?p=2306
+    - https://blog.geolsoc.org.uk/2019/05/21/100-years-of-female-fellowship/
+    - >-
+      https://www.geolsoc.org.uk/the-library/online-exhibitions/mary-anning-and-the-geological-society/reconstruction-of-life/plesiosaurus-dolichodeirus/
+    - https://oumnh.ox.ac.uk/node/2501491
+- id: mystery-fossil-hunter
+  hash: a65f70be3017
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    All clues check out. The Lyme Regis Museum gives the lightning strike that killed her nurse at 15 months, the first
+    complete Plesiosaurus in 1823, the ichthyosaur (Joseph found the skull, Mary dug out the rest), the sales to
+    visitors, and the fact that the Geological Society admitted no women until 1919. The Dorset inquest (20 Aug 1800)
+    and the GSL pages back the date, the 1824 Society meeting and the 1919 Fellows. Web search results (not opened) say
+    Haskings held her. No clue names the answer, and the jargon is explained. Minor point: the BGS and GSL pages say
+    "complete specimen" and "first articulated", not "first complete"; only the museum page says "first complete".
+  opened:
+    - https://www.lymeregismuseum.co.uk/about-us/the-mary-anning-experts/
+    - https://www.bgs.ac.uk/news/mary-anning-a-remarkable-fossil-collector
+    - https://news.dorsetcouncil.gov.uk/dorset-history-centre-blog/?p=2306
+    - https://blog.geolsoc.org.uk/2019/05/21/100-years-of-female-fellowship/
+    - >-
+      https://www.geolsoc.org.uk/the-library/online-exhibitions/mary-anning-and-the-geological-society/reconstruction-of-life/plesiosaurus-dolichodeirus/
+- id: largest-fungus-map
+  hash: e810cd6d0d52
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Oregon Encyclopedia: Armillaria ostoyae in Malheur NF (Blue Mountains), 2,385 acres (~965 ha), 11 mi east of Prairie
+    City; Michigan clone 37 acres. Wisconsin (Volk) confirms Michigan ~15 ha vs Oregon larger. Discover confirms 2,385
+    acres. Utah pin is the aspen, a fair distractor. Ferguson USFS page refused access (403).
+  opened:
+    - https://www.oregonencyclopedia.org/articles/humongous-fungus-armillaria-ostoyae/
+    - https://botit.botany.wisc.edu/toms_fungi/apr2002
+    - https://www.discovermagazine.com/the-worlds-largest-organism-is-a-35-000-ton-fungus-at-least-for-now-47733
+    - https://allthatsinteresting.com/humongous-fungus-oregon
