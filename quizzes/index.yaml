@@ -13,10 +13,6 @@ quizzes:
     path: quizzes/british-history/quiz.yaml
     title: 1066 and the Norman Conquest
     description: The year England changed hands, and the fifty years either side of it.
-  - id: robotics
-    path: quizzes/robotics/quiz.yaml
-    title: Robots and robotics
-    description: From ancient automata to rovers on Mars, and how machines sense, move and decide.
   - id: biology
     path: quizzes/biology/quiz.yaml
     title: The living world
