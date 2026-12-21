@@ -5,6 +5,7 @@ import { h } from './dom.js';
 import { TYPES } from './types/index.js';
 import { validateQuiz } from './validate.js';
 import { pickGame, passScore, typeOf, setCount } from './game.js';
+import { redactText, stripForPreview, shapeFacts, shapeSummary, countLine, keepRedacted } from './shape.js';
 
 const app = document.getElementById('app');
 const STORE = 'tq:game:v2';
@@ -109,7 +110,8 @@ function home() {
           h('button.icon', { onclick: () => step(-1), 'aria-label': 'Previous question set' }, '−'),
           num = h('input.num', { type: 'number', min: 1, value: no, 'aria-label': 'Question set number' }),
           h('button.icon', { onclick: () => step(1), 'aria-label': 'Next question set' }, '+')),
-        h('button.primary', { onclick: () => start(c.id, +num.value || 1) }, 'Start')));
+        h('button.primary', { onclick: () => start(c.id, +num.value || 1) }, 'Start'),
+        h('button.link.shapelink', { onclick: () => { location.search = `?shape=${encodeURIComponent(c.id)}&set=${+num.value || 1}`; } }, 'Shape preview')));
   };
 
   screen(
@@ -305,6 +307,88 @@ async function hostSheet(quizId, gameNo) {
       })));
 }
 
+// ---------- shape preview ----------
+// ?shape=<quiz id>&set=<n>: every question of a set in play order, in its ask state, with
+// the words as bars and the pictures blurred (shape.js). It shows the layout and the mix
+// of formats, never the content: no reveal path runs, and each question renders from a
+// copy with the reveal-only fields stripped and only its first step.
+
+const SHAPE_NOTE = 'Shape preview: words and pictures are hidden. Nothing here is an answer.';
+let shapeObs = null;
+
+function shapeBar(right) {
+  return h('header.topbar',
+    h('button.link', { onclick: () => { location.search = ''; } }, 'Home'),
+    h('span.title', 'Shape preview'),
+    right ? h('span.right', right) : null);
+}
+
+async function shapePreview(quizId, gameNo, at) {
+  quiz = await loadQuiz(quizId);
+  const rounds = pickGame(quiz, gameNo, quiz.perRound);
+  const list = rounds.flatMap((rd, r) => rd.questionIds.map((id, i) => {
+    const q = quiz.byId.get(id);
+    const typeName = typeOf(quiz, q);
+    return { r, i, n: rd.questionIds.length, round: quiz.roundById.get(rd.roundId), q, typeName,
+      label: text(TYPES[typeName], 'label', q), facts: shapeFacts(q, typeName) };
+  }));
+  const go = (k) => {
+    shapeObs?.disconnect();
+    shapeObs = null;
+    const url = new URL(location.href);
+    url.searchParams.set('q', String(k));
+    history.replaceState(null, '', url);
+    if (k < 1 || k > list.length) shapeOverview(list, gameNo, go);
+    else shapeQuestion(list, k, gameNo, go);
+  };
+  go(Math.max(0, Math.min(list.length, at || 0)));
+}
+
+function shapeOverview(list, gameNo, go) {
+  const sum = shapeSummary(list);
+  screen(
+    shapeBar(`Set ${gameNo}`),
+    h('main.shapeview',
+      h('p.kicker', `${quiz.title} · question set ${gameNo}`),
+      h('h1', 'Shape preview'),
+      h('p.shapenote', SHAPE_NOTE),
+      h('p.shapetotal', `${sum.total} questions · ${sum.visual} visual (picture, chart, compare, map, timeline, picture order or picture reveal)`),
+      h('ul.shapekinds', [...sum.byLabel].map(([label, n]) => h('li', h('span', label), h('span.n', `× ${n}`)))),
+      h('h2', 'In play order'),
+      h('ol.shapelist', list.map((it, k) => h('li',
+        h('button.link', { onclick: () => go(k + 1) }, `Round ${it.r + 1} · ${it.label}`),
+        h('span.hint', ` — ${countLine(it.facts)}`)))),
+      h('div.actions', list.length ? h('button.primary', { onclick: () => go(1) }, 'Start preview') : null)));
+}
+
+function shapeQuestion(list, k, gameNo, go) {
+  const it = list[k - 1];
+  const type = TYPES[it.typeName];
+  const q = stripForPreview(it.q, it.typeName);  // never the original: no answer, no reveal fields
+  const ctx = { seed: `${quiz.id}|${gameNo}`, step: 1, revealed: false, round: it.round, base: quiz.base, selected: null, onSelect: null };
+  let body;
+  try { body = type.render(q, ctx); } catch { body = h('p.shapenote', 'This question does not draw in the preview.'); }
+  const img = q.image && !type.ownsImage?.(q)
+    ? h('figure.image', h('img', { src: quiz.base + q.image.src, alt: redactText(it.q.image.alt), draggable: 'false' }), h('figcaption', 'Picture credit shows with the answer.'))
+    : null;
+  const main = h('main.question.asking.shape',
+    h('div.shapehead',
+      h('p.shapenote', SHAPE_NOTE),
+      h('p.shapepos', `Question ${k} of ${list.length} · ${it.label}`),
+      h('p.hint', countLine(it.facts))),
+    h('p.kicker', `Round ${it.r + 1} · ${it.label} · Question ${it.i + 1} of ${it.n}`),
+    h('h1.prompt', redactText(it.q.prompt)),
+    h('p.how', text(type, 'how', it.q)),
+    img,
+    body,
+    h('div.actions',
+      h('button.secondary', { onclick: () => go(k - 1) }, k > 1 ? '← Back' : 'Overview'),
+      h('button.primary', { onclick: () => go(k < list.length ? k + 1 : 0) }, k < list.length ? 'Next →' : 'Overview'),
+      k > 1 ? h('button.secondary', { onclick: () => go(0) }, 'Overview') : null));
+  screen(shapeBar(`Set ${gameNo} · ${k}/${list.length}`), main);
+  shapeObs = keepRedacted(main);
+}
+
 // ---------- keyboard (laptop testing) ----------
 
 document.addEventListener('keydown', (e) => {
@@ -327,8 +411,11 @@ document.addEventListener('keydown', (e) => {
 (async () => {
   try {
     // A quiz with `hidden: true` (the fake engine-test quiz) shows only with ?all in the address.
-    const showAll = new URLSearchParams(location.search).has('all');
-    catalogue = (await fetchYaml('quizzes/index.yaml')).quizzes.filter((c) => showAll || !c.hidden);
+    const params = new URLSearchParams(location.search);
+    const showAll = params.has('all');
+    const shape = params.get('shape');
+    catalogue = (await fetchYaml('quizzes/index.yaml')).quizzes.filter((c) => shape || showAll || !c.hidden);
+    if (shape) return void await shapePreview(shape, Math.max(1, +params.get('set') || 1), +params.get('q') || 0);
     localStorage.removeItem('tq:game'); // the v1 format, with players and scores
     const saved = loadSaved();
     if (unfinished(saved)) await resume(saved);

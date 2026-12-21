@@ -214,7 +214,9 @@ map (John Snow's 1854 cholera map, an old plague map) is a picture question inst
 
 Use public-domain or freely licensed images only, and record the licence and author in
 `credit` (shown after the reveal). Crop or cover a printed caption or label that gives a
-hint, strip the file's metadata, and say in `credit` what you changed. Set `graphic: true` on anything gory.
+hint, strip the file's metadata, and say in `credit` what you changed.
+Name each file by position only (`img/r1-q3.webp`, `img/r1-q3-b.webp`), never by
+subject: the file name shows in the browser's tools and in the shape preview's network. Set `graphic: true` on anything gory.
 
 ## Visual formats
 

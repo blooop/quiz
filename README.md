@@ -33,6 +33,18 @@ Open the site, pick a question set for a quiz and tap **Start**.
 - **Host sheet:** shows every answer for a question set, on a phone or on paper.
 - A game in progress survives a refresh.
 
+## Shape preview
+
+**Shape preview** on a quiz card (or `?shape=<quiz id>&set=<n>`) shows every question of
+one set in play order, one per screen, without its content. Each question draws in its
+ask state with every word, number and mark turned into bars of the same length, and
+every picture and map heavily blurred (charts lightly). The format label, the "how to
+answer" line and the buttons stay. A header gives the position, the format and a count
+(words in the prompt, options, clues or steps, and the media); the first screen sums up
+the set. It never shows an answer, an explanation, a reference, a credit or a step after
+the first, so a writer can check the layout and the mix of formats of a secret pack
+without spoiling it.
+
 ## Run it locally
 
 ```sh
@@ -119,6 +131,7 @@ node tools/check.mjs       # quiz files
 node tools/test-game.mjs   # game logic
 node tools/test-check.mjs  # quiz check, including the answer-leak rules
 node tools/test-trial.mjs  # trial panel sheets and scoring
+node tools/test-shape.mjs  # shape preview: redaction and the stripped copy
 ```
 
 ## Licence

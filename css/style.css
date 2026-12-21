@@ -152,6 +152,26 @@ p.big.right { color: var(--accent); }
   main.question:has(> figure.image) .image img { max-height: 56vh; }
 }
 
+/* ---------- shape preview (words as bars, pictures blurred) ---------- */
+.gamepick .shapelink { font-size: 0.875rem; padding-inline: 0.4rem; }
+.shapenote { margin: 0 0 0.4rem; padding: 0.4rem 0.8rem; border: 1px dashed var(--line-2); border-radius: var(--radius); color: var(--muted); font-size: 0.875rem; }
+.shapehead { margin-bottom: 0.8rem; }
+.shapehead .shapepos { margin: 0.4rem 0 0; font-weight: 700; font-size: 1.25rem; }
+.shapehead .hint { margin: 0.1rem 0 0; font-size: 1rem; }
+.shapetotal { font-size: 1.25rem; font-weight: 600; }
+.shapekinds { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.4rem 1.2rem; }
+.shapekinds li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 0.3rem 0; }
+.shapekinds .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.shapelist { padding-left: 1.6rem; }
+.shapelist li { margin: 0.1rem 0; }
+.shapelist button.link { min-height: 0; padding: 0.2rem 0; color: var(--text); }
+/* !important: a blur reveal sets its own filter inline, and must not win here. */
+main.shape img, main.shape canvas, main.shape svg.map { filter: blur(24px) grayscale(1) !important; }
+main.shape svg.chart, main.shape svg.thumb { filter: blur(6px); }
+main.shape .shade { position: relative; overflow: hidden; }
+main.shape .shade::after { content: ""; position: absolute; inset: 0; background: rgba(110, 110, 110, 0.6); pointer-events: none; border-radius: inherit; z-index: 1; }
+main.shape .shade > .letter, main.shape .shade > .marker { z-index: 2; }
+
 /* ---------- end screen ---------- */
 .passcard { margin: 1.5rem 0 0.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
 .passcard .score { font-size: 5rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
