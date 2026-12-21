@@ -1,4 +1,4 @@
-import { h } from '../dom.js';
+import { h, pickState, pinRow, svgClass } from '../dom.js';
 import { s } from '../svg.js';
 
 // A map with numbered pins and no place names, in a fixed 16:9 box.
@@ -74,7 +74,8 @@ function drawStreets(data, proj, body) {
   for (const [k, d] of Object.entries(groups)) if (d) body.append(s('path', { d, class: `st-${k}` }));
 }
 
-function draw(q, revealed, svg, base) {
+function draw(q, ctx, svg, base) {
+  const { revealed } = ctx;
   const streets = q.basemap === 'streets';
   const { proj, box: [vx, vy, vw, vh] } = view(q);
   const clipId = `clip-${Math.random().toString(36).slice(2)}`;
@@ -101,8 +102,9 @@ function draw(q, revealed, svg, base) {
   const r = vw / 34;
   q.pins.forEach((p, i) => {
     const [x, y] = proj.fwd(p.lon, p.lat);
-    const right = revealed && p.name === q.answer;
-    body.append(s('g', { class: revealed ? (right ? 'pin right' : 'pin dim') : 'pin' },
+    const st = pickState(ctx, i, p.name === q.answer);
+    body.append(s('g', { class: svgClass('.pin' + st.cls), ...st.attrs },
+      st.attrs.onclick ? s('circle', { cx: x, cy: y, r: r * 1.6, class: 'hit' }) : null,
       s('circle', { cx: x, cy: y, r }),
       s('text', { x, y: y + r * 0.38, class: 'pinlabel', style: `font-size:${r * 1.1}px` }, String(i + 1)),
       revealed ? s('text', { x, y: y + r * 2.4, class: 'placelabel', style: `font-size:${r * 0.9}px` }, p.name) : null));
@@ -127,16 +129,18 @@ export default {
   render(q, ctx) {
     const svg = s('svg', { class: 'map', role: 'img', preserveAspectRatio: 'xMidYMid meet' });
     const base = ctx.base ?? '';
-    draw(q, ctx.revealed, svg, base);
+    draw(q, ctx, svg, base);
     if (q.basemap === 'streets') {
       const url = streetsUrl(base, q);
       if (!streetCache.has(url)) streetCache.set(url, fetch(url).then((r) => r.json()));
       const got = streetCache.get(url);
-      if (got instanceof Promise) got.then((d) => { streetCache.set(url, d); draw(q, ctx.revealed, svg, base); });
-    } else if (!land) loadLand().then(() => draw(q, ctx.revealed, svg, base));
+      if (got instanceof Promise) got.then((d) => { streetCache.set(url, d); draw(q, ctx, svg, base); });
+    } else if (!land) loadLand().then(() => draw(q, ctx, svg, base));
     const credit = q.basemap === 'streets' ? 'Map: © OpenStreetMap contributors (ODbL).' : 'Map: Natural Earth, public domain.';
-    return h('div.figure', svg, h('p.credit', credit));
+    const answer = q.pins.findIndex((p) => p.name === q.answer);
+    return h('div.figure', svg, pinRow(ctx, q.pins.length, answer), h('p.credit', credit));
   },
+  pick: (q) => ({ n: q.pins.length, answer: q.pins.findIndex((p) => p.name === q.answer) }),
   answerText: (q) => `Pin ${q.pins.findIndex((p) => p.name === q.answer) + 1}: ${q.answer}`,
   speech: (q) => `${q.prompt} Look at the map. Hold up 1 to ${q.pins.length} fingers.`,
 };

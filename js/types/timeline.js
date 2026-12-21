@@ -1,4 +1,4 @@
-import { h } from '../dom.js';
+import { h, pickState, pinRow, svgClass } from '../dom.js';
 import { s } from '../svg.js';
 
 // A time axis with known events on it and numbered positions (no years) for the asked event.
@@ -15,7 +15,7 @@ function scale(q) {
   return { lo, hi, step, x: (y) => PAD + ((y - lo) / (hi - lo)) * (W - 2 * PAD) };
 }
 
-function draw(q, revealed) {
+function draw(q, ctx) {
   const { lo, hi, step, x } = scale(q);
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'timeline', role: 'img' });
   svg.append(s('line', { x1: PAD - 20, y1: AXIS, x2: W - PAD + 20, y2: AXIS, class: 'axis' }));
@@ -32,13 +32,14 @@ function draw(q, revealed) {
   });
   // Numbered positions below the axis.
   q.options.forEach((y, i) => {
-    const right = revealed && y === q.answer;
-    const cls = revealed ? (right ? 'pin right' : 'pin dim') : 'pin';
-    svg.append(s('g', { class: cls },
+    const st = pickState(ctx, i, y === q.answer);
+    const right = ctx.revealed && y === q.answer;
+    svg.append(s('g', { class: svgClass('.pin' + st.cls), ...st.attrs },
       s('line', { x1: x(y), y1: AXIS, x2: x(y), y2: AXIS + 55, class: 'stem' }),
       s('circle', { cx: x(y), cy: AXIS + 75, r: 20 }),
       s('text', { x: x(y), y: AXIS + 82, class: 'pinlabel' }, String(i + 1)),
-      right ? s('text', { x: x(y), y: AXIS + 118, class: 'eventlabel strong' }, `${q.label ?? ''} ${yearText(y)}`.trim()) : null));
+      right ? s('text', { x: x(y), y: AXIS + 118, class: 'eventlabel strong' }, `${q.label ?? ''} ${yearText(y)}`.trim()) : null,
+      st.cls === '.wrong' ? s('text', { x: x(y), y: AXIS + 118, class: 'eventlabel wrongmark' }, 'Your pick') : null));
   });
   return svg;
 }
@@ -64,7 +65,8 @@ export default {
   },
   hidden: (q) => [q.answer],
   shown: (q) => (q.events ?? []).map((x) => x.label),
-  render: (q, ctx) => h('div.figure', draw(q, ctx.revealed)),
+  render: (q, ctx) => h('div.figure', draw(q, ctx), pinRow(ctx, q.options.length, q.options.indexOf(q.answer))),
+  pick: (q) => ({ n: q.options.length, answer: q.options.indexOf(q.answer) }),
   answerText: (q) => `Position ${q.options.indexOf(q.answer) + 1}: ${yearText(q.answer)}`,
   speech: (q) => `${q.prompt} Look at the timeline. Hold up 1 to ${q.options.length} fingers.`,
 };

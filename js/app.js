@@ -12,7 +12,7 @@ const nextKey = (quizId) => `tq:next:${quizId}`;
 
 let catalogue = [];  // [{id, path, title, description}]
 let quiz = null;     // loaded quiz, with .id and .base
-let game = null;     // { quizId, gameNo, rounds, pos } — saved to localStorage
+let game = null;     // { quizId, gameNo, rounds, pos } — saved to localStorage; pos.sel is the tapped option
 let showImage = false;
 
 // ---------- loading ----------
@@ -65,7 +65,7 @@ const REPO = 'https://github.com/blooop/quiz';
 
 function topbar(title, right) {
   return h('header.topbar',
-    h('button.link', { onclick: () => home() }, '⌂ Home'),
+    h('button.link', { onclick: () => home() }, 'Home'),
     h('span.title', title),
     right ? h('span.right', right) : null);
 }
@@ -75,7 +75,7 @@ function imageBlock(q, revealed) {
   const img = q.image;
   if (img.graphic && !showImage) {
     return h('div.image', h('button.secondary', { onclick: () => { showImage = true; renderQuestion(); } },
-      '🙈 Graphic picture — tap to show'));
+      'Graphic picture: tap to show'));
   }
   // The credit shows only after the reveal: credits often name the species or the disease.
   return h('figure.image', h('img', { src: quiz.base + img.src, alt: img.alt }),
@@ -88,49 +88,36 @@ function home() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   const saved = loadSaved();
 
-  const card = (c) => {
+  const item = (c) => {
     let num;
     const no = nextGameNo(c.id);
     const step = (d) => { num.value = Math.max(1, (+num.value || 1) + d); };
-    return h('section.card',
-      h('strong', c.title),
-      h('span', c.description ?? ''),
-      h('div.row.gamepick',
-        h('span', 'Game'),
+    return h('li.quiz',
+      h('div.about', h('h2', c.title), c.description ? h('p', c.description) : null,
+        no > 1 ? h('p.hint', `Games 1–${no - 1} were played here. Each game number has different questions.`) : null),
+      h('div.gamepick',
+        h('span.label', 'Game'),
         h('span.stepper',
           h('button.icon', { onclick: () => step(-1), 'aria-label': 'Previous game' }, '−'),
           num = h('input.num', { type: 'number', min: 1, value: no, 'aria-label': 'Game number' }),
           h('button.icon', { onclick: () => step(1), 'aria-label': 'Next game' }, '+')),
-        h('button.primary', { onclick: () => start(c.id, +num.value || 1) }, 'Start')),
-      h('span.hint', no > 1
-        ? `Games 1–${no - 1} were played on this tablet. Each game number has different questions.`
-        : 'Each game number has different questions.'));
+        h('button.primary', { onclick: () => start(c.id, +num.value || 1) }, 'Start')));
   };
 
-  const howStep = (ico, title, text) => h('li', h('span.ico', { 'aria-hidden': 'true' }, ico), h('strong', title), h('span', text));
   screen(
-    h('header.hero',
-      h('div.brand', h('span.mark', { 'aria-hidden': 'true' }, '?'), h('h1', 'quiz')),
-      h('p.tagline', 'A family quiz night on one tablet. Cast it to the TV, take turns to host, and keep score on paper.'),
-      h('ol.howto',
-        howStep('📺', 'Cast it', 'Put the tablet on the TV so the whole room can see.'),
-        howStep('🎤', 'Take turns to host', 'The host reads aloud and taps Reveal answer, then passes the tablet on.'),
-        howStep('✍️', 'Score on paper', 'Everyone answers at once. No timers, no rush.'),
-        howStep('🏁', 'Pass at 75%', 'The end screen tells you how many points make a pass.'))),
-    h('main.home.enter',
+    h('main.home',
+      h('h1.brand', 'quiz'),
+      h('p.tagline', 'Cast the tablet to the TV, take turns to host, and keep score on paper.'),
       unfinished(saved)
-        ? h('p.resume', h('button.primary.big', { onclick: () => resume(saved) },
-            `▶ Resume game ${saved.gameNo} (${catalogue.find((c) => c.id === saved.quizId).title})`))
+        ? h('p.resume', h('button.primary', { onclick: () => resume(saved) },
+            `Resume game ${saved.gameNo} (${catalogue.find((c) => c.id === saved.quizId).title})`))
         : null,
-      h('h2', 'Pick a quiz'),
-      h('div.cards', catalogue.map(card)),
-      h('p.sheetlink', h('button.secondary', { onclick: () => hostSheetPicker() }, '📄 Host sheet: all answers for a game'))),
+      h('ul.quizzes', catalogue.map(item)),
+      h('p.sheetlink', h('button.link', { onclick: () => hostSheetPicker() }, 'Host sheet: all answers for a game'))),
     h('footer.site-footer',
-      h('p', 'quiz is free and open source. ', h('a', { href: REPO }, 'Source on GitHub'), '.'),
-      h('p', 'Code: ', h('a', { href: `${REPO}/blob/main/LICENSE` }, 'MIT licence'), '. ',
-        'Outline maps: ', h('a', { href: 'https://www.naturalearthdata.com/' }, 'Natural Earth'), ', public domain. ',
-        'Street maps: © ', h('a', { href: 'https://www.openstreetmap.org/copyright' }, 'OpenStreetMap contributors'), ', ODbL. ',
-        'Picture credits show with each answer.')));
+      h('p', h('a', { href: REPO }, 'Source'), ' · ', h('a', { href: `${REPO}/blob/main/LICENSE` }, 'MIT licence'), ' · Maps: ',
+        h('a', { href: 'https://www.naturalearthdata.com/' }, 'Natural Earth'), ', © ',
+        h('a', { href: 'https://www.openstreetmap.org/copyright' }, 'OpenStreetMap contributors'), ' · Picture credits show with each answer.')));
 }
 
 async function resume(saved) {
@@ -166,22 +153,33 @@ function renderIntro() {
   screen(
     topbar(quiz.title, `Game ${game.gameNo}`),
     h('main.intro.enter',
-      h('div.roundcard', { 'aria-label': `Round ${r + 1} of ${game.rounds.length}` },
-        h('span.word', 'Round'), h('span.no', String(r + 1)), h('span.of', `of ${game.rounds.length}`)),
+      h('p.kicker', `Round ${r + 1} of ${game.rounds.length}`),
       h('h1', round.title),
-      h('p.kicker', h('span.chip', `${n} question${n === 1 ? '' : 's'}`)),
+      h('p.count', `${n} question${n === 1 ? '' : 's'}`),
       round.how ? h('p.how', round.how) : round.mix ? h('p.how', 'A mix of question types. Each question says how to answer.') : null,
-      r > 0 ? h('p.handover', '🎤 Pass the tablet to the next host.') : null,
+      r > 0 ? h('p.handover', 'Pass the tablet to the next host.') : null,
       h('button.primary.big', { onclick: () => { game.pos = { r, q: 0, phase: 'ask', step: 1 }; save(); route(); } }, 'Start round')));
 }
 
-function renderQuestion() {
+// Tap-to-select: pick option i, move the pick to it, or clear it if it is already picked.
+// Picking never reveals. The pick is saved, so a refresh keeps it; next() clears it.
+function select(i) {
+  if (game.pos.phase !== 'ask') return;
+  game.pos.sel = game.pos.sel === i ? null : i;
+  save();
+  renderQuestion({ keep: true });
+}
+
+function renderQuestion({ keep = false } = {}) {
   const { r, q, phase, step } = game.pos;
   const round = curRound();
   const question = curQuestion();
   const type = qType(question);
   const revealed = phase === 'reveal';
-  const ctx = { seed: `${game.quizId}|${game.gameNo}`, step, revealed, round, base: quiz.base };
+  const pick = type.pick ? type.pick(question, { seed: `${game.quizId}|${game.gameNo}` }) : null;
+  const selected = pick && game.pos.sel != null && game.pos.sel < pick.n ? game.pos.sel : null;
+  const ctx = { seed: `${game.quizId}|${game.gameNo}`, step, revealed, round, base: quiz.base,
+    selected, onSelect: pick ? select : null };
   const steps = type.steps ? type.steps(question) : 1;
   const moreClues = !revealed && step < steps;
 
@@ -191,10 +189,13 @@ function renderQuestion() {
     round.mix && !revealed ? h('p.how', type.how) : null,
     imageBlock(question, revealed),
     type.render(question, ctx),
+    revealed && selected != null
+      ? (selected === pick.answer ? h('p.verdict.right', 'Correct') : h('p.verdict.wrong', 'Wrong pick. The right answer is in green.'))
+      : null,
   ];
   if (!revealed) {
     body.push(h('div.actions',
-      h('button.secondary', { onclick: () => speak(type.speech(question, ctx)) }, '🔊 Read aloud'),
+      h('button.secondary', { onclick: () => speak(type.speech(question, ctx)) }, 'Read aloud'),
       moreClues ? h('button.primary', { onclick: () => { game.pos.step += 1; save(); renderQuestion(); } }, 'Next clue') : null,
       h('button' + (moreClues ? '.secondary' : '.primary'), { onclick: () => { game.pos.phase = 'reveal'; save(); renderQuestion(); } }, 'Reveal answer')));
   } else {
@@ -204,8 +205,11 @@ function renderQuestion() {
       h('div.actions', h('button.primary', { onclick: next }, 'Next →')));
   }
   // Animate in only when a new question arrives, not on each clue or the reveal.
-  const cls = 'main.question' + (revealed ? '.revealed' : '.asking') + (!revealed && step === 1 ? '.enter' : '');
+  // A tap on an option keeps the scroll position and does not animate again.
+  const cls = 'main.question' + (revealed ? '.revealed' : '.asking') + (!revealed && step === 1 && !keep ? '.enter' : '');
+  const y = window.scrollY;
   screen(topbar(quiz.title, `Game ${game.gameNo} · Round ${r + 1}/${game.rounds.length}`), h(cls, ...body));
+  if (keep) window.scrollTo(0, y);
 }
 
 function next() {
@@ -243,7 +247,7 @@ function renderEnd() {
     topbar(quiz.title, `Game ${game.gameNo}`),
     h('main.end.enter',
       h('p.kicker', `Game ${game.gameNo} complete`),
-      h('h1', '🎉 The end'),
+      h('h1', 'The end'),
       h('div.passcard',
         h('span.score', String(passScore(n, mark)), h('small', ` / ${n}`)),
         h('span.label', 'points or more is a pass')),
@@ -275,8 +279,8 @@ async function hostSheet(quizId, gameNo) {
   const rounds = pickGame(quiz, gameNo, quiz.perRound);
   const ctx = { seed: `${quizId}|${gameNo}`, step: 1, revealed: true };  // round added per section
   screen(
-    h('header.topbar.noprint', h('button.link', { onclick: () => home() }, '⌂ Home'), h('span.title', 'Host sheet'),
-      h('span.right', h('button.secondary', { onclick: () => print() }, '🖨 Print'))),
+    h('header.topbar.noprint', h('button.link', { onclick: () => home() }, 'Home'), h('span.title', 'Host sheet'),
+      h('span.right', h('button.secondary', { onclick: () => print() }, 'Print'))),
     h('main.sheet',
       h('h1', `${quiz.title} — game ${gameNo}`),
       rounds.map((rd, r) => {
@@ -295,6 +299,13 @@ async function hostSheet(quizId, gameNo) {
 
 document.addEventListener('keydown', (e) => {
   if (e.target.matches('input, select, textarea')) return;
+  // 1–9 pick an option on the question screen (tap-to-select).
+  if (/^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && game?.pos.phase === 'ask' && app.querySelector('main.question.asking')) {
+    const type = qType(curQuestion());
+    const n = type.pick ? type.pick(curQuestion(), { seed: `${game.quizId}|${game.gameNo}` }).n : 0;
+    if (+e.key <= n) { e.preventDefault(); select(+e.key - 1); }
+    return;
+  }
   if (e.key === 'ArrowRight' || e.key === ' ') {
     const btn = app.querySelector('main button.primary');
     if (btn) { e.preventDefault(); btn.click(); }

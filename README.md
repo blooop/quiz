@@ -20,6 +20,9 @@ Open the site, pick a game number for a quiz and tap **Start**.
   and reads the explanation. A host does not score the round they host.
 - **Answering:** everybody answers at the same time. Fingers for multiple choice,
   thumbs for myth or fact, and paper for numbers and orders.
+- **Tap to pick:** the host (or a solo player) can tap an option, a pin or Myth/Fact,
+  or press 1–9, to mark the group's pick. Tap it again to clear it. The pick does not
+  reveal; on **Reveal answer** a wrong pick shows in red.
 - **Game number:** each game number has different questions until a round runs out.
   The box starts at the next game not yet played on that device. The same quiz and
   game number give the same game on any device.
