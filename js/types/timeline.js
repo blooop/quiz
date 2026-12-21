@@ -26,6 +26,16 @@ export function placePoints(guess, truth) {
 // The right letters in pin order, for example "BAC".
 export const placeAnswer = (q, seed) => pins(q).map((e) => letterOf(q, seed, e)).join('');
 
+// Keep a label inside the drawing: a label that would run past an edge is anchored to
+// that edge instead of centred on its point (inline style beats the stylesheet's anchor).
+const CHAR = 11;  // rough width of one character at the label size, in viewBox units
+function fit(x, text, attrs) {
+  const half = (String(text).length * CHAR) / 2;
+  if (x - half < 8) return { ...attrs, x: 8, style: 'text-anchor: start' };
+  if (x + half > W - 8) return { ...attrs, x: W - 8, style: 'text-anchor: end' };
+  return { ...attrs, x };
+}
+
 function scale(q) {
   const ys = [...q.events.map((e) => e.year), ...pinYears(q)];
   let lo = Math.min(...ys), hi = Math.max(...ys);
@@ -48,13 +58,15 @@ function axis(q, H) {
     const row = i % 3, ty = 40 + row * 38;
     svg.append(s('line', { x1: x(e.year), y1: ty + 8, x2: x(e.year), y2: AXIS, class: 'stem' }),
       s('circle', { cx: x(e.year), cy: AXIS, r: 6, class: 'event' }),
-      s('text', { x: x(e.year), y: ty, class: 'eventlabel' }, `${e.label} (${yearText(e.year)})`));
+      s('text', fit(x(e.year), `${e.label} (${yearText(e.year)})`, { y: ty, class: 'eventlabel' }), `${e.label} (${yearText(e.year)})`));
   });
   return { svg, x };
 }
 
 function draw(q, ctx) {
-  const { svg, x } = axis(q, 300);
+  // On the reveal, the answer label sits on one row and "Your pick" on the row below, so
+  // the two never overlap when the picked pin is next to the right one.
+  const { svg, x } = axis(q, ctx.revealed ? 330 : 300);
   // Numbered positions below the axis.
   q.options.forEach((y, i) => {
     const st = pickState(ctx, i, y === q.answer);
@@ -63,8 +75,8 @@ function draw(q, ctx) {
       s('line', { x1: x(y), y1: AXIS, x2: x(y), y2: AXIS + 55, class: 'stem' }),
       s('circle', { cx: x(y), cy: AXIS + 75, r: 20 }),
       s('text', { x: x(y), y: AXIS + 82, class: 'pinlabel' }, String(i + 1)),
-      right ? s('text', { x: x(y), y: AXIS + 118, class: 'eventlabel strong' }, `${q.label ?? ''} ${yearText(y)}`.trim()) : null,
-      st.cls === '.wrong' ? s('text', { x: x(y), y: AXIS + 118, class: 'eventlabel wrongmark' }, 'Your pick') : null));
+      right ? s('text', fit(x(y), `${q.label ?? ''} ${yearText(y)}`.trim(), { y: AXIS + 118, class: 'eventlabel strong' }), `${q.label ?? ''} ${yearText(y)}`.trim()) : null,
+      st.cls === '.wrong' ? s('text', fit(x(y), 'Your pick', { y: AXIS + 148, class: 'eventlabel wrongmark' }), 'Your pick') : null));
   });
   return svg;
 }
@@ -78,7 +90,7 @@ function drawPlace(q, ctx) {
       s('circle', { cx: x(y), cy: AXIS + 75, r: 20 }),
       s('text', { x: x(y), y: AXIS + 82, class: 'pinlabel' }, String(i + 1)),
       // The reveal labels each pin with its letter and year, on two staggered rows.
-      ctx.revealed ? s('text', { x: x(y), y: AXIS + 122 + (i % 2) * 30, class: 'eventlabel strong' }, `${letterOf(q, ctx.seed, e)} · ${yearText(y)}`) : null));
+      ctx.revealed ? s('text', fit(x(y), `${letterOf(q, ctx.seed, e)} · ${yearText(y)}`, { y: AXIS + 122 + (i % 2) * 30, class: 'eventlabel strong' }), `${letterOf(q, ctx.seed, e)} · ${yearText(y)}`) : null));
   });
   return svg;
 }
