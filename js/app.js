@@ -40,7 +40,7 @@ const nextGameNo = (quizId) => Number(localStorage.getItem(nextKey(quizId)) || 1
 // ---------- shared bits ----------
 
 function screen(...children) {
-  app.replaceChildren(...children);
+  app.replaceChildren(...children.flat().filter((c) => c != null && c !== false));
   window.scrollTo(0, 0);
 }
 
