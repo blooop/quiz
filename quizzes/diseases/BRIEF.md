@@ -35,6 +35,9 @@ One game has 24 questions, like the Life in the UK test, with a 75% pass mark.
 | Mystery disease | `mystery` | 3 |
 | Put them in order | `order` | 1 |
 
+The Confidence round (`range`) is paused: it waits for details of the calibration
+game it copies. Write no confidence questions until this brief adds the round.
+
 The first batch is one game plus one spare for each round (31 questions), for a test
 evening. Later batches add whole games: each game needs `count` more questions per round.
 
