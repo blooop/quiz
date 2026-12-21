@@ -27,7 +27,7 @@ rounds:
 - id: mystery
   title: Mystery disease
   type: mystery
-  how: Clues come one at a time. Call out the answer. The first right answer gets the point.
+  how: The clues come one at a time, as slowly as you like. Write a guess whenever you are ready, and change it if a clue changes your mind. After the last clue, a right final answer gets the point.
   count: 2
 - id: chart
   title: Read the picture

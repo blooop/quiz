@@ -32,7 +32,7 @@ One game has 24 questions, like the Life in the UK test, with a 75% pass mark.
 | Read the picture (charts, maps, old prints, photos) | `choice` with `image` | 3 |
 | Closest number wins | `number` | 3 |
 | Real or bluff | `bluff` | 3 |
-| Mystery disease | `mystery` | 3 |
+| Mystery disease (no race: a final written answer scores) | `mystery` | 3 |
 | Put them in order | `order` | 1 |
 
 The Confidence round (`range`) is paused: it waits for details of the calibration

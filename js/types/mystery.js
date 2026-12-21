@@ -15,7 +15,9 @@ export default {
     const n = ctx.revealed ? q.clues.length : ctx.step;
     return h('div',
       h('ol.clues', q.clues.slice(0, n).map((c, i) => h('li' + (i === n - 1 && !ctx.revealed ? '.new' : ''), c))),
-      ctx.revealed ? h('p.big.right', q.answer) : h('p.hint', `Clue ${n} of ${q.clues.length}. First to call the right answer wins.`));
+      ctx.revealed ? h('p.big.right', q.answer) : h('p.hint', n < q.clues.length
+        ? `Clue ${n} of ${q.clues.length}. Write a guess when you are ready. You can change it until the answer shows.`
+        : `That was the last clue. Write your final answer.`));
   },
   answerText: (q) => q.answer,
   speech: (q, ctx) => (ctx.step === 1 ? `${q.prompt} Clue 1: ${q.clues[0]}` : `Clue ${ctx.step}: ${q.clues[ctx.step - 1]}`),

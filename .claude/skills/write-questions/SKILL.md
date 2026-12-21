@@ -80,6 +80,8 @@ rest is on you and the checker.
 
 ## Fair to every player
 
+- No round has time pressure: no races, no buzzers, no "first to answer". Every player
+  answers in writing or all at the same time.
 - Plain words; define any technical word in the prompt.
 - Reasoning beats recall: a player who knows nothing can still make a good guess.
 - Numbers and charts need reading, never arithmetic.
