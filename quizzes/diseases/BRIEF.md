@@ -23,29 +23,33 @@ a fair guess. Chart and number questions need reading, never calculation.
 
 ## Round mix
 
-One game has 24 questions, like the Life in the UK test, with a 75% pass mark. It has 3
-mixed rounds of 8; the host role passes to the next player at each new round. Each round is a `mix` (a list of `{kind, count}`);
-each question has a `type` and no `round`. The counts follow the cost of making a kind:
-cheap kinds get more questions.
+One game is one round of 12 questions, played in one session, with a 75% pass mark (9 of
+12). Every round has every kind, so every session has every kind of question. The quiz
+has one mixed round, `r1`; each game number takes a new set of 12. Each question has a
+`type` and no `round`. The counts follow the cost of making a kind: cheap kinds get more.
 
-| Kind | Cost | Round 1 | Round 2 | Round 3 | Per game |
-| --- | --- | --- | --- | --- | --- |
-| `choice` | easy | 2 | 2 | 2 | 6 |
-| `mythfact` | easy | 2 | 2 | 1 | 5 |
-| `picture` (`choice` with `image`: charts, maps, old prints, photos) | medium | 1 | 1 | 1 | 3 |
-| `number` | medium | 1 | | 1 | 2 |
-| `timeline` | medium | | 1 | 1 | 2 |
-| `bluff` | hard | 1 | 1 | | 2 |
-| `mystery` (no race: a final written answer scores) | hard | 1 | | 1 | 2 |
-| `map` | hard | | 1 | | 1 |
-| `order` | medium | | | 1 | 1 |
+| Kind | Cost | Per round |
+| --- | --- | --- |
+| `choice` | easy | 3 |
+| `mythfact` | easy | 2 |
+| `picture` (`choice` with `image`: charts, maps, old prints, photos) | medium | 1 |
+| `number` | medium | 1 |
+| `timeline` | medium | 1 |
+| `order` | medium | 1 |
+| `bluff` | hard | 1 |
+| `mystery` (no race: a final written answer scores) | hard | 1 |
+| `map` | hard | 1 |
+
+The round's `mix` lists them in this order:
+`[{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]`
+
+The host may pass the tablet on during the round (for example every 4 questions); the
+app does not track hosts.
 
 The Confidence kind (`range`) is paused: it waits for details of the calibration game
 it copies. Write no confidence questions until this brief adds it.
 
-`quiz.yaml` lists only the rounds that have questions for one full game. The first batch
-is Round 1 alone (8 questions), for a test evening. Later batches add Rounds 2 and 3,
-then whole games: each game needs the "Per game" column again.
+Each batch adds whole games: 12 questions in the counts above.
 
 ## Pack settings
 

@@ -3,7 +3,7 @@ description: Plagues, cures and the odd things that infections do to their hosts
 pass_mark: 0.75
 require_checks: true
 rounds:
-- {id: r1, title: Round 1, mix: [{kind: choice, count: 2}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}]}
+- {id: r1, title: Round 1, mix: [{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]}
 questions:
 - id: tick-bite-allergy
   type: choice
@@ -162,3 +162,128 @@ questions:
   - title: Institut Pasteur — The history of the first rabies vaccination in 1885
     url: https://www.pasteur.fr/en/research-journal/news/history-first-rabies-vaccination-1885
   tags: [biology, rabies]
+
+- id: zombie-ant-height
+  type: choice
+  prompt: >-
+    In a Thai rainforest, a fungus infects carpenter ants that nest high in the trees. Before the ant dies, the
+    fungus makes it climb down and bite onto the underside of a leaf, where the fungus then grows out of its body.
+    About how high above the ground is that leaf, usually?
+  options:
+  - About 2 cm
+  - About 25 cm
+  - About 2 metres
+  - About 10 metres
+  answer: About 25 cm
+  explanation: >-
+    Researchers found the dead ants clamped to leaves about 25 cm above the soil, on the north side of young trees,
+    where the warmth and damp suit the fungus; when they moved dead ants out of that zone, the fungus did worse.
+    The final bite tends to happen at about midday, and the ant's jaw muscles waste away so that it stays locked on.
+  references:
+  - title: Andersen et al. (2009), The life of a dead ant, The American Naturalist 174(3)
+    url: https://pubmed.ncbi.nlm.nih.gov/19627240/
+  - title: Hughes et al. (2011), Behavioral mechanisms and morphological symptoms of zombie ants dying from fungal infection, BMC Ecology 11:13
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3118224/
+  - title: Scientific American — Fungus makes zombie ants do all the work (2009)
+    url: https://www.scientificamerican.com/article/fungus-makes-zombie-ants/
+  tags: [biology, fungus]
+
+- id: semmelweis-handwashing
+  type: timeline
+  prompt: >-
+    When did a doctor in Vienna first make medical students wash their hands in a chlorine solution before they
+    examined women in childbirth?
+  events:
+  - year: 1789
+    label: French Revolution begins
+  - year: 1859
+    label: Darwin publishes On the Origin of Species
+  - year: 1928
+    label: Fleming discovers penicillin
+  options:
+  - 1765
+  - 1847
+  - 1885
+  - 1910
+  answer: 1847
+  label: Semmelweis brings in hand-washing
+  explanation: >-
+    Ignaz Semmelweis brought in the rule in May 1847, years before anyone knew that germs cause disease. Deaths
+    from fever after childbirth on his ward fell from about 10% a year (18% in the worst month) to about 1% in 1848,
+    yet many doctors refused to believe him.
+  references:
+  - title: Loudon (2013), Ignaz Phillip Semmelweis' studies of death in childbirth, James Lind Library
+    url: https://www.jameslindlibrary.org/illustrating/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth
+  - title: Science History Institute — Ignaz Semmelweis
+    url: https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/
+  tags: [history, hygiene]
+
+- id: smallpox-last-case
+  type: map
+  prompt: >-
+    In 1977 a hospital cook became the last person in the world known to catch smallpox in the wild, rather than
+    from a laboratory. Which pin marks the town where he lived?
+  pins:
+  - name: Merca, Somalia
+    lat: 1.72
+    lon: 44.77
+  - name: Addis Ababa, Ethiopia
+    lat: 9.03
+    lon: 38.74
+  - name: Nairobi, Kenya
+    lat: -1.29
+    lon: 36.82
+  - name: Khartoum, Sudan
+    lat: 15.5
+    lon: 32.56
+  answer: Merca, Somalia
+  region: [28, -6, 50, 19]
+  explanation: >-
+    Ali Maow Maalin of Merca, Somalia, fell ill in October 1977 and survived; WHO declared smallpox wiped out in
+    1980. He later spent years helping to wipe out polio in Somalia.
+  references:
+  - title: CDC — History of Smallpox
+    url: https://www.cdc.gov/smallpox/about/history.html
+  - title: CDC MMWR — Smallpox Surveillance, Worldwide (January and May 1978)
+    url: https://www.cdc.gov/mmwr/preview/mmwrhtml/00049694.htm
+  - title: Global Polio Eradication Initiative — Remembering Ali Maalin
+    url: https://polioeradication.org/news/remembering-ali-maalin/
+  tags: [history, smallpox]
+
+- id: incubation-order
+  type: order
+  prompt: >-
+    The incubation period is the time between catching an infection and the first symptoms. Put these in order,
+    shortest usual incubation period first. (Kuru is a rare brain disease of Papua New Guinea.)
+  items:
+  - Flu
+  - Measles
+  - Hepatitis B
+  - Kuru
+  labels:
+  - About 2 days
+  - 1 to 2 weeks
+  - 2 to 5 months
+  - Years, sometimes over 50
+  explanation: >-
+    Kuru spread through funeral rites that mostly ended in the 1950s, yet people were still falling ill from it in the
+    2000s, some of them about 50 years after they were infected. Flu shows up in a day or two, measles in one to
+    two weeks and hepatitis B in two to five months.
+  references:
+  - title: WHO — Influenza (seasonal) fact sheet
+    url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+  - title: CDC — Key facts about influenza
+    url: https://www.cdc.gov/flu/about/keyfacts.htm
+  - title: WHO — Measles fact sheet
+    url: https://www.who.int/news-room/fact-sheets/detail/measles
+  - title: CDC — Clinical overview of measles
+    url: https://www.cdc.gov/measles/hcp/clinical-overview/index.html
+  - title: CDC — Clinical overview of hepatitis B
+    url: https://www.cdc.gov/hepatitis-b/hcp/clinical-overview/index.html
+  - title: UKHSA — Immunisation against infectious disease (Green Book), chapter 18, hepatitis B
+    url: https://assets.publishing.service.gov.uk/media/699c8d35e1c6bad1576fbc01/Green-book-on-immunisation-hepatitis-B-chapter_-_05022026.pdf
+  - title: Collinge et al. (2006), Kuru in the 21st century, The Lancet 367
+    url: https://pubmed.ncbi.nlm.nih.gov/16798390/
+  - title: Alpers (2008), The epidemiology of kuru, Philosophical Transactions of the Royal Society B
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2577135/
+  tags: [biology, incubation]

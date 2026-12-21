@@ -41,7 +41,8 @@ question or an answer only when that person asks for it.
    plain (`full`), `--blind` (options only) and `--predict` (with the answer). Start 4
    panel subagents with no context, on Sonnet; give each
    `.claude/skills/write-questions/PANEL.md` and the three sheets, and nothing else.
-   Each reply file needs a top-level `mode:` that matches its sheet. Score with `node tools/trial.mjs score <quiz.yaml> <replies>`. The `predicted` column
+   Each reply file needs a top-level `mode:` that matches its sheet. The blind sheet
+   covers only choice and bluff; check the other kinds' leaks by the *Leaks* rules. Score with `node tools/trial.mjs score <quiz.yaml> <replies>`. The `predicted` column
    is the difficulty estimate (see `tools/benchmark/README.md`: about 6 points of error);
    the panel's own `right` column is not. Fix every `LEAK?` and `AMBIGUOUS?` flag, and
    rewrite a question predicted above 90% or below 10%. "Topic known from options" is
@@ -126,7 +127,7 @@ millimetres), so that no one habit of range width works for every question.
 The tablet draws `map` and `timeline` questions from data, so they need no image licence.
 A country or world map uses the built-in outline; its region spans at least 4° of
 longitude by 3° of latitude. A city or street map sets
-`basemap: streets`; then run `node tools/fetch-streets.mjs` to save its OpenStreetMap data
+`basemap: streets`; then run `node tools/fetch-streets.mjs <question-id>` to save its OpenStreetMap data
 (the public servers are often busy: run it again for the ones that failed). A historical
 map (John Snow's 1854 cholera map, an old plague map) is a picture question instead.
 

@@ -142,3 +142,53 @@
     - https://www.cdc.gov/guinea-worm/about/index.html
     - https://www.cdc.gov/dpdx/dracunculiasis/index.html
     - https://nemaplex.ucdavis.edu/Taxadata/G940S1.aspx
+- id: zombie-ant-height
+  hash: 0c06e5a225e5
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Andersen 2009 and Hughes 2011 give about 25 cm under leaves; SciAm independent third source. Options parallel, no
+    leak.
+  opened:
+    - https://pubmed.ncbi.nlm.nih.gov/19627240/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3118224/
+    - https://www.scientificamerican.com/article/fungus-makes-zombie-ants/
+- id: smallpox-last-case
+  hash: fc1e96655462
+  verdict: pass
+  date: '2026-12-21'
+  note: CDC and MMWR place the last natural case in Merca, Somalia, Oct 1977; GPEI independent. Pins inside region, no leak.
+  opened:
+    - https://www.cdc.gov/smallpox/about/history.html
+    - https://www.cdc.gov/mmwr/preview/mmwrhtml/00049694.htm
+    - https://polioeradication.org/news/remembering-ali-maalin/
+- id: incubation-order
+  hash: 31bb81eace63
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    WHO/CDC flu ~2 days, measles 7-14 days, CDC/Green Book hep B 60-150 days, Collinge/Alpers kuru over 50 years.
+    Optional: feasts mostly ended in the 1950s.
+- id: semmelweis-handwashing
+  hash: 98f8b0f4ecef
+  verdict: fix
+  date: '2026-12-21'
+  note: May 1847 confirmed; 18% is one peak month, Loudon gives 9.84% for 1840-46 and 1.27% for 1848. Reword the rate.
+  opened:
+    - https://www.jameslindlibrary.org/illustrating/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth
+    - https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/
+- id: semmelweis-handwashing
+  hash: 7fab9565a6de
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Recheck: May 1847 confirmed by Loudon and Science History Institute; 10% is the 1840-46 average, 18% the worst
+    month, 1% in 1848.
+  opened:
+    - https://www.jameslindlibrary.org/illustrating/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth
+    - https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/
+- id: incubation-order
+  hash: a923f05a2991
+  verdict: pass
+  date: '2026-12-21'
+  note: 'Recheck: all figures confirmed by WHO, CDC, Green Book, Collinge 2006 and Alpers 2008; labels show only on reveal.'

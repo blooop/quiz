@@ -15,7 +15,9 @@ For each question:
    answer: the right option is the longest or the most precise; an order item holds a
    date; a myth is hedged ("some say"); the real description in "real or bluff" has more
    detail than the bluffs; a mystery clue names part of the answer; an image or its alt
-   text names it.
+   text names it. Shown only after the reveal, so never a leak: `answer`, `explanation`,
+   `references`, the image `credit`, an order question's `labels`, and place names on a
+   map's pins.
 5. **Check fairness.** Would a person who does not know the answer still have a sensible
    guess? Is any word unexplained jargon?
 
