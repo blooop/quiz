@@ -87,9 +87,19 @@ questions:
 | `flaw` | `answer`: one of `confounding`, `reverse_cause`, `selection`, `regression_to_mean`, `chance`, `base_rate`. The six flaws always show in that order, with a one-line definition each. |
 | `confidence` | `answer: true` or `false`. In its own round (not a mix). Players write True or False and how sure they are (50–100%); the reveal shows a points table (0 at 50%; +5 right, −15 wrong at 100%), and the round end explains calibration. Its points are separate from the pass mark. |
 | `range` | `answer`, optional `unit`. The round sets `confidence` (default 0.9). Players write a low–high range; the round ends with a points table that rewards hitting about the expected share, so it scores calibration, not accuracy. Its points are separate from the pass mark. |
+| `mystery` (picture) | `image` and `zoom_steps: [{x, y, scale}]` (3–5 crops, tightest first: the crop centre as fractions of the picture, and its magnification above 1), or `reveal: blur` / `reveal: pixelate` with `reveal_steps` (3–5). Each step zooms out or sharpens (animated, with **Play again**); the step after the last crop shows the whole picture. Falling points as `mystery`. |
+| `mystery` (options) | Any `mystery` may add `options` (the answer one of them): players pick a number in place of writing. |
+| `choice` (picture options) | `image_options`: four pictures `{src, alt, credit, caption}` in a numbered 2 × 2 grid; `answer` is the `src` of the right one. Captions show only on the reveal. Counts as the `picture` kind. |
+| `order` (pictures) | `items` as pictures `{src, alt, credit, caption}` (3–6) in the correct order; `labels` (dates, values) show on the reveal, which lays the pictures out in order. A caption is a name, never a date. |
+| `compare` | `images`: two pictures `{src, alt, credit, label}` (A then B; the label, such as a year, shows), `markers: [{x, y, note}]` (3–6, fractions of the picture; the note shows on the reveal), `answer` (a marker number). `mode: flicker` fades A and B in one place on a loop (side by side when the device asks for reduced motion). `find: error` takes one picture: which marker shows the mistake. 1 point. |
+| `chart` | `kind: line`, `bar` or `scatter`; `series: [{label, points: [[x, y], ...]}]` (a bar's x may be a name); `x_title`, `y_title` (with units); optional `log_y` (not on bars, which always start at zero), `hide_x_ticks`, `source`. `mode: read` (default): `options` and `answer`, or a number `answer` with `unit` and `range` (scored as `number`). `mode: mystery`: titles and series names show as "?"; `options` name the quantity. `mode: next`: one line, `cut` (the x where it stops) and `decoys` (three point lists after the cut); players pick one of four numbered shapes, and the reveal draws the real one. `mode: correlation`: a scatter of 8 or more points; the engine computes r. With `options` (values of r) the nearest is right (it must be within 0.1, the others 0.2 or more away); with none, players write r: 3 points within 0.1, 1 within 0.2. |
+| `map` (silhouette) | `outline: {lat, lon}`, a point inside one Natural Earth land mass (an island or a continent; the data has no country borders), optional `rotate` (degrees), `answer`, optional `options`. The shape shows alone on a plain background; the reveal turns it north-up and shows its neighbours. |
 
 Images need `src`, `alt` and `credit`. Add `graphic: true` to hide a picture behind
 "tap to show". Use only public-domain or freely licensed images, and credit them.
+Pictures are WebP or JPEG files in the pack's `img/` folder, about 150 KB or less each (the
+check warns above 250 KB); no video. Charts, timelines and maps are drawn by the app from the
+data in the YAML, so the leak check can read their labels.
 
 ## Add a question type
 

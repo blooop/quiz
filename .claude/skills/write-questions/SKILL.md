@@ -215,3 +215,34 @@ map (John Snow's 1854 cholera map, an old plague map) is a picture question inst
 Use public-domain or freely licensed images only, and record the licence and author in
 `credit` (shown after the reveal). Crop or cover a printed caption or label that gives a
 hint, strip the file's metadata, and say in `credit` what you changed. Set `graphic: true` on anything gory.
+
+## Visual formats
+
+Every picture needs `src`, `alt` and `credit`. Use public-domain or freely licensed
+pictures only. Save each one as WebP or JPEG of about 150 KB; the check warns above
+250 KB. Write every `alt` so that it describes the picture and names nothing that gives
+the answer: the leak check reads every alt and file name.
+
+- **Zoom out, blurred, pixel picture** (`mystery` with `zoom_steps`, or `reveal: blur |
+  pixelate` with `reveal_steps`): give 3 to 5 steps, hardest first. Check each crop by
+  eye: no step before the last may show a caption, a logo, a face or a word that gives
+  the answer. The first crop must be fair, not a blank patch.
+- **Pick the picture** (`choice` with `image_options`): give exactly 4 pictures of one
+  style, size and framing, so that no picture stands out. `answer` is the `src` of the
+  right one. A caption shows only after the reveal.
+- **Picture order** (`order` with picture items): 3 to 6 pictures. A caption is a name,
+  never a date or a value; put dates in `labels`, which show only on the reveal.
+- **Spot the difference** (`compare`): two pictures of one subject (`mode: flicker` fades
+  between them), or one picture with `find: error`. Give 3 to 6 markers, and make each
+  wrong marker sit on a real but minor difference. The right difference must matter and
+  teach something: say why in the explanation. A technical diagram must be correct
+  except for the one mistake.
+- **Charts** (`chart`): use real data only, from 2 sources, and put the data in the
+  YAML: the tablet draws the chart, never a screenshot. Bars start at zero (no `log_y` on
+  bars). Put the units in `x_title` and `y_title`. In `mode: mystery`, set
+  `hide_x_ticks: true` when the years alone would give the answer. In `mode: next`, make
+  every decoy a shape that real data could take. In `mode: correlation`, give 8 or more
+  points; the engine computes r.
+- **Silhouette** (`map` with `outline`): name a point inside one land mass (an island or
+  a continent; the outline has no country borders). Turn it with `rotate` when its
+  north-up shape is too well known. Use a land mass that is big enough to show its shape.

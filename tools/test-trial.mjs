@@ -75,4 +75,62 @@ assert.match(out, /benchmark \(3 questions/, 'compares with human results');
   const nout = run('score', np, ...nf);
   for (const id of ['f', 'b', 'w', 't', 'g']) assert.match(nout, new RegExp(`^${id}\\s+50%`, 'm'), `${id}: right answers scored right, wrong ones wrong`);
 }
+// Visual formats: picture mystery, picture options, picture order, compare, chart (4 modes), silhouette.
+{
+  const img = (n, alt = `A drawing number ${n}`) => ({ src: `img/p${n}.webp`, alt, credit: 'CC0 test' });
+  const pts = [[1, 1.2], [2, 1.9], [3, 3.3], [4, 3.8], [5, 5.4], [6, 5.7], [7, 7.4], [8, 7.9]];
+  const line = { kind: 'line', x_title: 'Year', y_title: 'Widgets (millions)', series: [{ label: 'Widgets', points: [[1900, 5], [1950, 30], [2000, 75]] }] };
+  const vq = { title: 'v', rounds: [{ id: 'r', title: 'r', mix: ['mystery', 'picture', 'order', 'compare', 'chart', 'map'].map((kind) => ({ kind, count: 1 })) }], questions: [
+    { id: 'zoom', type: 'mystery', prompt: 'What is it?', answer: 'Gearbox', image: img(1, 'Cogs and a dial'), zoom_steps: [{ x: 0.3, y: 0.4, scale: 8 }, { x: 0.4, y: 0.4, scale: 4 }, { x: 0.5, y: 0.5, scale: 2 }] },
+    { id: 'blur', type: 'mystery', prompt: 'Which flower?', answer: 'Sunpetal', options: ['Moonbell', 'Sunpetal', 'Starweed'], image: img(2, 'A yellow flower'), reveal: 'blur', reveal_steps: 4 },
+    { id: 'picopts', type: 'choice', prompt: 'Which leaf?', image_options: [1, 2, 3, 4].map((n) => ({ ...img(n, `Leaf shape ${n}`), caption: `SECRETCAP${n}` })), answer: 'img/p3.webp' },
+    { id: 'porder', type: 'order', prompt: 'Oldest first.', items: [1, 2, 3].map((n) => ({ ...img(n, `Device look ${n}`), caption: `Device ${n}` })), labels: ['SECRETYEAR1', 'SECRETYEAR2', 'SECRETYEAR3'] },
+    { id: 'cmp', type: 'compare', prompt: 'Which marker?', images: [{ ...img(1, 'Town plan'), label: 'Then' }, { ...img(2, 'Same town later'), label: 'Now' }], markers: [{ x: 0.2, y: 0.5, note: 'SECRETNOTE' }, { x: 0.5, y: 0.5 }, { x: 0.8, y: 0.5 }], answer: 1 },
+    { id: 'read', type: 'chart', prompt: 'How many in 1950?', ...line, answer: 30, unit: 'million', range: [28, 32] },
+    { id: 'myst', type: 'chart', prompt: 'What does it measure?', ...line, mode: 'mystery', options: ['Widgets', 'Gadgets', 'Gizmos'], answer: 'Widgets' },
+    { id: 'next', type: 'chart', prompt: 'What comes next?', ...line, mode: 'next', series: [{ label: 'W', points: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]] }], cut: 2, decoys: [[[3, 2], [4, 1]], [[3, 6], [4, 9]], [[3, 3], [4, 3]]] },
+    { id: 'corrw', type: 'chart', prompt: 'How strong?', kind: 'scatter', x_title: 'Rain (mm)', y_title: 'Moss (%)', series: [{ label: 'Gardens', points: pts }], mode: 'correlation' },
+    { id: 'corro', type: 'chart', prompt: 'How strong?', kind: 'scatter', x_title: 'Rain (mm)', y_title: 'Moss (%)', series: [{ label: 'Gardens', points: pts }], mode: 'correlation', options: [0, 0.5, 0.95] },
+    { id: 'sil', type: 'map', prompt: 'Which island?', outline: { lat: 64.9, lon: -18.5 }, rotate: 35, answer: 'Iceland' },
+    { id: 'silo', type: 'map', prompt: 'Which island?', outline: { lat: 64.9, lon: -18.5 }, options: ['Ireland', 'Iceland', 'Cuba'], answer: 'Iceland' },
+  ].map((q) => ({ ...q, explanation: 'x', references: refs })) };
+  const vp = join(dir, 'visual.yaml');
+  writeFileSync(vp, dump(vq));
+  const sh = run('sheet', vp);
+  assert.ok(!/answer:|counts_as_right|SECRET|Gearbox|r = /.test(sh), 'visual: the plain sheet holds no answers, captions, labels or notes');
+  const it = Object.fromEntries(load(sh).items.map((x, i) => [vq.questions[i].id, x]));
+  assert.match(it.zoom.picture, /starts zoomed in .* 4 steps.*Cogs and a dial/, 'zoom: the alt and the steps');
+  assert.match(it.blur.picture, /starts blurred .* 5 steps/, 'blur: the steps');
+  assert.equal(it.blur.options.length, 3, 'picture mystery with options');
+  assert.ok(it.picopts.options.every((o) => /^\d: \(picture: Leaf shape \d\)$/.test(o)), 'picture options: the alts');
+  assert.ok(it.porder.items.every((o) => /^[A-C]: \(picture: Device look \d\) Device \d$/.test(o)), 'picture order: alt and caption');
+  assert.deepEqual(it.cmp.pictures, ['A: Town plan (label: Then)', 'B: Same town later (label: Now)'], 'compare: the pictures and labels');
+  assert.equal(it.cmp.options.length, 3, 'compare: one option per marker');
+  assert.match(it.read.chart, /line chart; x axis: Year; y axis: Widgets \(millions\); "Widgets": \(1900, 5\)/, 'read: the chart summary');
+  assert.match(it.myst.chart, /x axis: \?; y axis: \?/, 'mystery chart: titles hidden');
+  assert.ok(!it.myst.chart.includes('Widgets'), 'mystery chart: series name hidden');
+  assert.match(it.next.chart, /stops at x = 2/, 'next: the line stops');
+  assert.ok(!/\(3, 4\)/.test(it.next.chart), 'next: no points after the cut in the summary');
+  assert.equal(it.next.options.length, 4, 'next: four shapes');
+  assert.match(it.sil.picture, /outline of one land mass, turned 35° .* km wide by \d+ km tall/, 'silhouette: the shape size');
+  const pred = Object.fromEntries(load(run('sheet', vp, '--predict')).items.map((x, i) => [vq.questions[i].id, x]));
+  assert.equal(pred.read.counts_as_right, 'any answer from 28 to 32');
+  assert.match(pred.corrw.counts_as_right, /^any answer from 0\.\d+ to 1$/);
+  const optNo = (id, re) => it[id].options.findIndex((o) => re.test(o)) + 1;
+  const right = {
+    zoom: 'gearbox', blur: optNo('blur', /Sunpetal/), picopts: optNo('picopts', /Leaf shape 3/),
+    porder: it.porder.items.map((o) => o).sort((a, b) => a.slice(-1).localeCompare(b.slice(-1))).map((o) => o[0]).join(' '),
+    cmp: 1, read: '31', myst: optNo('myst', /Widgets/), next: optNo('next', /\(3, 4\), \(4, 5\)/),
+    corrw: '0.95', corro: optNo('corro', /0\.95/), sil: 'iceland', silo: optNo('silo', /Iceland/) };
+  const wrong = {
+    zoom: 'teapot', blur: optNo('blur', /Moonbell/), picopts: optNo('picopts', /Leaf shape 1/),
+    porder: right.porder.split(' ').reverse().join(' '), cmp: 2, read: '50', myst: optNo('myst', /Gizmos/), next: optNo('next', /\(3, 2\)/),
+    corrw: '0.2', corro: optNo('corro', /^\d: 0$/), sil: 'cuba', silo: optNo('silo', /Cuba/) };
+  const ids = vq.questions.map((q) => q.id);
+  const ans = (pick) => ids.map((id, i) => ({ id: `q${i + 1}`, answer: pick[id], confidence: 60 }));
+  const vf = [reply('V1', 'full', ans(right)), reply('V2', 'full', ans(right)), reply('V3', 'full', ans(wrong)), reply('V4', 'full', ans(wrong))];
+  const vout = run('score', vp, ...vf);
+  for (const id of ids) assert.match(vout, new RegExp(`^${id}\\s+50%`, 'm'), `${id}: right answers scored right, wrong ones wrong`);
+}
+
 console.log('trial: all tests passed');

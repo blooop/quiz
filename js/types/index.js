@@ -14,5 +14,7 @@ import confidence from './confidence.js';
 import fermi from './fermi.js';
 import bayes from './bayes.js';
 import flaw from './flaw.js';
+import compare from './compare.js';
+import chart from './chart.js';
 
-export const TYPES = { choice, mythfact, order, number, mystery, bluff, range, timeline, map, confidence, fermi, bayes, flaw };
+export const TYPES = { choice, mythfact, order, number, mystery, bluff, range, timeline, map, confidence, fermi, bayes, flaw, compare, chart };

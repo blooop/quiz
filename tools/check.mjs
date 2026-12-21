@@ -5,13 +5,16 @@
 // Run: node tools/check.mjs            (everything, fact-checks included)
 //      node tools/check.mjs --draft    (skip the fact-check rule: for writing, before step 7)
 //      node tools/check.mjs <pack-id> … (only those packs; combine with --draft)
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { load } from '../vendor/js-yaml.mjs';
-import { validateQuiz } from '../js/validate.js';
+import { validateQuiz, imagesOf } from '../js/validate.js';
+import { setLand } from '../js/types/map.js';
 import { questionHash } from './question-hash.mjs';
 
 const root = join(dirname(new URL(import.meta.url).pathname), '..');
+setLand(JSON.parse(readFileSync(join(root, 'assets/land.json'), 'utf8'))); // silhouettes need the land shapes
+const WARN_KB = 250; // pictures should be about 150 KB; warn above this
 const index = load(readFileSync(join(root, 'quizzes/index.yaml'), 'utf8'));
 const draft = process.argv.includes('--draft');
 const listed = new Set(index.quizzes.map((e) => e.path));
@@ -24,8 +27,15 @@ for (const entry of [...index.quizzes, ...unlisted].filter((e) => !only.length |
   const path = join(root, entry.path);
   const quiz = load(readFileSync(path, 'utf8'));
   const errors = validateQuiz(quiz);
+  const warnings = [];
   for (const q of quiz?.questions ?? []) {
-    if (q.image?.src && !existsSync(join(dirname(path), q.image.src))) errors.push(`question ${q.id}: image ${q.image.src} not found`);
+    for (const [, img] of imagesOf(q)) {
+      if (!img?.src) continue;
+      const file = join(dirname(path), img.src);
+      if (!existsSync(file)) { errors.push(`question ${q.id}: image ${img.src} not found`); continue; }
+      const kb = statSync(file).size / 1024;
+      if (kb > WARN_KB) warnings.push(`question ${q.id}: image ${img.src} is ${Math.round(kb)} KB; keep pictures near 150 KB (WebP or JPEG)`);
+    }
     if (q.basemap === 'streets' && !existsSync(join(dirname(path), 'maps', `${q.id}.json`))) errors.push(`question ${q.id}: no street data; run node tools/fetch-streets.mjs`);
   }
   // With require_checks, each question needs a 'pass' for its current text in checks.yaml.
@@ -45,5 +55,6 @@ for (const entry of [...index.quizzes, ...unlisted].filter((e) => !only.length |
   } else {
     console.log(`✓ ${entry.id}: ${quiz.questions.length} questions, ${quiz.rounds.length} rounds`);
   }
+  for (const w of warnings) console.log(`  ! warning: ${w}`);
 }
 process.exit(failed ? 1 : 0);

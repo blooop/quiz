@@ -73,7 +73,7 @@ function topbar(title, right) {
 }
 
 function imageBlock(q, revealed) {
-  if (!q.image) return null;
+  if (!q.image || qType(q).ownsImage?.(q)) return null; // a type that draws its own picture (picture mystery)
   const img = q.image;
   if (img.graphic && !showImage) {
     return h('div.image', h('button.secondary', { onclick: () => { showImage = true; renderQuestion(); } },
@@ -205,7 +205,7 @@ function renderQuestion({ keep = false } = {}) {
   if (!revealed) {
     body.push(h('div.actions',
       h('button.secondary', { onclick: () => speak(type.speech(question, ctx)) }, 'Read aloud'),
-      moreClues ? h('button.primary', { onclick: () => { game.pos.step += 1; save(); renderQuestion(); } }, type.stepLabel ?? 'Next clue') : null,
+      moreClues ? h('button.primary', { onclick: () => { game.pos.step += 1; save(); renderQuestion(); } }, text(type, 'stepLabel', question) ?? 'Next clue') : null,
       h('button' + (moreClues ? '.secondary' : '.primary'), { onclick: () => { game.pos.phase = 'reveal'; save(); renderQuestion(); } }, 'Reveal answer')));
   } else {
     body.push(

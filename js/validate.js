@@ -58,8 +58,9 @@ export function validateQuiz(quiz) {
       if (!ref || !ref.title) err(where, `reference ${i + 1} needs a title`);
       if (!ref || !/^https?:\/\//.test(ref.url ?? '')) err(where, `reference ${i + 1} needs an http(s) url`);
     });
-    if (q.image) {
-      for (const k of ['src', 'alt', 'credit']) if (!q.image[k]) err(where, `image needs ${k}`);
+    for (const [name, img] of imagesOf(q)) {
+      if (!img || typeof img !== 'object') { err(where, `${name} must be {src, alt, credit}`); continue; }
+      for (const k of ['src', 'alt', 'credit']) if (!img[k]) err(where, `${name} needs ${k}`);
     }
     const type = TYPES[typeName];
     if (type) {
@@ -69,6 +70,17 @@ export function validateQuiz(quiz) {
     }
   }
   return errors;
+}
+
+// Every picture of a question, as [name, image]: the question's own `image`, picture
+// options (choice), picture items (order) and the pictures of a `compare`.
+export function imagesOf(q) {
+  const out = [];
+  if (q.image) out.push(['image', q.image]);
+  if (Array.isArray(q.image_options)) q.image_options.forEach((im, i) => out.push([`image option ${i + 1}`, im]));
+  if (Array.isArray(q.items)) q.items.forEach((it, i) => { if (it && typeof it === 'object') out.push([`item ${i + 1} picture`, it]); });
+  if (Array.isArray(q.images)) q.images.forEach((im, i) => out.push([`picture ${'AB'[i] ?? i + 1}`, im]));
+  return out;
 }
 
 // A leak: text that must stay hidden until the reveal (the answer, an order's dates)
@@ -81,8 +93,7 @@ export function leaks(q, type) {
   if (!hidden.length) return [];
   const shown = [
     ['prompt', q.prompt],
-    ['image alt', q.image?.alt],
-    ['image file name', q.image?.src],
+    ...imagesOf(q).flatMap(([name, img]) => [[`${name} alt`, img?.alt], [`${name} file name`, img?.src]]),
     ...(type.shown?.(q) ?? []).map((t, i) => [`item ${i + 1}`, t]),
   ].filter(([, t]) => t != null);
   const out = [];

@@ -19,7 +19,10 @@ import { fermiBands, fermiPoints } from '../js/types/fermi.js';
 import { bayesAnswer, bayesBands, bayesPoints } from '../js/types/bayes.js';
 import { FLAWS } from '../js/types/flaw.js';
 import { placeAnswer, placePoints } from '../js/types/timeline.js';
-import { gridAnswer, gridPoints, view } from '../js/types/map.js';
+import { gridAnswer, gridPoints, view, setLand, ringAt, ringSize } from '../js/types/map.js';
+import { isPictureMystery, pictureStepCount, revealMode } from '../js/types/picture.js';
+import * as chart from '../js/types/chart.js';
+import { TYPES } from '../js/types/index.js';
 
 const [cmd, quizPath, ...rest] = process.argv.slice(2);
 if (!['sheet', 'score'].includes(cmd) || !quizPath) {
@@ -27,29 +30,45 @@ if (!['sheet', 'score'].includes(cmd) || !quizPath) {
   process.exit(2);
 }
 const quiz = load(readFileSync(quizPath, 'utf8'));
+setLand(JSON.parse(readFileSync(new URL('../assets/land.json', import.meta.url), 'utf8'))); // silhouettes
+const TRIAL_SEED = 'trial';
+const tctx = { seed: TRIAL_SEED };
 const typeOfQ = (q) => questionType(quiz, q);
 const LETTERS = 'ABCDEFGHIJ';
+const isPicObj = (it) => it != null && typeof it === 'object';
+const pic = (im) => `(picture: ${im.alt})`;
+const isSil = (q) => q.outline != null;
+const pts = (list) => list.map(([x, y]) => `(${x}, ${y})`).join(', ');
 
 // The option list the panel sees, in a fixed shuffled order (so position does not leak).
 function options(q, type) {
   switch (type) {
-    case 'choice': return shuffled(q.options, `trial|${q.id}`);
+    case 'choice': return q.image_options ? shuffled(q.image_options, `trial|${q.id}`).map(pic) : shuffled(q.options, `trial|${q.id}`);
+    case 'mystery': return q.options ? shuffled(q.options, `trial|${q.id}`) : null; // written guess, or pick
+    case 'compare': return q.markers.map((m) => `marker at ${Math.round(m.x * 100)}% across, ${Math.round(m.y * 100)}% down`);
+    case 'chart':
+      if (chart.mode(q) === 'next') return chart.shapes(q, TRIAL_SEED).map((sh) => `the line goes on through ${pts(sh.points)}`);
+      return q.options ? chart.order(q, TRIAL_SEED).map(String) : null;
     case 'bluff': return shuffled([q.answer, ...q.bluffs], `trial|${q.id}`);
     case 'timeline': return q.options?.map(String) ?? null; // place three: written answer
-    case 'map': return q.pins?.map((p) => `${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}`) ?? null; // grid: written square
+    case 'map': if (isSil(q)) return q.options ? shuffled(q.options, `trial|${q.id}`) : null;
+      return q.pins?.map((p) => `${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}`) ?? null; // grid: written square
     case 'flaw': return FLAWS.map(([, name, def]) => `${name}: ${def}`);
     default: return null;
   }
 }
 const rightOption = (q, type) => {
   const opts = options(q, type);
-  if (type === 'choice') return opts.indexOf(q.answer) + 1;
+  if (type === 'choice' && q.image_options) return shuffled(q.image_options, `trial|${q.id}`).findIndex((o) => o.src === q.answer) + 1;
+  if (type === 'choice' || type === 'mystery') return opts.indexOf(q.answer) + 1;
+  if (type === 'compare') return q.answer;
+  if (type === 'chart') return chart.rightIndex(q, TRIAL_SEED) + 1;
+  if (type === 'map' && isSil(q)) return opts.indexOf(q.answer) + 1;
   if (type === 'bluff') return opts.indexOf(q.answer) + 1;
   if (type === 'timeline') return q.options.indexOf(q.answer) + 1;
   if (type === 'map') return q.pins.findIndex((p) => p.name === q.answer) + 1;
   if (type === 'flaw') return FLAWS.findIndex(([k]) => k === q.answer) + 1;
 };
-const TRIAL_SEED = 'trial';
 // The lon/lat bounds of a grid map's view (outline: equirectangular; streets: mercator).
 function gridBounds(q) {
   const { proj, box: [vx, vy, vw, vh] } = view(q);
@@ -61,7 +80,11 @@ function gridBounds(q) {
 }
 const chance = (q, type) => (type === 'mythfact' || type === 'confidence' ? 0.5 : options(q, type) ? 1 / options(q, type).length : 0);
 
+// The new visual forms answer through their own type module (same seed as the sheet).
+const ownAnswer = (q, type) => (type === 'choice' && q.image_options) || (type === 'mystery' && (q.options || isPictureMystery(q)))
+  || type === 'compare' || type === 'chart' || (type === 'map' && isSil(q)) || (type === 'order' && q.items.some(isPicObj));
 function answerText(q, type) {
+  if (ownAnswer(q, type)) return TYPES[type].answerText(q, tctx);
   if (type === 'mythfact') return q.answer === 'fact' ? 'true' : 'false';
   if (type === 'confidence') return String(q.answer);
   if (type === 'order') return q.items.join(' → ');
@@ -84,9 +107,35 @@ function sheetItem(q, blind, predict) {
   const item = { id: neutralId(q, blind), type, mode: predict ? 'predict' : blind ? 'blind' : 'full' };
   if (!blind) item.question = q.prompt;
   if (!blind && q.image?.alt) item.picture = `(the players see a picture: ${q.image.alt})`;
+  if (type === 'mystery' && isPictureMystery(q)) {
+    const start = { zoom: 'starts zoomed in', blur: 'starts blurred', pixelate: 'starts in big pixels' }[revealMode(q)];
+    item.picture = `(the players see a picture that ${start} and gets clearer in ${pictureStepCount(q)} steps; the whole picture: ${q.image.alt})`;
+    item.how = `The panel sees the whole picture at once, so answer as if at the last step.${q.options ? ' Pick an option number.' : ' Write a name.'}`;
+  }
+  if (type === 'compare') {
+    item.pictures = q.images.map((im, i) => `${q.find === 'error' ? '' : `${LETTERS[i]}: `}${im.alt}${im.label ? ` (label: ${im.label})` : ''}`);
+    item.how = q.find === 'error' ? 'Which marker sits on the mistake? Write its number.' : 'Which marker shows the difference that matters? Write its number.';
+  }
+  if (type === 'chart') {
+    item.chart = chartSummaryFor(q);
+    if (chart.numeric(q) && q.unit) item.unit = q.unit;
+    if (chart.mode(q) === 'correlation' && !q.options) {
+      item.how = 'Write r, from -1 to 1. Within 0.1 of the real r scores 3 points; within 0.2 scores 1.';
+      if (predict) { const b = chart.rBands(chart.chartR(q))[0]; item.counts_as_right = `any answer from ${b.lo} to ${b.hi}`; }
+    }
+    if (chart.numeric(q) && predict) {
+      const [lo, hi] = q.range ?? [q.answer / 1.25, q.answer * 1.25];
+      item.counts_as_right = `any answer from ${+lo.toPrecision(3)} to ${+hi.toPrecision(3)}`;
+    }
+  }
+  if (type === 'map' && isSil(q)) {
+    const ring = ringAt(q.outline.lon, q.outline.lat);
+    const size = ring ? ringSize(ring) : null;
+    item.picture = `(the players see the outline of one land mass${q.rotate ? `, turned ${q.rotate}° from north-up` : ', north-up'}${size ? `, about ${size.w} km wide by ${size.h} km tall` : ''})`;
+  }
   if (type === 'timeline' && !blind) item.known_events = q.events.map((e) => `${e.year}: ${e.label}`);
   if (type === 'mystery') item.clues = q.clues;
-  if (type === 'order') item.items = shuffled(q.items, `trial|${q.id}`).map((it, i) => `${LETTERS[i]}: ${it}`);
+  if (type === 'order') item.items = shuffled(q.items, `trial|${q.id}`).map((it, i) => `${LETTERS[i]}: ${isPicObj(it) ? `${pic(it)}${it.caption ? ` ${it.caption}` : ''}` : it}`);
   if (type === 'number' && q.unit) item.unit = q.unit;
   if (type === 'number' && predict) {
     const [lo, hi] = q.range ?? [q.answer / 1.25, q.answer * 1.25];
@@ -122,6 +171,8 @@ function sheetItem(q, blind, predict) {
   return item;
 }
 
+const chartSummaryFor = (q) => chart.chartSummary(q);
+
 function isRight(q, type, answer) {
   const a = String(answer ?? '').trim().toLowerCase();
   if (type === 'mythfact') return (a === 'true' ? 'fact' : a === 'false' ? 'myth' : a) === q.answer;
@@ -136,6 +187,13 @@ function isRight(q, type, answer) {
     const [lo, hi] = q.range ?? [q.answer / 1.25, q.answer * 1.25];
     return n >= lo && n <= hi;
   }
+  if (type === 'chart' && chart.numeric(q)) {
+    const n = Number(String(answer).replace(/[, ]/g, ''));
+    const [lo, hi] = q.range ?? [q.answer / 1.25, q.answer * 1.25];
+    return n >= lo && n <= hi;
+  }
+  if (type === 'chart' && chart.mode(q) === 'correlation') return chart.rPoints(answer, chart.chartR(q)) === 3;
+  if (type === 'map' && isSil(q)) return a.length > 2 && (q.answer.toLowerCase().includes(a) || a.includes(q.answer.toLowerCase()));
   if (type === 'fermi') return fermiPoints(String(answer).replace(/[, ]/g, ''), q.answer) === 3;
   if (type === 'bayes') return bayesPoints(String(answer).replace(/[, ]/g, ''), bayesAnswer(q)) === 3;
   if (type === 'timeline' && q.events_to_place) return placePoints(answer, placeAnswer(q, TRIAL_SEED)) === 3;

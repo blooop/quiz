@@ -1,5 +1,6 @@
 import { h, pickState, pinRow, svgClass, LETTERS } from '../dom.js';
 import { s } from '../svg.js';
+import { shuffled } from '../rng.js';
 
 // A map with numbered pins and no place names, in a fixed 16:9 box.
 // Variant "grid square": `grid: [cols, rows]`, an `answer: {lat, lon}` (optional `name`) and
@@ -16,6 +17,98 @@ const streetCache = new Map(); // url -> data or promise
 let land = null;     // { rings: [[[lon, lat], ...], ...] } once loaded
 let loading = null;  // the pending download
 const loadLand = () => (loading ??= fetch('assets/land.json').then((r) => r.json()).then((d) => { land = d; }));
+// node (tools/check.mjs, tools/trial.mjs) hands the land data in, so validate can find a silhouette's shape.
+export const setLand = (d) => { land = d; };
+
+// ---------- silhouette ----------
+// Variant "silhouette": `outline: {lat, lon}`, a point inside one Natural Earth land mass
+// (an island or a continent). The map shows that shape alone, on a plain background,
+// turned by `rotate` degrees; players name it (written, or `options`). The reveal turns it
+// north-up and shows its neighbours.
+const isSil = (q) => q?.outline != null;
+const inRing = (ring, lon, lat) => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+};
+const ringArea = (r) => Math.abs(r.reduce((a, [x, y], i) => { const [x2, y2] = r[(i + 1) % r.length]; return a + x * y2 - x2 * y; }, 0) / 2);
+// The smallest land ring that holds the point (null until the land data is loaded, or off land).
+export function ringAt(lon, lat) {
+  if (!land?.rings) return null;
+  let best = null;
+  for (const r of land.rings) if (inRing(r, lon, lat) && (!best || ringArea(r) < ringArea(best))) best = r;
+  return best;
+}
+// The shape's size in km, for the trial sheet.
+export function ringSize(ring) {
+  const lons = ring.map((p) => p[0]), lats = ring.map((p) => p[1]);
+  const mid = (Math.min(...lats) + Math.max(...lats)) / 2;
+  return { w: Math.round((Math.max(...lons) - Math.min(...lons)) * 111 * Math.cos((mid * Math.PI) / 180)), h: Math.round((Math.max(...lats) - Math.min(...lats)) * 111) };
+}
+const silOrder = (q, seed) => shuffled(q.options, `${seed}|${q.id}`);
+
+function drawSilhouette(q, ctx, svg) {
+  const ring = ringAt(q.outline.lon, q.outline.lat);
+  if (!ring) return;
+  const lats = ring.map((p) => p[1]);
+  const proj = outlineProj((Math.min(...lats) + Math.max(...lats)) / 2);
+  const pts = ring.map(([lon, lat]) => proj.fwd(lon, lat));
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const rot = ctx.revealed ? 0 : (q.rotate ?? 0);
+  const a = (rot * Math.PI) / 180;
+  const turned = pts.map(([x, y]) => [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)]);
+  const tx = turned.map((p) => p[0]), ty = turned.map((p) => p[1]);
+  const grow = ctx.revealed ? 0.6 : 0.12; // the reveal backs off to show the neighbours
+  const bw = Math.max(...tx) - Math.min(...tx), bh = Math.max(...ty) - Math.min(...ty);
+  const [vx, vy, vw, vh] = fit([Math.min(...tx) - bw * grow, Math.min(...ty) - bh * grow, Math.max(...tx) + bw * grow, Math.max(...ty) + bh * grow]);
+  const d = (list) => 'M' + list.map((p) => p.map((v) => v.toFixed(3)).join(' ')).join('L') + 'Z';
+  svg.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
+  svg.replaceChildren(s('rect', { x: vx, y: vy, width: vw, height: vh, class: ctx.revealed ? 'sea' : 'plain' }));
+  if (ctx.revealed) {
+    let ctxPath = '';
+    for (const r of land.rings) {
+      if (r === ring) continue;
+      const rp = r.map(([lon, lat]) => proj.fwd(lon, lat));
+      const rx = rp.map((p) => p[0]), ry = rp.map((p) => p[1]);
+      if (Math.max(...rx) < vx || Math.min(...rx) > vx + vw || Math.max(...ry) < vy || Math.min(...ry) > vy + vh) continue;
+      ctxPath += d(rp);
+    }
+    svg.append(s('path', { d: ctxPath, class: 'land' }));
+  }
+  svg.append(s('path', { d: d(turned), class: 'shape' + (ctx.revealed ? ' found' : '') }));
+}
+
+function renderSilhouette(q, ctx) {
+  const svg = s('svg', { class: 'map silhouette', role: 'img', 'aria-label': 'The outline of one land mass', preserveAspectRatio: 'xMidYMid meet' });
+  drawSilhouette(q, ctx, svg);
+  if (!land) loadLand().then(() => drawSilhouette(q, ctx, svg));
+  const opts = q.options ? h('ol.options', silOrder(q, ctx.seed).map((o, i) => {
+    const st = pickState(ctx, i, o === q.answer);
+    return h('li.option' + st.cls, st.attrs, h('span.letter', i + 1), h('span', o));
+  })) : null;
+  return h('div',
+    h('div.figure', svg, h('p.credit', ctx.revealed ? 'Map: Natural Earth, public domain. Shown north-up.' : `Map: Natural Earth, public domain.${q.rotate ? ' The shape may be turned.' : ''}`)),
+    opts,
+    ctx.revealed ? (q.options ? null : h('p.big.right', q.answer)) : h('p.hint', q.options ? 'Which place has this shape?' : 'Write the name of the place.'));
+}
+
+function validateSilhouette(q, e) {
+  const o = q.outline;
+  if (!(o && typeof o.lat === 'number' && typeof o.lon === 'number')) return void e.push('outline must be {lat, lon}: a point inside the land mass');
+  if (q.pins != null || q.grid != null) e.push('a silhouette has no pins or grid');
+  if (q.rotate != null && typeof q.rotate !== 'number') e.push('rotate must be a number of degrees');
+  if (typeof q.answer !== 'string' || !q.answer) e.push('answer must be the name of the place');
+  if (q.options != null && !(Array.isArray(q.options) && q.options.length >= 2 && q.options.includes(q.answer))) e.push('options must be 2 or more, and the answer one of them');
+  if (land?.rings) {
+    const r = ringAt(o.lon, o.lat);
+    if (!r) e.push('outline: the point is not on land in the Natural Earth data');
+    else if (r.length < 12) e.push('outline: that shape is too small for the 1:50m outline to show');
+  }
+}
 
 // Projections into SVG units (y grows downwards).
 function outlineProj(midLat) {
@@ -174,12 +267,15 @@ function draw(q, ctx, svg, base) {
 }
 
 export default {
-  label: (q) => (q && isGrid(q) ? 'Grid map' : 'Map'),
-  how: (q) => (q && isGrid(q)
+  label: (q) => (isSil(q) ? 'Silhouette' : q && isGrid(q) ? 'Grid map' : 'Map'),
+  how: (q) => (isSil(q)
+    ? (q.options ? 'Which place has this shape? Hold up the number of fingers for your answer.' : 'Which place has this shape? Write its name.')
+    : q && isGrid(q)
     ? 'Write the square, for example C4. The right square scores 3, a square next to it 2, two away 1.'
     : 'Which pin is it? Hold up the number of fingers for the pin.'),
   validate(q) {
     const e = [];
+    if (isSil(q)) { validateSilhouette(q, e); return e; }
     if (isGrid(q)) validateGrid(q, e);
     else if (!Array.isArray(q.pins) || q.pins.length < 2 || q.pins.some((p) => !p.name || typeof p.lat !== 'number' || typeof p.lon !== 'number'))
       e.push('needs 2 or more pins: [{name, lat, lon}]');
@@ -190,8 +286,9 @@ export default {
       e.push('region is too small for the 1:50m outline (at least 4° by 3°); set basemap: streets');
     return e;
   },
-  hidden: (q) => (isGrid(q) ? [q.answer?.name].filter(Boolean) : [q.answer]),
+  hidden: (q) => (isSil(q) ? [q.answer] : isGrid(q) ? [q.answer?.name].filter(Boolean) : [q.answer]),
   render(q, ctx) {
+    if (isSil(q)) return renderSilhouette(q, ctx);
     const svg = s('svg', { class: 'map', role: 'img', preserveAspectRatio: 'xMidYMid meet' });
     const base = ctx.base ?? '';
     draw(q, ctx, svg, base);
@@ -214,11 +311,15 @@ export default {
     const answer = q.pins.findIndex((p) => p.name === q.answer);
     return h('div.figure', svg, pinRow(ctx, q.pins.length, answer), h('p.credit', credit));
   },
-  pick: (q) => (isGrid(q) ? null : { n: q.pins.length, answer: q.pins.findIndex((p) => p.name === q.answer) }),
-  answerText: (q) => (isGrid(q)
+  pick: (q, ctx) => (isSil(q) ? (q.options ? { n: q.options.length, answer: silOrder(q, ctx.seed).indexOf(q.answer) } : null) : isGrid(q) ? null : { n: q.pins.length, answer: q.pins.findIndex((p) => p.name === q.answer) }),
+  answerText: (q, ctx) => (isSil(q)
+    ? (q.options ? `${silOrder(q, ctx.seed).indexOf(q.answer) + 1}. ${q.answer}` : q.answer)
+    : isGrid(q)
     ? `Square ${gridAnswer(q)}${q.answer.name ? ` (${q.answer.name})` : ''}; 2 points next to it, 1 point two away`
     : `Pin ${q.pins.findIndex((p) => p.name === q.answer) + 1}: ${q.answer}`),
-  speech: (q) => (isGrid(q)
+  speech: (q, ctx) => (isSil(q)
+    ? `${q.prompt} Look at the shape.${q.options ? ' ' + silOrder(q, ctx.seed).map((o, i) => `${i + 1}: ${o}.`).join(' ') : ' Write its name.'}`
+    : isGrid(q)
     ? `${q.prompt} Look at the map. Write a square, for example C 4.`
     : `${q.prompt} Look at the map. Hold up 1 to ${q.pins.length} fingers.`),
 };

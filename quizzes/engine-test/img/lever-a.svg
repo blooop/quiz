@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#f4f2ec"/>
+<rect x="80" y="300" width="640" height="18" fill="#6e4b2a" transform="rotate(0 400 300)"/>
+<polygon points="400,330 350,430 450,430" fill="#333"/>
+<rect x="120" y="200" width="90" height="90" fill="#7b3f61"/><circle cx="660" cy="250" r="34" fill="#1f5f99"/>
+<line x1="60" y1="450" x2="740" y2="450" stroke="#333" stroke-width="8"/>
+<path d="M600 140 L660 200" stroke="#c0392b" stroke-width="10" marker-end="url(#a)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+</svg>

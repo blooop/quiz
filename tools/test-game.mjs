@@ -79,4 +79,34 @@ assert.equal(placePoints('B A C', 'BAC'), 3);
 assert.equal(placePoints('1 B, 2 C, 3 A', 'BAC'), 1);
 assert.equal(placePoints('ABC', 'BAC'), 1);
 
+// Visual formats: pure helpers.
+{
+  const { kindOf } = await import('../js/game.js');
+  assert.equal(kindOf({ image_options: [] }, 'choice'), 'picture', 'picture options are kind picture');
+  assert.equal(kindOf({ options: [] }, 'choice'), 'choice');
+  const { pictureStepCount, zoomTransform, blurAmount, pixelBlocks } = await import('../js/types/picture.js');
+  const z = { zoom_steps: [{ x: 0, y: 1, scale: 4 }, { x: 0.5, y: 0.5, scale: 2 }, { x: 0.5, y: 0.5, scale: 1.5 }] };
+  assert.equal(pictureStepCount(z), 4, 'three crops and the whole picture');
+  assert.equal(mysteryPoints(1, pictureStepCount(z)), 4, 'picture step 1 of 4 scores 4');
+  assert.equal(mysteryPoints(4, pictureStepCount(z)), 1, 'the whole picture scores 1');
+  assert.equal(zoomTransform(z, 0), 'scale(4) translate(37.500%, -37.500%)', 'a crop at the corner is clamped inside the picture');
+  assert.equal(zoomTransform(z, 1), 'scale(2) translate(0.000%, 0.000%)');
+  assert.equal(zoomTransform(z, 3), 'none', 'the last step is the whole picture');
+  const b = { reveal: 'blur', reveal_steps: 3 };
+  assert.equal(pictureStepCount(b), 4);
+  assert.ok(blurAmount(b, 0) > blurAmount(b, 1) && blurAmount(b, 2) > 0 && blurAmount(b, 3) === 0, 'blur falls to sharp');
+  assert.deepEqual([0, 1, 2, 3].map((st) => pixelBlocks(b, st)), [8, 23, 64, Infinity], 'pixel blocks grow to the sharp picture');
+  const { pearsonR, bestFit, chartR, rBands, rPoints, rOption } = await import('../js/types/chart.js');
+  assert.ok(Math.abs(pearsonR([[1, 2], [2, 4], [3, 6]]) - 1) < 1e-12, 'a rising line: r = 1');
+  assert.ok(Math.abs(pearsonR([[1, 6], [2, 4], [3, 2]]) + 1) < 1e-12, 'a falling line: r = -1');
+  assert.deepEqual(bestFit([[0, 1], [1, 3], [2, 5]]), { a: 1, b: 2 });
+  assert.deepEqual(rBands(0.95), [{ points: 3, lo: 0.85, hi: 1 }, { points: 1, lo: 0.75, hi: 1 }], 'bands stop at 1');
+  assert.equal(rPoints('0.5', 0.45), 3); assert.equal(rPoints('0.6', 0.45), 1); assert.equal(rPoints('0.7', 0.45), 0);
+  assert.equal(rPoints('−0.4', -0.45), 3, 'a typed minus sign counts');
+  assert.equal(rPoints('', 0.45), 0, 'no answer scores 0');
+  const sc = { series: [{ points: [[1, 1], [2, 2], [3, 2.5], [4, 4.2]] }], options: [0, 0.5, 0.95] };
+  assert.equal(rOption(sc), 0.95, 'the option nearest r is right');
+  assert.equal(chartR(sc), Math.round(pearsonR(sc.series[0].points) * 100) / 100);
+}
+
 console.log('game logic: all tests passed');
