@@ -201,7 +201,7 @@ function renderQuestion({ keep = false } = {}) {
     round.mix && !revealed ? h('p.how', text(type, 'how', question)) : null,
     imageBlock(question, revealed),
     type.render(question, ctx),
-    revealed && selected != null
+    revealed && selected != null && pick.answer != null
       ? (selected === pick.answer ? h('p.verdict.right', 'Correct') : h('p.verdict.wrong', 'Wrong pick. The right answer is in green.'))
       : null,
   ];
