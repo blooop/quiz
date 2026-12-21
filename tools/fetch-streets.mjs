@@ -14,7 +14,7 @@ const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.p
 async function overpass(query) {
   for (const url of OVERPASS) {
     try {
-      const res = await fetch(url, { method: 'POST', body: new URLSearchParams({ data: query }), headers: { 'User-Agent': 'table-quiz/1 (static quiz site)' } });
+      const res = await fetch(url, { method: 'POST', body: new URLSearchParams({ data: query }), headers: { 'User-Agent': 'quiz/1 (static quiz site)' } });
       if (res.ok) return await res.json();
       console.error(`  ${new URL(url).host}: HTTP ${res.status}`);
     } catch (err) {

@@ -1,6 +1,6 @@
 ---
 name: write-questions
-description: Research, write and fact-check real questions for a table-quiz pack. Use when adding, changing or reviewing questions in quizzes/<id>/quiz.yaml, or starting a new quiz pack.
+description: Research, write and fact-check real questions for a quiz pack. Use when adding, changing or reviewing questions in quizzes/<id>/quiz.yaml, or starting a new quiz pack.
 ---
 
 # Write questions

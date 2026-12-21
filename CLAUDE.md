@@ -1,4 +1,4 @@
-# table-quiz
+# quiz
 
 - Real questions: load the `write-questions` skill before you add, change or review any
   question in `quizzes/<id>/quiz.yaml`.

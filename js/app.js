@@ -1,4 +1,4 @@
-// table-quiz: screens and flow. The tablet shows the questions; players keep score on paper.
+// quiz: screens and flow. The tablet shows the questions; players keep score on paper.
 // Question selection lives in game.js, question types in types/.
 import { load as loadYaml } from '../vendor/js-yaml.mjs';
 import { h } from './dom.js';
@@ -61,7 +61,7 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 
-const REPO = 'https://github.com/blooop/table-quiz';
+const REPO = 'https://github.com/blooop/quiz';
 
 function topbar(title, right) {
   return h('header.topbar',
@@ -110,7 +110,7 @@ function home() {
   const howStep = (ico, title, text) => h('li', h('span.ico', { 'aria-hidden': 'true' }, ico), h('strong', title), h('span', text));
   screen(
     h('header.hero',
-      h('div.brand', h('span.mark', { 'aria-hidden': 'true' }, '?'), h('h1', 'table-quiz')),
+      h('div.brand', h('span.mark', { 'aria-hidden': 'true' }, '?'), h('h1', 'quiz')),
       h('p.tagline', 'A family quiz night on one tablet. Cast it to the TV, take turns to host, and keep score on paper.'),
       h('ol.howto',
         howStep('📺', 'Cast it', 'Put the tablet on the TV so the whole room can see.'),
@@ -126,7 +126,7 @@ function home() {
       h('div.cards', catalogue.map(card)),
       h('p.sheetlink', h('button.secondary', { onclick: () => hostSheetPicker() }, '📄 Host sheet: all answers for a game'))),
     h('footer.site-footer',
-      h('p', 'table-quiz is free and open source. ', h('a', { href: REPO }, 'Source on GitHub'), '.'),
+      h('p', 'quiz is free and open source. ', h('a', { href: REPO }, 'Source on GitHub'), '.'),
       h('p', 'Code: ', h('a', { href: `${REPO}/blob/main/LICENSE` }, 'MIT licence'), '. ',
         'Outline maps: ', h('a', { href: 'https://www.naturalearthdata.com/' }, 'Natural Earth'), ', public domain. ',
         'Street maps: © ', h('a', { href: 'https://www.openstreetmap.org/copyright' }, 'OpenStreetMap contributors'), ', ODbL. ',

@@ -1,4 +1,4 @@
-# table-quiz
+# quiz
 
 A family quiz night on one tablet. Open the site on a tablet, cast it to the TV, and take
 turns to host: the host reads each question aloud and taps **Reveal answer**, and everyone
@@ -7,7 +7,7 @@ Rounds mix multiple choice, myth or fact, put-in-order, closest number, mystery 
 real-or-bluff, timelines and maps, and a game passes at 75%. It is a static site with no
 build step, so any fork can host its own quizzes on GitHub Pages.
 
-**Play it:** <https://blooop.github.io/table-quiz/>
+**Play it:** <https://blooop.github.io/quiz/>
 
 ![A multiple-choice question from the engine-test quiz, as it shows on the TV](docs/screenshot.png)
 
