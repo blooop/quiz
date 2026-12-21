@@ -42,7 +42,7 @@ question has a `type` and no `round`. Every set has one of each kind:
 | `map` | pin map | 1 |
 | `order` | picture order | 1 |
 | `mystery` | zoom-out picture with options | 1 |
-| `mythfact` | myth or fact | 1 |
+| `mythfact` | myth or fact, with how sure (50–100%) | 1 |
 
 The round's `mix` lists them in this order:
 `[{kind: choice, count: 1}, {kind: picture, count: 1}, {kind: bluff, count: 1}, {kind: fermi, count: 1}, {kind: bayes, count: 1}, {kind: flaw, count: 1}, {kind: chart, count: 1}, {kind: compare, count: 1}, {kind: timeline, count: 1}, {kind: map, count: 1}, {kind: order, count: 1}, {kind: mystery, count: 1}, {kind: mythfact, count: 1}]`
@@ -53,12 +53,13 @@ falling points of `mystery`) count as right for the pass mark only at their top 
 forms of each kind (classic timeline, grid map or silhouette, blur reveal, chart read or
 mystery, find the error).
 
-After the main round, each game has a **confidence round** of 5 `confidence` statements
-(see the skill's *Confidence questions*): `{id: confidence, title: How sure are you?,
-type: confidence, count: 5}`. Its questions have `round: confidence`. Its points are
-separate from the pass mark. Each game needs 5 more statements.
+There is no separate confidence round. The `mythfact` question asks how sure: players
+write MYTH or FACT plus 50–100% (see the skill's *Myth-or-fact questions*). A right MYTH
+or FACT counts 1 to the pass mark; the how-sure points are bonus. The five statements
+from the old confidence round are now spare `mythfact` questions in the pool (ids start
+`mf-`, so the first set keeps its original myth-or-fact question).
 
-Each batch adds whole games: 13 questions in the counts above, plus 5 statements.
+Each batch adds whole games: 13 questions in the counts above.
 
 ## Pack settings
 

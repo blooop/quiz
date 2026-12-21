@@ -691,3 +691,50 @@
   opened:
     - http://www.pennyreds.co.uk/
     - https://www.paleophilatelie.eu/articles/1840s_p5.html
+- id: mf-edison-first-bulb
+  hash: 3840fe30aa45
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Both references put Swan's demonstration to 700+ people in Newcastle on 3 Feb 1879, before Edison's bulb of Oct
+    1879; earlier Swan dates only strengthen it. No hedge.
+  opened:
+    - https://www.lindahall.org/about/news/scientist-of-the-day/joseph-wilson-swan/
+    - https://blogs.ncl.ac.uk/speccoll/?p=2136
+- id: mf-wright-flight-747-wing
+  hash: 80997dd7f490
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Smithsonian and NPS give 36 m (120 ft) in 12 s; smallest 747 wingspan about 59.6 m, 747-8 68.45 m. Teaching note:
+    'along one wing tip to tip' should read 'between the two wing tips'.
+  opened:
+    - https://airandspace.si.edu/collection-objects/1903-wright-flyer
+    - https://www.nps.gov/articles/firstflight.htm
+    - https://skybrary.aero/aircraft/b748
+- id: mf-velcro-nasa
+  hash: 4b1abfb53555
+  verdict: pass
+  date: '2026-12-21'
+  note: 'WIPO: idea 1941, Swiss filing 1951, US/French patents 1955; NASA use in the 1960s. Lemelson-MIT confirms. Fair.'
+  opened:
+    - https://www.wipo.int/en/web/ip-advantage/w/stories/the-velcro-ip-story
+    - https://lemelson.mit.edu/resources/george-de-mestral
+- id: mf-email-before-mobile-call
+  hash: 46377265ace9
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Lemelson-MIT: 1971 ARPANET email, @ sign; EBSCO: Cooper handheld call 3 Apr 1973. Single-machine email does not
+    count under the prompt's wording.
+  opened:
+    - https://lemelson.mit.edu/resources/ray-tomlinson
+    - https://www.ebsco.com/research-starters/history/first-cellular-phone-call
+- id: mf-computer-bug-moth
+  hash: 32c7819842ba
+  verdict: pass
+  date: '2026-12-21'
+  note: 'CHM: Mark II moth 9 Sep 1947, word already in use; IEEE Spectrum: Edison used ''bug'' in 1876-78. Independent sources.'
+  opened:
+    - https://www.computerhistory.org/tdih/September/9/
+    - https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug

@@ -4,7 +4,6 @@ pass_mark: 0.75
 require_checks: true
 rounds:
 - {id: r1, title: Round 1, mix: [{kind: choice, count: 1}, {kind: picture, count: 1}, {kind: bluff, count: 1}, {kind: fermi, count: 1}, {kind: bayes, count: 1}, {kind: flaw, count: 1}, {kind: chart, count: 1}, {kind: compare, count: 1}, {kind: timeline, count: 1}, {kind: map, count: 1}, {kind: order, count: 1}, {kind: mystery, count: 1}, {kind: mythfact, count: 1}]}
-- {id: confidence, title: How sure are you?, type: confidence, count: 5}
 questions:
 - id: harrison-sea-clock-problem
   type: choice
@@ -281,10 +280,10 @@ questions:
   - title: Frontiers for Young Minds, Alexander Fleming, the discoverer of the antibiotic effects of penicillin
     url: https://kids.frontiersin.org/articles/10.3389/frym.2019.00159
   tags: [history, medicine]
-- id: edison-first-bulb
-  round: confidence
+- id: mf-edison-first-bulb
+  type: mythfact
   prompt: Thomas Edison made the first electric light bulb.
-  answer: false
+  answer: myth
   explanation: Joseph Swan showed a working carbon bulb to 700 people in Newcastle in February 1879, months before Edison's bulb of October 1879, and others had made short-lived bulbs before both. Edison's team made a long-lasting bulb and, as important, the power stations and wiring to run it.
   references:
   - title: Linda Hall Library, Scientist of the day, Joseph Wilson Swan
@@ -292,10 +291,10 @@ questions:
   - title: Newcastle University Special Collections blog, Sir Joseph Swan, a light that never goes out
     url: https://blogs.ncl.ac.uk/speccoll/?p=2136
   tags: [history, light]
-- id: wright-flight-747-wing
-  round: confidence
+- id: mf-wright-flight-747-wing
+  type: mythfact
   prompt: The first powered aeroplane flight, in 1903, was shorter than the wingspan of a Boeing 747.
-  answer: true
+  answer: fact
   explanation: The Wright brothers' first flight covered about 36 m (120 feet) in 12 seconds. Every model of the 747 has a wingspan of about 60 m or more, so the whole first flight would fit along one wing tip to tip.
   references:
   - title: Smithsonian National Air and Space Museum, 1903 Wright Flyer
@@ -305,10 +304,10 @@ questions:
   - title: SKYbrary, Boeing 747-8
     url: https://skybrary.aero/aircraft/b748
   tags: [history, aircraft]
-- id: velcro-nasa
-  round: confidence
+- id: mf-velcro-nasa
+  type: mythfact
   prompt: Velcro was invented by NASA.
-  answer: false
+  answer: myth
   explanation: A Swiss engineer, George de Mestral, got the idea in 1941 after burrs stuck to his clothes and his dog on a walk; under a microscope they had hundreds of tiny hooks. He patented it in the 1950s, long before NASA used it to stop things floating away in its spacecraft.
   references:
   - title: WIPO, The Velcro IP story
@@ -316,10 +315,10 @@ questions:
   - title: Lemelson-MIT, George de Mestral
     url: https://lemelson.mit.edu/resources/george-de-mestral
   tags: [history, everyday]
-- id: email-before-mobile-call
-  round: confidence
+- id: mf-email-before-mobile-call
+  type: mythfact
   prompt: The first email between two computers on a network was sent before the first call on a handheld mobile phone.
-  answer: true
+  answer: fact
   explanation: Ray Tomlinson sent the first network email in 1971, between two computers on ARPANET, and chose the @ sign to split the user from the computer. Martin Cooper of Motorola made the first handheld mobile phone call on a New York street in April 1973.
   references:
   - title: Lemelson-MIT, Ray Tomlinson
@@ -327,10 +326,10 @@ questions:
   - title: EBSCO Research Starters, First cellular phone call
     url: https://www.ebsco.com/research-starters/history/first-cellular-phone-call
   tags: [history, communication]
-- id: computer-bug-moth
-  round: confidence
+- id: mf-computer-bug-moth
+  type: mythfact
   prompt: The word "bug", for a fault in a machine, was first used when a moth was found inside a computer in 1947.
-  answer: false
+  answer: myth
   explanation: Engineers were already saying "bug" in the 1870s; Thomas Edison wrote of the "bugs" in his inventions. The 1947 team taped the moth into their logbook with the joke "First actual case of bug being found", which only works because the word was already in use.
   references:
   - title: Computer History Museum, This day in history, 9 September 1947
