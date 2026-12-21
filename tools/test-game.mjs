@@ -36,4 +36,47 @@ assert.equal(passScore(24, 0.75), 18, 'Life in the UK: 18 of 24');
 assert.equal(passScore(21, 0.75), 16);
 assert.equal(passScore(4, 0.75), 3);
 
+// Scoring helpers of the new formats.
+const { fermiPoints, fermiBands } = await import('../js/types/fermi.js');
+assert.deepEqual(fermiBands(10000).map((b) => [b.points, b.lo, b.hi]), [[3, 5000, 20000], [2, 1000, 100000], [1, 100, 1000000]], 'fermi bands as plain numbers');
+assert.equal(fermiPoints(10000, 10000), 3);
+assert.equal(fermiPoints(5000, 10000), 3, 'x2 edge is in');
+assert.equal(fermiPoints(4999, 10000), 2);
+assert.equal(fermiPoints(100000, 10000), 2, 'x10 edge is in');
+assert.equal(fermiPoints(150, 10000), 1);
+assert.equal(fermiPoints(99, 10000), 0);
+assert.equal(fermiPoints(0, 10000), 0, 'zero scores nothing');
+assert.equal(fermiPoints(1.6e9, 3e9), 3, 'big numbers');
+assert.deepEqual(fermiBands(37500)[0], { points: 3, lo: 19000, hi: 75000 }, 'band edges round to 2 significant figures');
+
+const { bayesAnswer, bayesCounts, bayesPoints, bayesBands } = await import('../js/types/bayes.js');
+const bq = { population: 1000, base_rate: 0.01, sensitivity: 0.9, false_positive_rate: 0.05 };
+assert.equal(bayesAnswer(bq), 9, '9 true positives');
+assert.deepEqual(bayesCounts(bq), { sick: 10, well: 990, tp: 9, fn: 1, fp: 50, tn: 940 });
+assert.equal(bayesAnswer({ population: 1000, base_rate: 0.2, sensitivity: 0.8, false_positive_rate: 0.1 }), 160);
+assert.deepEqual(bayesBands(160).map((b) => b.range), [[144, 176], [120, 200]], 'bands in whole people');
+assert.deepEqual(bayesBands(9).map((b) => b.range), [[9, 9], [7, 11]]);
+assert.equal(bayesPoints(176, 160), 3); assert.equal(bayesPoints(177, 160), 1);
+assert.equal(bayesPoints(120, 160), 1); assert.equal(bayesPoints(119, 160), 0);
+assert.equal(bayesPoints(50, 9), 0, 'the base-rate-neglect answer scores 0');
+
+const { gridPoints, parseSquare } = await import('../js/types/map.js');
+assert.deepEqual(parseSquare('c4'), [2, 3]);
+assert.equal(parseSquare('Z9'), null);
+assert.equal(gridPoints('C4', 'C4'), 3);
+assert.equal(gridPoints('D5', 'C4'), 2, 'diagonal counts as next to');
+assert.equal(gridPoints('A4', 'C4'), 1, 'two away');
+assert.equal(gridPoints('E6', 'C4'), 1, 'two away on the diagonal');
+assert.equal(gridPoints('F4', 'C4'), 0);
+assert.equal(gridPoints('', 'C4'), 0);
+
+const { mysteryPoints } = await import('../js/types/mystery.js');
+assert.equal(mysteryPoints(1, 4), 4, 'clue 1 of 4 scores 4');
+assert.equal(mysteryPoints(4, 4), 1, 'the last clue scores 1');
+
+const { placePoints } = await import('../js/types/timeline.js');
+assert.equal(placePoints('B A C', 'BAC'), 3);
+assert.equal(placePoints('1 B, 2 C, 3 A', 'BAC'), 1);
+assert.equal(placePoints('ABC', 'BAC'), 1);
+
 console.log('game logic: all tests passed');

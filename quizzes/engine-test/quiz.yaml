@@ -27,8 +27,8 @@ rounds:
 - id: mystery
   title: Mystery disease
   type: mystery
-  how: The clues come one at a time, as slowly as you like. Write a guess whenever you are ready, and change it if a clue
-    changes your mind. After the last clue, a right final answer gets the point.
+  how: 'The clues come one at a time. The fewer clues you need, the more a right answer scores: at clue 1 of 4 it scores
+    4. Anyone may say "stop"; then the host reveals and everyone shows their written answer.'
   count: 2
 - id: chart
   title: Read the picture
@@ -61,6 +61,19 @@ rounds:
     count: 1
   - kind: mystery
     count: 1
+- id: formats
+  title: New formats (fake)
+  mix:
+  - kind: fermi
+    count: 2
+  - kind: bayes
+    count: 2
+  - kind: flaw
+    count: 2
+  - kind: timeline
+    count: 2
+  - kind: map
+    count: 2
 - id: confidence
   title: How sure are you?
   type: confidence
@@ -1608,3 +1621,127 @@ questions:
   answer: false
   explanation: FAKE.
   references: *id003
+- id: fake-fermi-1
+  type: fermi
+  prompt: 'FAKE estimate 1: how many fake buttons are sewn in the made-up town of Mibbleton in one year?'
+  unit: buttons
+  answer: 40000
+  steps:
+  - About how many people live in a fake small town?
+  - How many fake coats does one person buy in a year?
+  - How many buttons does a fake coat have?
+  explanation: FAKE. 8,000 fake people × 1 coat × 5 buttons = 40,000 fake buttons.
+  references: &id004
+  - title: Fake reference A
+    url: https://example.org/fake-formats/a
+  - title: Fake reference B
+    url: https://example.org/fake-formats/b
+- id: fake-fermi-2
+  type: fermi
+  prompt: 'FAKE estimate 2: how many fake grains of sand fit in a made-up Mibbleton bucket?'
+  answer: 3000000000
+  unit: grains
+  explanation: FAKE. A fake bucket holds 10 litres; a fake litre holds 300 million grains.
+  references: *id004
+- id: fake-bayes-1
+  type: bayes
+  prompt: 'FAKE test 1: imagine 1,000 fake Mibbletonians. 1 in 100 have Plonk Pox. The fake test finds 90% of the people
+    who have it, and 5% of the people who do not have it also test positive.'
+  ask: Of the people who test positive, how many really have Plonk Pox?
+  population: 1000
+  base_rate: 0.01
+  sensitivity: 0.9
+  false_positive_rate: 0.05
+  explanation: FAKE. Of 1,000 fake people, 10 have it and 9 of them test positive; about 50 of the other 990 test positive
+    too.
+  references: *id004
+- id: fake-bayes-2
+  type: bayes
+  prompt: 'FAKE test 2: imagine 1,000 fake robots. 20% have a fake Glimp fault. The fake sensor flags 80% of the faulty
+    robots, and 10% of the good ones.'
+  ask: Of the robots the sensor flags, how many really have the fault?
+  population: 1000
+  base_rate: 0.2
+  sensitivity: 0.8
+  false_positive_rate: 0.1
+  explanation: FAKE. 200 fake robots have the fault and 160 are flagged; 80 of the 800 good robots are flagged too.
+  references: *id004
+- id: fake-flaw-1
+  type: flaw
+  prompt: 'FAKE claim 1: fake towns with more fake storks have more fake babies, so storks bring babies.'
+  answer: confounding
+  explanation: FAKE. Bigger fake towns have more of both.
+  references: *id004
+- id: fake-flaw-2
+  type: flaw
+  prompt: 'FAKE claim 2: the fake team with the worst score last year got a new coach and did better, so the coach worked.'
+  answer: regression_to_mean
+  explanation: FAKE. An extreme fake score drifts back to normal by itself.
+  references: *id004
+- id: fake-place-1
+  type: timeline
+  prompt: 'FAKE place three 1: put the fake events on the timeline.'
+  events:
+  - year: 1200
+    label: Plonk Pox
+  - year: 1850
+    label: Snorvel Pox
+  events_to_place:
+  - label: Mibble Wobbles
+    year: 1400
+  - label: Glimp Fever
+    year: 1600
+  - label: Zorb Rash
+    year: 1750
+  explanation: FAKE. This is a test of the place-three timeline.
+  references: *id004
+- id: fake-place-2
+  type: timeline
+  prompt: 'FAKE place three 2: put the fake inventions on the timeline.'
+  events:
+  - year: -500
+    label: Fake wheel
+  - year: 1900
+    label: Fake engine
+  events_to_place:
+  - label: Fake gear
+    year: 100
+  - label: Fake clock
+    year: 1300
+  - label: Fake lever
+    year: -200
+  explanation: FAKE. This is a test of the place-three timeline with BC years.
+  references: *id004
+- id: fake-grid-1
+  type: map
+  prompt: 'FAKE grid 1: in which square did fake Quellan Fever start?'
+  grid:
+  - 8
+  - 5
+  region:
+  - -10
+  - 36
+  - 30
+  - 60
+  answer:
+    name: Glimpton
+    lat: 48.3
+    lon: 6.2
+  explanation: FAKE. This is a test of the grid map.
+  references: *id004
+- id: fake-grid-2
+  type: map
+  prompt: 'FAKE grid 2: in which square is the fake Zorb lake?'
+  grid:
+  - 6
+  - 4
+  region:
+  - -80
+  - 20
+  - -60
+  - 45
+  answer:
+    lat: 33.5
+    lon: -68.2
+  explanation: FAKE. This is a test of the grid map with no place name.
+  references: *id004

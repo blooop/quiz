@@ -5,7 +5,7 @@ import { validateQuiz } from '../js/validate.js';
 
 const refs = [{ title: 'A', url: 'https://example.org/a' }, { title: 'B', url: 'https://example.org/b' }];
 const base = { explanation: 'x', references: refs };
-const rounds = ['choice', 'mythfact', 'order', 'number', 'mystery', 'bluff', 'range', 'timeline', 'map'].map((t) => ({ id: t, title: t, type: t }));
+const rounds = ['choice', 'mythfact', 'order', 'number', 'mystery', 'bluff', 'range', 'timeline', 'map', 'fermi', 'bayes', 'flaw'].map((t) => ({ id: t, title: t, type: t }));
 const check = (q) => validateQuiz({ title: 't', rounds, questions: [{ id: 'q', ...base, ...q }] });
 const leaky = (q) => check(q).some((e) => e.includes('leak'));
 
@@ -34,6 +34,60 @@ assert.deepEqual(check({ round: 'map', prompt: 'Where?', pins, answer: 'Paris' }
 assert.ok(leaky({ round: 'map', prompt: 'Which pin is Paris?', pins, answer: 'Paris' }), 'place named in the prompt');
 assert.ok(check({ round: 'map', prompt: 'Where?', pins, answer: 'Paris', region: [-1, 51, 0, 52] }).some((e) => e.includes('too small')), 'tiny region on the outline');
 assert.deepEqual(check({ round: 'map', prompt: 'Where?', pins, answer: 'Paris', basemap: 'streets', region: [-1, 51, 0, 52] }), []);
+
+// Fermi: answer above 0, 2-4 hints, and the answer may not show in the prompt or a hint.
+const has = (q, re) => check(q).some((e) => re.test(e));
+assert.deepEqual(check({ round: 'fermi', prompt: 'How many heartbeats in a life?', answer: 3000000000, unit: 'beats', steps: ['Beats a minute?', 'Minutes in a year?'] }), []);
+assert.ok(has({ round: 'fermi', prompt: 'How many?', answer: 0 }, /above 0/), 'fermi: answer 0');
+assert.ok(has({ round: 'fermi', prompt: 'How many?', answer: 5, steps: ['Only one?'] }, /2 to 4/), 'fermi: one hint');
+assert.ok(leaky({ round: 'fermi', prompt: 'How many?', answer: 40000, steps: ['Is it 40,000?', 'Or more?'] }), 'fermi: answer in a hint');
+assert.ok(leaky({ round: 'fermi', prompt: 'Is it 40000 or so?', answer: 40000 }), 'fermi: answer in the prompt');
+
+// Bayes: probabilities, whole people, computed answer not in the prompt or the ask.
+const by = { round: 'bayes', prompt: 'Imagine 1,000 people; 1 in 100 have it; the test finds 90%; 5% of the rest test positive.', ask: 'How many of the positives have it?', population: 1000, base_rate: 0.01, sensitivity: 0.9, false_positive_rate: 0.05 };
+assert.deepEqual(check(by), []);
+assert.ok(has({ ...by, sensitivity: 90 }, /sensitivity must be a probability/), 'bayes: 90 is not a probability');
+assert.ok(has({ ...by, false_positive_rate: -0.1 }, /false_positive_rate must be a probability/), 'bayes: negative rate');
+assert.ok(has({ ...by, base_rate: 0.0123 }, /whole number of people/), 'bayes: 12.3 people');
+assert.ok(has({ ...by, population: 5000 }, /population/), 'bayes: population too big for the icon array');
+assert.ok(has({ ...by, ask: undefined }, /ask must be/), 'bayes: no ask');
+assert.ok(leaky({ ...by, ask: 'Is it 9 of the positives?' }), 'bayes: the answer (9) in the ask');
+assert.ok(leaky({ ...by, prompt: 'Imagine 1,000 people. 9 of the sick test positive.' }), 'bayes: the answer in the prompt');
+
+// Flaw: answer from the fixed menu.
+assert.deepEqual(check({ round: 'flaw', prompt: 'Storks bring babies.', answer: 'confounding' }), []);
+assert.ok(has({ round: 'flaw', prompt: 'Storks bring babies.', answer: 'storks' }, /answer must be one of: confounding/), 'flaw: unknown flaw');
+
+// Place three on the timeline.
+const etp = [{ label: 'Plague', year: 1347 }, { label: 'Fire', year: 1666 }, { label: 'Flu', year: 1918 }];
+const known = [{ year: 1066, label: 'Hastings' }];
+assert.deepEqual(check({ round: 'timeline', prompt: 'Place them.', events: known, events_to_place: etp }), []);
+assert.ok(has({ round: 'timeline', prompt: 'Place them.', events: known, events_to_place: etp.slice(0, 2) }, /must be 3 events/), 'place three: two events');
+assert.ok(has({ round: 'timeline', prompt: 'Place them.', events: known, events_to_place: [...etp.slice(0, 2), { label: 'Flu', year: 1666 }] }, /three different years/), 'place three: same year twice');
+assert.ok(leaky({ round: 'timeline', prompt: 'Place them.', events: known, events_to_place: [{ label: 'Plague of 1347', year: 1347 }, ...etp.slice(1)] }), 'place three: a label names its year');
+assert.ok(has({ round: 'timeline', prompt: 'Place them.', events: known, events_to_place: [{ label: 'Plague', year: 1660 }, ...etp.slice(1)] }, /too close/), 'place three: pins too close');
+assert.ok(has({ round: 'timeline', prompt: 'Place them.', events: [{ year: 1666, label: 'Other fire' }], events_to_place: etp }, /leak/), 'place three: a known event at a pin year');
+assert.ok(has({ round: 'timeline', prompt: 'Place them.', events: known, events_to_place: etp, options: [1, 2] }, /not options/), 'place three: no options');
+
+// Grid map.
+const gq = { round: 'map', prompt: 'Which square?', grid: [8, 5], region: [-10, 36, 30, 60], answer: { name: 'Glimpton', lat: 48.3, lon: 6.2 } };
+assert.deepEqual(check(gq), []);
+assert.ok(has({ ...gq, region: undefined }, /needs a region/), 'grid: no region');
+assert.ok(has({ ...gq, region: [0, 40, 2, 41] }, /too small/), 'grid: the region size rule');
+assert.ok(has({ ...gq, grid: [2, 5] }, /grid must be/), 'grid: 2 columns');
+assert.ok(has({ ...gq, answer: { lat: 10, lon: 6.2 } }, /outside the map/), 'grid: answer off the map');
+assert.ok(has({ ...gq, pins }, /no pins/), 'grid: pins on a grid map');
+assert.ok(leaky({ ...gq, prompt: 'Where is Glimpton?' }), 'grid: place named in the prompt');
+{
+  // An answer on a grid line is refused as unfair: scan along the latitude for one.
+  const { gridCell } = await import('../js/types/map.js');
+  let onLine = null;
+  for (let lon = -5; lon < 25 && !onLine; lon += 0.01) {
+    const q = { ...gq, answer: { lat: 48.3, lon } };
+    if (gridCell(q).margin < 0.02) onLine = q;
+  }
+  assert.ok(onLine && has(onLine, /sits on a grid line/), 'grid: answer on a grid line');
+}
 
 // Confidence round: points peak at the expected hit count.
 import('../js/types/range.js').then(({ calibrationTable }) => {

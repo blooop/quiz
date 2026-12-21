@@ -15,6 +15,11 @@ import { readFileSync } from 'node:fs';
 import { load, dump } from '../vendor/js-yaml.mjs';
 import { shuffled } from '../js/rng.js';
 import { typeOf as questionType } from '../js/game.js';
+import { fermiBands, fermiPoints } from '../js/types/fermi.js';
+import { bayesAnswer, bayesBands, bayesPoints } from '../js/types/bayes.js';
+import { FLAWS } from '../js/types/flaw.js';
+import { placeAnswer, placePoints } from '../js/types/timeline.js';
+import { gridAnswer, gridPoints, view } from '../js/types/map.js';
 
 const [cmd, quizPath, ...rest] = process.argv.slice(2);
 if (!['sheet', 'score'].includes(cmd) || !quizPath) {
@@ -30,8 +35,9 @@ function options(q, type) {
   switch (type) {
     case 'choice': return shuffled(q.options, `trial|${q.id}`);
     case 'bluff': return shuffled([q.answer, ...q.bluffs], `trial|${q.id}`);
-    case 'timeline': return q.options.map(String);
-    case 'map': return q.pins.map((p) => `${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}`);
+    case 'timeline': return q.options?.map(String) ?? null; // place three: written answer
+    case 'map': return q.pins?.map((p) => `${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}`) ?? null; // grid: written square
+    case 'flaw': return FLAWS.map(([, name, def]) => `${name}: ${def}`);
     default: return null;
   }
 }
@@ -41,14 +47,28 @@ const rightOption = (q, type) => {
   if (type === 'bluff') return opts.indexOf(q.answer) + 1;
   if (type === 'timeline') return q.options.indexOf(q.answer) + 1;
   if (type === 'map') return q.pins.findIndex((p) => p.name === q.answer) + 1;
+  if (type === 'flaw') return FLAWS.findIndex(([k]) => k === q.answer) + 1;
 };
+const TRIAL_SEED = 'trial';
+// The lon/lat bounds of a grid map's view (outline: equirectangular; streets: mercator).
+function gridBounds(q) {
+  const { proj, box: [vx, vy, vw, vh] } = view(q);
+  const inv = q.basemap === 'streets'
+    ? (x, y) => [(x / proj.n) * 360 - 180, (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / proj.n))) * 180) / Math.PI]
+    : (x, y) => [x / Math.cos((((q.region[1] + q.region[3]) / 2) * Math.PI) / 180), -y];
+  const [w, n] = inv(vx, vy), [e, s2] = inv(vx + vw, vy + vh);
+  return { w: +w.toFixed(2), e: +e.toFixed(2), s: +s2.toFixed(2), n: +n.toFixed(2) };
+}
 const chance = (q, type) => (type === 'mythfact' || type === 'confidence' ? 0.5 : options(q, type) ? 1 / options(q, type).length : 0);
 
 function answerText(q, type) {
   if (type === 'mythfact') return q.answer === 'fact' ? 'true' : 'false';
   if (type === 'confidence') return String(q.answer);
   if (type === 'order') return q.items.join(' → ');
-  if (type === 'map') return q.answer;
+  if (type === 'map') return q.grid ? gridAnswer(q) : q.answer;
+  if (type === 'bayes') return String(bayesAnswer(q));
+  if (type === 'flaw') return `${rightOption(q, type)}: ${FLAWS[rightOption(q, type) - 1][1]}`;
+  if (type === 'timeline' && q.events_to_place) return placeAnswer(q, TRIAL_SEED).split('').map((l, i) => `${i + 1} ${l}`).join(', ');
   return String(q.answer);
 }
 
@@ -72,6 +92,30 @@ function sheetItem(q, blind, predict) {
     const [lo, hi] = q.range ?? [q.answer / 1.25, q.answer * 1.25];
     item.counts_as_right = `any answer from ${+lo.toPrecision(3)} to ${+hi.toPrecision(3)}`;
   }
+  if (type === 'fermi') {
+    if (q.unit) item.unit = q.unit;
+    if (q.steps) item.hints = q.steps;
+    item.how = 'Write one number. Within 2 times of the answer scores 3 points; within 10 times 2; within 100 times 1.';
+    if (predict) item.counts_as_right = `any answer from ${fermiBands(q.answer)[0].lo} to ${fermiBands(q.answer)[0].hi}`;
+  }
+  if (type === 'bayes') {
+    item.ask = q.ask;
+    item.how = 'Write a number of people. Within 10% of the answer scores 3 points; within 25% scores 1.';
+    if (predict) { const [lo, hi] = bayesBands(bayesAnswer(q))[0].range; item.counts_as_right = `any answer from ${lo} to ${hi}`; }
+  }
+  if (type === 'timeline' && q.events_to_place) {
+    const pins = [...q.events_to_place].sort((a, b) => a.year - b.year);
+    item.pins = pins.map((e, i) => `${i + 1}: ${e.year}`);
+    item.events_to_place = shuffled(q.events_to_place, `${TRIAL_SEED}|${q.id}`).map((e, i) => `${LETTERS[i]}: ${e.label}`);
+    item.how = 'Write the letter for each pin in pin order, for example B A C. Right means all three.';
+    if (predict) item.counts_as_right = 'all three pins right';
+  }
+  if (type === 'map' && q.grid) {
+    const b = gridBounds(q);
+    item.grid = `The map spans longitude ${b.w} to ${b.e} and latitude ${b.s} to ${b.n}. It is cut into ${q.grid[0]} equal columns, A to ${LETTERS[q.grid[0] - 1]} from west to east, and ${q.grid[1]} equal rows, 1 to ${q.grid[1]} from north to south.`;
+    item.how = 'Write a square, for example C4. The right square scores 3, a square next to it 2, two away 1.';
+    if (predict) item.counts_as_right = 'the right square only';
+  }
   const opts = options(q, type);
   if (opts) item.options = opts.map((o, i) => `${i + 1}: ${o}`);
   if (predict) item.correct_answer = answerText(q, type);
@@ -92,6 +136,10 @@ function isRight(q, type, answer) {
     const [lo, hi] = q.range ?? [q.answer / 1.25, q.answer * 1.25];
     return n >= lo && n <= hi;
   }
+  if (type === 'fermi') return fermiPoints(String(answer).replace(/[, ]/g, ''), q.answer) === 3;
+  if (type === 'bayes') return bayesPoints(String(answer).replace(/[, ]/g, ''), bayesAnswer(q)) === 3;
+  if (type === 'timeline' && q.events_to_place) return placePoints(answer, placeAnswer(q, TRIAL_SEED)) === 3;
+  if (type === 'map' && q.grid) return gridPoints(answer, gridAnswer(q)) === 3;
   if (type === 'mystery') return a.length > 2 && (q.answer.toLowerCase().includes(a) || a.includes(q.answer.toLowerCase()));
   return false;
 }

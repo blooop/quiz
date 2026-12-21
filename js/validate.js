@@ -75,7 +75,9 @@ export function validateQuiz(quiz) {
 // appears in text that shows before it (the prompt, the picture's alt text or file
 // name, mystery clues, order items). Whole-word, case-insensitive.
 export function leaks(q, type) {
-  const hidden = (type.hidden?.(q) ?? []).map(String).filter((t) => t.trim().length >= 2);
+  // Secrets shorter than 2 characters are skipped, except a one-digit number of a type that
+  // sets shortNumbers (fermi, bayes: an answer of 9 people must not show in the prompt).
+  const hidden = (type.hidden?.(q) ?? []).map(String).filter((t) => t.trim().length >= 2 || (type.shortNumbers && /^\d$/.test(t.trim())));
   if (!hidden.length) return [];
   const shown = [
     ['prompt', q.prompt],

@@ -75,11 +75,16 @@ questions:
 | `choice` | `options`, `answer` (one of the options). Add an `image` for a picture round. |
 | `mythfact` | `answer`: `myth` or `fact` |
 | `order` | `items` in the correct order; optional `labels` (shown on reveal, never inside an item) |
-| `number` | `answer`, optional `unit` and `range: [low, high]` |
-| `mystery` | `clues`, hardest first; `answer` |
+| `number` | `answer`, optional `unit` and `range: [low, high]`. The reveal adds a bonus point for every guess closer than the table's middle guess (also on `fermi`). |
+| `mystery` | `clues`, hardest first; `answer`. Falling points: at clue n of N a right answer scores N − n + 1. Anyone may say stop; the points at the reveal count. 1 counts to the pass mark; the rest is bonus. |
 | `bluff` | `answer` (the real one), `bluffs` |
 | `timeline` | `events: [{year, label}]` (shown on the axis), `options` (years, shown as numbered positions with no year), `answer`, optional `label` for the reveal. Negative years are BC. |
 | `map` | `pins: [{name, lat, lon}]` (shown as numbers, names only on the reveal), `answer` (a pin name), optional `region: [lonMin, latMin, lonMax, latMax]`. `basemap: outline` (default) draws Natural Earth land, offline. `basemap: streets` draws OpenStreetMap streets: run `node tools/fetch-streets.mjs` once to save them in `maps/`. |
+| `timeline` (place three) | `events` as above, and `events_to_place: [{label, year}]` (three, no `options` or `answer`). The axis shows three numbered pins at those years, with no labels; players write which event (A, B, C) goes at each pin. 1 point each, so 3 for all three. Labels must not name their years. |
+| `map` (grid square) | `grid: [cols, rows]` (3–10 each), `region` (required), `answer: {lat, lon}` with an optional `name`, and no `pins`. Players write a square such as C4: 3 points for the square, 2 next to it (diagonals count), 1 two away. The answer may not sit on a grid line. |
+| `fermi` | `answer` (a number above 0), optional `unit`, optional `steps` (2–4 hint questions, shown one at a time with "Next hint"). Scored by factor: within ×2 = 3 points, ×10 = 2, ×100 = 1; the reveal shows the bands as plain numbers. Put the worked estimate in the `explanation`. |
+| `bayes` | `population` (10–1000), `base_rate`, `sensitivity`, `false_positive_rate` (probabilities), `ask`. The engine computes the answer: the true positives. `population × base_rate` must be a whole number. 3 points within 10%, 1 within 25%; the reveal draws every person as a square. |
+| `flaw` | `answer`: one of `confounding`, `reverse_cause`, `selection`, `regression_to_mean`, `chance`, `base_rate`. The six flaws always show in that order, with a one-line definition each. |
 | `confidence` | `answer: true` or `false`. In its own round (not a mix). Players write True or False and how sure they are (50–100%); the reveal shows a points table (0 at 50%; +5 right, −15 wrong at 100%), and the round end explains calibration. Its points are separate from the pass mark. |
 | `range` | `answer`, optional `unit`. The round sets `confidence` (default 0.9). Players write a low–high range; the round ends with a points table that rewards hitting about the expected share, so it scores calibration, not accuracy. Its points are separate from the pass mark. |
 
@@ -88,8 +93,14 @@ Images need `src`, `alt` and `credit`. Add `graphic: true` to hide a picture beh
 
 ## Add a question type
 
-Write a module in `js/types/` with `validate`, `render`, `answerText` and `speech`
-(and `steps` for multi-step questions), then register it in `js/types/index.js`.
+Write a module in `js/types/` with `label`, `how`, `validate`, `render`, `answerText` and
+`speech` (and `steps` and `stepLabel` for multi-step questions, `hidden`/`shown` for the leak
+check, `pick` for tap-to-select), then register it in `js/types/index.js`. `label` and `how`
+can be functions of the question, for a variant of one type.
+
+A question that scores more than 1 point (`fermi`, `bayes`, grid map, place three,
+mystery) counts as 1 right answer for the pass mark when it reaches the top score
+(mystery: any right answer); the reveal says so, and the other points are bonus.
 
 ## Tests
 

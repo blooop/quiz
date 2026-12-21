@@ -42,6 +42,8 @@ const nextGameNo = (quizId) => Number(localStorage.getItem(nextKey(quizId)) || 1
 const unfinished = (g) => g && g.pos.phase !== 'done' && catalogue.some((c) => c.id === g.quizId);
 // Questions that count towards the pass mark: rounds with their own scoring (roundEnd) are left out.
 const qType = (q) => TYPES[typeOf(quiz, q)];
+// A type's label or how-to text: plain text, or a function of the question (variants).
+const text = (type, key, q) => (typeof type[key] === 'function' ? type[key](q) : type[key]);
 const total = () => game.rounds.reduce((n, r) => n + r.questionIds.filter((id) => !qType(quiz.byId.get(id)).roundEnd).length, 0);
 
 // ---------- shared bits ----------
@@ -183,7 +185,7 @@ function renderQuestion({ keep = false } = {}) {
   const question = curQuestion();
   const type = qType(question);
   const revealed = phase === 'reveal';
-  const pick = type.pick ? type.pick(question, { seed: `${game.quizId}|${game.gameNo}` }) : null;
+  const pick = type.pick?.(question, { seed: `${game.quizId}|${game.gameNo}` }) ?? null;
   const selected = pick && game.pos.sel != null && game.pos.sel < pick.n ? game.pos.sel : null;
   const ctx = { seed: `${game.quizId}|${game.gameNo}`, step, revealed, round, base: quiz.base,
     selected, onSelect: pick ? select : null };
@@ -191,9 +193,9 @@ function renderQuestion({ keep = false } = {}) {
   const moreClues = !revealed && step < steps;
 
   const body = [
-    h('p.kicker', `Round ${r + 1} · ${round.mix ? type.label : round.title} · Question ${q + 1} of ${game.rounds[r].questionIds.length}`),
+    h('p.kicker', `Round ${r + 1} · ${round.mix ? text(type, 'label', question) : round.title} · Question ${q + 1} of ${game.rounds[r].questionIds.length}`),
     h('h1.prompt', question.prompt),
-    round.mix && !revealed ? h('p.how', type.how) : null,
+    round.mix && !revealed ? h('p.how', text(type, 'how', question)) : null,
     imageBlock(question, revealed),
     type.render(question, ctx),
     revealed && selected != null
@@ -203,7 +205,7 @@ function renderQuestion({ keep = false } = {}) {
   if (!revealed) {
     body.push(h('div.actions',
       h('button.secondary', { onclick: () => speak(type.speech(question, ctx)) }, 'Read aloud'),
-      moreClues ? h('button.primary', { onclick: () => { game.pos.step += 1; save(); renderQuestion(); } }, 'Next clue') : null,
+      moreClues ? h('button.primary', { onclick: () => { game.pos.step += 1; save(); renderQuestion(); } }, type.stepLabel ?? 'Next clue') : null,
       h('button' + (moreClues ? '.secondary' : '.primary'), { onclick: () => { game.pos.phase = 'reveal'; save(); renderQuestion(); } }, 'Reveal answer')));
   } else {
     body.push(
@@ -258,7 +260,8 @@ function renderEnd() {
       h('div.passcard',
         h('span.score', String(passScore(n, mark)), h('small', ` / ${n}`)),
         h('span.label', 'points or more is a pass')),
-      h('p.how', `Add up your scores. ${n} questions count to the pass mark. ${passScore(n, mark)} or more is a pass (${Math.round(mark * 100)}%, as in the Life in the UK test).`),
+      h('p.how', `Count your right answers: ${n} questions count to the pass mark. ${passScore(n, mark)} or more is a pass (${Math.round(mark * 100)}%, as in the Life in the UK test).`),
+      h('p.hint', 'Each reveal says what counts as right. Bonus points do not count to the pass mark; the most points in all wins.'),
       h('p.hint', 'A player who hosted a round passes with the same percentage of the questions they answered.'),
       h('div.actions',
         h('button.primary', { onclick: () => start(game.quizId, game.gameNo + 1) }, `Play question set ${game.gameNo + 1}`),
@@ -309,7 +312,7 @@ document.addEventListener('keydown', (e) => {
   // 1–9 pick an option on the question screen (tap-to-select).
   if (/^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && game?.pos.phase === 'ask' && app.querySelector('main.question.asking')) {
     const type = qType(curQuestion());
-    const n = type.pick ? type.pick(curQuestion(), { seed: `${game.quizId}|${game.gameNo}` }).n : 0;
+    const n = type.pick?.(curQuestion(), { seed: `${game.quizId}|${game.gameNo}` })?.n ?? 0;
     if (+e.key <= n) { e.preventDefault(); select(+e.key - 1); }
     return;
   }

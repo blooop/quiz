@@ -156,6 +156,47 @@ each player writes True or False plus how sure they are (50% to 100%). Its own r
 The `range` kind (a low–high range that is, say, 90% sure) stays in the engine but is not
 in use; its questions need a single settled value and mixed scales.
 
+## Estimates (`fermi`)
+
+- The answer is a published figure from an authoritative source, not your own Fermi
+  chain. A disputed figure takes a mid value, and the explanation says so.
+- The explanation holds the worked estimate: 3–5 rough steps that reach the right
+  power of ten ("8,000 people × 1 coat × 5 buttons = 40,000").
+- Hints (`steps`) are 2–4 questions that break the estimate down. They hold no number
+  near the answer; the check refuses the answer itself.
+- Rough multiplication only: no step needs a calculator.
+
+## Test results (`bayes`)
+
+- Use real published error rates (sensitivity, false-positive rate) and a real base
+  rate, each from 2 sources, and give the setting ("in a 2019 UK screening study").
+  Or write a clearly hypothetical scenario: start the prompt with "Imagine".
+- Whole numbers of people: `population × base_rate` must be whole (the check enforces
+  it); pick rates so that the true and false positives are close to whole too.
+- The prompt gives the three rates in words; the `ask` asks for a count of people.
+  The engine computes the answer, and the check refuses it in the prompt or the ask
+  (even one digit).
+
+## Spot the flaw (`flaw`)
+
+- A real claim or study summary, in 2–3 sentences, with a source that names the flaw.
+- Pick claims with one main flaw from the menu of six. Drop a claim with two.
+- The prompt states the claim, not the flaw: no words such as "coincidence" or "only
+  the survivors".
+
+## Place three and grid maps
+
+- **Place three** (`timeline` with `events_to_place`): three events with settled years,
+  at least 6% of the axis apart. No label names or hints at its year or century.
+- **Grid map** (`map` with `grid`): a `region` that does not centre on the answer, and
+  a grid of about 8 × 5. The check refuses an answer on a grid line. The prompt does
+  not name the place.
+
+## Falling points (`mystery`)
+
+Clues run hardest first, and each clue narrows the answer: an early stop scores more,
+so the first clue must be fair but hard.
+
 ## Maps and timelines
 
 The tablet draws `map` and `timeline` questions from data, so they need no image licence.
