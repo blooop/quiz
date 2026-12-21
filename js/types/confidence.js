@@ -1,4 +1,4 @@
-import { h } from '../dom.js';
+import { h, pickState } from '../dom.js';
 
 // Confidence (calibration) questions, after the format of the BIT "are you well
 // calibrated?" survey: a true-or-false statement, and each player writes True or False
@@ -28,6 +28,18 @@ function pointsTable(answer) {
       h('tr' + (known ? '.wrongrow' : ''), h('td', known ? `You wrote ${word(!answer)}` : 'If wrong'), ...LEVELS.map((l) => h('td', pts(l, false))))));
 }
 
+// Tap to answer: 12 cells, TRUE 50…100 then FALSE 50…100, as one pick.
+const cell = (i) => ({ says: i < LEVELS.length, level: LEVELS[i % LEVELS.length] });
+function chooser(ctx) {
+  const row = (says, off) => h('div.confrow',
+    h('span.conflabel', word(says)),
+    ...LEVELS.map((l, j) => {
+      const st = pickState(ctx, off + j, false);
+      return h('span.confcell' + st.cls, st.attrs, `${l}%`);
+    }));
+  return h('div.confpick', row(true, 0), row(false, LEVELS.length));
+}
+
 export default {
   label: 'How sure are you?',
   how: 'Write True or False, and how sure you are: 50% (a guess), 60, 70, 80, 90 or 100% (certain).',
@@ -37,15 +49,28 @@ export default {
   render(q, ctx) {
     if (!ctx.revealed) {
       return h('div.confask',
-        h('div.tf', h('span', 'TRUE'), h('span.or', 'or'), h('span', 'FALSE')),
-        h('p.how', 'Write your answer and how sure you are, for example "FALSE 70". 50% is a pure guess; 100% risks the most.'),
+        ctx.onSelect ? chooser(ctx) : h('div.tf', h('span', 'TRUE'), h('span.or', 'or'), h('span', 'FALSE')),
+        h('p.how', ctx.onSelect
+          ? 'Tap your answer and how sure you are, or write it, for example "FALSE 70". 50% is a pure guess; 100% risks the most.'
+          : 'Write your answer and how sure you are, for example "FALSE 70". 50% is a pure guess; 100% risks the most.'),
         pointsTable());
+    }
+    const sel = ctx.selected;
+    let mine = null;
+    if (sel != null) {
+      const { says, level } = cell(sel), right = says === q.answer, n = confidencePoints(level, right);
+      mine = h('p.verdict' + (right ? '.right' : '.wrong'),
+        `You picked ${word(says)} ${level}%: ${right ? 'right' : 'wrong'}, ${n > 0 ? '+' : ''}${String(n).replace('-', '−')} points.`);
     }
     return h('div.confask',
       h('p.big.right', word(q.answer)),
+      mine,
       h('p.how', 'Find your row and your column.'),
       pointsTable(q.answer));
   },
+  // A pick is one of 12 cells; there is no single right cell, so the app shows no
+  // Correct/Wrong line of its own and the reveal above gives the points.
+  pick: () => ({ n: 2 * LEVELS.length, answer: null }),
   answerText: (q) => word(q.answer),
   speech: (q) => `True or false, and how sure are you? ${q.prompt}`,
   // Shown after the round's last question.
