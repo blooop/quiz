@@ -52,6 +52,8 @@ question or an answer only when that person asks for it.
    Give each one `.claude/skills/write-questions/CHECKER.md` and the question YAML, and
    nothing else (no notes, no reasons). Record each verdict with
    `node tools/record-check.mjs <quiz-id> <question-id> <pass|fix|drop> "<note>"`.
+   An optional note with a `pass` needs no change; applying it changes the question,
+   which then needs a new check.
 8. **Apply.** Fix each `fix` and re-check it with a new checker; delete each `drop`.
    Done when `node tools/check.mjs` is green and every question has a `pass` recorded
    for its current text (the check enforces this when the quiz sets `require_checks: true`).
@@ -102,8 +104,9 @@ rest is on you and the checker.
   for a disease, its cause's name) until the last clue.
 - **Picture:** the image itself shows no label, caption or watermark naming the answer.
   The alt text describes what is visible without naming it.
-- **Across the game:** one fact, one question. Nothing shown before a reveal (prompt,
-  options, clues, picture) and no explanation answers another question in the pack. Tag each question with its topic to keep them apart.
+- **Across the game:** one fact, one question. Nothing a question shows (prompt,
+  options, clues, picture, and after its reveal the explanation and reference titles)
+  answers another question in the same game. Tag each question with its topic to keep them apart.
 
 ## Fair to every player
 

@@ -4,6 +4,7 @@ pass_mark: 0.75
 require_checks: true
 rounds:
 - {id: r1, title: Round 1, mix: [{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]}
+- {id: confidence, title: How sure are you?, type: confidence, count: 5}
 questions:
 - id: william-crowned-delay
   type: choice
@@ -271,3 +272,80 @@ questions:
   - title: English Heritage — 1066 and the Norman Conquest, after the battle
     url: https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/after-the-battle/
   tags: [1066, year-1066]
+
+- id: harold-crowned-burial-day
+  round: confidence
+  prompt: >-
+    Harold Godwinson was crowned King of England on the same day that Edward the Confessor was buried.
+  answer: true
+  explanation: >-
+    Edward died on 5 January 1066 and was buried at Westminster on 6 January, Twelfth Day. Harold was crowned
+    that same day, before any rival could move.
+  references:
+  - title: English Heritage — A restless reign, King Harold in 1066
+    url: https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/king-harold/
+  - title: The Anglo-Saxon Chronicle, entries for 1065 and 1066 (Avalon Project, Yale Law School)
+    url: https://avalon.law.yale.edu/medieval/ang11.asp
+  tags: [1066, harold-crowned]
+
+- id: hastings-battle-site
+  round: confidence
+  prompt: >-
+    The Battle of Hastings was fought in the town of Hastings.
+  answer: false
+  explanation: >-
+    It was fought on a ridge some 6 to 8 miles inland, where William later built Battle Abbey and the town of Battle
+    grew up. Hastings was the Normans' base, so the battle took its name.
+  references:
+  - title: English Heritage — History of Battle Abbey and Battlefield
+    url: https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/
+  - title: Battlefields Trust — Battle of Hastings, the battle
+    url: https://www.battlefieldstrust.com/resource-centre/battlepageview.asp?PageId=536
+  tags: [1066, battle-site]
+
+- id: new-forest-made-royal
+  round: confidence
+  prompt: >-
+    The New Forest in Hampshire was made a royal hunting ground by William the Conqueror.
+  answer: true
+  explanation: >-
+    William took it for his deer hunting in about 1079; its name means "new hunting ground", and Domesday Book
+    records it in 1086. Much of it was heath then, not trees.
+  references:
+  - title: National Trust — The history of the New Forest
+    url: https://www.nationaltrust.org.uk/visit/hampshire/new-forest-northern-commons/the-history-of-the-new-forest
+  - title: New Forest National Park Authority — Medieval history (PDF)
+    url: https://www.newforestnpa.gov.uk/app/uploads/2018/03/history1_medieval.pdf
+  tags: [after, forest]
+
+- id: early-norman-castles-material
+  round: confidence
+  prompt: >-
+    Most of the castles that the Normans built in England in the first years after 1066 were made of stone.
+  answer: false
+  explanation: >-
+    Most were earth-and-timber "motte and bailey" castles: a mound and a fenced yard that could go up in weeks.
+    Many were rebuilt in stone later, so only their earthworks show where the wood once stood.
+  references:
+  - title: English Heritage — Castles through time
+    url: https://www.english-heritage.org.uk/castles/castles-through-time/
+  - title: History Hit — The motte and bailey castles that William the Conqueror brought to Britain
+    url: https://www.historyhit.com/the-motte-and-bailey-castles-that-william-the-conqueror-brought-to-britain/
+  - title: Herefordshire Through Time (Herefordshire Council) — The Norman Conquest
+    url: https://htt.herefordshire.gov.uk/herefordshires-past/the-medieval-period/the-norman-conquest
+  tags: [after, castles]
+
+- id: godiva-real-woman
+  round: confidence
+  prompt: >-
+    Lady Godiva, who in legend rode naked through Coventry, was a real woman who lived in the 11th century.
+  answer: true
+  explanation: >-
+    Godgifu was the wife of Leofric, Earl of Mercia, a rich landowner who gave to churches and died around the
+    time of the Conquest. The naked ride is first told about 150 years after her death.
+  references:
+  - title: Coventry City Council — Lady Godiva
+    url: https://www.coventry.gov.uk/ladygodiva
+  - title: Prosopography of Anglo-Saxon England, Domesday — Godgifu, wife of Earl Leofric
+    url: https://pase.ac.uk/domesday/person/38916/
+  tags: [before, godiva]

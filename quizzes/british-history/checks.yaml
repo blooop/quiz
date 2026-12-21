@@ -96,3 +96,34 @@
   note: >-
     1911 EB: third son, Robert got Normandy, crowned 26 Sep 1087, 17 days after 9 Sep death; royal.uk reign 1087-1100.
     No leak.
+- id: harold-crowned-burial-day
+  hash: f5b0f87404d0
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    EH: buried 6 Jan and Harold crowned there the same day; ASC: buried on Twelfth-day, crowned on Twelfth-day. No
+    dissent found.
+- id: hastings-battle-site
+  hash: 0b7b176b9aad
+  verdict: pass
+  date: '2026-12-21'
+  note: 'EH: at Battle, 7-8 miles from Hastings; Battlefields Trust: Senlac hill, Hastings the Norman base.'
+- id: new-forest-made-royal
+  hash: 83fe20f8903b
+  verdict: pass
+  date: '2026-12-21'
+  note: 'NT: William took it as hunting forest 1079; NPA PDF: royal hunting ground 1079, nova foresta, in Domesday.'
+- id: godiva-real-woman
+  hash: 7c6d26676e80
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Coventry CC: married Leofric c.1035, died 1067, ride first told ~150 years later; PASE lists Godgifu wife of Earl
+    Leofric as 1066 holder.
+- id: early-norman-castles-material
+  hash: 0d959c2f0afd
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Re-check after reference swap: EH Castles through time, History Hit and Herefordshire Through Time all say first
+    castles were earth and timber, stone later; stone exceptions rare.

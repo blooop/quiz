@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Trial a quiz (or the benchmark) on a panel of agents.
 //
-//   node tools/trial.mjs sheet <quiz.yaml> [--blind]   > sheet.yaml
+//   node tools/trial.mjs sheet <quiz.yaml> [--blind] [--only id,id]   > sheet.yaml
 //       Write the panel's question sheet: no answers, no explanations. --blind gives
 //       the options only (choice and bluff), for the leak test.
 //   node tools/trial.mjs sheet <quiz.yaml> --predict   > sheet.yaml
@@ -96,19 +96,20 @@ function isRight(q, type, answer) {
   return false;
 }
 
+const onlyArg = rest.indexOf('--only');
+const only = onlyArg >= 0 ? new Set(rest[onlyArg + 1].split(',')) : null;
+if (onlyArg >= 0) rest.splice(onlyArg, 2);
+
 if (cmd === 'sheet') {
   const blind = rest.includes('--blind'), predict = rest.includes('--predict');
   const items = quiz.questions
-    .filter((q) => !blind || blindable(q))
+    .filter((q) => (!blind || blindable(q)) && (!only || only.has(q.id)))
     .map((q) => sheetItem(q, blind, predict));
   process.stdout.write(dump({ sheet: quiz.title, mode: predict ? 'predict' : blind ? 'blind' : 'full', items }, { lineWidth: 120 }));
   process.exit(0);
 }
 
 // ---- score ----
-const onlyArg = rest.indexOf('--only');
-const only = onlyArg >= 0 ? new Set(rest[onlyArg + 1].split(',')) : null;
-if (onlyArg >= 0) rest.splice(onlyArg, 2);
 if (only) quiz.questions = quiz.questions.filter((q) => only.has(q.id));
 const replies = rest.map((f) => load(readFileSync(f, 'utf8')));
 const full = new Map(), blindMap = new Map(), predicted = new Map(); // id -> [...]

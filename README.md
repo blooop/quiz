@@ -77,6 +77,7 @@ questions:
 | `bluff` | `answer` (the real one), `bluffs` |
 | `timeline` | `events: [{year, label}]` (shown on the axis), `options` (years, shown as numbered positions with no year), `answer`, optional `label` for the reveal. Negative years are BC. |
 | `map` | `pins: [{name, lat, lon}]` (shown as numbers, names only on the reveal), `answer` (a pin name), optional `region: [lonMin, latMin, lonMax, latMax]`. `basemap: outline` (default) draws Natural Earth land, offline. `basemap: streets` draws OpenStreetMap streets: run `node tools/fetch-streets.mjs` once to save them in `maps/`. |
+| `confidence` | `answer: true` or `false`. In its own round (not a mix). Players write True or False and how sure they are (50–100%); the reveal shows a points table (0 at 50%; +5 right, −15 wrong at 100%), and the round end explains calibration. Its points are separate from the pass mark. |
 | `range` | `answer`, optional `unit`. The round sets `confidence` (default 0.9). Players write a low–high range; the round ends with a points table that rewards hitting about the expected share, so it scores calibration, not accuracy. Its points are separate from the pass mark. |
 
 Images need `src`, `alt` and `credit`. Add `graphic: true` to hide a picture behind
