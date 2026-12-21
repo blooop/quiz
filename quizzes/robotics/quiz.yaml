@@ -3,7 +3,8 @@ description: Clockwork ducks to Mars helicopters, and how robots sense, move and
 pass_mark: 0.75
 require_checks: true
 rounds:
-- {id: r1, title: Round 1, mix: [{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]}
+- {id: r1, title: Round 1, mix: [{kind: choice, count: 2}, {kind: mythfact, count: 1}, {kind: picture, count: 1}, {kind: bluff, count: 1}, {kind: number, count: 1}, {kind: fermi, count: 1}, {kind: bayes, count: 1}, {kind: flaw, count: 1}, {kind: timeline, count: 1}, {kind: map, count: 1}, {kind: order, count: 1}, {kind: mystery, count: 1}]}
+- {id: confidence, title: How sure are you?, type: confidence, count: 5}
 questions:
 - id: walter-tortoise-homing
   type: choice
@@ -279,3 +280,159 @@ questions:
   - title: Nippon.com — World's first robot-staffed hotels make business travel inroads
     url: https://www.nippon.com/en/guide-to-japan/gu900045/
   tags: [history, hotel]
+
+- id: industrial-robots-2024
+  type: fermi
+  prompt: >-
+    Industrial robots are the machines, mostly robot arms, that weld, paint, lift and pack in factories. About how
+    many of them were at work in factories around the world at the end of 2024?
+  answer: 4664000
+  unit: robots
+  steps:
+  - About how many people in the world work in factories?
+  - For every 10,000 factory workers, about how many robots work beside them?
+  - So how many groups of 10,000 workers are there, and how many robots does that make?
+  explanation: >-
+    The International Federation of Robotics, which counts them every year, found about 4.66 million, and more than
+    half a million new ones went in during 2024 alone. A rough estimate: about 350 million factory workers make 35,000
+    groups of 10,000; with about 130 robots per 10,000 workers, 35,000 × 130 is about 4.5 million.
+  references:
+  - title: International Federation of Robotics — World Robotics 2025 report, industrial robots (press release, 25 September 2025)
+    url: https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years
+  - title: International Federation of Robotics — Robot density per 10,000 manufacturing employees, 2024 (press release)
+    url: https://ifr.org/ifr-press-releases/news/robot-density-surges-in-europe-asia-and-americas
+  - title: Economy Insights — 4.66 million industrial robots were in operation worldwide in 2024
+    url: https://www.economyinsights.com/p/4-66-million-industrial-robots-were-in-operation-worldwide-in-2024
+  - title: GCN — Global factory floors now host millions of robots
+    url: https://gcn.com/global-factory-floors-now-host-million/20860/
+  tags: [how, factory-count]
+
+- id: crack-camera-false-alarms
+  type: bayes
+  prompt: >-
+    Imagine a factory robot with a camera that checks 1,000 metal parts for hidden cracks. In this batch, 2% of the
+    parts really have a crack. The camera spots 90% of the cracked parts, but it also wrongly flags 5% of the good
+    parts as cracked.
+  population: 1000
+  base_rate: 0.02
+  sensitivity: 0.9
+  false_positive_rate: 0.05
+  ask: Of all the parts that the camera flags, how many really have a crack?
+  explanation: >-
+    Cracks are rare, so the small share of false alarms among the many good parts adds up to more flags than the
+    real cracks: only about a quarter of the flagged parts are cracked. Real camera inspection machines in factories
+    have this problem, and makers say they raise so many false alarms that the people who re-check the flagged parts
+    grow tired and start to wave real faults through.
+  references:
+  - title: Siemens — Opcenter AOI false call reduction (camera inspection raises many false alarms)
+    url: https://www.siemens.com/en-gb/products/opcenter/manufacturing-intelligence/aoi-fcr/
+  - title: Roboflow blog (Erik Kokalj, 2026) — How to reduce false rejects in AI visual inspection
+    url: https://roboflow.com/blog/reduce-false-rejects
+  tags: [how, inspection]
+
+- id: robot-taxi-safe-claim
+  type: flaw
+  prompt: >-
+    Imagine a company starts to test robot taxis, cars that drive themselves with nobody at the wheel, on city
+    streets. In the first month its five cars drive about 20,000 miles and hurt nobody. Its advert says this proves
+    that robot taxis are safer than cars with human drivers.
+  answer: chance
+  explanation: >-
+    Too few miles to tell: with so little driving, luck alone decides whether anyone gets hurt. In 2013 US roads saw
+    about one reported injury per 1.3 million miles, so a human-driven fleet would almost always have a clean month too. A RAND study worked out that robot cars would need about 275 million miles with no death to
+    show, with 95% confidence, that they are as safe as human drivers. An early count of crashes by self-driving test
+    cars, in 2015, covered about 1.2 million miles, and its authors said that too was too little to say which was safer.
+  references:
+  - title: Kalra and Paddock, Driving to Safety, RAND Corporation RR-1478 (2016)
+    url: https://www.rand.org/content/dam/rand/pubs/research_reports/RR1400/RR1478/RAND_RR1478.pdf
+  - title: Schoettle and Sivak, A Preliminary Analysis of Real-World Crashes Involving Self-Driving Vehicles, University of Michigan Transportation Research Institute (2015)
+    url: https://public.websites.umich.edu/~umtriswt/PDF/UMTRI-2015-34.pdf
+  tags: [how, self-driving]
+
+- id: conf-hero-cart
+  round: confidence
+  prompt: >-
+    About 2,000 years ago, an engineer in Alexandria, Egypt, described a machine on wheels that moved along a route
+    set up in advance, with nobody pushing or steering it.
+  answer: true
+  explanation: >-
+    Hero of Alexandria's book on automata, from the first century AD, describes a small shrine on wheels driven by a
+    falling weight. Cords wound round its axles, with slack loops timed in advance, set when it rolled forward, stopped
+    and came back, and other wheel layouts let it follow a circle, a rectangle or a snake-like path.
+  references:
+  - title: Francesco Grillo, Hero of Alexandria's Automata, a critical edition and translation, PhD thesis, University of Glasgow (2019)
+    url: https://theses.gla.ac.uk/76774/
+  - title: RD Milns Antiquities Museum, University of Queensland — Wondrous machines, the movement mechanism
+    url: https://uqantiquitiesonlineexhibitions.omeka.net/exhibits/show/wondrous-machines/movementmechanism
+  - title: Kotsanas Museum of Ancient Greek Technology — The mobile automaton of Heron of Alexandria
+    url: https://kotsanas.com/exhibits/top20/the-mobile-automaton-of-heron-of-alexandria/
+  tags: [history, automata-hero]
+
+- id: conf-mars-joystick
+  round: confidence
+  prompt: >-
+    Drivers on Earth steer the robot rovers on Mars live, with a joystick, while they watch the picture from the
+    rover's cameras.
+  answer: false
+  explanation: >-
+    A radio signal takes minutes to cross between Earth and Mars, far too long to steer live. Drivers plan each drive
+    from pictures, send the commands, and the rover carries them out the next day; newer rovers also find their own way
+    round rocks.
+  references:
+  - title: NASA JPL — NASA's self-driving Perseverance Mars rover takes the wheel
+    url: https://www.jpl.nasa.gov/news/nasas-self-driving-perseverance-mars-rover-takes-the-wheel
+  - title: NASA JPL — Mars in a Minute, how do rovers drive on Mars?
+    url: https://www.jpl.nasa.gov/videos/mars-in-a-minute-how-do-rovers-drive-on-mars/
+  - title: Astronomy (Jordan Strickler, 2021) — How Mars rover drivers navigate the Red Planet
+    url: https://www.astronomy.com/science/how-mars-rover-drivers-navigate-the-red-planet/
+  tags: [how, space-driving]
+
+- id: conf-elektro-smoke
+  round: confidence
+  prompt: >-
+    In 1939 a robot shown to the crowds at a world's fair in New York could smoke cigarettes.
+  answer: true
+  explanation: >-
+    Elektro, a 2.1-metre robot built by Westinghouse, took a few puffs when an assistant put a lit cigarette in a hole in
+    its lip, and staff cleaned the tar out after each show. Its "speech" was played from records, and it did not
+    really walk: it rolled along a track.
+  references:
+  - title: IEEE Spectrum (Allison Marsh, 2018) — Elektro the Moto-Man had the biggest brain at the 1939 World's Fair
+    url: https://spectrum.ieee.org/elektro-the-motoman-had-the-biggest-brain-at-the-1939-worlds-fair
+  - title: Computer History Museum — Elektro and Sparko at the World's Fair
+    url: https://www.computerhistory.org/revolution/artificial-intelligence-robotics/13/324/1266
+  tags: [history, famous-robot]
+
+- id: conf-japan-most-robots
+  round: confidence
+  prompt: >-
+    In 2024, Japan had more industrial robots at work in its factories than any other country.
+  answer: false
+  explanation: >-
+    China had by far the most, over 2 million, against about 450,000 in Japan. Per factory worker, though, Japan has
+    far more: 446 robots for every 10,000 workers, against 166 in China.
+  references:
+  - title: International Federation of Robotics — World Robotics 2025 report, industrial robots (press release, 25 September 2025)
+    url: https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years
+  - title: International Federation of Robotics — Robot density per 10,000 manufacturing employees, 2024 (press release)
+    url: https://ifr.org/ifr-press-releases/news/robot-density-surges-in-europe-asia-and-americas
+  - title: Economy Insights — 4.66 million industrial robots were in operation worldwide in 2024
+    url: https://www.economyinsights.com/p/4-66-million-industrial-robots-were-in-operation-worldwide-in-2024
+  tags: [how, factory-countries]
+
+- id: conf-vine-robot
+  round: confidence
+  prompt: >-
+    Some robots built by researchers move by growing longer from the tip, like a vine, instead of rolling, walking or
+    crawling.
+  answer: true
+  explanation: >-
+    In 2017 engineers at Stanford built a soft tube that air pressure turns inside out at its tip, so the tip moves on
+    while the rest of the body stays still, as in vines and fungus threads. Because its body does not slide, it can
+    push along tight, twisting paths where a wheeled or walking robot would get stuck.
+  references:
+  - title: Hawkes, Blumenschein, Greer and Okamura, A soft robot that navigates its environment through growth, Science Robotics 2 (2017)
+    url: https://escholarship.org/uc/item/3nx45751
+  - title: UC Santa Barbara News (2017) — A robot that grows
+    url: https://news.ucsb.edu/2017/018142/robot-grows
+  tags: [how, soft-robot]

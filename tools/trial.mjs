@@ -100,7 +100,7 @@ function sheetItem(q, blind, predict) {
   }
   if (type === 'bayes') {
     item.ask = q.ask;
-    item.how = 'Write a number of people. Within 10% of the answer scores 3 points; within 25% scores 1.';
+    item.how = 'Write one whole number (a count, not a percentage). Within 10% of the answer scores 3 points; within 25% scores 1.';
     if (predict) { const [lo, hi] = bayesBands(bayesAnswer(q))[0].range; item.counts_as_right = `any answer from ${lo} to ${hi}`; }
   }
   if (type === 'timeline' && q.events_to_place) {

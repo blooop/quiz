@@ -126,3 +126,82 @@
     SFE and Gale confirm birth in Petrovichi in 1920, emigration in 1923 at age three, the magazines in the Brooklyn
     candy store, a chemistry PhD, and a biochemistry post at the Boston University School of Medicine. OUPblog (OED
     editor Prucher) confirms "robotics" first in Liar! (1941). No clue names part of the answer.
+- id: industrial-robots-2024
+  hash: 58921d0c70f3
+  verdict: pass
+  date: '2026-12-21'
+  note: IFR gives 4,664,000 in 2024 and 132 per 10,000; other refs restate IFR; no dispute; no leak.
+- id: crack-camera-false-alarms
+  hash: e97b2e519af6
+  verdict: pass
+  date: '2026-12-21'
+  note: Arithmetic checks (18 of 67, about a quarter); Siemens and Roboflow support the false-alarm grounding; no leak.
+- id: robot-taxi-safe-claim
+  hash: 0224778269b5
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    RAND 275M miles and UMTRI 1.2M miles confirmed; 'first real count' unsupported: say 'an early count'; the 1 per 100M
+    rate is all road deaths, not deaths caused by human drivers.
+- id: conf-japan-most-robots
+  hash: 9790a35fbe57
+  verdict: pass
+  date: '2026-12-21'
+  note: 'IFR: China over 2 million, Japan 450,500 in 2024; densities 446 and 166 match; no leak.'
+- id: conf-hero-cart
+  hash: 3873c01aec1a
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Thesis, UQ museum and Kotsanas support the claim; no dispute. Teaching note: slack-loop timing detail not seen in
+    the references by the checker.
+- id: conf-mars-joystick
+  hash: 23ef8ec6bf4d
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Claim true, but both references are jpl.nasa.gov; add an independent source such as Astronomy.com on how rover
+    drivers navigate.
+- id: conf-elektro-smoke
+  hash: 7a99e9ca8aec
+  verdict: pass
+  date: '2026-12-21'
+  note: 'IEEE Spectrum and Computer History Museum confirm the smoking act. Note: IEEE gives 2.1 metres, not 2 metres.'
+- id: conf-vine-robot
+  hash: 50dc5f4447e0
+  verdict: pass
+  date: '2026-12-21'
+  note: Hawkes et al. Science Robotics 2017 and UCSB release confirm tip growth by eversion; no dispute.
+- id: robot-taxi-safe-claim
+  hash: 046cb7bc04b8
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Facts correct; link the RAND PDF (275M miles is not on the landing page); add why chance and not base_rate, and give
+    the injury rate since the prompt says hurt nobody (RAND: about 77 injuries per 100M miles).
+- id: conf-mars-joystick
+  hash: 1634a82a78b4
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    JPL pages and independent Astronomy article agree: no joystick, commands planned and sent ahead, delay up to 20
+    minutes or more; no leak.
+- id: conf-elektro-smoke
+  hash: c7c67643c54e
+  verdict: pass
+  date: '2026-12-21'
+  note: IEEE Spectrum confirms every detail incl. 2.1 m; Computer History Museum independently confirms smoking; no dispute.
+- id: robot-taxi-safe-claim
+  hash: 2ee37a7c1eaa
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Refs check out; explanation's rarity argument lets a player defend base_rate. Make the small sample the clear point;
+    say the 77 injuries per 100M miles figure is 2013 data.
+- id: robot-taxi-safe-claim
+  hash: a3a26e8f949d
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    RAND 77 injuries per 100M miles (2013) and 275M miles, UMTRI 1.2M miles confirmed; independent; no leak. Optional:
+    some players may pick base_rate.
