@@ -12,8 +12,9 @@ and **sealed** (nothing on screen before the reveal gives the answer away: no *l
 ## Secrecy
 
 The person who asks for questions usually plays them. Write questions straight into the
-pack file. In chat, report only counts, check results and the ids of dropped questions;
-quote a question or an answer only when that person asks for it by id.
+pack file. In chat, report only counts per kind, trial and check results, and positions
+("question 3 of round 1"). Never report a question id: ids are topic slugs. Quote a
+question or an answer only when that person asks for it.
 
 ## Steps
 

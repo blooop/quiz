@@ -24,7 +24,7 @@ a fair guess. Chart and number questions need reading, never calculation.
 ## Round mix
 
 One game has 24 questions, like the Life in the UK test, with a 75% pass mark. It has 3
-mixed rounds of 8, one for each host. Each round is a `mix` (a list of `{kind, count}`);
+mixed rounds of 8; the host role passes to the next player at each new round. Each round is a `mix` (a list of `{kind, count}`);
 each question has a `type` and no `round`. The counts follow the cost of making a kind:
 cheap kinds get more questions.
 

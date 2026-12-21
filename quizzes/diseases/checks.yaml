@@ -1,0 +1,144 @@
+# Fact-check log: one entry per check, newest last. Written by tools/record-check.mjs.
+- id: tick-bite-allergy
+  hash: ca4e8940ea51
+  verdict: fix
+  date: '2026-12-21'
+  note: Explanation claim about alpha-gal in mammals not in either reference; add the CDC About page.
+  opened:
+    - https://www.cdc.gov/alpha-gal-syndrome/signs-symptoms/index.html
+    - https://www.vdh.virginia.gov/epidemiology/epidemiology/epidemiology-fact-sheets/alpha-gal-syndrome/
+    - https://www.cdc.gov/alpha-gal-syndrome/about/index.html
+- id: chagas-discovery
+  hash: 2d6d837e2af0
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    WHO names a Brazilian physician and 1909; FAPESP places the discovery in Lassance, Minas Gerais. Options parallel,
+    no leak.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)
+    - https://revistapesquisa.fapesp.br/en/chagas/
+- id: plague-mask-date
+  hash: 1c4ce492dd9d
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Muenster: no plague masks in 1347-51, beak documented from the 17th century; National Geographic: costume is 17th
+    century. Not hedged.
+  opened:
+    - https://www.uni-muenster.de/Religion-und-Politik/en/aktuelles/schwerpunkte/epidemien/03_Thema_Masken.html
+    - https://www.nationalgeographic.com/history/article/plague-doctors-beaked-masks-coronavirus
+- id: armadillo-leprosy
+  hash: 107620ce9c87
+  verdict: pass
+  date: '2026-12-21'
+  note: 'NEJM 2011: same genotype in 28/33 armadillos and 22/29 patients who never lived abroad; EID 2015 confirms the link.'
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3138484
+    - https://wwwnc.cdc.gov/eid/article/21/12/15-0501_article
+- id: crimean-war-diagram
+  hash: 27af371d3ae8
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Data table gives the peak month with the stated counts; Commons confirms author, date and public domain. Key
+    removed; player reads the wedges.
+  opened:
+    - https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Nightingale.csv
+    - https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg
+- id: guinea-worm-length
+  hash: 36ae3cbcf2ad
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Facts hold (WHO 60-100 cm, CDC up to 1 m); the explanation's second sentence reads as if cases were reported by
+    filtering water. Reword.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)
+    - https://www.cdc.gov/guinea-worm/about/index.html
+- id: tanganyika-1962
+  hash: 1be07e7bf911
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Hempelmann (citing Rankin and Philip) and the J Hist Med paper confirm the school origin, the symptom, the spread
+    and the closure. Bluffs match form.
+  opened:
+    - https://argia.eus/fitxategiak/ckfinder/files/Hempelmann2007.pdf
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC4988490
+- id: mystery-round1
+  hash: cf13952f9a28
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    WHO confirms toll, regions, fatality, hydrophobia and dog share; Institut Pasteur confirms the 1885 case. No clue
+    names the answer.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/rabies
+    - https://www.pasteur.fr/en/research-journal/news/history-first-rabies-vaccination-1885
+- id: tick-bite-allergy
+  hash: 624f6315b373
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    CDC and VDH give 2 to 6 hours; CDC About page supports the tick and mammal claims. No opposing source; answer not
+    the longest.
+  opened:
+    - https://www.cdc.gov/alpha-gal-syndrome/signs-symptoms/index.html
+    - https://www.cdc.gov/alpha-gal-syndrome/about/index.html
+    - https://www.vdh.virginia.gov/epidemiology/epidemiology/epidemiology-fact-sheets/alpha-gal-syndrome/
+- id: chagas-discovery
+  hash: 2d6d837e2af0
+  verdict: pass
+  date: '2026-12-21'
+  note: 'Re-check with opposing search: no dispute over country or year.'
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)
+    - https://revistapesquisa.fapesp.br/en/chagas/
+- id: plague-mask-date
+  hash: 1c4ce492dd9d
+  verdict: pass
+  date: '2026-12-21'
+  note: 'Re-check with opposing search: no credible evidence of medieval beak masks.'
+  opened:
+    - https://www.uni-muenster.de/Religion-und-Politik/en/aktuelles/schwerpunkte/epidemien/03_Thema_Masken.html
+    - https://www.nationalgeographic.com/history/article/plague-doctors-beaked-masks-coronavirus
+- id: armadillo-leprosy
+  hash: 107620ce9c87
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Re-check with opposing search: an older study found no contact association, but 'linked some cases' is supported by
+    two independent papers.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3138484
+    - https://wwwnc.cdc.gov/eid/article/21/12/15-0501_article
+- id: guinea-worm-length
+  hash: efb9ecb99a1e
+  verdict: fix
+  date: '2026-12-21'
+  note: Answer sound; explanation over-credits water filters. Credit case containment, filtering and health education.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)
+    - https://www.cdc.gov/guinea-worm/about/index.html
+- id: guinea-worm-length
+  hash: 92e228a951a5
+  verdict: fix
+  date: '2026-12-21'
+  note: CDC DPDx gives 70-120 cm; widen range to 60-120 and state the spread in the explanation.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)
+    - https://www.cdc.gov/guinea-worm/about/index.html
+    - https://www.cdc.gov/dpdx/dracunculiasis/index.html
+- id: guinea-worm-length
+  hash: 6e5eae7fdfe4
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    WHO 60-100 cm and CDC DPDx 70-120 cm support answer and range; counts and control measures confirmed. Only an
+    unsourced outlier disagrees.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)
+    - https://www.cdc.gov/guinea-worm/about/index.html
+    - https://www.cdc.gov/dpdx/dracunculiasis/index.html
+    - https://nemaplex.ucdavis.edu/Taxadata/G940S1.aspx

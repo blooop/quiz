@@ -27,6 +27,7 @@ const right = opts.findIndex((o) => o.endsWith('Bravo')) + 1;
 
 const blindSheet = load(run('sheet', qp, '--blind'));
 assert.ok(blindSheet.items.every((i) => !('question' in i)), 'blind items hide the question');
+assert.ok(blindSheet.items.every((i) => /^b\d+$/.test(i.id)) && load(sheet).items.every((i) => /^q\d+$/.test(i.id)), 'sheets use neutral ids');
 
 const reply = (name, mode, answers) => { const p = join(dir, `${name}-${mode}.yaml`); writeFileSync(p, dump({ panelist: name, mode, answers })); return p; };
 const files = ['A', 'B', 'C'].flatMap((n) => [

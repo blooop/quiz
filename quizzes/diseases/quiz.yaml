@@ -1,0 +1,164 @@
+title: Diseases, past and strange
+description: Plagues, cures and the odd things that infections do to their hosts.
+pass_mark: 0.75
+require_checks: true
+rounds:
+- {id: r1, title: Round 1, mix: [{kind: choice, count: 2}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}]}
+questions:
+- id: tick-bite-allergy
+  type: choice
+  prompt: >-
+    In parts of the United States, a bite from the lone star tick can leave a person allergic to red meat. After
+    eating meat, how long does the allergic reaction usually take to start?
+  options:
+  - A few minutes
+  - A few hours
+  - A few days
+  - A few weeks
+  answer: A few hours
+  explanation: >-
+    Usually 2 to 6 hours. Most food allergies strike within minutes, so a reaction hours after dinner is easy to miss. The tick passes on
+    alpha-gal, a sugar found in the meat of most mammals but not in people, and the body learns to treat it as a threat.
+  references:
+  - title: CDC — Symptoms of Alpha-gal Syndrome
+    url: https://www.cdc.gov/alpha-gal-syndrome/signs-symptoms/index.html
+  - title: CDC — About Alpha-gal Syndrome
+    url: https://www.cdc.gov/alpha-gal-syndrome/about/index.html
+  - title: Virginia Department of Health — Alpha-gal Syndrome fact sheet
+    url: https://www.vdh.virginia.gov/epidemiology/epidemiology/epidemiology-fact-sheets/alpha-gal-syndrome/
+  tags: [biology, tick, allergy]
+
+- id: chagas-discovery
+  type: choice
+  prompt: >-
+    Kissing bugs spread Chagas disease in the Americas. The disease is named after the doctor who discovered it in
+    1909. In which country did he make the discovery?
+  options:
+  - Brazil
+  - Argentina
+  - Mexico
+  - Peru
+  answer: Brazil
+  explanation: >-
+    Carlos Chagas was fighting malaria in a small Brazilian town when he found the new disease. In one report he
+    described the disease, the parasite that causes it and the bug that carries it, a rare feat for one researcher.
+  references:
+  - title: WHO — Chagas disease (American trypanosomiasis) fact sheet
+    url: https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)
+  - title: Pesquisa FAPESP — Chagas (on the 1909 discovery in Lassance, Minas Gerais)
+    url: https://revistapesquisa.fapesp.br/en/chagas/
+  tags: [history, chagas, parasite]
+
+- id: plague-mask-date
+  type: mythfact
+  prompt: Doctors during the Black Death of the 1340s wore the famous beaked plague-doctor mask.
+  answer: myth
+  explanation: >-
+    The beak, stuffed with sweet-smelling herbs, first appears in the 1600s, about three centuries after the
+    Black Death. Doctors in the 1340s held vinegar-soaked bags of herbs to their noses instead.
+  references:
+  - title: University of Münster, Religion and Politics Cluster — The extraordinary career of the Plague Doctor
+    url: https://www.uni-muenster.de/Religion-und-Politik/en/aktuelles/schwerpunkte/epidemien/03_Thema_Masken.html
+  - title: National Geographic — Why plague doctors wore those strange beaked masks
+    url: https://www.nationalgeographic.com/history/article/plague-doctors-beaked-masks-coronavirus
+  tags: [history, plague]
+
+- id: armadillo-leprosy
+  type: mythfact
+  prompt: In the southern United States, scientists have linked some human cases of leprosy to wild armadillos.
+  answer: fact
+  explanation: >-
+    In 2011 researchers found the same strain of the leprosy germ in wild armadillos and in local patients
+    who had never lived abroad. The risk is very low: most people who handle armadillos never catch it.
+  references:
+  - title: Truman et al. (2011), Probable Zoonotic Leprosy in the Southern United States, New England Journal of Medicine
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3138484
+  - title: Sharma et al. (2015), Zoonotic Leprosy in the Southeastern United States, Emerging Infectious Diseases (CDC)
+    url: https://wwwnc.cdc.gov/eid/article/21/12/15-0501_article
+  tags: [biology, leprosy]
+
+- id: crimean-war-diagram
+  type: choice
+  prompt: >-
+    Florence Nightingale drew this chart in 1858. Each wedge is one month of the Crimean War, and the pale blue part
+    shows British soldiers who died of disease. In which month did disease kill the most?
+  options:
+  - September 1854
+  - January 1855
+  - March 1855
+  - June 1855
+  answer: January 1855
+  image:
+    src: img/r1-picture.jpg
+    alt: An old printed chart with two circles made of pale blue, pink and grey wedges, one wedge for each month
+    credit: Florence Nightingale, 1858. Public domain, via Wikimedia Commons; the key text has been removed.
+  explanation: >-
+    In January 1855 disease killed 2,761 soldiers, against 83 killed by wounds. Nightingale drew the chart to show
+    that deaths from preventable disease dwarfed deaths in battle, and fell once hygiene improved.
+  references:
+  - title: Nightingale's monthly mortality data (HistData dataset, after Pearson and Short, Understanding Uncertainty), Rdatasets
+    url: https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Nightingale.csv
+  - title: 'Florence Nightingale, Diagram of the Causes of Mortality in the Army in the East (1858): scan of the original, Wikimedia Commons'
+    url: https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg
+  tags: [history, public-health, crimean-war]
+
+- id: guinea-worm-length
+  type: number
+  prompt: >-
+    Guinea worm disease is caused by a worm that lives under the skin and leaves the body through a painful
+    blister, usually on the leg. About how long can the grown female worm be, in centimetres? (A school ruler is
+    30 cm long.)
+  answer: 80
+  unit: cm
+  range: [60, 120]
+  explanation: >-
+    Usually 60 to 100 cm, and sometimes up to about 120 cm. In the mid-1980s the worm infected about 3.5 million people a year; in 2023 only 14 human cases
+    were reported. There is no vaccine or medicine: the fall came from finding and containing every case, filtering drinking
+    water and health education.
+  references:
+  - title: WHO — Dracunculiasis (guinea-worm disease) fact sheet
+    url: https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)
+  - title: CDC — About Guinea Worm
+    url: https://www.cdc.gov/guinea-worm/about/index.html
+  - title: CDC DPDx — Dracunculiasis
+    url: https://www.cdc.gov/dpdx/dracunculiasis/index.html
+  tags: [biology, guinea-worm, parasite]
+
+- id: tanganyika-1962
+  type: bluff
+  prompt: >-
+    In 1962 an outbreak began at a girls' boarding school in Tanganyika (now Tanzania) and spread to nearby villages.
+    What did the people affected have?
+  answer: Fits of laughing
+  bluffs:
+  - Fits of dancing
+  - Fits of yawning
+  explanation: >-
+    Pupils and then villagers had attacks of laughing and crying that lasted hours, and the school had to close.
+    Doctors found no germ: it was mass psychogenic illness, stress that spreads through a close group.
+  references:
+  - title: Hempelmann (2007), The laughter of the 1962 Tanganyika 'laughter epidemic', Humor 20(1)
+    url: https://argia.eus/fitxategiak/ckfinder/files/Hempelmann2007.pdf
+  - title: Investigating 'mass hysteria' in early postcolonial Uganda, Journal of the History of Medicine and Allied Sciences (2015)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4988490
+  tags: [history, mass-hysteria]
+
+- id: mystery-round1
+  type: mystery
+  prompt: Name the disease.
+  clues:
+  - It kills tens of thousands of people every year, mostly in Asia and Africa.
+  - Once its symptoms begin, it is almost always fatal.
+  - Some patients panic at the sight of water, and an old name for it means "fear of water".
+  - In 1885 Louis Pasteur tried his new vaccine against it on a nine-year-old boy who had been bitten.
+  - In up to 99% of human cases, a dog passes it on with a bite.
+  answer: Rabies
+  explanation: >-
+    Rabies is a virus that attacks the brain. A vaccine given soon after the bite almost always saves the person,
+    which is what happened to Pasteur's young patient.
+  references:
+  - title: WHO — Rabies fact sheet
+    url: https://www.who.int/news-room/fact-sheets/detail/rabies
+  - title: Institut Pasteur — The history of the first rabies vaccination in 1885
+    url: https://www.pasteur.fr/en/research-journal/news/history-first-rabies-vaccination-1885
+  tags: [biology, rabies]

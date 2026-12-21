@@ -12,8 +12,10 @@ if (!quizId || !qid || !['pass', 'fix', 'drop'].includes(verdict)) {
   process.exit(2);
 }
 const root = join(dirname(new URL(import.meta.url).pathname), '..');
-const entry = load(readFileSync(join(root, 'quizzes/index.yaml'), 'utf8')).quizzes.find((q) => q.id === quizId);
-if (!entry) { console.error(`no quiz "${quizId}" in quizzes/index.yaml`); process.exit(2); }
+// A pack not yet listed in index.yaml (it is listed once its checks pass) lives at quizzes/<id>/quiz.yaml.
+const entry = load(readFileSync(join(root, 'quizzes/index.yaml'), 'utf8')).quizzes.find((q) => q.id === quizId)
+  ?? (existsSync(join(root, `quizzes/${quizId}/quiz.yaml`)) ? { path: `quizzes/${quizId}/quiz.yaml` } : null);
+if (!entry) { console.error(`no quiz "${quizId}" in quizzes/index.yaml or quizzes/${quizId}/quiz.yaml`); process.exit(2); }
 const quizPath = join(root, entry.path);
 const q = load(readFileSync(quizPath, 'utf8')).questions.find((x) => x.id === qid);
 if (!q) { console.error(`no question "${qid}" in ${entry.path}`); process.exit(2); }

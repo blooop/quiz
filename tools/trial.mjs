@@ -6,7 +6,8 @@
 //       the options only (choice and bluff), for the leak test.
 //   node tools/trial.mjs sheet <quiz.yaml> --predict   > sheet.yaml
 //       Questions with their answers; the panel predicts the share of adults who get each right.
-//   node tools/trial.mjs score <quiz.yaml> <reply.yaml> ...
+//   Every sheet gives neutral ids (q1, q2 …; blind: b1, b2 …), so an id never hints at a topic.
+//   node tools/trial.mjs score <quiz.yaml> <reply.yaml> ... [--only id,id]
 //       Score panel replies (PANEL.md format; a reply holds full or blind answers,
 //       matched by item id). Prints per-question results and flags; for questions
 //       with a `human` block, compares the panel with the measured human results.
@@ -50,9 +51,16 @@ function answerText(q, type) {
   return String(q.answer);
 }
 
+// Neutral sheet ids, recomputed by score: q<n> by position in the quiz, b<n> among blind items.
+const blindable = (q) => ['choice', 'bluff'].includes(typeOfQ(q));
+const sheetId = new Map();
+quiz.questions.forEach((q, i) => sheetId.set(`q${i + 1}`, q.id));
+quiz.questions.filter(blindable).forEach((q, i) => sheetId.set(`b${i + 1}`, q.id));
+const neutralId = (q, blind) => (blind ? `b${quiz.questions.filter(blindable).indexOf(q) + 1}` : `q${quiz.questions.indexOf(q) + 1}`);
+
 function sheetItem(q, blind, predict) {
   const type = typeOfQ(q);
-  const item = { id: q.id, type, mode: predict ? 'predict' : blind ? 'blind' : 'full' };
+  const item = { id: neutralId(q, blind), type, mode: predict ? 'predict' : blind ? 'blind' : 'full' };
   if (!blind) item.question = q.prompt;
   if (type === 'timeline' && !blind) item.known_events = q.events.map((e) => `${e.year}: ${e.label}`);
   if (type === 'mystery') item.clues = q.clues;
@@ -84,17 +92,22 @@ function isRight(q, type, answer) {
 if (cmd === 'sheet') {
   const blind = rest.includes('--blind'), predict = rest.includes('--predict');
   const items = quiz.questions
-    .filter((q) => !blind || ['choice', 'bluff'].includes(typeOfQ(q)))
+    .filter((q) => !blind || blindable(q))
     .map((q) => sheetItem(q, blind, predict));
   process.stdout.write(dump({ sheet: quiz.title, mode: predict ? 'predict' : blind ? 'blind' : 'full', items }, { lineWidth: 120 }));
   process.exit(0);
 }
 
 // ---- score ----
+const onlyArg = rest.indexOf('--only');
+const only = onlyArg >= 0 ? new Set(rest[onlyArg + 1].split(',')) : null;
+if (onlyArg >= 0) rest.splice(onlyArg, 2);
+if (only) quiz.questions = quiz.questions.filter((q) => only.has(q.id));
 const replies = rest.map((f) => load(readFileSync(f, 'utf8')));
 const full = new Map(), blindMap = new Map(), predicted = new Map(); // id -> [...]
 for (const r of replies) {
-  for (const a of r.answers ?? r.items ?? []) {
+  for (const raw of r.answers ?? r.items ?? []) {
+    const a = { ...raw, id: sheetId.get(String(raw.id)) ?? raw.id }; // neutral sheet id -> question id
     const q = quiz.questions.find((x) => x.id === a.id);
     if (!q) continue;
     const target = r.mode === 'blind' ? blindMap : r.mode === 'predict' ? predicted : full;

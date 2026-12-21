@@ -4,3 +4,7 @@ quizzes:
     path: quizzes/engine-test/quiz.yaml
     title: Engine test (fake questions)
     description: Fake questions to try every round type. Nothing here is true.
+  - id: diseases
+    path: quizzes/diseases/quiz.yaml
+    title: Diseases, past and strange
+    description: Plagues, cures and the odd things that infections do to their hosts.
