@@ -33,5 +33,7 @@ Reply with one YAML list item for each question:
 - id: <question id>
   verdict: pass | fix | drop
   note: <one or two sentences: what you found, or what to change>
-  opened: [<url>, <url>]
+  opened:
+    - <url>
+    - <url>
 ```

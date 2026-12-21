@@ -4,6 +4,7 @@ pass_mark: 0.75
 require_checks: true
 rounds:
 - {id: r1, title: Round 1, mix: [{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]}
+- {id: confidence, title: How sure are you?, type: confidence, count: 5}
 questions:
 - id: tick-bite-allergy
   type: choice
@@ -287,3 +288,76 @@ questions:
   - title: Alpers (2008), The epidemiology of kuru, Philosophical Transactions of the Royal Society B
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2577135/
   tags: [biology, incubation]
+
+- id: tb-hiv-deaths-2025
+  round: confidence
+  prompt: In 2025, tuberculosis killed more people worldwide than HIV/AIDS did.
+  answer: true
+  explanation: >-
+    In 2025 tuberculosis (TB) killed about 1.13 million people, and AIDS-related illnesses about 570,000. TB, a
+    bacterial infection that can be cured with antibiotics, kills more people than any other single germ.
+  references:
+  - title: WHO — Tuberculosis fact sheet
+    url: https://www.who.int/news-room/fact-sheets/detail/tuberculosis
+  - title: UNAIDS — Global HIV and AIDS statistics fact sheet
+    url: https://www.unaids.org/en/resources/fact-sheet
+  tags: [biology, tuberculosis]
+
+- id: ulcer-cause-stress
+  round: confidence
+  prompt: Most stomach ulcers are caused by stress.
+  answer: false
+  explanation: >-
+    Most stomach ulcers come from an infection with a bacterium, Helicobacter pylori, or from regular use of
+    painkillers such as ibuprofen and aspirin. Stress and spicy food can make the pain worse, but they are not the
+    main cause.
+  references:
+  - title: NHS — Stomach ulcer, causes
+    url: https://www.nhs.uk/conditions/stomach-ulcer/causes/
+  - title: NIDDK (US National Institutes of Health) — Symptoms and causes of peptic ulcers
+    url: https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes
+  - title: Cleveland Clinic — Peptic ulcer disease
+    url: https://my.clevelandclinic.org/health/diseases/10350-peptic-ulcer-disease
+  tags: [biology, ulcer]
+
+- id: quarantine-forty
+  round: confidence
+  prompt: The word "quarantine" comes from an Italian word for "forty".
+  answer: true
+  explanation: >-
+    From the Italian quaranta, forty. During the Black Death, port cities made ships wait at anchor for 40 days
+    before anyone could land; Ragusa (now Dubrovnik) began with 30 days in 1377, and other cities later made it 40.
+  references:
+  - title: Emerging Infectious Diseases (CDC) — Etymologia, Quarantine (2013)
+    url: https://wwwnc.cdc.gov/eid/article/19/2/ET-1902
+  - title: Science Friday — The origin of the word 'quarantine' (with historian Karl Appuhn)
+    url: https://www.sciencefriday.com/articles/the-origin-of-the-word-quarantine/
+  tags: [history, quarantine]
+
+- id: koala-chlamydia
+  round: confidence
+  prompt: Chlamydia is common in many wild koala populations in Australia.
+  answer: true
+  explanation: >-
+    In some wild populations nearly 90% of koalas carry it; a few populations have none. In koalas it can cause
+    blindness and leave females unable to breed.
+  references:
+  - title: NSW Department of Climate Change, Energy, the Environment and Water — Understanding chlamydia in koalas
+    url: https://www.environment.nsw.gov.au/node/55756
+  - title: Nyari et al. (2017), Epidemiology of chlamydial infection and disease in a free-ranging koala population, PLoS One
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5744985/
+  tags: [biology, koala, chlamydia]
+
+- id: flu-1918-ages
+  round: confidence
+  prompt: Most of the people who died in the 1918 flu pandemic were over 65.
+  answer: false
+  explanation: >-
+    People under 65 made up over 99% of the extra flu deaths in 1918–1919, and nearly half were young adults aged
+    20 to 40. Ordinary flu kills mostly old people; the 1918 flu largely spared them.
+  references:
+  - title: Taubenberger and Morens (2006), 1918 Influenza, the Mother of All Pandemics, Emerging Infectious Diseases
+    url: https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
+  - title: Andreasen, Viboud and Simonsen (2008), Epidemiologic characterization of the 1918 influenza pandemic summer wave in Copenhagen, Journal of Infectious Diseases
+    url: https://pandemixcenter.github.io/SpanskSyge/filer/Andreasen,%20Viboud,%20Simonsen%20-%202008%20-%20The%20Journal%20of%20infectious%20diseases%20-%20Epidemiologic%20characterization%20of%20the%201918%20influenza%20pandemic.pdf
+  tags: [history, flu-1918]

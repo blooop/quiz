@@ -71,8 +71,9 @@ question or an answer only when that person asks for it.
   needs a peer-reviewed source. Popular articles exaggerate these.
 - Wikipedia is a map to sources, never a reference itself.
 - A source counts only when its page was opened and read. A search snippet is not a
-  source. When a site refuses automated fetches, open an archived copy
-  (`https://web.archive.org/web/2024/<url>`) or use another source.
+  source. When a site refuses automated fetches (many encyclopedias and clinic sites
+  do, and the web archive is out of reach), use another authoritative source that opens:
+  a university, museum, government agency or open-access paper.
 - Each reference supports the exact claim, at the precision stated. A paper about the
   parasite in general is not a source for a number about it.
 - An estimate that varies between sources becomes a `range`, and the prompt says

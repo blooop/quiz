@@ -192,3 +192,74 @@
   verdict: pass
   date: '2026-12-21'
   note: 'Recheck: all figures confirmed by WHO, CDC, Green Book, Collinge 2006 and Alpers 2008; labels show only on reveal.'
+- id: tb-hiv-deaths-2025
+  hash: 59c2d65ac5f7
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    WHO gives 1.13 million TB deaths in 2025 (137,000 of them in people with HIV) and calls TB the leading single-agent
+    killer; UNAIDS gives about 570,000 AIDS deaths in 2025 (range 430,000-780,000). TB stays ahead even if the
+    HIV-positive TB deaths are moved to HIV, and the two sources are independent.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/tuberculosis
+    - https://www.unaids.org/en/resources/fact-sheet
+- id: ulcer-cause-stress
+  hash: 5384446f71e8
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The prompt and the answer are correct: all three sources name H. pylori and NSAIDs as the main causes, and NHS and
+    Cleveland Clinic say stress or spicy food only make symptoms worse. But the explanation overclaims: Cleveland Clinic
+    lists severe illness or injury (physical stress) as a rarer cause. Change "but they do not cause the ulcer" to "but
+    they are not the main cause".
+  opened:
+    - https://www.nhs.uk/conditions/stomach-ulcer/causes/
+    - https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes
+    - https://my.clevelandclinic.org/health/diseases/10350-peptic-ulcer-disease
+- id: quarantine-forty
+  hash: 3b06a8195806
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The CDC Etymologia gives "From the Italian quaranta (forty)" and Ragusa's 30-day rule of 1377, later made 40 days;
+    Science Friday gives the same story (trentino to quarantino). Etymonline (via a search snippet, the page refused the
+    fetch) also traces it to Italian quaranta giorni. An older English widow's sense comes through French and Latin, but
+    the plague sense is Italian, so there is no real dispute.
+  opened:
+    - https://wwwnc.cdc.gov/eid/article/19/2/ET-1902
+    - https://www.sciencefriday.com/articles/the-origin-of-the-word-quarantine/
+- id: koala-chlamydia
+  hash: 7f250c7441d9
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    NSW gives infection rates "from 0% to nearly 90%" in wild populations, plus blindness and infertility, especially in
+    females. Nyari et al. found 31% in its own population and cite rates up to 88% (and up to 100%), with some
+    populations at 0%. The explanation matches both sources.
+  opened:
+    - https://www.environment.nsw.gov.au/node/55756
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC5744985/
+- id: flu-1918-ages
+  hash: 951ee97318c3
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Taubenberger and Morens state that people under 65 made up more than 99% of excess deaths, and that nearly half were
+    adults aged 20 to 40. Andreasen et al. (pdf text read) describe the "signature" age pattern, with the highest
+    mortality in young adults and the elderly spared. That paper covers Copenhagen only, but it supports the claim.
+  opened:
+    - https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
+    - >-
+      https://pandemixcenter.github.io/SpanskSyge/filer/Andreasen,%20Viboud,%20Simonsen%20-%202008%20-%20The%20Journal%20of%20infectious%20diseases%20-%20Epidemiologic%20characterization%20of%20the%201918%20influenza%20pandemic.pdf
+- id: ulcer-cause-stress
+  hash: 1391b648c8ec
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    NHS, NIDDK and Cleveland Clinic (independent) each name H. pylori and NSAIDs as the main causes; NHS says stress can
+    worsen symptoms. Cohort studies find stress raises risk, but none says stress causes most ulcers; false stands.
+    Plain, unhedged.
+  opened:
+    - https://www.nhs.uk/conditions/stomach-ulcer/causes/
+    - https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes
+    - https://my.clevelandclinic.org/health/diseases/10350-peptic-ulcer-disease
