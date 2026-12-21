@@ -175,7 +175,9 @@ const chartSummaryFor = (q) => chart.chartSummary(q);
 
 function isRight(q, type, answer) {
   const a = String(answer ?? '').trim().toLowerCase();
-  if (type === 'mythfact') return (a === 'true' ? 'fact' : a === 'false' ? 'myth' : a) === q.answer;
+  // Myth or fact: the answer is myth or fact (or true or false). Players also say how sure
+  // they are; the panel's own confidence covers that, so a trailing level ("myth 70") is ignored.
+  if (type === 'mythfact') { const w = a.replace(/\s*\d+\s*%?$/, ''); return (w === 'true' ? 'fact' : w === 'false' ? 'myth' : w) === q.answer; }
   if (type === 'confidence') return a === String(q.answer);
   if (options(q, type)) return Number.parseInt(a, 10) === rightOption(q, type);
   if (type === 'order') {

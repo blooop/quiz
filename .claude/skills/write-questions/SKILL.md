@@ -41,7 +41,7 @@ question or an answer only when that person asks for it.
 6. **Trial.** Write three panel sheets with `node tools/trial.mjs sheet <quiz.yaml>`:
    plain (`full`), `--blind` (options only) and `--predict` (with the answer). Start 4
    panel subagents with no context, on Sonnet; give each
-   `.claude/skills/write-questions/PANEL.md` and the sheets (full, blind, predict; skip blind when it is empty, as for a set of only confidence or myth-or-fact items), and nothing else.
+   `.claude/skills/write-questions/PANEL.md` and the sheets (full, blind, predict; skip blind when it is empty, as for a set of only myth-or-fact items), and nothing else.
    Each reply file needs a top-level `mode:` that matches its sheet. The blind sheet
    covers only choice and bluff; check the other kinds' leaks by the *Leaks* rules. Score with `node tools/trial.mjs score <quiz.yaml> <replies>`. The `predicted` column
    is the difficulty estimate (see `tools/benchmark/README.md`: about 6 points of error);
@@ -102,8 +102,7 @@ rest is on you and the checker.
 - **Real or bluff:** the real one has the same length, tone and detail as the bluffs.
   Each bluff is checked false, not just unfamiliar.
 - **Closest number:** the prompt holds no figure that brackets the answer.
-- **Confidence:** as *Myth or fact*. (For `range`: no figure that brackets the answer,
-  and no unit that gives its scale away.)
+- **Range:** no figure that brackets the answer, and no unit that gives its scale away.
 - **Timeline:** event labels on the axis do not name or date the asked event; the
   positions sit far enough apart to read (the check enforces 6% of the span).
 - **Map:** the prompt names neither the place nor its country when the pins sit in
@@ -140,20 +139,23 @@ retell what they learned at dinner.
 - Across a set, the questions build a rough map of the topic (era, place, people,
   mechanism) rather than twelve unrelated points; tags keep the spread.
 
-## Confidence questions
+## Myth-or-fact questions (with "how sure")
 
-The `confidence` kind copies the BIT calibration survey: a true-or-false statement, and
-each player writes True or False plus how sure they are (50% to 100%). Its own round
-(`type: confidence`, after the main round) scores calibration, not knowledge.
+Every `mythfact` question also asks how sure: each player writes MYTH or FACT plus 50% to
+100%, after the BIT calibration survey. A right MYTH or FACT counts 1 to the pass mark;
+how sure gives bonus points from a Brier table, outside the pass mark. New packs have no
+separate confidence round: myth-or-fact carries the "how sure" part. (The `confidence`
+type stays in the engine for older packs; do not add it to a new pack.)
 
-- One settled fact per statement, worded as a plain claim. A fact that changes over time
-  says when ("in 2023, …").
-- About half true. Each round mixes kinds of trap: a true fact that sounds false, a false
-  claim that most people feel sure of, a near miss on a number or a date.
-- Aim for statements people feel sure about and often get wrong: predicted right 30–75%.
-  A statement nobody has a feeling about teaches nothing about calibration.
-- The *Myth or fact* leak rules apply: no hedge on a false claim, no oddly exact detail
-  on a true one.
+- One settled fact per statement, worded as a plain claim, with 2 sources. A fact that
+  changes over time says when ("in 2023, …").
+- Pick statements that people feel sure about and often get wrong: predicted share right
+  30–75%. A statement nobody has a feeling about teaches nothing about calibration.
+- About half myths and half facts across a pack. Mix the kinds of trap: a true fact that
+  sounds false, a false claim that most people feel sure of, a near miss on a number or a
+  date.
+- The *Myth or fact* leak rules apply: no hedge on a myth, no oddly exact detail on a
+  fact.
 
 The `range` kind (a low–high range that is, say, 90% sure) stays in the engine but is not
 in use; its questions need a single settled value and mixed scales.

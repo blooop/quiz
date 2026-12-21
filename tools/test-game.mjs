@@ -70,6 +70,16 @@ assert.equal(gridPoints('E6', 'C4'), 1, 'two away on the diagonal');
 assert.equal(gridPoints('F4', 'C4'), 0);
 assert.equal(gridPoints('', 'C4'), 0);
 
+// Myth or fact: a right MYTH or FACT counts 1 to the pass mark; how sure is a bonus.
+const { mythfactScore } = await import('../js/types/mythfact.js');
+const myth = { answer: 'myth' }, fact = { answer: 'fact' };
+assert.deepEqual(mythfactScore(myth, 0), { side: 'myth', level: 50, right: true, pass: 1, bonus: 0 }, 'cell 0: MYTH 50%');
+assert.deepEqual(mythfactScore(myth, 2), { side: 'myth', level: 70, right: true, pass: 1, bonus: 3 }, 'MYTH 70% right: +3 bonus');
+assert.deepEqual(mythfactScore(myth, 11), { side: 'fact', level: 100, right: false, pass: 0, bonus: -15 }, 'FACT 100% wrong: −15');
+assert.deepEqual(mythfactScore(fact, 6), { side: 'fact', level: 50, right: true, pass: 1, bonus: 0 }, 'cell 6: FACT 50%');
+assert.deepEqual(mythfactScore(fact, 5), { side: 'myth', level: 100, right: false, pass: 0, bonus: -15 });
+assert.equal(mythfactScore(fact, 10).bonus, 5, 'FACT 90% right: +5 (4.8 rounds up)');
+
 const { mysteryPoints } = await import('../js/types/mystery.js');
 assert.equal(mysteryPoints(1, 4), 4, 'clue 1 of 4 scores 4');
 assert.equal(mysteryPoints(4, 4), 1, 'the last clue scores 1');

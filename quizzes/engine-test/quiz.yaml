@@ -12,7 +12,7 @@ rounds:
 - id: mythfact
   title: Myth or fact
   type: mythfact
-  how: 'On the count of three: thumbs down for myth, thumbs up for fact.'
+  how: 'Write MYTH or FACT and how sure you are, 50% to 100%, for example "MYTH 70". A right answer counts 1; how sure gives bonus points.'
   count: 4
 - id: order
   title: Put them in order

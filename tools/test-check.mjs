@@ -200,6 +200,15 @@ import('../js/types/confidence.js').then(({ confidencePoints }) => {
   assert.equal(confidencePoints(60, true), 2); assert.equal(confidencePoints(60, false), -2);
   for (const l of [50, 60, 70, 80, 90]) assert.ok(confidencePoints(l + 10, false) < confidencePoints(l, false), 'more sure and wrong costs more');
 });
+// Myth or fact asks how sure: its tap pick is the 12-cell grid (MYTH 50…100, FACT 50…100),
+// with no single right cell, so the app adds no Correct/Wrong line of its own.
+import('../js/types/index.js').then(({ TYPES }) => {
+  for (const answer of ['myth', 'fact']) assert.deepEqual(TYPES.mythfact.pick({ answer }), { n: 12, answer: null }, 'mythfact pick: 12 cells');
+  assert.equal(TYPES.confidence.pick({ answer: true }).n, 12, 'confidence pick: still 12 cells');
+  assert.equal(TYPES.mythfact.answerText({ answer: 'myth' }), 'MYTH');
+  assert.equal(TYPES.mythfact.roundEnd, undefined, 'mythfact counts toward the pass mark (no own scoring round)');
+  assert.deepEqual(TYPES.mythfact.validate({ answer: 'maybe' }), ['answer must be "myth" or "fact"']);
+});
 {
   const refs = [{ title: 'a', url: 'https://example.org/a' }, { title: 'b', url: 'https://example.org/b' }];
   const bad = validateQuiz({ title: 't', rounds: [{ id: 'r', title: 'R', mix: [{ kind: 'confidence', count: 1 }] }],

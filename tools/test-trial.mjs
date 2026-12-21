@@ -39,6 +39,18 @@ assert.match(out, /q1.*LEAK\?/, 'blind panel finds q1 every time: leak flag');
 assert.match(out, /q2.*EASY/, 'unanimous and certain: easy flag');
 assert.match(out, /benchmark \(3 questions/, 'compares with human results');
 
+// Myth or fact: the trial answer stays MYTH or FACT (true or false also works); the "how
+// sure" part is the panel's own confidence, so the sheet asks for no level and a trailing
+// level in the answer is ignored.
+{
+  const mItem = load(sheet).items[1];
+  assert.equal(mItem.type, 'mythfact');
+  assert.ok(!('options' in mItem) && !/\d+%/.test(JSON.stringify(mItem)), 'mythfact sheet item: no grid, no levels');
+  const scoreWith = (answer) => run('score', qp, ...['A', 'B', 'C'].map((n) => reply(`${n}m${String(answer).replace(/\W/g, '')}`, 'full', [{ id: 'q2', answer, confidence: 99 }])));
+  for (const a of ['MYTH', 'myth', 'false', 'MYTH 70', 'myth 100%']) assert.match(scoreWith(a), /q2\s+100%/, `"${a}" is right for a myth`);
+  for (const a of ['FACT', 'true', 'FACT 90']) assert.match(scoreWith(a), /q2\s+0%/, `"${a}" is wrong for a myth`);
+}
+
 // New formats: fermi, bayes, flaw, place three, grid map.
 {
   const nq = { title: 'n', rounds: [{ id: 'r', title: 'r', mix: ['fermi', 'bayes', 'flaw', 'timeline', 'map'].map((kind) => ({ kind, count: 1 })) }], questions: [

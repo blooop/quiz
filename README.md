@@ -19,8 +19,8 @@ Open the site, pick a question set for a quiz and tap **Start**.
 - **Host:** take turns. The host reads the questions aloud, taps **Reveal answer**
   and reads the explanation. A host does not score the round they host.
 - **Answering:** everybody answers at the same time. Fingers for multiple choice,
-  thumbs for myth or fact, and paper for numbers and orders.
-- **Tap to pick:** the host (or a solo player) can tap an option, a pin or Myth/Fact,
+  and paper for myth or fact (with how sure), numbers and orders.
+- **Tap to pick:** the host (or a solo player) can tap an option, a pin or a MYTH/FACT cell,
   or press 1–9, to mark the group's pick. Tap it again to clear it. The pick does not
   reveal; on **Reveal answer** a wrong pick shows in red.
 - **Question set:** each number is a different group of questions, until the pack runs
@@ -85,7 +85,7 @@ questions:
 | Type | Fields |
 | --- | --- |
 | `choice` | `options`, `answer` (one of the options). Add an `image` for a picture round. |
-| `mythfact` | `answer`: `myth` or `fact` |
+| `mythfact` | `answer`: `myth` or `fact`. Players write MYTH or FACT and how sure they are (50–100%), for example "MYTH 70"; a tap pick is one cell of a 2×6 grid. A right MYTH or FACT counts 1 to the pass mark. How sure gives bonus points outside the pass mark, from the same table as `confidence` (0 at 50%; +5 right, −15 wrong at 100%). |
 | `order` | `items` in the correct order; optional `labels` (shown on reveal, never inside an item) |
 | `number` | `answer`, optional `unit` and `range: [low, high]`. The reveal adds a bonus point for every guess closer than the table's middle guess (also on `fermi`). |
 | `mystery` | `clues`, hardest first; `answer`. Falling points: at clue n of N a right answer scores N − n + 1. Anyone may say stop; the points at the reveal count. 1 counts to the pass mark; the rest is bonus. |
@@ -97,7 +97,7 @@ questions:
 | `fermi` | `answer` (a number above 0), optional `unit`, optional `steps` (2–4 hint questions, shown one at a time with "Next hint"). Scored by factor: within ×2 = 3 points, ×10 = 2, ×100 = 1; the reveal shows the bands as plain numbers. Put the worked estimate in the `explanation`. |
 | `bayes` | `population` (10–1000), `base_rate`, `sensitivity`, `false_positive_rate` (probabilities), `ask`. The engine computes the answer: the true positives. `population × base_rate` must be a whole number. 3 points within 10%, 1 within 25%; the reveal draws every person as a square. |
 | `flaw` | `answer`: one of `confounding`, `reverse_cause`, `selection`, `regression_to_mean`, `chance`, `base_rate`. The six flaws always show in that order, with a one-line definition each. |
-| `confidence` | `answer: true` or `false`. In its own round (not a mix). Players write True or False and how sure they are (50–100%); the reveal shows a points table (0 at 50%; +5 right, −15 wrong at 100%), and the round end explains calibration. Its points are separate from the pass mark. |
+| `confidence` | Legacy: new packs use `mythfact`, which carries the "how sure" part. `answer: true` or `false`. In its own round (not a mix). Players write True or False and how sure they are (50–100%); the reveal shows a points table (0 at 50%; +5 right, −15 wrong at 100%), and the round end explains calibration. Its points are separate from the pass mark. |
 | `range` | `answer`, optional `unit`. The round sets `confidence` (default 0.9). Players write a low–high range; the round ends with a points table that rewards hitting about the expected share, so it scores calibration, not accuracy. Its points are separate from the pass mark. |
 | `mystery` (picture) | `image` and `zoom_steps: [{x, y, scale}]` (3–5 crops, tightest first: the crop centre as fractions of the picture, and its magnification above 1), or `reveal: blur` / `reveal: pixelate` with `reveal_steps` (3–5). Each step zooms out or sharpens (animated, with **Play again**); the step after the last crop shows the whole picture. Falling points as `mystery`. |
 | `mystery` (options) | Any `mystery` may add `options` (the answer one of them): players pick a number in place of writing. |
