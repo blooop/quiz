@@ -35,7 +35,8 @@ question or an answer only when that person asks for it.
    is `type: choice` with an `image`.
 4. **Seal.** Go through every rule in *Leaks* for every new question. Done when each
    question passes each rule that applies to its round.
-5. **Check.** Run `node tools/check.mjs`. Done when it is green.
+5. **Check.** Run `node tools/check.mjs --draft` (it skips the fact-check rule, and it
+   checks a pack that `index.yaml` does not list yet). Done when it is green.
 6. **Trial.** Write three panel sheets with `node tools/trial.mjs sheet <quiz.yaml>`:
    plain (`full`), `--blind` (options only) and `--predict` (with the answer). Start 4
    panel subagents with no context, on Sonnet; give each
@@ -43,7 +44,9 @@ question or an answer only when that person asks for it.
    Each reply file needs a top-level `mode:` that matches its sheet. Score with `node tools/trial.mjs score <quiz.yaml> <replies>`. The `predicted` column
    is the difficulty estimate (see `tools/benchmark/README.md`: about 6 points of error);
    the panel's own `right` column is not. Fix every `LEAK?` and `AMBIGUOUS?` flag, and
-   rewrite a question predicted above 90% or below 10%. Done when no flag is left.
+   rewrite a question predicted above 90% or below 10%. "Topic known from options" is
+   not a leak: the panel knows facts that the players do not. Done when no `LEAK?` or
+   `AMBIGUOUS?` flag is left; when one stays after two rewrites, report it as open.
 7. **Fact-check.** Start independent subagents with no context, about 10 questions each.
    Give each one `.claude/skills/write-questions/CHECKER.md` and the question YAML, and
    nothing else (no notes, no reasons). Record each verdict with
@@ -62,6 +65,9 @@ question or an answer only when that person asks for it.
 - A **strange effect** (a parasite that changes behaviour, a fungus that steers a host)
   needs a peer-reviewed source. Popular articles exaggerate these.
 - Wikipedia is a map to sources, never a reference itself.
+- A source counts only when its page was opened and read. A search snippet is not a
+  source. When a site refuses automated fetches, open an archived copy
+  (`https://web.archive.org/web/2024/<url>`) or use another source.
 - Each reference supports the exact claim, at the precision stated. A paper about the
   parasite in general is not a source for a number about it.
 - An estimate that varies between sources becomes a `range`, and the prompt says

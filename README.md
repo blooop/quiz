@@ -1,7 +1,15 @@
 # table-quiz
 
-A quiz night on one tablet. Cast it to the TV, take turns as host, and keep score on paper.
-It is a static site with no build step and no accounts.
+A family quiz night on one tablet. Open the site on a tablet, cast it to the TV, and take
+turns to host: the host reads each question aloud and taps **Reveal answer**, and everyone
+else writes their answers and keeps score on paper. There are no timers and no accounts.
+Rounds mix multiple choice, myth or fact, put-in-order, closest number, mystery clues,
+real-or-bluff, timelines and maps, and a game passes at 75%. It is a static site with no
+build step, so any fork can host its own quizzes on GitHub Pages.
+
+**Play it:** <https://blooop.github.io/table-quiz/>
+
+![A multiple-choice question from the engine-test quiz, as it shows on the TV](docs/screenshot.png)
 
 ## Play
 
@@ -87,4 +95,7 @@ node tools/test-trial.mjs  # trial panel sheets and scoring
 
 ## Licence
 
-MIT. `vendor/js-yaml.mjs` is MIT, © Vitaly Puzrin.
+MIT. `vendor/js-yaml.mjs` is MIT, © Vitaly Puzrin. Outline maps use
+[Natural Earth](https://www.naturalearthdata.com/) data (public domain). Street maps use
+data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL).
+The site uses system fonts and makes no requests to other sites.

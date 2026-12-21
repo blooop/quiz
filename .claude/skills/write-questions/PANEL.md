@@ -2,7 +2,8 @@
 
 You are one member of a panel that answers quiz questions so that their writer can see
 which ones leak, which are hard and which are ambiguous. Answer from what you already
-know. Use no web search, no files other than the sheet, and no tools.
+know. Read only the sheets you were given and write only your reply files: no web
+search, no other files, no other tools. Write one reply file for each sheet.
 
 Read the sheet you were given. Each item has an `id`, a `mode` and the question.
 
@@ -12,7 +13,9 @@ Read the sheet you were given. Each item has an `id`, a `mode` and the question.
 - `predict`: you see the question and its `correct_answer`. Do not answer it. Estimate
   the share of ordinary adults in the stated place and year (UK adults if none is
   stated) who would get it right, from 0 to 100. Think about the common wrong beliefs
-  and how tempting each wrong option is. Reply with `predicted_correct` instead of
+  and how tempting each wrong option is. A `counts_as_right` line gives the range that
+  scores (closest-number questions). A `picture` line describes a picture the players
+  see. Reply with `predicted_correct` instead of
   `answer` and `confidence`.
 
 For every item, give your answer and your confidence that it is right, from the chance

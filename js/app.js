@@ -61,6 +61,8 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 
+const REPO = 'https://github.com/blooop/table-quiz';
+
 function topbar(title, right) {
   return h('header.topbar',
     h('button.link', { onclick: () => home() }, '⌂ Home'),
@@ -95,24 +97,40 @@ function home() {
       h('span', c.description ?? ''),
       h('div.row.gamepick',
         h('span', 'Game'),
-        h('button.icon', { onclick: () => step(-1), 'aria-label': 'Previous game' }, '−'),
-        num = h('input.num', { type: 'number', min: 1, value: no, 'aria-label': 'Game number' }),
-        h('button.icon', { onclick: () => step(1), 'aria-label': 'Next game' }, '+'),
+        h('span.stepper',
+          h('button.icon', { onclick: () => step(-1), 'aria-label': 'Previous game' }, '−'),
+          num = h('input.num', { type: 'number', min: 1, value: no, 'aria-label': 'Game number' }),
+          h('button.icon', { onclick: () => step(1), 'aria-label': 'Next game' }, '+')),
         h('button.primary', { onclick: () => start(c.id, +num.value || 1) }, 'Start')),
       h('span.hint', no > 1
         ? `Games 1–${no - 1} were played on this tablet. Each game number has different questions.`
         : 'Each game number has different questions.'));
   };
 
+  const howStep = (ico, title, text) => h('li', h('span.ico', { 'aria-hidden': 'true' }, ico), h('strong', title), h('span', text));
   screen(
-    h('header.topbar', h('span.title', 'table-quiz')),
-    h('main.home',
+    h('header.hero',
+      h('div.brand', h('span.mark', { 'aria-hidden': 'true' }, '?'), h('h1', 'table-quiz')),
+      h('p.tagline', 'A family quiz night on one tablet. Cast it to the TV, take turns to host, and keep score on paper.'),
+      h('ol.howto',
+        howStep('📺', 'Cast it', 'Put the tablet on the TV so the whole room can see.'),
+        howStep('🎤', 'Take turns to host', 'The host reads aloud and taps Reveal answer, then passes the tablet on.'),
+        howStep('✍️', 'Score on paper', 'Everyone answers at once. No timers, no rush.'),
+        howStep('🏁', 'Pass at 75%', 'The end screen tells you how many points make a pass.'))),
+    h('main.home.enter',
       unfinished(saved)
-        ? h('p', h('button.primary.big', { onclick: () => resume(saved) },
+        ? h('p.resume', h('button.primary.big', { onclick: () => resume(saved) },
             `▶ Resume game ${saved.gameNo} (${catalogue.find((c) => c.id === saved.quizId).title})`))
         : null,
+      h('h2', 'Pick a quiz'),
       h('div.cards', catalogue.map(card)),
-      h('p', h('button.secondary', { onclick: () => hostSheetPicker() }, '📄 Host sheet: all answers for a game'))));
+      h('p.sheetlink', h('button.secondary', { onclick: () => hostSheetPicker() }, '📄 Host sheet: all answers for a game'))),
+    h('footer.site-footer',
+      h('p', 'table-quiz is free and open source. ', h('a', { href: REPO }, 'Source on GitHub'), '.'),
+      h('p', 'Code: ', h('a', { href: `${REPO}/blob/main/LICENSE` }, 'MIT licence'), '. ',
+        'Outline maps: ', h('a', { href: 'https://www.naturalearthdata.com/' }, 'Natural Earth'), ', public domain. ',
+        'Street maps: © ', h('a', { href: 'https://www.openstreetmap.org/copyright' }, 'OpenStreetMap contributors'), ', ODbL. ',
+        'Picture credits show with each answer.')));
 }
 
 async function resume(saved) {
@@ -144,13 +162,16 @@ const curQuestion = () => quiz.byId.get(game.rounds[game.pos.r].questionIds[game
 function renderIntro() {
   const r = game.pos.r;
   const round = curRound();
+  const n = game.rounds[r].questionIds.length;
   screen(
     topbar(quiz.title, `Game ${game.gameNo}`),
-    h('main.intro',
-      h('p.kicker', `Round ${r + 1} of ${game.rounds.length} · ${game.rounds[r].questionIds.length} questions`),
+    h('main.intro.enter',
+      h('div.roundcard', { 'aria-label': `Round ${r + 1} of ${game.rounds.length}` },
+        h('span.word', 'Round'), h('span.no', String(r + 1)), h('span.of', `of ${game.rounds.length}`)),
       h('h1', round.title),
+      h('p.kicker', h('span.chip', `${n} question${n === 1 ? '' : 's'}`)),
       round.how ? h('p.how', round.how) : round.mix ? h('p.how', 'A mix of question types. Each question says how to answer.') : null,
-      r > 0 ? h('p.hint', 'Pass the tablet to the next host.') : null,
+      r > 0 ? h('p.handover', '🎤 Pass the tablet to the next host.') : null,
       h('button.primary.big', { onclick: () => { game.pos = { r, q: 0, phase: 'ask', step: 1 }; save(); route(); } }, 'Start round')));
 }
 
@@ -178,11 +199,13 @@ function renderQuestion() {
       h('button' + (moreClues ? '.secondary' : '.primary'), { onclick: () => { game.pos.phase = 'reveal'; save(); renderQuestion(); } }, 'Reveal answer')));
   } else {
     body.push(
-      h('section.explain', h('p', question.explanation),
+      h('section.explain', h('p.label', 'Why'), h('p', question.explanation),
         h('ul.refs', question.references.map((ref) => h('li', h('a', { href: ref.url, target: '_blank', rel: 'noopener' }, ref.title))))),
       h('div.actions', h('button.primary', { onclick: next }, 'Next →')));
   }
-  screen(topbar(quiz.title, `Game ${game.gameNo}`), h('main.question', ...body));
+  // Animate in only when a new question arrives, not on each clue or the reveal.
+  const cls = 'main.question' + (revealed ? '.revealed' : '.asking') + (!revealed && step === 1 ? '.enter' : '');
+  screen(topbar(quiz.title, `Game ${game.gameNo} · Round ${r + 1}/${game.rounds.length}`), h(cls, ...body));
 }
 
 function next() {
@@ -206,7 +229,7 @@ function renderOutro() {
   const round = curRound();
   screen(
     topbar(quiz.title, `Game ${game.gameNo}`),
-    h('main.intro.outro',
+    h('main.intro.outro.enter',
       h('p.kicker', `End of round ${r + 1}`),
       h('h1', round.title),
       TYPES[round.type].roundEnd(round, game.rounds[r].questionIds.length),
@@ -218,10 +241,13 @@ function renderEnd() {
   const n = total();
   screen(
     topbar(quiz.title, `Game ${game.gameNo}`),
-    h('main.end',
-      h('h1', 'The end'),
-      h('p.big', `${n} questions count to the pass mark`),
-      h('p.how', `Add up your scores. ${passScore(n, mark)} or more is a pass (${Math.round(mark * 100)}%, as in the Life in the UK test).`),
+    h('main.end.enter',
+      h('p.kicker', `Game ${game.gameNo} complete`),
+      h('h1', '🎉 The end'),
+      h('div.passcard',
+        h('span.score', String(passScore(n, mark)), h('small', ` / ${n}`)),
+        h('span.label', 'points or more is a pass')),
+      h('p.how', `Add up your scores. ${n} questions count to the pass mark. ${passScore(n, mark)} or more is a pass (${Math.round(mark * 100)}%, as in the Life in the UK test).`),
       h('p.hint', 'A player who hosted a round passes with the same percentage of the questions they answered.'),
       h('div.actions',
         h('button.primary', { onclick: () => start(game.quizId, game.gameNo + 1) }, `Play game ${game.gameNo + 1}`),

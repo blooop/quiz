@@ -62,10 +62,15 @@ function sheetItem(q, blind, predict) {
   const type = typeOfQ(q);
   const item = { id: neutralId(q, blind), type, mode: predict ? 'predict' : blind ? 'blind' : 'full' };
   if (!blind) item.question = q.prompt;
+  if (!blind && q.image?.alt) item.picture = `(the players see a picture: ${q.image.alt})`;
   if (type === 'timeline' && !blind) item.known_events = q.events.map((e) => `${e.year}: ${e.label}`);
   if (type === 'mystery') item.clues = q.clues;
   if (type === 'order') item.items = shuffled(q.items, `trial|${q.id}`).map((it, i) => `${LETTERS[i]}: ${it}`);
   if (type === 'number' && q.unit) item.unit = q.unit;
+  if (type === 'number' && predict) {
+    const [lo, hi] = q.range ?? [q.answer / 1.25, q.answer * 1.25];
+    item.counts_as_right = `any answer from ${+lo.toPrecision(3)} to ${+hi.toPrecision(3)}`;
+  }
   const opts = options(q, type);
   if (opts) item.options = opts.map((o, i) => `${i + 1}: ${o}`);
   if (predict) item.correct_answer = answerText(q, type);
@@ -123,9 +128,16 @@ for (const q of quiz.questions) {
   const right = f.length ? f.filter((a) => isRight(q, type, a.answer)).length / f.length : null;
   const conf = f.length ? f.reduce((s, a) => s + Number(a.confidence) / 100, 0) / f.length : null;
   const blindHit = b.length ? b.filter((a) => isRight(q, type, a.answer)).length / b.length : null;
+  // Confidence of the blind panellists who found the answer: a real leak makes them sure.
+  const blindRight = b.filter((a) => isRight(q, type, a.answer));
+  const blindConf = blindRight.length ? blindRight.reduce((s, a) => s + Number(a.confidence) / 100, 0) / blindRight.length : 0;
   const answers = new Set(f.map((a) => String(a.answer).trim().toLowerCase()));
   const flags = [];
-  if (blindHit != null && b.length >= 3 && blindHit - chance(q, type) >= 0.4) flags.push('LEAK? options alone point to the answer');
+  // A leak: most blind panellists find the answer AND are fairly sure. Hits at low
+  // confidence mean the panel recognises the topic from the options, which people at the
+  // table cannot do.
+  if (blindHit != null && b.length >= 3 && blindHit - chance(q, type) >= 0.4 && blindConf >= 0.6) flags.push('LEAK? options alone point to the answer');
+  else if (blindHit != null && b.length >= 3 && blindHit - chance(q, type) >= 0.4) flags.push('topic known from options (low confidence; not a leak)');
   if (f.length >= 3 && answers.size > 1 && conf >= 0.75 && right > 0 && right < 1) flags.push('AMBIGUOUS? confident panel split');
   if (right === 1 && conf >= 0.95) flags.push('EASY for the panel');
   const p = predicted.get(q.id) ?? [];
