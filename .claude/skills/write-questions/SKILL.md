@@ -18,14 +18,20 @@ quote a question or an answer only when that person asks for it by id.
 ## Steps
 
 1. **Read the brief.** Read `quizzes/<id>/BRIEF.md` (topic, audience, round mix, content
-   rules) and the `rounds:` block of its `quiz.yaml`. Done when you can state the
-   number of questions each round needs.
+   rules) and the `rounds:` block of its `quiz.yaml`. A new pack has no brief yet: write
+   one with the four sections of `quizzes/diseases/BRIEF.md` (Topic, Players, Round mix,
+   Pack settings), copying its Round mix unless the request gives another; for a
+   mixed-round quiz the brief's table is the source of each round's `mix`. Done when
+   you can state the number of questions of each kind that each round needs.
 2. **Research.** For each question, find the claim in two independent sources before you
    write it (see *Sources*). Done when every planned question has two sources that each
    state its answer.
 3. **Write.** Add the questions to `quiz.yaml` (schema: `README.md`, examples:
    `quizzes/engine-test/quiz.yaml`). Ids are stable slugs (`plague-1665-deaths`); a
-   changed question keeps its id.
+   changed question keeps its id. A new pack's `quiz.yaml` has `title`, `description`,
+   `pass_mark: 0.75`, `require_checks: true` and only the rounds whose questions are
+   all written. In a mixed round, each question has a `type` and no `round`; a picture
+   is `type: choice` with an `image`.
 4. **Seal.** Go through every rule in *Leaks* for every new question. Done when each
    question passes each rule that applies to its round.
 5. **Check.** Run `node tools/check.mjs`. Done when it is green.
@@ -33,7 +39,7 @@ quote a question or an answer only when that person asks for it by id.
    plain (`full`), `--blind` (options only) and `--predict` (with the answer). Start 4
    panel subagents with no context, on Sonnet; give each
    `.claude/skills/write-questions/PANEL.md` and the three sheets, and nothing else.
-   Score with `node tools/trial.mjs score <quiz.yaml> <replies>`. The `predicted` column
+   Each reply file needs a top-level `mode:` that matches its sheet. Score with `node tools/trial.mjs score <quiz.yaml> <replies>`. The `predicted` column
    is the difficulty estimate (see `tools/benchmark/README.md`: about 6 points of error);
    the panel's own `right` column is not. Fix every `LEAK?` and `AMBIGUOUS?` flag, and
    rewrite a question predicted above 90% or below 10%. Done when no flag is left.
@@ -44,13 +50,14 @@ quote a question or an answer only when that person asks for it by id.
 8. **Apply.** Fix each `fix` and re-check it with a new checker; delete each `drop`.
    Done when `node tools/check.mjs` is green and every question has a `pass` recorded
    for its current text (the check enforces this when the quiz sets `require_checks: true`).
+   Then list a new pack in `quizzes/index.yaml` and run the check again.
 9. **Report** the counts per round, the number fixed and dropped, and the check output.
 
 ## Sources
 
 - Two **independent** sources for each answer: not one copying the other, not two pages
   of one site. At least one is authoritative: a national or international health agency,
-  a museum or university, a peer-reviewed paper, or an edited encyclopedia.
+  a museum, archive or university, a peer-reviewed paper, or an edited encyclopedia.
 - A **strange effect** (a parasite that changes behaviour, a fungus that steers a host)
   needs a peer-reviewed source. Popular articles exaggerate these.
 - Wikipedia is a map to sources, never a reference itself.
@@ -70,7 +77,7 @@ rest is on you and the checker.
   shown only on the reveal. Items have a similar length and form.
 - **Multiple choice:** the right option is not the longest, the most precise or the only
   hedged one. All options have the same kind and grammar (no "an" that fits only one).
-  Wrong options are real and plausible (real diseases, real places, real years), never
+  Wrong options are real and plausible (real names, real places, real years), never
   "all of the above".
 - **Myth or fact:** the statement reads the same either way: no "some people say" on a
   myth, no oddly exact detail on a fact. Aim for about half myths.
@@ -83,8 +90,8 @@ rest is on you and the checker.
   positions sit far enough apart to read (the check enforces 6% of the span).
 - **Map:** the prompt names neither the place nor its country when the pins sit in
   different countries. Wrong pins are real, plausible places.
-- **Mystery:** clues run hardest first. No clue holds a word of the disease's name or its
-  cause's name until the last clue.
+- **Mystery:** clues run hardest first. No clue holds a word of the answer's name (or,
+  for a disease, its cause's name) until the last clue.
 - **Picture:** the image itself shows no label, caption or watermark naming the answer.
   The alt text describes what is visible without naming it.
 - **Across the game:** one fact, one question. An explanation never answers another

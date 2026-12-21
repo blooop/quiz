@@ -1,7 +1,7 @@
 import { h } from '../dom.js';
 
 export default {
-  label: 'Mystery disease',
+  label: 'Mystery',
   how: 'The clues come one at a time, as slowly as you like. Write a guess when you are ready; you can change it until the answer shows.',
   validate(q) {
     const e = [];

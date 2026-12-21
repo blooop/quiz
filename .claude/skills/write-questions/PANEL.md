@@ -29,6 +29,7 @@ Write only this YAML, one item for each sheet item, in sheet order:
 
 ```yaml
 panelist: <your name for this run, any word>
+mode: <the sheet's mode: full, blind or predict>
 answers:
   - id: <item id>
     answer: <answer>
