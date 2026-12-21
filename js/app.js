@@ -159,7 +159,7 @@ function renderQuestion() {
   const type = TYPES[round.type];
   const question = curQuestion();
   const revealed = phase === 'reveal';
-  const ctx = { seed: `${game.quizId}|${game.gameNo}`, step, revealed, round };
+  const ctx = { seed: `${game.quizId}|${game.gameNo}`, step, revealed, round, base: quiz.base };
   const steps = type.steps ? type.steps(question) : 1;
   const moreClues = !revealed && step < steps;
 

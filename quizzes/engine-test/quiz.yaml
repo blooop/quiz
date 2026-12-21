@@ -27,13 +27,24 @@ rounds:
 - id: mystery
   title: Mystery disease
   type: mystery
-  how: The clues come one at a time, as slowly as you like. Write a guess whenever you are ready, and change it if a clue changes your mind. After the last clue, a right final answer gets the point.
+  how: The clues come one at a time, as slowly as you like. Write a guess whenever you are ready, and change it if a clue
+    changes your mind. After the last clue, a right final answer gets the point.
   count: 2
 - id: chart
   title: Read the picture
   type: choice
   how: Look at the picture. Hold up 1, 2, 3 or 4 fingers.
   count: 3
+- id: timeline
+  title: Timeline
+  type: timeline
+  count: 2
+  how: Where on the timeline does the event go? Hold up 1, 2, 3 or 4 fingers.
+- id: map
+  title: Map
+  type: map
+  count: 2
+  how: Which pin is it? Hold up 1, 2, 3 or 4 fingers.
 - id: bluff
   title: Real or bluff
   type: bluff
@@ -1058,3 +1069,405 @@ questions:
   tags:
   - fake
   - history
+- id: fake-timeline-1
+  round: timeline
+  prompt: (Fake 1) When did the Zorbit Wobbles start?
+  events:
+  - year: 1261
+    label: Snorvel Pox
+  - year: 1637
+    label: Frastic Pox
+  - year: 1759
+    label: Zorbit Pox
+  options:
+  - 1390
+  - 1520
+  - 1640
+  - 1830
+  answer: 1520
+  label: Zorbit Wobbles
+  explanation: FAKE. This is test question fake-timeline-1. It checks the timeline layout.
+  references:
+  - title: Fake source A for fake-timeline-1
+    url: https://example.org/fake-timeline-1/a
+  - title: Fake source B for fake-timeline-1
+    url: https://example.org/fake-timeline-1/b
+  tags:
+  - fake
+- id: fake-map-1
+  round: map
+  prompt: (Fake 1) Where did Quellan Fever start?
+  pins:
+  - name: Quellanton
+    lat: 51.5
+    lon: -0.1
+  - name: Wezzleton
+    lat: 48.9
+    lon: 2.35
+  - name: Snorvelton
+    lat: 52.5
+    lon: 13.4
+  - name: Drabbitton
+    lat: 41.9
+    lon: 12.5
+  answer: Wezzleton
+  explanation: FAKE. This is test question fake-map-1. It checks the map layout.
+  references:
+  - title: Fake source A for fake-map-1
+    url: https://example.org/fake-map-1/a
+  - title: Fake source B for fake-map-1
+    url: https://example.org/fake-map-1/b
+  tags:
+  - fake
+- id: fake-timeline-2
+  round: timeline
+  prompt: (Fake 2) When did the Frastic Wobbles start?
+  events:
+  - year: 1104
+    label: Drabbit Pox
+  - year: 1389
+    label: Plonk Pox
+  - year: 1556
+    label: Mibble Pox
+  options:
+  - 1050
+  - 1280
+  - 1480
+  - 1910
+  answer: 1910
+  label: Frastic Wobbles
+  explanation: FAKE. This is test question fake-timeline-2. It checks the timeline layout.
+  references:
+  - title: Fake source A for fake-timeline-2
+    url: https://example.org/fake-timeline-2/a
+  - title: Fake source B for fake-timeline-2
+    url: https://example.org/fake-timeline-2/b
+  tags:
+  - fake
+- id: fake-map-2
+  round: map
+  prompt: (Fake 2) Where did Mibble Fever start?
+  pins:
+  - name: Mibbleton
+    lat: 30.0
+    lon: 31.2
+  - name: Quellanton
+    lat: -1.3
+    lon: 36.8
+  - name: Tazzleton
+    lat: 6.5
+    lon: 3.4
+  - name: Plonkton
+    lat: -26.2
+    lon: 28.0
+  answer: Plonkton
+  explanation: FAKE. This is test question fake-map-2. It checks the map layout.
+  references:
+  - title: Fake source A for fake-map-2
+    url: https://example.org/fake-map-2/a
+  - title: Fake source B for fake-map-2
+    url: https://example.org/fake-map-2/b
+  tags:
+  - fake
+- id: fake-timeline-3
+  round: timeline
+  prompt: (Fake 3) When did the Mibble Wobbles start?
+  events:
+  - year: 1001
+    label: Plonk Pox
+  - year: 1129
+    label: Wezzle Pox
+  - year: 1135
+    label: Frastic Pox
+  options:
+  - 1150
+  - 1470
+  - 1750
+  - 1820
+  answer: 1150
+  label: Mibble Wobbles
+  explanation: FAKE. This is test question fake-timeline-3. It checks the timeline layout.
+  references:
+  - title: Fake source A for fake-timeline-3
+    url: https://example.org/fake-timeline-3/a
+  - title: Fake source B for fake-timeline-3
+    url: https://example.org/fake-timeline-3/b
+  tags:
+  - fake
+- id: fake-map-3
+  round: map
+  prompt: (Fake 3) Where did Mibble Fever start? (street map)
+  pins:
+  - name: Mibbleton
+    lat: 51.5133
+    lon: -0.1367
+  - name: Frasticton
+    lat: 51.5115
+    lon: -0.132
+  - name: Drabbitton
+    lat: 51.51
+    lon: -0.14
+  - name: Tazzleton
+    lat: 51.515
+    lon: -0.129
+  answer: Mibbleton
+  explanation: FAKE. This is test question fake-map-3. It checks the map layout.
+  references:
+  - title: Fake source A for fake-map-3
+    url: https://example.org/fake-map-3/a
+  - title: Fake source B for fake-map-3
+    url: https://example.org/fake-map-3/b
+  tags:
+  - fake
+  basemap: streets
+- id: fake-timeline-4
+  round: timeline
+  prompt: (Fake 4) When did the Plonk Wobbles start?
+  events:
+  - year: 1169
+    label: Tazzle Pox
+  - year: 1369
+    label: Tazzle Pox
+  - year: 1424
+    label: Zorbit Pox
+  options:
+  - 1110
+  - 1190
+  - 1260
+  - 1350
+  answer: 1190
+  label: Plonk Wobbles
+  explanation: FAKE. This is test question fake-timeline-4. It checks the timeline layout.
+  references:
+  - title: Fake source A for fake-timeline-4
+    url: https://example.org/fake-timeline-4/a
+  - title: Fake source B for fake-timeline-4
+    url: https://example.org/fake-timeline-4/b
+  tags:
+  - fake
+- id: fake-map-4
+  round: map
+  prompt: (Fake 4) Where did Quellan Fever start?
+  pins:
+  - name: Quellanton
+    lat: 40.7
+    lon: -74.0
+  - name: Plonkton
+    lat: 19.4
+    lon: -99.1
+  - name: Wezzleton
+    lat: -23.5
+    lon: -46.6
+  - name: Drabbitton
+    lat: -12.0
+    lon: -77.0
+  answer: Wezzleton
+  explanation: FAKE. This is test question fake-map-4. It checks the map layout.
+  references:
+  - title: Fake source A for fake-map-4
+    url: https://example.org/fake-map-4/a
+  - title: Fake source B for fake-map-4
+    url: https://example.org/fake-map-4/b
+  tags:
+  - fake
+- id: fake-timeline-5
+  round: timeline
+  prompt: (Fake 5) When did the Mibble Wobbles start?
+  events:
+  - year: 1323
+    label: Zorbit Pox
+  - year: 1492
+    label: Plonk Pox
+  - year: 1713
+    label: Zorbit Pox
+  options:
+  - 1130
+  - 1690
+  - 1800
+  - 1930
+  answer: 1930
+  label: Mibble Wobbles
+  explanation: FAKE. This is test question fake-timeline-5. It checks the timeline layout.
+  references:
+  - title: Fake source A for fake-timeline-5
+    url: https://example.org/fake-timeline-5/a
+  - title: Fake source B for fake-timeline-5
+    url: https://example.org/fake-timeline-5/b
+  tags:
+  - fake
+- id: fake-map-5
+  round: map
+  prompt: (Fake 5) Where did Drabbit Fever start?
+  pins:
+  - name: Drabbitton
+    lat: 51.5
+    lon: -0.1
+  - name: Zorbitton
+    lat: 48.9
+    lon: 2.35
+  - name: Tazzleton
+    lat: 52.5
+    lon: 13.4
+  - name: Mibbleton
+    lat: 41.9
+    lon: 12.5
+  answer: Mibbleton
+  explanation: FAKE. This is test question fake-map-5. It checks the map layout.
+  references:
+  - title: Fake source A for fake-map-5
+    url: https://example.org/fake-map-5/a
+  - title: Fake source B for fake-map-5
+    url: https://example.org/fake-map-5/b
+  tags:
+  - fake
+- id: fake-timeline-6
+  round: timeline
+  prompt: (Fake 6) When did the Tazzle Wobbles start?
+  events:
+  - year: 1009
+    label: Frastic Pox
+  - year: 1592
+    label: Quellan Pox
+  - year: 1861
+    label: Frastic Pox
+  options:
+  - 1180
+  - 1310
+  - 1420
+  - 1910
+  answer: 1310
+  label: Tazzle Wobbles
+  explanation: FAKE. This is test question fake-timeline-6. It checks the timeline layout.
+  references:
+  - title: Fake source A for fake-timeline-6
+    url: https://example.org/fake-timeline-6/a
+  - title: Fake source B for fake-timeline-6
+    url: https://example.org/fake-timeline-6/b
+  tags:
+  - fake
+- id: fake-map-6
+  round: map
+  prompt: (Fake 6) Where did Wezzle Fever start?
+  pins:
+  - name: Wezzleton
+    lat: 30.0
+    lon: 31.2
+  - name: Glimpton
+    lat: -1.3
+    lon: 36.8
+  - name: Tazzleton
+    lat: 6.5
+    lon: 3.4
+  - name: Plonkton
+    lat: -26.2
+    lon: 28.0
+  answer: Tazzleton
+  explanation: FAKE. This is test question fake-map-6. It checks the map layout.
+  references:
+  - title: Fake source A for fake-map-6
+    url: https://example.org/fake-map-6/a
+  - title: Fake source B for fake-map-6
+    url: https://example.org/fake-map-6/b
+  tags:
+  - fake
+- id: fake-timeline-7
+  round: timeline
+  prompt: (Fake 7) When did the Drabbit Wobbles start?
+  events:
+  - year: 1110
+    label: Quellan Pox
+  - year: 1473
+    label: Frastic Pox
+  - year: 1794
+    label: Wezzle Pox
+  options:
+  - 1170
+  - 1400
+  - 1590
+  - 1980
+  answer: 1400
+  label: Drabbit Wobbles
+  explanation: FAKE. This is test question fake-timeline-7. It checks the timeline layout.
+  references:
+  - title: Fake source A for fake-timeline-7
+    url: https://example.org/fake-timeline-7/a
+  - title: Fake source B for fake-timeline-7
+    url: https://example.org/fake-timeline-7/b
+  tags:
+  - fake
+- id: fake-map-7
+  round: map
+  prompt: (Fake 7) Where did Mibble Fever start? (street map)
+  pins:
+  - name: Mibbleton
+    lat: 51.5133
+    lon: -0.1367
+  - name: Wezzleton
+    lat: 51.5115
+    lon: -0.132
+  - name: Plonkton
+    lat: 51.51
+    lon: -0.14
+  - name: Glimpton
+    lat: 51.515
+    lon: -0.129
+  answer: Mibbleton
+  explanation: FAKE. This is test question fake-map-7. It checks the map layout.
+  references:
+  - title: Fake source A for fake-map-7
+    url: https://example.org/fake-map-7/a
+  - title: Fake source B for fake-map-7
+    url: https://example.org/fake-map-7/b
+  tags:
+  - fake
+  basemap: streets
+- id: fake-timeline-8
+  round: timeline
+  prompt: (Fake 8) When did the Mibble Wobbles start?
+  events:
+  - year: 1319
+    label: Plonk Pox
+  - year: 1324
+    label: Snorvel Pox
+  - year: 1702
+    label: Mibble Pox
+  options:
+  - 1100
+  - 1400
+  - 1480
+  - 1550
+  answer: 1400
+  label: Mibble Wobbles
+  explanation: FAKE. This is test question fake-timeline-8. It checks the timeline layout.
+  references:
+  - title: Fake source A for fake-timeline-8
+    url: https://example.org/fake-timeline-8/a
+  - title: Fake source B for fake-timeline-8
+    url: https://example.org/fake-timeline-8/b
+  tags:
+  - fake
+- id: fake-map-8
+  round: map
+  prompt: (Fake 8) Where did Quellan Fever start?
+  pins:
+  - name: Quellanton
+    lat: 40.7
+    lon: -74.0
+  - name: Glimpton
+    lat: 19.4
+    lon: -99.1
+  - name: Drabbitton
+    lat: -23.5
+    lon: -46.6
+  - name: Zorbitton
+    lat: -12.0
+    lon: -77.0
+  answer: Glimpton
+  explanation: FAKE. This is test question fake-map-8. It checks the map layout.
+  references:
+  - title: Fake source A for fake-map-8
+    url: https://example.org/fake-map-8/a
+  - title: Fake source B for fake-map-8
+    url: https://example.org/fake-map-8/b
+  tags:
+  - fake

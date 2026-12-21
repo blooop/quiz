@@ -7,5 +7,7 @@ import number from './number.js';
 import mystery from './mystery.js';
 import bluff from './bluff.js';
 import range from './range.js';
+import timeline from './timeline.js';
+import map from './map.js';
 
-export const TYPES = { choice, mythfact, order, number, mystery, bluff, range };
+export const TYPES = { choice, mythfact, order, number, mystery, bluff, range, timeline, map };

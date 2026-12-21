@@ -78,3 +78,32 @@ input.num { width: 5rem; }
 .calib th, .calib td { padding: 0.4rem 1.4rem; border-bottom: 1px solid var(--line); text-align: center; }
 .calib th { color: var(--muted); font-weight: 500; }
 .calib tr.best td { color: var(--right); font-weight: 700; }
+
+.figure { margin: 1rem 0; text-align: center; }
+.figure svg { width: 100%; max-height: 52vh; border-radius: 0.6rem; }
+.figure .credit { color: var(--muted); font-size: 0.7rem; margin: 0.2rem 0 0; }
+.timeline { background: #f7f3e8; }
+.timeline .axis { stroke: #333; stroke-width: 3; }
+.timeline .tick { stroke: #333; stroke-width: 2; }
+.timeline .ticklabel { font-size: 18px; fill: #555; text-anchor: middle; }
+.timeline .stem { stroke: #999; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.timeline .event { fill: #4a78c2; }
+.timeline .eventlabel { font-size: 19px; fill: #222; text-anchor: middle; }
+.timeline .strong { font-weight: 700; fill: #1e7a4c; }
+.pin circle { fill: var(--accent); stroke: #222; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.pin .pinlabel { fill: #111; font-weight: 800; text-anchor: middle; font-size: 22px; }
+.pin.right circle { fill: var(--right); }
+.pin.dim { opacity: 0.35; }
+.map .sea { fill: #bcd6ea; }
+.map .land { fill: #efe6cf; stroke: #8a7f66; stroke-width: 0.8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.map .placelabel { fill: #111; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.figure svg.map { display: block; margin: 0 auto; width: min(100%, calc(52vh * 16 / 9)); aspect-ratio: 16 / 9; max-height: none; }
+.map .tilebg { fill: #f4f1ea; }
+.map .st-park { fill: #d5e8c4; }
+.map .st-water { fill: #bcd6ea; }
+.map .st-river { fill: none; stroke: #bcd6ea; stroke-width: 6; vector-effect: non-scaling-stroke; }
+.map .st-major, .map .st-minor, .map .st-path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map .st-major { stroke: #ffffff; stroke-width: 7; }
+.map .st-minor { stroke: #ffffff; stroke-width: 3.5; }
+.map .st-path { stroke: #d9d2c3; stroke-width: 1.2; }
+.map .st-major { filter: drop-shadow(0 0 0.6px #b8ad96); }

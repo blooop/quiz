@@ -17,6 +17,7 @@ for (const entry of index.quizzes) {
   const errors = validateQuiz(quiz);
   for (const q of quiz?.questions ?? []) {
     if (q.image?.src && !existsSync(join(dirname(path), q.image.src))) errors.push(`question ${q.id}: image ${q.image.src} not found`);
+    if (q.basemap === 'streets' && !existsSync(join(dirname(path), 'maps', `${q.id}.json`))) errors.push(`question ${q.id}: no street data; run node tools/fetch-streets.mjs`);
   }
   // With require_checks, each question needs a 'pass' for its current text in checks.yaml.
   if (quiz?.require_checks) {

@@ -71,6 +71,10 @@ rest is on you and the checker.
 - **Closest number:** the prompt holds no figure that brackets the answer.
 - **Confidence:** the prompt holds no figure that brackets the answer, and no unit
   that gives its scale away (ask "how far", not "how many km", when km would narrow it).
+- **Timeline:** event labels on the axis do not name or date the asked event; the
+  positions sit far enough apart to read (the check enforces 6% of the span).
+- **Map:** the prompt names neither the place nor its country when the pins sit in
+  different countries. Wrong pins are real, plausible places.
 - **Mystery:** clues run hardest first. No clue holds a word of the disease's name or its
   cause's name until the last clue.
 - **Picture:** the image itself shows no label, caption or watermark naming the answer.
@@ -94,6 +98,14 @@ sure of. Its questions need a single settled value (a measured length, a dated e
 census count), never an estimate that sources dispute; a disputed value goes to the
 closest-number round with a `range`. Mix scales across a round (years, millions,
 millimetres), so that no one habit of range width works for every question.
+
+## Maps and timelines
+
+The tablet draws `map` and `timeline` questions from data, so they need no image licence.
+A country or world map uses the built-in outline. A city or street map sets
+`basemap: streets`; then run `node tools/fetch-streets.mjs` to save its OpenStreetMap data
+(the public servers are often busy: run it again for the ones that failed). A historical
+map (John Snow's 1854 cholera map, an old plague map) is a picture question instead.
 
 ## Images
 
