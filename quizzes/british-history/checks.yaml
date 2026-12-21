@@ -1,0 +1,67 @@
+# Fact-check log: one entry per check, newest last. Written by tools/record-check.mjs.
+- id: tapestry-made-where
+  hash: b9045e1c3aaa
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    BM (403; snippet) and EH say most scholars think England, probably Canterbury; dissent noted, wording 'most
+    historians' fits. Image and alt clean.
+- id: stamford-to-hastings-days
+  hash: 677a53e9ebb9
+  verdict: pass
+  date: '2026-12-21'
+  note: EH gives 25 Sep and 14 Oct 1066 (19 days); royal.uk confirms 14 Oct; Historic England report 403.
+- id: harefoot-body
+  hash: cecece4ff3ce
+  verdict: pass
+  date: '2026-12-21'
+  note: 'Avalon ASC 1040: dragged up and thrown into a ditch; Collingwood: town ditch. Bluffs avoid fen/Thames variants.'
+- id: mystery-norway-king
+  hash: 1df16e156fd2
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Both sources confirm Stiklestad at 15, St Olaf, Russia, Byzantine service, king from 1045/46, died 1066 in England.
+    No clue names the answer.
+- id: william-crowned-delay
+  hash: 5e11e2f43d98
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Both references give Christmas Day 1066 at Westminster; royal.uk gives 14 Oct for Hastings; 72 days = about ten
+    weeks.
+- id: chronicle-english-after-1066
+  hash: a2b3a7a59b23
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Cambridge: MS E copied at Peterborough c.1121, continued to 1154, evidence of English writing after the Conquest.
+    Bodleian 403.
+- id: domesday-covered-place
+  hash: a7d786a41c1b
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Answer right. VCH only says blank folios may have been meant for London; no reference supports the Winchester blank.
+    Soften the explanation.
+- id: cnut-tide-story
+  hash: d584c31d8eb9
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Myth is right, but Henry's version has no flattering courtiers (added by Hume, 18th c.); BL says more than a
+    century. Fix explanation.
+- id: domesday-covered-place
+  hash: 53f8a1d31dd5
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Re-check: Open Domesday lists Cornwall; Hull: Durham absent; VCH: London missing, folios probably left for it; TNA
+    (403, snippet/catalogue) lists London, Winchester, Northumberland, Durham.
+- id: cnut-tide-story
+  hash: 13b1355a3368
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Re-check: Henry of Huntingdon oldest source, over a century later, point is only God controls nature; Medievalists:
+    Hume added flattering courtiers.

@@ -8,3 +8,7 @@ quizzes:
     path: quizzes/diseases/quiz.yaml
     title: Diseases, past and strange
     description: Plagues, cures and the odd things that infections do to their hosts.
+  - id: british-history
+    path: quizzes/british-history/quiz.yaml
+    title: 1066 and the Norman Conquest
+    description: The year England changed hands, and the fifty years either side of it.

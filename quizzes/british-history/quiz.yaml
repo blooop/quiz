@@ -1,0 +1,165 @@
+title: 1066 and the Norman Conquest
+description: The year England changed hands, and the fifty years either side of it.
+pass_mark: 0.75
+require_checks: true
+rounds:
+- {id: r1, title: Round 1, mix: [{kind: choice, count: 2}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}]}
+questions:
+- id: william-crowned-delay
+  type: choice
+  prompt: >-
+    William of Normandy beat King Harold at the Battle of Hastings in October 1066. How long after the battle was
+    William crowned king at Westminster Abbey?
+  options:
+  - The next day
+  - About ten days
+  - About ten weeks
+  - About ten months
+  answer: About ten weeks
+  explanation: >-
+    He was crowned on Christmas Day. First he had to take Dover and Canterbury and circle round London until its
+    leaders gave in.
+  references:
+  - title: English Heritage — History of Battle Abbey and Battlefield
+    url: https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/
+  - title: The Royal Family — William I 'The Conqueror' (r. 1066–1087)
+    url: https://www.royal.uk/william-the-conqueror
+  tags: [1066, coronation]
+
+- id: domesday-covered-place
+  type: choice
+  prompt: >-
+    In 1086 William the Conqueror's officials surveyed land, people and animals across most of England, and wrote
+    the results in Domesday Book. Some places were left out. Which one of these does Domesday Book describe?
+  options:
+  - Cornwall
+  - Durham
+  - Northumberland
+  - The City of London
+  answer: Cornwall
+  explanation: >-
+    The far north, Durham and Northumberland, was never surveyed, and the City of London and Winchester are missing
+    too: the book leaves blank pages that were probably meant for them. Cornwall, at the other end of England, is in.
+  references:
+  - title: The National Archives — How to look for records of Domesday Book
+    url: https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/domesday-book/
+  - title: Victoria County History, Middlesex vol. 1 — Domesday Survey, Introduction I
+    url: https://www.british-history.ac.uk/vch/middx/vol1/pp80-88
+  - title: University of Hull, Beresford's Lost Villages — Durham
+    url: https://dmv.wordpress.hull.ac.uk/index.php/durham-2/
+  - title: Open Domesday — Cornwall
+    url: https://opendomesday.org/county/cornwall/
+  tags: [after, domesday]
+
+- id: cnut-tide-story
+  type: mythfact
+  prompt: >-
+    In the oldest written version of the famous story, King Cnut orders the tide to go back because he believes
+    that he can control the sea.
+  answer: myth
+  explanation: >-
+    In Henry of Huntingdon's story, written more than a century after Cnut died, Cnut does it to show that the power
+    of kings is empty and only God commands the sea. The flattering courtiers were added in the 1700s.
+  references:
+  - title: British Library — Turning the tide
+    url: https://www.bl.uk/stories/blogs/posts/turning-the-tide
+  - title: Medievalists.net — The changing story of Cnut and the waves
+    url: https://www.medievalists.net/2015/05/the-changing-story-of-cnut-and-the-waves/
+  tags: [before, cnut]
+
+- id: chronicle-english-after-1066
+  type: mythfact
+  prompt: >-
+    Monks went on writing the Anglo-Saxon Chronicle in English after the Norman Conquest.
+  answer: fact
+  explanation: >-
+    At Peterborough Abbey, monks kept the Chronicle going in English until 1154, nearly ninety years after
+    Hastings. Its last pages show Old English turning into the Middle English of later centuries.
+  references:
+  - title: Cambridge University Press — The Anglo-Saxon Chronicle, vol. 7, MS E — The Manuscript
+    url: https://cambridge.org/core/books/anglosaxon-chronicle-7-ms-e/manuscript/7CC1581C1F41237AE12D3BCE01C90DC1
+  - title: Bodleian Libraries — MS. Laud Misc. 636 (The Peterborough Chronicle)
+    url: https://medieval.bodleian.ox.ac.uk/catalog/manuscript_7423
+  tags: [after, chronicle]
+
+- id: tapestry-made-where
+  type: choice
+  prompt: >-
+    This scene comes from the Bayeux Tapestry, a strip of embroidery about 70 metres long that tells the story of
+    1066. Where do most historians think it was made?
+  image:
+    src: img/r1-picture.jpg
+    alt: An embroidered scene of men in tunics pointing up at a bright object in the sky beside a tower
+    credit: Bayeux Tapestry, 11th century. Photo by Myrabella, public domain, via Wikimedia Commons.
+  options:
+  - Canterbury
+  - Bayeux
+  - Rouen
+  - London
+  answer: Canterbury
+  explanation: >-
+    It has hung in Bayeux for centuries, but its style matches books made in Canterbury, so most experts think
+    English needleworkers made it, probably for William's half-brother Odo, Bishop of Bayeux.
+  references:
+  - title: British Museum — Everything you need to know about the Bayeux Tapestry
+    url: https://www.britishmuseum.org/blog/everything-you-need-know-about-bayeux-tapestry
+  - title: English Heritage — A Canterbury tale, the Bayeux Tapestry and St Augustine's Abbey
+    url: https://www.english-heritage.org.uk/visit/places/st-augustines-abbey/history-and-stories/a-canterbury-tale-the-bayeux-tapestry-and-st-augustines-abbey/
+  tags: [1066, tapestry]
+
+- id: stamford-to-hastings-days
+  type: number
+  prompt: >-
+    In autumn 1066 King Harold's army won the Battle of Stamford Bridge, near York. Then it went south to fight
+    William at the Battle of Hastings. How many days after Stamford Bridge was Hastings fought?
+  answer: 19
+  unit: days
+  explanation: >-
+    Stamford Bridge was on 25 September and Hastings on 14 October. In under three weeks Harold heard of William's
+    landing, came south through London and fought again with a tired army.
+  references:
+  - title: English Heritage — History of Battle Abbey and Battlefield
+    url: https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/
+  - title: Historic England — Battlefield report, Stamford Bridge 1066
+    url: https://historicengland.org.uk/content/docs/listing/battlefields/stamford-bridge
+  - title: The Royal Family — Harold II (r. Jan–Oct 1066)
+    url: https://www.royal.uk/harold-ii-r-jan-oct-1066
+  tags: [1066, hastings]
+
+- id: harefoot-body
+  type: bluff
+  prompt: >-
+    Harold Harefoot, a son of King Cnut, ruled England until he died in 1040. His half-brother Harthacnut then
+    became king. What did the new king do with Harold's body?
+  answer: He had it dug up from its grave and thrown into a ditch.
+  bluffs:
+  - He had it dug up from its grave and reburied face down at a crossroads.
+  - He had it dug up from its grave and sent across the sea to Denmark.
+  explanation: >-
+    The Anglo-Saxon Chronicle says Harthacnut had Harold dragged out of his grave and thrown away. Later
+    writers say Londoners took the body back and buried it at St Clement Danes.
+  references:
+  - title: The Anglo-Saxon Chronicle, entry for 1040 (Avalon Project, Yale Law School)
+    url: https://avalon.law.yale.edu/medieval/ang11.asp
+  - title: W. G. Collingwood, Scandinavian Britain (1908), p. 164 (Project Runeberg)
+    url: https://runeberg.org/scanbrit/0164.html
+  tags: [before, harefoot]
+
+- id: mystery-norway-king
+  type: mystery
+  prompt: Name this man.
+  clues:
+  - As a boy of about fifteen he fought in a battle in which his half-brother, a king later made a saint, was killed.
+  - He fled east through Russia and served for years as a soldier of the Byzantine emperor in Constantinople.
+  - In the 1040s he came home rich and became king of Norway.
+  - In 1066 he invaded the north of England to take its crown, and was killed there in battle.
+  answer: Harald Hardrada
+  explanation: >-
+    Harald Sigurdsson, known as Hardrada, was one of three men who fought for the English crown in 1066. He died
+    at Stamford Bridge, and is often called the last real Viking.
+  references:
+  - title: Viking Ship Museum, Roskilde — Harald Hardrada of Norway
+    url: https://vikingeskibsmuseet.dk/en/professions/education/viking-age-people/historical-characters/harald-hardrada-of-norway
+  - title: University of Oslo, Coin Cabinet — Harald Hardråde (the Ruthless) 1047–1066
+    url: https://www.dokpro.uio.no/umk_eng/myntherr/hhaa.html
+  tags: [1066, hardrada]
