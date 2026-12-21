@@ -119,7 +119,8 @@ function home() {
       h('h1.brand', 'quiz'),
       h('p.tagline', 'Cast the tablet to the TV, take turns to host, and keep score on paper.'),
       h('p.hint', 'Each question set is a different group of questions. Pick the next set you have not played; the same number gives the same questions on every device.'),
-      unfinished(saved)
+      // Offer to resume only a quiz that is listed (a hidden quiz does not tempt anyone).
+      unfinished(saved) && catalogue.some((c) => c.id === saved.quizId)
         ? h('p.resume', h('button.primary', { onclick: () => resume(saved) },
             `Resume question set ${saved.gameNo} (${catalogue.find((c) => c.id === saved.quizId).title})`))
         : null,
