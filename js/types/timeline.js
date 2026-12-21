@@ -47,7 +47,7 @@ function scale(q) {
 
 function axis(q, H) {
   const { lo, hi, step, x } = scale(q);
-  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'timeline', role: 'img' });
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'timeline', role: 'img', style: `--ar: ${W / H}` });
   svg.append(s('line', { x1: PAD - 20, y1: AXIS, x2: W - PAD + 20, y2: AXIS, class: 'axis' }));
   for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) {
     svg.append(s('line', { x1: x(t), y1: AXIS - 6, x2: x(t), y2: AXIS + 6, class: 'tick' }),
@@ -81,19 +81,42 @@ function draw(q, ctx) {
   return svg;
 }
 
+// Tap to answer: the host taps a pin to cycle its letter (blank, A, B, C, blank). The picks
+// (ctx.picks: per pin 0 = blank, 1 = A, ...) show under each pin; the reveal marks each
+// picked pin right or wrong.
+const pickedLetter = (ctx, i) => (ctx.picks?.[i] ? LETTERS[ctx.picks[i] - 1] : null);
+const anyPicked = (ctx) => [0, 1, 2].some((i) => pickedLetter(ctx, i));
+
 function drawPlace(q, ctx) {
-  const { svg, x } = axis(q, ctx.revealed ? 340 : 280);
+  const picked = anyPicked(ctx);
+  const { svg, x } = axis(q, ctx.revealed ? 340 : 310);
   pins(q).forEach((e, i) => {
     const y = e.year;
-    svg.append(s('g', { class: svgClass('.pin' + (ctx.revealed ? '.right' : '')) },
+    const mine = pickedLetter(ctx, i);
+    const truth = letterOf(q, ctx.seed, e);
+    let cls = '.pin', attrs = {};
+    if (ctx.revealed) cls += !picked || mine === truth ? '.right' : mine ? '.wrong' : '';
+    else if (ctx.onCycle) {
+      const go = () => ctx.onCycle(i, 3);
+      cls += '.pick' + (mine ? '.selected' : '');
+      attrs = { role: 'button', tabindex: 0, 'aria-label': `Pin ${i + 1}: ${mine ?? 'no letter'}`, onclick: go,
+        onkeydown: (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); go(); } } };
+    }
+    svg.append(s('g', { class: svgClass(cls), ...attrs },
       s('line', { x1: x(y), y1: AXIS, x2: x(y), y2: AXIS + 55, class: 'stem' }),
       s('circle', { cx: x(y), cy: AXIS + 75, r: 20 }),
       s('text', { x: x(y), y: AXIS + 82, class: 'pinlabel' }, String(i + 1)),
-      // The reveal labels each pin with its letter and year, on two staggered rows.
-      ctx.revealed ? s('text', fit(x(y), `${letterOf(q, ctx.seed, e)} · ${yearText(y)}`, { y: AXIS + 122 + (i % 2) * 30, class: 'eventlabel strong' }), `${letterOf(q, ctx.seed, e)} · ${yearText(y)}`) : null));
+      !ctx.revealed && ctx.onCycle ? s('circle', { cx: x(y), cy: AXIS + 95, r: 46, class: 'hit' }) : null,
+      !ctx.revealed && mine ? s('text', { x: x(y), y: AXIS + 128, class: 'eventlabel pickmark' }, mine) : null,
+      // The reveal labels each pin with its letter and year, on two staggered rows. A wrong
+      // pick shows in the list below (placeList), where labels cannot overlap.
+      ctx.revealed ? s('text', fit(x(y), `${truth} · ${yearText(y)}`, { y: AXIS + 122 + (i % 2) * 30, class: 'eventlabel strong' }), `${truth} · ${yearText(y)}`) : null,
+      null));
   });
   return svg;
 }
+
+const placeRight = (q, ctx) => pins(q).filter((e, i) => pickedLetter(ctx, i) === letterOf(q, ctx.seed, e)).length;
 
 function placeList(q, ctx) {
   if (!ctx.revealed) {
@@ -103,7 +126,9 @@ function placeList(q, ctx) {
   return h('div',
     h('p.sequence', pins(q).map((e, i) => `${i + 1} ${letterOf(q, ctx.seed, e)}`).join(' · ')),
     h('ol.options.long.placelist', pins(q).map((e, i) =>
-      h('li.option.right', h('span.letter', String(i + 1)), h('span', `${letterOf(q, ctx.seed, e)}. ${e.label}`), h('span.tag', yearText(e.year))))),
+      h('li.option.right', h('span.letter', String(i + 1)), h('span', `${letterOf(q, ctx.seed, e)}. ${e.label}`), h('span.tag', yearText(e.year)),
+        pickedLetter(ctx, i) && pickedLetter(ctx, i) !== letterOf(q, ctx.seed, e) ? h('span.badge.bad', { title: 'Your pick' }, pickedLetter(ctx, i)) : null))),
+    anyPicked(ctx) ? h('p.verdict' + (placeRight(q, ctx) === 3 ? '.right' : '.wrong'), `Your picks: ${placeRight(q, ctx)} of 3 right.${placeRight(q, ctx) < 3 ? ' A wrong pick shows in red.' : ''}`) : null,
     h('p.hint', '1 point for each pin right, so 3 for all three. Right for the pass mark: all three. The other points are bonus.'));
 }
 
@@ -148,6 +173,8 @@ export default {
     ? h('div', h('div.figure', drawPlace(q, ctx)), placeList(q, ctx))
     : h('div.figure', draw(q, ctx), pinRow(ctx, q.options.length, q.options.indexOf(q.answer)))),
   pick: (q) => (isPlace(q) ? null : { n: q.options.length, answer: q.options.indexOf(q.answer) }),
+  // Place three: each pin takes a letter (app.js: cycle, game.pos.picks).
+  cycle: (q) => (isPlace(q) ? { n: 3, letters: 3 } : null),
   answerText: (q, ctx) => (isPlace(q)
     ? pins(q).map((e, i) => `${i + 1} ${letterOf(q, ctx.seed, e)} (${e.label}, ${yearText(e.year)})`).join(' · ')
     : `Position ${q.options.indexOf(q.answer) + 1}: ${yearText(q.answer)}`),

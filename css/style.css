@@ -9,6 +9,8 @@
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   /* Type scale: 0.875 / 1 / 1.25 / 1.75 / 2.5 rem. */
   font-size: clamp(16px, min(1.6vw, 2.7vh), 30px);
+  /* Question screen heights: the top bar, the button bar, the gap under the top bar. */
+  --top: 2.6rem; --bar: 3.6rem; --padtop: 0.5rem;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -25,7 +27,7 @@ p { margin: 0.6em 0; }
 .kicker { margin: 0; color: var(--muted); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; }
 
 /* ---------- top bar ---------- */
-.topbar { display: flex; align-items: center; gap: 1rem; padding: 0.5rem 2rem; border-bottom: 1px solid var(--line); }
+.topbar { display: flex; align-items: center; gap: 1rem; height: var(--top); padding: 0 2rem; border-bottom: 1px solid var(--line); }
 .topbar .title { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .topbar .right { color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
 
@@ -116,6 +118,14 @@ main.revealed .kicker::after { content: " · Answer"; color: var(--accent); }
 .option.pick:active, .pill.pick:active, .pinbtn.pick:active { background: var(--surface); }
 .option.selected, .pill.selected, .pinbtn.selected { border: 1px solid var(--text); box-shadow: inset 0 0 0 2px var(--text); background: #222; font-weight: 700; }
 .option.selected .letter, .pill.selected .letter { color: var(--text); }
+/* Tap in order (order questions): the place number in a badge. On the reveal, green when the
+   item is in the right place, red when not. */
+.badge { flex: none; margin-left: auto; min-width: 1.8rem; height: 1.8rem; padding: 0 0.4rem; border-radius: 0.9rem; display: inline-grid; place-items: center; background: var(--text); color: var(--bg); font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.badge.ok { background: var(--accent); color: var(--accent-ink); }
+.badge.bad { background: var(--wrong); color: #1f0d0b; }
+.option.right .tag + .badge { margin-left: 0.6rem; }
+.option.piccard .badge { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; margin: 0; }
+.timeline .pickmark { font-size: 30px; font-weight: 700; fill: #1a1a1a; }
 .verdict { font-size: 1.25rem; font-weight: 700; margin: 1rem 0 0; }
 .verdict.right { color: var(--accent); }
 .verdict.wrong { color: var(--wrong); }
@@ -141,16 +151,6 @@ p.big.right { color: var(--accent); }
 .refs { font-size: 0.875rem; color: var(--muted); padding-left: 1.2rem; margin: 0.8rem 0 0; }
 .refs a { color: var(--muted); }
 
-/* Picture questions on a wide screen: the picture beside the options, so both fit. */
-@media (min-width: 56rem) and (orientation: landscape) {
-  main.question:has(> figure.image) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 1.6rem; align-items: start; }
-  main.question:has(> figure.image) > * { grid-column: 1 / -1; }
-  main.question:has(> figure.image) > .kicker { justify-self: start; }
-  main.question:has(> figure.image) > figure.image { grid-column: 1; margin: 0.4rem 0 0; }
-  main.question:has(> figure.image) > figure.image + * { grid-column: 2; margin-top: 0.4rem; }
-  main.question:has(> figure.image) > figure.image + .options { grid-template-columns: 1fr; }
-  main.question:has(> figure.image) .image img { max-height: 56vh; }
-}
 
 /* ---------- shape preview (words as bars, pictures blurred) ---------- */
 .gamepick .shapelink { font-size: 0.875rem; padding-inline: 0.4rem; }
@@ -392,6 +392,138 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
   .options.thumbs { grid-template-columns: 1fr 1fr; }
   .option.picopt img, .option.piccard img { height: 15vh; }
   .options.picopts { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- question screen: one landscape screen, no scrolling ----------
+   The fold (prompt + stage) fills the screen above the button bar. The stage is a size
+   container: a figure takes the height that is left after the text, so the figure shrinks
+   before the type does. The type's own wrapper div steps aside (display: contents), so its
+   figure, options and notes lay out in the stage. When text still overflows, app.js adds
+   .tight, .tighter or .tightest to main: smaller type steps and less space. The reveal
+   scrolls only for the explanation below the fold. */
+@media (min-width: 900px) and (min-height: 500px) and (min-aspect-ratio: 5/4) {
+  main.question { max-width: 64rem; padding: var(--padtop) 2rem 0; display: flex; flex-direction: column; }
+  .fold { --fixed: 1; height: calc(100dvh - var(--top) - var(--padtop) - var(--bar)); display: flex; flex-direction: column; flex: none; padding-bottom: 0.5rem; }
+  .qhead { flex: none; }
+  .qhead .kicker { line-height: 1.3; }
+  .prompt { margin: 0.15em 0 0.3em; line-height: 1.15; }
+  .prompt.long { font-size: 2.15rem; }
+  .prompt.longer { font-size: 1.8rem; }
+  main.question .how { margin: 0 0 0.4rem; line-height: 1.35; }
+  .shapehead { margin-bottom: 0.3rem; }
+  .stage { --squeeze: 0rem; flex: 1 1 0; min-height: 0; container-type: size; display: flex; flex-direction: column; gap: 0.5rem; }
+  .stage > div:not([class]) { display: contents; }
+  :where(.stage > *, .stage > div:not([class]) > *) { margin-top: 0; margin-bottom: 0; flex: none; min-width: 0; }
+  .stage p.hint, .stage p.stake { margin: 0; }
+  .stage p.hint { font-size: 1.05rem; line-height: 1.35; }
+  .stage p.sequence { margin: 0; line-height: 1.2; }
+  .stage p.big { margin: 0; line-height: 1.15; }
+  .stage:has(.compare) p.big { font-size: 1.5rem; }
+  .stage:has(.compare) .verdict { font-size: 1rem; }
+  /* The markers on the pictures already show the right one and a wrong pick. */
+  main.revealed .stage:has(.compare) .pinrow { display: none; }
+  .stage p.credit { margin: 0; }
+  .stage .options.placelist.long { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stage .options.placelist .option { padding-block: 0.4rem; }
+  main.question > .actions { height: var(--bar); margin: 0; padding: 0; gap: 0.8rem; flex-wrap: nowrap; }
+  main.question > .actions button { min-height: max(44px, 2.5rem); padding-block: 0.3rem; }
+  main.question .explain { margin-top: 0.8rem; margin-bottom: 0.8rem; }
+  .option { padding: 0.55rem 1rem; min-height: max(44px, 2.6rem); }
+  .options { gap: 0.6rem; }
+  .verdict { margin: 0; }
+  .shade { min-width: 0; }
+
+  /* A figure fills the height that is left; its picture keeps its own shape inside. */
+  .stage .figure, .stage figure.image, .stage figure.picreveal, .stage .compare, .stage .chartrow, .stage ol.picopts, .stage ol.picorder {
+    flex: 1 1 0; min-height: 0; margin: 0;
+  }
+  .stage .figure, .stage figure.image, .stage figure.picreveal, .stage .cmp {
+    container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem;
+  }
+  .stage .figure > *, .stage figure.picreveal > *, .stage figure.image > * { flex: none; margin: 0; }
+  .stage .figure > svg { --foot: 0rem; width: min(100%, calc((100cqh - var(--foot)) * var(--ar, 1.78))); height: auto; max-height: none; aspect-ratio: var(--ar, 1.78); }
+  .stage .figure:has(> .pinrow) > svg { --foot: 3.2rem; }
+  .stage .figure:has(> .credit) > svg { --foot: 1.6rem; }
+  .stage .figure:has(> .pinrow):has(> .credit) > svg { --foot: 4.8rem; }
+  .stage .figure:has(> .legend) > svg { --foot: 2.2rem; }
+  .stage .figure:has(> .figfoot) > svg { --foot: 2.6rem; }
+  .stage .figure > svg.map { --ar: 1.7778; }
+  /* A map with pin buttons: the buttons stand in a column beside the map, so the map is taller. */
+  .stage .figure:has(> svg.map):has(> .pinrow) { display: grid; grid-template-columns: auto auto; grid-template-rows: minmax(0, 1fr) auto; justify-content: center; align-content: center; column-gap: 1rem; row-gap: 0.3rem; }
+  .stage .figure:has(> svg.map):has(> .pinrow) > svg { width: min(calc(100cqw - 5rem), calc((100cqh - 1.8rem) * var(--ar))); align-self: center; }
+  .stage .figure:has(> svg.map):has(> .pinrow) > .pinrow { flex-direction: column; flex-wrap: nowrap; align-self: center; }
+  .stage .figure:has(> svg.map):has(> .pinrow) > .credit { grid-column: 1 / -1; }
+  .stage .chartfig > svg.chart { --ar: 1.7857; }
+  .stage .pinrow { margin: 0; gap: 0.5rem; }
+  .stage .pinbtn { min-width: max(44px, 2.7rem); min-height: max(44px, 2.7rem); }
+  .stage .figure .credit, .stage .figfoot { margin: 0; }
+  .stage figure.image img { max-width: 100%; max-height: calc(100cqh - 1.6rem); }
+  .stage .revealbox { width: min(100%, calc((100cqh - 2.8rem) * var(--ar))); }
+  /* Two pictures side by side (compare): each picture box fits its half. */
+  .stage .compare { display: grid; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .stage .cmp { min-height: 0; }
+  .stage .cmpbox, .stage .compare.single .cmpbox, .stage .compare.flickerwrap .cmpbox { width: min(100%, calc((100cqh - 2.2rem) * var(--ar))); flex: none; }
+  .stage .cmplabel, .stage .flicklabels { margin: 0; flex: none; }
+  .stage .compare.flickerwrap .cmp { justify-content: flex-start; }
+  .stage .flickerwrap .cmpbox { width: min(100%, calc((100cqh - 4.4rem) * var(--ar))); }
+  /* Picture options and picture order: the cards share the height that is left. */
+  .stage ol.picopts { grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .stage ol.picorder { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0.5rem; }
+  .stage .option.picopt, .stage .option.piccard { min-height: 0; padding: 0.3rem; }
+  .stage .option.picopt img, .stage .option.piccard img, .stage .picorder.ordered .option.piccard img { flex: 1 1 0; min-height: 0; height: auto; }
+  .stage .piccap, .stage .option.piccard .tag { flex: none; }
+  /* A chart beside its options (chart.js: .chartrow). */
+  .stage .chartrow { display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: minmax(0, 1fr); gap: 1.2rem; align-items: center; }
+  .stage .chartrow .chartfig { flex: none; height: 100%; }
+  .stage .chartrow .chartfig svg.chart { width: min(100%, calc(100cqh * 1.7857)); max-height: none; }
+  .stage .chartrow .options.thumbs { grid-template-columns: 1fr 1fr; }
+  .stage .thumbopt .thumb { max-height: calc(50cqh - 3rem); }
+  .stage .options.thumbs:not(.chartrow *) .thumb { max-height: calc(100cqh - 2.5rem); }
+  .stage .options.flaws .option { padding-block: 0.45rem; }
+
+  /* Figure on the left, everything else on the right: picture choice, picture reveal, and
+     the reveals that add an answer and a points table to a figure. */
+  .stage:has(> figure.image), .stage:has(figure.picreveal):has(.options), .stage:has(svg.silhouette):has(.options),
+  main.revealed .stage:has(.chartfig):not(:has(.chartrow)), main.revealed .stage:has(svg.map):has(table),
+  main.revealed .stage:has(svg.icons) {
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(8, auto) minmax(0, 1fr);
+    column-gap: 1.6rem; row-gap: 0.6rem; align-content: start;
+  }
+  :is(.stage:has(> figure.image), .stage:has(figure.picreveal):has(.options), .stage:has(svg.silhouette):has(.options), main.revealed .stage:has(.chartfig):not(:has(.chartrow)),
+    main.revealed .stage:has(svg.map):has(table), main.revealed .stage:has(svg.icons)) :is(.figure, figure.image, figure.picreveal) {
+    grid-column: 1; grid-row: 1 / -1; height: 100%;
+  }
+  :is(.stage:has(> figure.image), .stage:has(figure.picreveal):has(.options), .stage:has(svg.silhouette):has(.options), main.revealed .stage:has(.chartfig):not(:has(.chartrow)),
+    main.revealed .stage:has(svg.map):has(table), main.revealed .stage:has(svg.icons)) > :not(figure),
+  :is(.stage:has(> figure.image), .stage:has(figure.picreveal):has(.options), .stage:has(svg.silhouette):has(.options), main.revealed .stage:has(.chartfig):not(:has(.chartrow)),
+    main.revealed .stage:has(svg.map):has(table), main.revealed .stage:has(svg.icons)) > div:not([class]) > :not(.figure, figure) { grid-column: 2; }
+  .stage:has(> figure.image) .options, .stage:has(figure.picreveal) .options, .stage:has(svg.silhouette) .options { grid-template-columns: 1fr; }
+  main.revealed .stage:has(svg.icons) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .stage p.arith, .stage p.ask.muted { font-size: 1.05rem; line-height: 1.35; margin: 0; }
+  main.revealed .stage .calib.bands { margin: 0; }
+  main.revealed .stage .calib td, main.revealed .stage .calib th { padding-block: 0.25rem; }
+
+  /* Text that still does not fit: smaller steps, tighter space (app.js fitFold). */
+  main.tight .prompt { font-size: 2.1rem; }
+  main.tight .prompt.long { font-size: 1.85rem; }
+  main.tight .prompt.longer { font-size: 1.6rem; }
+  main.tight .option, main.tight .clues, main.tight .explain { font-size: 1.15rem; }
+  main.tight .option { padding-block: 0.4rem; }
+  main.tight .clues li { margin: 0.15rem 0; padding-block: 0.2rem; }
+  main.tight .stage { gap: 0.35rem; }
+  main.tight .calib { font-size: 1.1rem; }
+  main.tight p.big { font-size: 2.1rem; }
+  main.tighter .prompt { font-size: 1.8rem; }
+  main.tighter .prompt.long, main.tighter .prompt.longer { font-size: 1.55rem; }
+  main.tighter .option, main.tighter .clues { font-size: 1.05rem; }
+  main.tighter .option { padding-block: 0.3rem; min-height: max(40px, 2.2rem); }
+  main.tighter .options { gap: 0.4rem; }
+  main.tighter .flaw small { font-size: 0.9rem; }
+  main.tighter p.big { font-size: 1.8rem; }
+  main.tighter .calib td, main.tighter .calib th { padding-block: 0.15rem; }
+  main.tightest .prompt, main.tightest .prompt.long, main.tightest .prompt.longer { font-size: 1.45rem; }
+  main.tightest .option, main.tightest .clues { font-size: 1rem; }
+  main.tightest .qhead .how { font-size: 0.875rem; }
 }
 
 /* ---------- motion: a short fade, only when the device allows it ---------- */

@@ -50,7 +50,7 @@ function iconArray(q) {
   const cols = Math.ceil(n / rows);
   const cell = 20, gap = 3, pad = 6;
   const W = cols * cell + pad * 2, H = rows * cell + pad * 2;
-  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'icons', role: 'img', 'aria-label': `${fmt(n)} people` });
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'icons', role: 'img', style: `--ar: ${W / H}`, 'aria-label': `${fmt(n)} people` });
   let i = 0;
   for (const [key] of GROUPS) {
     for (let k = 0; k < c[key]; k++, i++) {

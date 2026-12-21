@@ -182,6 +182,44 @@ function select(i) {
   renderQuestion({ keep: true });
 }
 
+// Tap to answer with more than one mark (game.pos.sel is then a list, saved like a pick):
+// place three cycles each pin's letter, blank → A → B → C → blank; an order question numbers
+// the items in the order tapped, and a tap on a numbered item clears it and the ones after it.
+function cycle(i, letters) {
+  if (game.pos.phase !== 'ask') return;
+  const sel = Array.isArray(game.pos.sel) ? game.pos.sel.slice() : [];
+  sel[i] = ((sel[i] ?? 0) + 1) % (letters + 1);
+  game.pos.sel = sel;
+  save();
+  renderQuestion({ keep: true });
+}
+function tapSeq(k) {
+  if (game.pos.phase !== 'ask') return;
+  const sel = Array.isArray(game.pos.sel) ? game.pos.sel : [];
+  const at = sel.indexOf(k);
+  game.pos.sel = at >= 0 ? sel.slice(0, at) : [...sel, k];
+  save();
+  renderQuestion({ keep: true });
+}
+
+// Back: a reveal goes back to its ask screen (the pick stays), a later step to the step
+// before, and the first step to the previous question's reveal, as it was left (game.hist,
+// written by next()); the first question of a round goes back to the round intro.
+function back() {
+  const { r, q, phase, step } = game.pos;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (phase === 'reveal') game.pos.phase = 'ask';
+  else if (step > 1) game.pos.step = step - 1;
+  else if (q > 0) {
+    const prev = game.hist?.at(-1);
+    game.pos = prev && prev.r === r && prev.q === q - 1 ? game.hist.pop() : { r, q: q - 1, phase: 'reveal', step: 1 };
+    game.pos.phase = 'reveal';
+  } else game.pos = { r, q: 0, phase: 'intro', step: 1 };
+  showImage = false;
+  save();
+  route();
+}
+
 function renderQuestion({ keep = false } = {}) {
   const { r, q, phase, step } = game.pos;
   const round = curRound();
@@ -191,22 +229,29 @@ function renderQuestion({ keep = false } = {}) {
   const pick = type.pick?.(question, { seed: `${game.quizId}|${game.gameNo}` }) ?? null;
   const selected = pick && game.pos.sel != null && game.pos.sel < pick.n ? game.pos.sel : null;
   const ctx = { seed: `${game.quizId}|${game.gameNo}`, step, revealed, round, base: quiz.base,
-    selected, onSelect: pick ? select : null };
+    selected, onSelect: pick ? select : null,
+    picks: type.cycle?.(question) && Array.isArray(game.pos.sel) ? game.pos.sel : null,
+    onCycle: type.cycle?.(question) ? cycle : null,
+    seq: type.sequence?.(question) && Array.isArray(game.pos.sel) ? game.pos.sel : null,
+    onSeq: type.sequence?.(question) ? tapSeq : null };
   const steps = type.steps ? type.steps(question) : 1;
   const moreClues = !revealed && step < steps;
 
-  const body = [
-    h('p.kicker', `Round ${r + 1} · ${round.mix ? text(type, 'label', question) : round.title} · Question ${q + 1} of ${game.rounds[r].questionIds.length}`),
-    h('h1.prompt', question.prompt),
-    round.mix && !revealed ? h('p.how', text(type, 'how', question)) : null,
-    imageBlock(question, revealed),
-    type.render(question, ctx),
-    revealed && selected != null && pick.answer != null
-      ? (selected === pick.answer ? h('p.verdict.right', 'Correct') : h('p.verdict.wrong', 'Wrong pick. The right answer is in green.'))
-      : null,
-  ];
+  // The fold holds everything that must be on screen at once: the prompt, the figure, every
+  // option and, on the reveal, the answer. On a landscape screen it fills the screen above the
+  // button bar (css: .fold, .stage); the explanation scrolls below it.
+  const body = [fold(
+    [h('p.kicker', `Round ${r + 1} · ${round.mix ? text(type, 'label', question) : round.title} · Question ${q + 1} of ${game.rounds[r].questionIds.length}`),
+      promptEl(question.prompt),
+      round.mix && !revealed ? h('p.how', text(type, 'how', question)) : null],
+    [imageBlock(question, revealed),
+      type.render(question, ctx),
+      revealed && selected != null && pick.answer != null
+        ? (selected === pick.answer ? h('p.verdict.right', 'Correct') : h('p.verdict.wrong', 'Wrong pick. The right answer is in green.'))
+        : null])];
   if (!revealed) {
     body.push(h('div.actions',
+      h('button.secondary.back', { onclick: back }, '← Back'),
       h('button.secondary', { onclick: () => speak(type.speech(question, ctx)) }, 'Read aloud'),
       moreClues ? h('button.primary', { onclick: () => { game.pos.step += 1; save(); renderQuestion(); } }, text(type, 'stepLabel', question) ?? 'Next clue') : null,
       h('button' + (moreClues ? '.secondary' : '.primary'), { onclick: () => { game.pos.phase = 'reveal'; save(); renderQuestion(); } }, 'Reveal answer')));
@@ -214,21 +259,58 @@ function renderQuestion({ keep = false } = {}) {
     body.push(
       h('section.explain', h('p.label', 'Why'), h('p', question.explanation),
         h('ul.refs', question.references.map((ref) => h('li', h('a', { href: ref.url, target: '_blank', rel: 'noopener' }, ref.title))))),
-      h('div.actions', h('button.primary', { onclick: next }, 'Next →')));
+      h('div.actions', h('button.secondary.back', { onclick: back }, '← Back'), h('button.primary', { onclick: next }, 'Next →')));
   }
   // Animate in only when a new question arrives, not on each clue or the reveal.
   // A tap on an option keeps the scroll position and does not animate again.
   const cls = 'main.question' + (revealed ? '.revealed' : '.asking') + (!revealed && step === 1 && !keep ? '.enter' : '');
   const y = window.scrollY;
-  screen(topbar(quiz.title, `Set ${game.gameNo} · Round ${r + 1}/${game.rounds.length}`), h(cls, ...body));
+  const main = h(cls, ...body);
+  screen(topbar(quiz.title, `Set ${game.gameNo} · Round ${r + 1}/${game.rounds.length}`), main);
+  fitFold(main);
   if (keep) window.scrollTo(0, y);
 }
+
+// ---------- fitting a question on one screen ----------
+
+// A long prompt takes a smaller type step, so it leaves room for the figure and the options.
+function promptEl(text) {
+  const n = String(text).length;
+  return h('h1.prompt' + (n > 140 ? '.longer' : n > 80 ? '.long' : ''), text);
+}
+
+function fold(head, stage) {
+  return h('div.fold', h('div.qhead', head), h('div.stage', stage));
+}
+
+// The layout sizes figures from the height that is left (css container units). Text cannot
+// shrink that way, so when the fold still overflows, step the type down: .tight, then .tighter.
+// Only on a landscape screen, where the fold has a fixed height (css: --fold).
+const STEPS = ['tight', 'tighter', 'tightest'];
+function fitFold(main) {
+  const fold = main.querySelector('.fold');
+  if (!fold) return;
+  const run = () => {
+    if (!fold.isConnected) return;
+    main.classList.remove(...STEPS);
+    if (getComputedStyle(fold).getPropertyValue('--fixed').trim() !== '1') return;
+    const stage = fold.querySelector('.stage');
+    const over = () => fold.scrollHeight > fold.clientHeight + 1 || stage.scrollHeight > stage.clientHeight + 1;
+    for (const c of STEPS) { if (!over()) break; main.classList.add(c); }
+  };
+  run();
+  // Pictures change size when they load; the window can turn or resize.
+  main.querySelectorAll('img').forEach((img) => { if (!img.complete) img.addEventListener('load', run, { once: true }); });
+  fitFold.run = run;
+}
+window.addEventListener('resize', () => fitFold.run?.());
 
 function next() {
   const { r, q } = game.pos;
   showImage = false;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   const round = curRound();
+  if (game.pos.phase === 'reveal') game.hist = [...(game.hist ?? []).slice(-30), { ...game.pos }];  // for back()
   if (q + 1 < game.rounds[r].questionIds.length) game.pos = { r, q: q + 1, phase: 'ask', step: 1 };
   else if (game.pos.phase !== 'outro' && !round.mix && TYPES[round.type].roundEnd) game.pos = { r, q, phase: 'outro', step: 1 };
   else if (r + 1 < game.rounds.length) game.pos = { r: r + 1, q: 0, phase: 'intro', step: 1 };
@@ -373,21 +455,21 @@ function shapeQuestion(list, k, gameNo, go) {
     ? h('figure.image', h('img', { src: quiz.base + q.image.src, alt: redactText(it.q.image.alt), draggable: 'false' }), h('figcaption', 'Picture credit shows with the answer.'))
     : null;
   const main = h('main.question.asking.shape',
-    h('div.shapehead',
+    fold([h('div.shapehead',
       h('p.shapenote', SHAPE_NOTE),
       h('p.shapepos', `Question ${k} of ${list.length} · ${it.label}`),
       h('p.hint', countLine(it.facts))),
     h('p.kicker', `Round ${it.r + 1} · ${it.label} · Question ${it.i + 1} of ${it.n}`),
-    h('h1.prompt', redactText(it.q.prompt)),
-    h('p.how', text(type, 'how', it.q)),
-    img,
-    body,
+    promptEl(redactText(it.q.prompt)),
+    h('p.how', text(type, 'how', it.q))],
+    [img, body]),
     h('div.actions',
       h('button.secondary', { onclick: () => go(k - 1) }, k > 1 ? '← Back' : 'Overview'),
       h('button.primary', { onclick: () => go(k < list.length ? k + 1 : 0) }, k < list.length ? 'Next →' : 'Overview'),
       k > 1 ? h('button.secondary', { onclick: () => go(0) }, 'Overview') : null));
   screen(shapeBar(`Set ${gameNo} · ${k}/${list.length}`), main);
   shapeObs = keepRedacted(main);
+  fitFold(main);
 }
 
 // ---------- keyboard (laptop testing) ----------
@@ -401,6 +483,7 @@ document.addEventListener('keydown', (e) => {
     if (+e.key <= n) { e.preventDefault(); select(+e.key - 1); }
     return;
   }
+  if (e.key === 'ArrowLeft' && app.querySelector('main.question button.back')) { e.preventDefault(); back(); return; }
   if (e.key === 'ArrowRight' || e.key === ' ') {
     const btn = app.querySelector('main button.primary');
     if (btn) { e.preventDefault(); btn.click(); }
