@@ -174,6 +174,13 @@ main.setup label { display: inline-flex; align-items: center; gap: 0.5rem; font-
 .calib th, .calib td { padding: 0.4rem 1.4rem; border-bottom: 1px solid var(--line); text-align: center; }
 .calib th { color: var(--muted); font-weight: 500; }
 .calib tr.best td { color: var(--accent); font-weight: 700; }
+.calib td:first-child { text-align: left; color: var(--muted); }
+.calib tr.rightrow td { color: var(--accent); font-weight: 700; }
+.calib tr.wrongrow td { color: #e0857d; }
+.confask { margin-top: 0.5rem; }
+.confask .tf { display: flex; gap: 1.5rem; align-items: baseline; font-size: 2.4rem; font-weight: 700; letter-spacing: 0.04em; margin: 0.5rem 0 0.25rem; }
+.confask .tf .or { font-size: 1.2rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.confask .calib { margin-left: 0; }
 
 .errors { border: 1px solid var(--wrong); padding: 1rem 1.5rem; margin: 1rem; border-radius: var(--radius); }
 .loading { text-align: center; margin-top: 30vh; color: var(--muted); }

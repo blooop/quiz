@@ -15,12 +15,17 @@ export function confidencePoints(level, right) {
 
 const word = (a) => (a ? 'TRUE' : 'FALSE');
 
-function pointsTable() {
+const pts = (l, right) => { const n = confidencePoints(l, right); return n > 0 ? `+${n}` : String(n).replace('-', '−'); };
+// The points for every level. Before the reveal the rows say "If right" and "If wrong";
+// after it they name the answer each player wrote ("You wrote TRUE"), so nobody has to
+// work out which row is theirs.
+function pointsTable(answer) {
+  const known = typeof answer === 'boolean';
   return h('table.calib',
-    h('thead', h('tr', h('th', 'You were'), ...LEVELS.map((l) => h('th', `${l}%`)))),
+    h('thead', h('tr', h('th', 'How sure'), ...LEVELS.map((l) => h('th', `${l}%`)))),
     h('tbody',
-      h('tr', h('td', 'Right'), ...LEVELS.map((l) => h('td', `${confidencePoints(l, true) > 0 ? '+' : ''}${confidencePoints(l, true)}`))),
-      h('tr', h('td', 'Wrong'), ...LEVELS.map((l) => h('td', String(confidencePoints(l, false)))))));
+      h('tr' + (known ? '.rightrow' : ''), h('td', known ? `You wrote ${word(answer)}` : 'If right'), ...LEVELS.map((l) => h('td', pts(l, true)))),
+      h('tr' + (known ? '.wrongrow' : ''), h('td', known ? `You wrote ${word(!answer)}` : 'If wrong'), ...LEVELS.map((l) => h('td', pts(l, false))))));
 }
 
 export default {
@@ -30,11 +35,16 @@ export default {
     return typeof q.answer === 'boolean' ? [] : ['answer must be true or false'];
   },
   render(q, ctx) {
-    if (!ctx.revealed) return h('p.hint', 'Write True or False, and how sure you are: 50, 60, 70, 80, 90 or 100%.');
-    return h('div',
+    if (!ctx.revealed) {
+      return h('div.confask',
+        h('div.tf', h('span', 'TRUE'), h('span.or', 'or'), h('span', 'FALSE')),
+        h('p.how', 'Write your answer and how sure you are, for example "FALSE 70". 50% is a pure guess; 100% risks the most.'),
+        pointsTable());
+    }
+    return h('div.confask',
       h('p.big.right', word(q.answer)),
-      h('p.how', 'Score your answer from the table.'),
-      pointsTable());
+      h('p.how', 'Find your row and your column.'),
+      pointsTable(q.answer));
   },
   answerText: (q) => word(q.answer),
   speech: (q) => `True or false, and how sure are you? ${q.prompt}`,
