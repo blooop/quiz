@@ -29,14 +29,22 @@ quote a question or an answer only when that person asks for it by id.
 4. **Seal.** Go through every rule in *Leaks* for every new question. Done when each
    question passes each rule that applies to its round.
 5. **Check.** Run `node tools/check.mjs`. Done when it is green.
-6. **Fact-check.** Start independent subagents with no context, about 10 questions each.
+6. **Trial.** Write three panel sheets with `node tools/trial.mjs sheet <quiz.yaml>`:
+   plain (`full`), `--blind` (options only) and `--predict` (with the answer). Start 4
+   panel subagents with no context, on Sonnet; give each
+   `.claude/skills/write-questions/PANEL.md` and the three sheets, and nothing else.
+   Score with `node tools/trial.mjs score <quiz.yaml> <replies>`. The `predicted` column
+   is the difficulty estimate (see `tools/benchmark/README.md`: about 6 points of error);
+   the panel's own `right` column is not. Fix every `LEAK?` and `AMBIGUOUS?` flag, and
+   rewrite a question predicted above 90% or below 10%. Done when no flag is left.
+7. **Fact-check.** Start independent subagents with no context, about 10 questions each.
    Give each one `.claude/skills/write-questions/CHECKER.md` and the question YAML, and
    nothing else (no notes, no reasons). Record each verdict with
    `node tools/record-check.mjs <quiz-id> <question-id> <pass|fix|drop> "<note>"`.
-7. **Apply.** Fix each `fix` and re-check it with a new checker; delete each `drop`.
+8. **Apply.** Fix each `fix` and re-check it with a new checker; delete each `drop`.
    Done when `node tools/check.mjs` is green and every question has a `pass` recorded
    for its current text (the check enforces this when the quiz sets `require_checks: true`).
-8. **Report** the counts per round, the number fixed and dropped, and the check output.
+9. **Report** the counts per round, the number fixed and dropped, and the check output.
 
 ## Sources
 

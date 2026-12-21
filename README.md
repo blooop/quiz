@@ -67,6 +67,7 @@ Write a module in `js/types/` with `validate`, `render`, `answerText` and `speec
 node tools/check.mjs       # quiz files
 node tools/test-game.mjs   # game logic
 node tools/test-check.mjs  # quiz check, including the answer-leak rules
+node tools/test-trial.mjs  # trial panel sheets and scoring
 ```
 
 ## Licence

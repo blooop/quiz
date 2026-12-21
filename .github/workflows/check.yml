@@ -10,3 +10,4 @@ jobs:
       - run: node tools/check.mjs
       - run: node tools/test-game.mjs
       - run: node tools/test-check.mjs
+      - run: node tools/test-trial.mjs

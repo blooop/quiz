@@ -1,0 +1,373 @@
+# Questions with measured human results, for calibrating the trial panel. See tools/trial.mjs.
+title: 'Benchmark: questions with measured human results'
+description: 'Used only to calibrate the trial panel (tools/trial.mjs). Not a playable quiz. Gapminder material: CC BY 4.0,
+  gapminder.org. NSF: US government work.'
+rounds:
+- id: choice
+  title: Multiple choice
+  type: choice
+- id: mythfact
+  title: True or false
+  type: mythfact
+questions:
+- id: gapminder-ehms19-1
+  round: choice
+  prompt: In Europe, almost 30% of all adults are smokers. How many adults in the world smoke? (As of 2019.)
+  options:
+  - 20%
+  - 30%
+  - 40%
+  answer: 20%
+  explanation: Gapminder European Health Misconception Study 2019 (UK, Germany, France; about 650 people per country). As
+    of 2019.
+  references:
+  - title: Gapminder EHMS 2019 report (CC BY 4.0)
+    url: https://static.gapminder.org/GapminderMedia/wp-uploads/20191002083923/European-Health-Misconception-Study-2019-1-10.pdf
+  - title: Gapminder EHMS 2019 study page
+    url: https://www.gapminder.org/studies/european-health-misconception-study-2019/
+  human:
+    population: UK, DE, FR adults, 2019
+    by_option:
+      20%: 21
+      30%: 32
+      40%: 47
+    by_option_uk:
+      20%: 23
+      30%: 30
+      40%: 47
+    correct: 0.21
+- id: gapminder-ehms19-2
+  round: choice
+  prompt: 'Child deaths in Africa today are at the same level as in Europe in: (As of 2019.)'
+  options:
+  - '1850'
+  - '1900'
+  - '1950'
+  answer: '1950'
+  explanation: Gapminder European Health Misconception Study 2019 (UK, Germany, France; about 650 people per country). As
+    of 2019.
+  references:
+  - title: Gapminder EHMS 2019 report (CC BY 4.0)
+    url: https://static.gapminder.org/GapminderMedia/wp-uploads/20191002083923/European-Health-Misconception-Study-2019-1-10.pdf
+  - title: Gapminder EHMS 2019 study page
+    url: https://www.gapminder.org/studies/european-health-misconception-study-2019/
+  human:
+    population: UK, DE, FR adults, 2019
+    by_option:
+      '1850': 33
+      '1900': 35
+      '1950': 32
+    by_option_uk:
+      '1850': 31
+      '1900': 34
+      '1950': 35
+    correct: 0.32
+- id: gapminder-ehms19-3
+  round: choice
+  prompt: How many children in Europe are obese today? (As of 2019.)
+  options:
+  - 10%
+  - 25%
+  - 40%
+  answer: 10%
+  explanation: Gapminder European Health Misconception Study 2019 (UK, Germany, France; about 650 people per country). As
+    of 2019.
+  references:
+  - title: Gapminder EHMS 2019 report (CC BY 4.0)
+    url: https://static.gapminder.org/GapminderMedia/wp-uploads/20191002083923/European-Health-Misconception-Study-2019-1-10.pdf
+  - title: Gapminder EHMS 2019 study page
+    url: https://www.gapminder.org/studies/european-health-misconception-study-2019/
+  human:
+    population: UK, DE, FR adults, 2019
+    by_option:
+      10%: 15
+      25%: 51
+      40%: 35
+    by_option_uk:
+      10%: 13
+      25%: 47
+      40%: 40
+    correct: 0.15
+- id: gapminder-ehms19-4
+  round: choice
+  prompt: How many children in Europe receive the full two doses of the measles vaccine? (As of 2019.)
+  options:
+  - 30%
+  - 60%
+  - 90%
+  answer: 90%
+  explanation: Gapminder European Health Misconception Study 2019 (UK, Germany, France; about 650 people per country). As
+    of 2019.
+  references:
+  - title: Gapminder EHMS 2019 report (CC BY 4.0)
+    url: https://static.gapminder.org/GapminderMedia/wp-uploads/20191002083923/European-Health-Misconception-Study-2019-1-10.pdf
+  - title: Gapminder EHMS 2019 study page
+    url: https://www.gapminder.org/studies/european-health-misconception-study-2019/
+  human:
+    population: UK, DE, FR adults, 2019
+    by_option:
+      30%: 19
+      60%: 41
+      90%: 40
+    by_option_uk:
+      30%: 19
+      60%: 38
+      90%: 42
+    correct: 0.4
+- id: gapminder-ehms19-5
+  round: choice
+  prompt: How many 15-year-old boys drink alcohol weekly in Europe? (As of 2019.)
+  options:
+  - 16%
+  - 32%
+  - 48%
+  answer: 16%
+  explanation: Gapminder European Health Misconception Study 2019 (UK, Germany, France; about 650 people per country). As
+    of 2019.
+  references:
+  - title: Gapminder EHMS 2019 report (CC BY 4.0)
+    url: https://static.gapminder.org/GapminderMedia/wp-uploads/20191002083923/European-Health-Misconception-Study-2019-1-10.pdf
+  - title: Gapminder EHMS 2019 study page
+    url: https://www.gapminder.org/studies/european-health-misconception-study-2019/
+  human:
+    population: UK, DE, FR adults, 2019
+    by_option:
+      16%: 26
+      32%: 46
+      48%: 28
+    by_option_uk:
+      16%: 21
+      32%: 45
+      48%: 34
+    correct: 0.26
+- id: gapminder-ehms19-6
+  round: choice
+  prompt: What happened to the rate of newly diagnosed HIV infections in the last 10 years in Europe? (As of 2019.)
+  options:
+  - Decreased by about 40%
+  - Stayed about the same
+  - Increased by about 40%
+  answer: Increased by about 40%
+  explanation: Gapminder European Health Misconception Study 2019 (UK, Germany, France; about 650 people per country). As
+    of 2019.
+  references:
+  - title: Gapminder EHMS 2019 report (CC BY 4.0)
+    url: https://static.gapminder.org/GapminderMedia/wp-uploads/20191002083923/European-Health-Misconception-Study-2019-1-10.pdf
+  - title: Gapminder EHMS 2019 study page
+    url: https://www.gapminder.org/studies/european-health-misconception-study-2019/
+  human:
+    population: UK, DE, FR adults, 2019
+    by_option:
+      Decreased by about 40%: 17
+      Stayed about the same: 46
+      Increased by about 40%: 36
+    by_option_uk:
+      Decreased by about 40%: 16
+      Stayed about the same: 36
+      Increased by about 40%: 48
+    correct: 0.36
+- id: gapminder-ehms19-7
+  round: choice
+  prompt: How many people in Europe suffer from depression? (As of 2019.)
+  options:
+  - 5%
+  - 25%
+  - 45%
+  answer: 5%
+  explanation: Gapminder European Health Misconception Study 2019 (UK, Germany, France; about 650 people per country). As
+    of 2019.
+  references:
+  - title: Gapminder EHMS 2019 report (CC BY 4.0)
+    url: https://static.gapminder.org/GapminderMedia/wp-uploads/20191002083923/European-Health-Misconception-Study-2019-1-10.pdf
+  - title: Gapminder EHMS 2019 study page
+    url: https://www.gapminder.org/studies/european-health-misconception-study-2019/
+  human:
+    population: UK, DE, FR adults, 2019
+    by_option:
+      5%: 15
+      25%: 54
+      45%: 31
+    by_option_uk:
+      5%: 12
+      25%: 50
+      45%: 38
+    correct: 0.15
+- id: gapminder-ehms19-8
+  round: choice
+  prompt: What is the life expectancy of a baby born today in Europe? (As of 2019.)
+  options:
+  - '78'
+  - '82'
+  - '86'
+  answer: '78'
+  explanation: Gapminder European Health Misconception Study 2019 (UK, Germany, France; about 650 people per country). As
+    of 2019.
+  references:
+  - title: Gapminder EHMS 2019 report (CC BY 4.0)
+    url: https://static.gapminder.org/GapminderMedia/wp-uploads/20191002083923/European-Health-Misconception-Study-2019-1-10.pdf
+  - title: Gapminder EHMS 2019 study page
+    url: https://www.gapminder.org/studies/european-health-misconception-study-2019/
+  human:
+    population: UK, DE, FR adults, 2019
+    by_option:
+      '78': 30
+      '82': 41
+      '86': 29
+    by_option_uk:
+      '78': 33
+      '82': 41
+      '86': 26
+    correct: 0.3
+- id: gapminder-ehms19-9
+  round: choice
+  prompt: What has happened to the suicide rate in Europe in the past 20 years? (As of 2019.)
+  options:
+  - It decreased by a third
+  - It stayed about the same
+  - It increased by a third
+  answer: It decreased by a third
+  explanation: Gapminder European Health Misconception Study 2019 (UK, Germany, France; about 650 people per country). As
+    of 2019.
+  references:
+  - title: Gapminder EHMS 2019 report (CC BY 4.0)
+    url: https://static.gapminder.org/GapminderMedia/wp-uploads/20191002083923/European-Health-Misconception-Study-2019-1-10.pdf
+  - title: Gapminder EHMS 2019 study page
+    url: https://www.gapminder.org/studies/european-health-misconception-study-2019/
+  human:
+    population: UK, DE, FR adults, 2019
+    by_option:
+      It decreased by a third: 9
+      It stayed about the same: 35
+      It increased by a third: 55
+    by_option_uk:
+      It decreased by a third: 7
+      It stayed about the same: 26
+      It increased by a third: 67
+    correct: 0.09
+- id: nsf-2016-1
+  round: mythfact
+  prompt: The center of the Earth is very hot.
+  answer: fact
+  explanation: 'NSF Science and Engineering Indicators 2018, appendix table 7-10: US adults, 2016, n = 1,390. US government
+    work.'
+  references:
+  - title: NSF S&E Indicators 2018, appendix table 7-10
+    url: https://ncses.nsf.gov/statistics/2018/nsb20181/assets/404/tables/at07-10.pdf
+  - title: 'NSF S&E Indicators: public familiarity with S&T facts'
+    url: https://ncses.nsf.gov/pubs/nsb20207/public-familiarity-with-s-t-facts
+  human:
+    population: US adults, 2016
+    correct: 0.85
+- id: nsf-2016-2
+  round: mythfact
+  prompt: The continents on which we live have been moving their locations for millions of years and will continue to move
+    in the future.
+  answer: fact
+  explanation: 'NSF Science and Engineering Indicators 2018, appendix table 7-10: US adults, 2016, n = 1,390. US government
+    work.'
+  references:
+  - title: NSF S&E Indicators 2018, appendix table 7-10
+    url: https://ncses.nsf.gov/statistics/2018/nsb20181/assets/404/tables/at07-10.pdf
+  - title: 'NSF S&E Indicators: public familiarity with S&T facts'
+    url: https://ncses.nsf.gov/pubs/nsb20207/public-familiarity-with-s-t-facts
+  human:
+    population: US adults, 2016
+    correct: 0.81
+- id: nsf-2016-3
+  round: mythfact
+  prompt: All radioactivity is man-made.
+  answer: myth
+  explanation: 'NSF Science and Engineering Indicators 2018, appendix table 7-10: US adults, 2016, n = 1,390. US government
+    work.'
+  references:
+  - title: NSF S&E Indicators 2018, appendix table 7-10
+    url: https://ncses.nsf.gov/statistics/2018/nsb20181/assets/404/tables/at07-10.pdf
+  - title: 'NSF S&E Indicators: public familiarity with S&T facts'
+    url: https://ncses.nsf.gov/pubs/nsb20207/public-familiarity-with-s-t-facts
+  human:
+    population: US adults, 2016
+    correct: 0.7
+- id: nsf-2016-4
+  round: mythfact
+  prompt: Electrons are smaller than atoms.
+  answer: fact
+  explanation: 'NSF Science and Engineering Indicators 2018, appendix table 7-10: US adults, 2016, n = 1,390. US government
+    work.'
+  references:
+  - title: NSF S&E Indicators 2018, appendix table 7-10
+    url: https://ncses.nsf.gov/statistics/2018/nsb20181/assets/404/tables/at07-10.pdf
+  - title: 'NSF S&E Indicators: public familiarity with S&T facts'
+    url: https://ncses.nsf.gov/pubs/nsb20207/public-familiarity-with-s-t-facts
+  human:
+    population: US adults, 2016
+    correct: 0.48
+- id: nsf-2016-5
+  round: mythfact
+  prompt: Lasers work by focusing sound waves.
+  answer: myth
+  explanation: 'NSF Science and Engineering Indicators 2018, appendix table 7-10: US adults, 2016, n = 1,390. US government
+    work.'
+  references:
+  - title: NSF S&E Indicators 2018, appendix table 7-10
+    url: https://ncses.nsf.gov/statistics/2018/nsb20181/assets/404/tables/at07-10.pdf
+  - title: 'NSF S&E Indicators: public familiarity with S&T facts'
+    url: https://ncses.nsf.gov/pubs/nsb20207/public-familiarity-with-s-t-facts
+  human:
+    population: US adults, 2016
+    correct: 0.45
+- id: nsf-2016-6
+  round: mythfact
+  prompt: The universe began with a huge explosion.
+  answer: fact
+  explanation: 'NSF Science and Engineering Indicators 2018, appendix table 7-10: US adults, 2016, n = 1,390. US government
+    work.'
+  references:
+  - title: NSF S&E Indicators 2018, appendix table 7-10
+    url: https://ncses.nsf.gov/statistics/2018/nsb20181/assets/404/tables/at07-10.pdf
+  - title: 'NSF S&E Indicators: public familiarity with S&T facts'
+    url: https://ncses.nsf.gov/pubs/nsb20207/public-familiarity-with-s-t-facts
+  human:
+    population: US adults, 2016
+    correct: 0.39
+- id: nsf-2016-7
+  round: mythfact
+  prompt: It is the father's gene that decides whether the baby is a boy or a girl.
+  answer: fact
+  explanation: 'NSF Science and Engineering Indicators 2018, appendix table 7-10: US adults, 2016, n = 1,390. US government
+    work.'
+  references:
+  - title: NSF S&E Indicators 2018, appendix table 7-10
+    url: https://ncses.nsf.gov/statistics/2018/nsb20181/assets/404/tables/at07-10.pdf
+  - title: 'NSF S&E Indicators: public familiarity with S&T facts'
+    url: https://ncses.nsf.gov/pubs/nsb20207/public-familiarity-with-s-t-facts
+  human:
+    population: US adults, 2016
+    correct: 0.59
+- id: nsf-2016-8
+  round: mythfact
+  prompt: Human beings, as we know them today, developed from earlier species of animals.
+  answer: fact
+  explanation: 'NSF Science and Engineering Indicators 2018, appendix table 7-10: US adults, 2016, n = 1,390. US government
+    work.'
+  references:
+  - title: NSF S&E Indicators 2018, appendix table 7-10
+    url: https://ncses.nsf.gov/statistics/2018/nsb20181/assets/404/tables/at07-10.pdf
+  - title: 'NSF S&E Indicators: public familiarity with S&T facts'
+    url: https://ncses.nsf.gov/pubs/nsb20207/public-familiarity-with-s-t-facts
+  human:
+    population: US adults, 2016
+    correct: 0.52
+- id: nsf-2016-9
+  round: mythfact
+  prompt: Antibiotics kill viruses as well as bacteria.
+  answer: myth
+  explanation: 'NSF Science and Engineering Indicators 2018, appendix table 7-10: US adults, 2016, n = 1,390. US government
+    work.'
+  references:
+  - title: NSF S&E Indicators 2018, appendix table 7-10
+    url: https://ncses.nsf.gov/statistics/2018/nsb20181/assets/404/tables/at07-10.pdf
+  - title: 'NSF S&E Indicators: public familiarity with S&T facts'
+    url: https://ncses.nsf.gov/pubs/nsb20207/public-familiarity-with-s-t-facts
+  human:
+    population: US adults, 2016
+    correct: 0.51

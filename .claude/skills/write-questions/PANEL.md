@@ -1,0 +1,38 @@
+# Trial panel brief
+
+You are one member of a panel that answers quiz questions so that their writer can see
+which ones leak, which are hard and which are ambiguous. Answer from what you already
+know. Use no web search, no files other than the sheet, and no tools.
+
+Read the sheet you were given. Each item has an `id`, a `mode` and the question.
+
+- `full`: answer the question as a quiz player would.
+- `blind`: you see only the options, not the question. Pick the option most likely to be
+  the right answer of whatever the question was, from the options alone.
+- `predict`: you see the question and its `correct_answer`. Do not answer it. Estimate
+  the share of ordinary adults in the stated place and year (UK adults if none is
+  stated) who would get it right, from 0 to 100. Think about the common wrong beliefs
+  and how tempting each wrong option is. Reply with `predicted_correct` instead of
+  `answer` and `confidence`.
+
+For every item, give your answer and your confidence that it is right, from the chance
+level (for example 33% with three options, 50% for true or false) to 100%. Be honest:
+the panel is useful only when its confidence means what it says.
+
+- `choice`, `bluff`, `timeline`, `map`: answer with the option number (1, 2, 3 …).
+- `mythfact`: answer `true` or `false`.
+- `order`: answer with the letters in order, for example `C A D B`.
+- `number`: answer with a single number.
+- `mystery`: answer with a name.
+
+Write only this YAML, one item for each sheet item, in sheet order:
+
+```yaml
+panelist: <your name for this run, any word>
+answers:
+  - id: <item id>
+    answer: <answer>
+    confidence: <number, for example 70>
+```
+
+For a `predict` sheet, each item is `- id: <item id>` with `predicted_correct: <0-100>`.

@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+// Trial a quiz (or the benchmark) on a panel of agents.
+//
+//   node tools/trial.mjs sheet <quiz.yaml> [--blind]   > sheet.yaml
+//       Write the panel's question sheet: no answers, no explanations. --blind gives
+//       the options only (choice and bluff), for the leak test.
+//   node tools/trial.mjs sheet <quiz.yaml> --predict   > sheet.yaml
+//       Questions with their answers; the panel predicts the share of adults who get each right.
+//   node tools/trial.mjs score <quiz.yaml> <reply.yaml> ...
+//       Score panel replies (PANEL.md format; a reply holds full or blind answers,
+//       matched by item id). Prints per-question results and flags; for questions
+//       with a `human` block, compares the panel with the measured human results.
+import { readFileSync } from 'node:fs';
+import { load, dump } from '../vendor/js-yaml.mjs';
+import { shuffled } from '../js/rng.js';
+
+const [cmd, quizPath, ...rest] = process.argv.slice(2);
+if (!['sheet', 'score'].includes(cmd) || !quizPath) {
+  console.error('usage: node tools/trial.mjs sheet <quiz.yaml> [--blind] | score <quiz.yaml> <reply.yaml> ...');
+  process.exit(2);
+}
+const quiz = load(readFileSync(quizPath, 'utf8'));
+const typeOf = new Map(quiz.rounds.map((r) => [r.id, r.type]));
+const LETTERS = 'ABCDEFGHIJ';
+
+// The option list the panel sees, in a fixed shuffled order (so position does not leak).
+function options(q, type) {
+  switch (type) {
+    case 'choice': return shuffled(q.options, `trial|${q.id}`);
+    case 'bluff': return shuffled([q.answer, ...q.bluffs], `trial|${q.id}`);
+    case 'timeline': return q.options.map(String);
+    case 'map': return q.pins.map((p) => `${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}`);
+    default: return null;
+  }
+}
+const rightOption = (q, type) => {
+  const opts = options(q, type);
+  if (type === 'choice') return opts.indexOf(q.answer) + 1;
+  if (type === 'bluff') return opts.indexOf(q.answer) + 1;
+  if (type === 'timeline') return q.options.indexOf(q.answer) + 1;
+  if (type === 'map') return q.pins.findIndex((p) => p.name === q.answer) + 1;
+};
+const chance = (q, type) => (type === 'mythfact' ? 0.5 : options(q, type) ? 1 / options(q, type).length : 0);
+
+function answerText(q, type) {
+  if (type === 'mythfact') return q.answer === 'fact' ? 'true' : 'false';
+  if (type === 'order') return q.items.join(' → ');
+  if (type === 'map') return q.answer;
+  return String(q.answer);
+}
+
+function sheetItem(q, blind, predict) {
+  const type = typeOf.get(q.round);
+  const item = { id: q.id, type, mode: predict ? 'predict' : blind ? 'blind' : 'full' };
+  if (!blind) item.question = q.prompt;
+  if (type === 'timeline' && !blind) item.known_events = q.events.map((e) => `${e.year}: ${e.label}`);
+  if (type === 'mystery') item.clues = q.clues;
+  if (type === 'order') item.items = shuffled(q.items, `trial|${q.id}`).map((it, i) => `${LETTERS[i]}: ${it}`);
+  if (type === 'number' && q.unit) item.unit = q.unit;
+  const opts = options(q, type);
+  if (opts) item.options = opts.map((o, i) => `${i + 1}: ${o}`);
+  if (predict) item.correct_answer = answerText(q, type);
+  return item;
+}
+
+function isRight(q, type, answer) {
+  const a = String(answer ?? '').trim().toLowerCase();
+  if (type === 'mythfact') return (a === 'true' ? 'fact' : a === 'false' ? 'myth' : a) === q.answer;
+  if (options(q, type)) return Number.parseInt(a, 10) === rightOption(q, type);
+  if (type === 'order') {
+    const shown = shuffled(q.items, `trial|${q.id}`);
+    return a.replace(/[^a-j]/g, '') === q.items.map((it) => LETTERS[shown.indexOf(it)]).join('').toLowerCase();
+  }
+  if (type === 'number') {
+    const n = Number(String(answer).replace(/[, ]/g, ''));
+    const [lo, hi] = q.range ?? [q.answer / 1.25, q.answer * 1.25];
+    return n >= lo && n <= hi;
+  }
+  if (type === 'mystery') return a.length > 2 && (q.answer.toLowerCase().includes(a) || a.includes(q.answer.toLowerCase()));
+  return false;
+}
+
+if (cmd === 'sheet') {
+  const blind = rest.includes('--blind'), predict = rest.includes('--predict');
+  const items = quiz.questions
+    .filter((q) => !blind || ['choice', 'bluff'].includes(typeOf.get(q.round)))
+    .map((q) => sheetItem(q, blind, predict));
+  process.stdout.write(dump({ sheet: quiz.title, mode: predict ? 'predict' : blind ? 'blind' : 'full', items }, { lineWidth: 120 }));
+  process.exit(0);
+}
+
+// ---- score ----
+const replies = rest.map((f) => load(readFileSync(f, 'utf8')));
+const full = new Map(), blindMap = new Map(), predicted = new Map(); // id -> [...]
+for (const r of replies) {
+  for (const a of r.answers ?? r.items ?? []) {
+    const q = quiz.questions.find((x) => x.id === a.id);
+    if (!q) continue;
+    const target = r.mode === 'blind' ? blindMap : r.mode === 'predict' ? predicted : full;
+    if (!target.has(a.id)) target.set(a.id, []);
+    target.get(a.id).push(a);
+  }
+}
+const pct = (x) => (x == null ? '  —' : `${Math.round(x * 100)}%`.padStart(4));
+const rows = [];
+for (const q of quiz.questions) {
+  const type = typeOf.get(q.round);
+  const f = full.get(q.id) ?? [], b = blindMap.get(q.id) ?? [];
+  const right = f.length ? f.filter((a) => isRight(q, type, a.answer)).length / f.length : null;
+  const conf = f.length ? f.reduce((s, a) => s + Number(a.confidence) / 100, 0) / f.length : null;
+  const blindHit = b.length ? b.filter((a) => isRight(q, type, a.answer)).length / b.length : null;
+  const answers = new Set(f.map((a) => String(a.answer).trim().toLowerCase()));
+  const flags = [];
+  if (blindHit != null && b.length >= 3 && blindHit - chance(q, type) >= 0.4) flags.push('LEAK? options alone point to the answer');
+  if (f.length >= 3 && answers.size > 1 && conf >= 0.75 && right > 0 && right < 1) flags.push('AMBIGUOUS? confident panel split');
+  if (right === 1 && conf >= 0.95) flags.push('EASY for the panel');
+  const p = predicted.get(q.id) ?? [];
+  const pred = p.length ? p.reduce((s, a) => s + Number(a.predicted_correct) / 100, 0) / p.length : null;
+  rows.push({ q, type, n: f.length, right, conf, blindHit, pred, flags, human: q.human });
+}
+console.log('id'.padEnd(26), 'panel right', 'conf', 'blind', 'predicted', 'human', ' flags');
+for (const r of rows) {
+  console.log(r.q.id.padEnd(26), pct(r.right).padStart(11), pct(r.conf), pct(r.blindHit).padStart(5), pct(r.pred).padStart(9), pct(r.human?.correct).padStart(5), ' ', r.flags.join('; '));
+}
+const mean = (v) => v.reduce((s, x) => s + x, 0) / v.length;
+const corr = (xs, ys) => {
+  const mx = mean(xs), my = mean(ys);
+  const sd = (v, m) => Math.sqrt(mean(v.map((x) => (x - m) ** 2)));
+  const r = mean(xs.map((x, i) => (x - mx) * (ys[i] - my))) / (sd(xs, mx) * sd(ys, my));
+  return Number.isFinite(r) ? r.toFixed(2) : 'n/a (no spread)';
+};
+const withPred = rows.filter((r) => r.human && r.pred != null);
+if (withPred.length >= 3) {
+  console.log(`\npredicted share right vs human share right (${withPred.length} questions):`);
+  console.log(`  predicted on average: ${pct(mean(withPred.map((r) => r.pred)))}, humans: ${pct(mean(withPred.map((r) => r.human.correct)))}`);
+  console.log(`  correlation: ${corr(withPred.map((r) => r.pred), withPred.map((r) => r.human.correct))}`);
+  const mae = mean(withPred.map((r) => Math.abs(r.pred - r.human.correct)));
+  console.log(`  mean error: ${Math.round(mae * 100)} points`);
+}
+const withHuman = rows.filter((r) => r.human && r.right != null);
+if (withHuman.length >= 3) {
+  const xs = withHuman.map((r) => r.right), ys = withHuman.map((r) => r.human.correct);
+  const mean = (v) => v.reduce((s, x) => s + x, 0) / v.length;
+  const mx = mean(xs), my = mean(ys);
+  const cov = mean(xs.map((x, i) => (x - mx) * (ys[i] - my)));
+  const sd = (v, m) => Math.sqrt(mean(v.map((x) => (x - m) ** 2)));
+  const r = cov / (sd(xs, mx) * sd(ys, my) || NaN);
+  const cs = withHuman.map((r) => r.conf), cm = mean(cs);
+  const rc = mean(cs.map((c, i) => (c - cm) * (ys[i] - my))) / (sd(cs, cm) * sd(ys, my) || NaN);
+  console.log(`\nbenchmark (${withHuman.length} questions with human results):`);
+  console.log(`  humans right on average:      ${pct(my)}`);
+  console.log(`  panel right on average:       ${pct(mx)}`);
+  console.log(`  panel confidence on average:  ${pct(cm)}`);
+  console.log(`  correlation, panel right vs human right:      ${Number.isFinite(r) ? r.toFixed(2) : 'n/a (no spread)'}`);
+  console.log(`  correlation, panel confidence vs human right: ${Number.isFinite(rc) ? rc.toFixed(2) : 'n/a (no spread)'}`);
+}
