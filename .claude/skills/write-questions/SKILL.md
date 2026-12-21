@@ -225,6 +225,11 @@ pictures only. Save each one as WebP or JPEG of about 150 KB; the check warns ab
 250 KB. Write every `alt` so that it describes the picture and names nothing that gives
 the answer: the leak check reads every alt and file name.
 
+Every picture is a real one: a photograph, a scan, a print, a patent drawing, an
+engraving, a published diagram. Never draw a diagram or an illustration yourself (SVG
+or otherwise) to stand in for one; hand-made drawings look cheap on a TV and may be
+wrong. Graphics that the app draws from data (charts, maps, timelines) are fine.
+
 - **Zoom out, blurred, pixel picture** (`mystery` with `zoom_steps`, or `reveal: blur |
   pixelate` with `reveal_steps`): give 3 to 5 steps, hardest first. Check each crop by
   eye: no step before the last may show a caption, a logo, a face or a word that gives
@@ -237,8 +242,9 @@ the answer: the leak check reads every alt and file name.
 - **Spot the difference** (`compare`): two pictures of one subject (`mode: flicker` fades
   between them), or one picture with `find: error`. Give 3 to 6 markers, and make each
   wrong marker sit on a real but minor difference. The right difference must matter and
-  teach something: say why in the explanation. A technical diagram must be correct
-  except for the one mistake.
+  teach something: say why in the explanation. Use two real pictures (two photos of one
+  machine, two patent drawings, two editions of a map or a print); for `find: error`,
+  a real published picture that holds a known mistake.
 - **Charts** (`chart`): use real data only, from 2 sources, and put the data in the
   YAML: the tablet draws the chart, never a screenshot. Bars start at zero (no `log_y` on
   bars). Put the units in `x_title` and `y_title`. In `mode: mystery`, set
