@@ -25,3 +25,7 @@ quizzes:
     title: The living world
     description: Animals, plants, fungi and microbes, the human body, and the people who worked out how life works.
     hidden: true  # paused while the format is settled on the twin pack
+  - id: inventions
+    path: quizzes/inventions/quiz.yaml
+    title: Inventions and discoveries
+    description: The machines, instruments and ideas that changed how we live, and the people behind them. The trial pack for the visual formats.

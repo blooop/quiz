@@ -1,0 +1,672 @@
+# Fact-check log: one entry per check, newest last. Written by tools/record-check.mjs.
+- id: marconi-atlantic-receiver
+  hash: 4d4cabd59dc0
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Both pages confirm St John's / Signal Hill, 12 Dec 1901, the letter S, about 3,500 km (Parks Canada), and the Oxford
+    page confirms the doubts about the weak signal. Optional nit in the explanation: Cape Spear is slightly nearer than
+    Signal Hill, so say "among the nearest parts of North America". Teaching: fine as is.
+  opened:
+    - https://parks.canada.ca/lhn-nhs/nl/signalhill/culture/histoire-history/comm
+    - https://www.mhs.ox.ac.uk/marconi/exhibition/atlanticcrossing.html
+- id: sound-recording-order
+  hash: 310d41ab623d
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    1877 tinfoil phonograph (NPS), Magnetophon shown Aug 1935 (CHM, IEEE), LP June 1948 (LOC), CD on sale Oct 1982 (What
+    Hi-Fi). Order is unambiguous and no item shows a date; the images carry no dates. The "far better than their own"
+    claim rests on Jack Mullin's view (IEEE), which is fair as a summary. The "read by a laser" detail is not on the
+    opened pages but is standard.
+  opened:
+    - https://www.nps.gov/edis/learn/historyculture/origins-of-sound-recording-edisons-path-to-the-phonograph.htm
+    - https://www.computerhistory.org/storageengine/audio-recorder-uses-low-cost-magnetic-tape/
+    - https://blogs.loc.gov/now-see-hear/2019/04/inside-the-archival-box-the-first-long-playing-disc/
+    - https://www.whathifi.com/news/cd-30-years-old-today
+    - https://spectrum.ieee.org/magnetophon-laugh-track
+- id: antikythera-zoom
+  hash: 075e740f31b4
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Sources agree on eclipse prediction, gears, a side crank or handle, a 2nd or early 1st century BC date (ISAW), and
+    nothing as complex for at least a millennium (SciAm, Science Museum). SciAm dates the wreck find to 1900; the lump
+    was recovered in 1901, so the prompt is fine. The image and alt text do not name the answer; the correct option is
+    slightly longer than the others, which is minor.
+  opened:
+    - https://www.scientificamerican.com/article/decoding-an-ancient-computer/
+    - https://blog.sciencemuseum.org.uk/ancient-greek-computing/
+    - https://isaw.nyu.edu/people/research/antikythera-mechanism
+- id: hero-vending-machine
+  hash: 97af9cc3e984
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    "The first ... was built" overclaims: sources say Hero described the first known machine, and no source says it was
+    built. Reword the prompt to "The first known coin-operated vending machine was described about 2,000 years ago."
+    (the answer stays fact). Smith and EBSCO differ on lever versus pan and valve, so keep the explanation general.
+  opened:
+    - https://www.smith.edu/bigbad/historyscitech/museum/ancient_inventions/hsc18b.htm
+    - https://www.ebsco.com/research-starters/sports-and-leisure/vending-machine
+- id: edison-first-bulb
+  hash: '24e834974673'
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The claim is true (Swan, 3 Feb 1879, over 700 people; Edison 21 Oct 1879 per Linda Hall). But the Newcastle
+    University "Northern Innovation" page does not mention the 1879 demonstration or the 700 people. Replace that
+    reference with another page that does (for example the Royal Society of Chemistry, rsc.org light-bulb news item of
+    January 2009, or the Newcastle special collections blog). Also note Swan showed a lamp earlier, on 18 Dec 1878, so
+    "first showed" must stay out of the explanation.
+  opened:
+    - https://www.lindahall.org/about/news/scientist-of-the-day/joseph-wilson-swan/
+    - https://research.ncl.ac.uk/northerninnovation/exhibits/josephswan
+- id: wright-flight-747-wing
+  hash: 551a6f9bc9ce
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    36 m (120 ft) in 12 s confirmed by the NASM and NPS. The 747-8 has a 68.45 m span; the earliest 747-100 is about
+    59.6 m, so "about 60 m or more" is true. No leak. Fair to guess.
+  opened:
+    - https://airandspace.si.edu/collection-objects/1903-wright-flyer
+    - https://www.nps.gov/articles/firstflight.htm
+    - https://skybrary.aero/aircraft/b748
+- id: velcro-nasa
+  hash: e23a0422d3f9
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    WIPO confirms 1941 burrs on trousers and the dog, the microscope hooks, a Swiss patent filed 1951 (granted 1954),
+    and later NASA use. Lemelson confirms the story and the NASA use; the patent year there is 1955 (also in WIPO),
+    which fits "in the 1950s".
+  opened:
+    - https://www.wipo.int/en/web/ip-advantage/w/stories/the-velcro-ip-story
+    - https://lemelson.mit.edu/resources/george-de-mestral
+- id: email-before-mobile-call
+  hash: 72f5496db363
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Tomlinson 1971 on ARPANET with the @ sign (Lemelson); Cooper's call on 3 April 1973 in Manhattan (EBSCO). Neither
+    page names the street or says "two computers" exactly, but both are standard facts; the answer is not in doubt.
+  opened:
+    - https://lemelson.mit.edu/resources/ray-tomlinson
+    - https://www.ebsco.com/research-starters/history/first-cellular-phone-call
+- id: computer-bug-moth
+  hash: ed00e7f4d2d5
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    CHM says the term goes back to Edison in the 1800s. IEEE Spectrum has Edison using "bugs" in 1873, in his notebook
+    in 1876 and in letters by 1878. The explanation's "1870s" is right. The two sources are independent.
+  opened:
+    - https://www.computerhistory.org/tdih/September/9/
+    - https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
+- id: harrison-sea-clock-problem
+  hash: b26ba7b408cc
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Answer is right, but the RMG pages cited do not say his clocks "solved" it; RMG says he is "remembered as" solving
+    it, and the 1714 prize amount is on the second RMG page and historyofinformation (opened, 20,000 pounds). Reword the
+    prompt to "Which problem were his clocks built to solve for sailors?" and replace the first reference with
+    https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem (the 15 degrees per hour fact is on the first
+    page, so keep it for that).
+  opened:
+    - https://www.rmg.co.uk/stories/time/what-longitude
+    - https://www.rmg.co.uk/stories/time/what-made-search-longitude-so-important
+    - https://historyofinformation.com/detail.php?entryid=3636
+    - https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem
+- id: bell-patent-drawing
+  hash: 5dfe1691d9be
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Facts check out (filed 14 Feb 1876, same day as Gray's caveat; image shows two cones with coil blocks). But the
+    patent text describes a membrane only at the sending cone, and the receiver as an electromagnet with an armature.
+    Change the explanation to "Bell's drawing shows a cone that gathers speech onto a stretched membrane, an
+    electromagnet, a wire, and a second electromagnet and cone that turn the current back into sound." Distractor images
+    and credits look fine.
+  opened:
+    - https://patents.google.com/patent/US174465A/en
+    - https://www.americanheritage.com/did-bell-steal-telephone
+    - /home/ags/projects/quiz/quizzes/inventions/img/patent-3.webp
+- id: bubble-wrap-wallpaper
+  hash: cbaaf8a9f24f
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Wallpaper origin (1957, NJ, Fielding and Chavannes) is true, but Mental Floss cites Stevens, so those are one
+    source; add Smithsonian, https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/ (seen
+    in search only, not opened). Stevens says only "late 1950s". Percy Shaw: Calderdale and Wikipedia say a cat's eyes
+    glowed in the dark (foggy night, cat on a fence), not that headlights lit them; change to "from the glowing eyes of
+    a cat in the dark". Biro page (invent.org) does not give the newspaper-ink story; add Smithsonian
+    https://www.smithsonianmag.com/smart-news/the-story-of-laszlo-biro-the-man-who-invented-the-ballpoint-pen-30631082/
+    (403 to my fetch; the story is in Wikipedia and search results). Bluffs are false and similar in length; no leak.
+  opened:
+    - https://www.stevens.edu/news/pop-sensation-bubble-wrap-appreciation-day-has-stevens-connection
+    - https://www.mentalfloss.com/history/original-purpose-bubble-wrap
+    - https://invent.org/inductees/laszlo-josef-biro
+    - https://museums.calderdale.gov.uk/explore/famous-figures/percy-shaw
+    - https://en.wikipedia.org/wiki/Cat%27s_eye_(road)
+- id: eiffel-tower-rivets
+  hash: d3e9ffab5875
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Google Arts & Culture: 18,038 parts, 2.5 million rivets, only a third driven on site. ASCE gives 2.5 million and
+    18,038 but loosely implies all were driven on site; the "one third on site" line rests on Google alone, so it could
+    be dropped if you want two sources for it. Rivet definition is fair; steps do not leak.
+  opened:
+    - https://artsandculture.google.com/exhibit/AQIqOkVv
+    - https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eiffel-tower
+- id: airport-scanner-flags
+  hash: 70d6aa46604d
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Arithmetic is right: 20 with item, 16 flagged; 18 of 180 clean flagged; 16 of 34 is 47 percent, so "fewer than half"
+    holds. Both references teach the same base-rate effect with their own numbers.
+  opened:
+    - https://www.scientificamerican.com/article/the-false-positive-paradox-explains-why-you-misjudge-risk/
+    - https://plus.maths.org/content/comment/7909
+- id: wald-bomber-armour
+  hash: 578af610520f
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Wald's survivor-damage method and its use in Korea and Vietnam are confirmed (CNA). The engine and armour anecdote
+    is the popular retelling and the AMS page (403, not opened) is titled "legend"; Wikipedia does not mention engines.
+    Reword the explanation to "As the story is usually told, Wald pointed out..." and keep the method claim as fact.
+  opened:
+    - https://cna.org/reports/1980/a-method-of-estimating-plane-vulnerability
+    - https://en.wikipedia.org/wiki/Abraham_Wald
+- id: telephone-homes-depression
+  hash: bdf13e1e6d11
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Downloaded the OWID CSV: every Landline point 1903-1950 matches, and Radio is 45 in 1930 and 81 in 1940. 41 in 1929,
+    31 in 1934, 41.5 in 1942 all match the explanation. Hagley gives "almost 41%" for 1930 (housing units, a different
+    count) against 39.5 in the OWID series; harmless but do not cite Hagley for the 1930 value. Hagley supports the
+    Depression decline. Decoys differ clearly from the true trend.
+  opened:
+    - https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states.csv
+    - https://www.hagley.org/research/news/hagley-vault/1930-almost-41-american-housing-units-featured-telephone
+- id: watt-separate-condenser
+  hash: f755ed3f9e58
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Facts hold (condenser conceived 1765, patented 1769, about 75 percent less fuel, Newcomen sprays water in the
+    cylinder), though EBSCO and Lumen do not mention the 1769 patent; say "conceived 1765" or add a source for 1769. The
+    YAML is broken: marker 1's note has a stray key "but the fuel saving came from elsewhere.: null" (an unquoted colon
+    or line break); quote the full note. Image markers match the pictures (condenser in the tank, window, bands,
+    chimney).
+  opened:
+    - https://www.ebsco.com/research-starters/history/watts-steam-engine
+    - https://courses.lumenlearning.com/suny-worldhistory/chapter/25-3-2-boulton-and-watt/
+    - /home/ags/projects/quiz/quizzes/inventions/img/engine-a.webp
+    - /home/ags/projects/quiz/quizzes/inventions/img/engine-b.webp
+- id: transport-firsts-place
+  hash: 11e56fbb2b38
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Dates are all confirmed (1830, 10 Jan 1863, Benz applied 29 Jan 1886, Waterloo 1815, Titanic 1912). The YAML has a
+    stray key "in London: null" in the 1863 label: the label should read "The first underground railway opens in London"
+    in one quoted string. Anchors give no answer away.
+  opened:
+    - https://www.liverpool.ac.uk/victoria-gallery-and-museum/blog/2020/liverpool-and-manchester-railway/
+    - https://www.ebsco.com/research-starters/history/first-underground-railroad-opens-london
+    - https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html
+    - https://www.nam.ac.uk/explore/battle-waterloo
+    - https://www.rmg.co.uk/discover/explore/rms-titanic-fact-sheet
+- id: harrison-sea-clock-problem
+  hash: 7bebee800367
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    RMG says Harrison set out to build a portable clock to solve longitude, 15 degrees per hour, and latitude from the
+    Sun or Pole Star. historyofinformation gives the 1714 top prize of 20,000 pounds. The RMG Harrison page gives no
+    total, but the other page does. Options are even in length and shape, so no leak.
+  opened:
+    - https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem
+    - https://www.rmg.co.uk/stories/time/what-longitude
+    - https://historyofinformation.com/detail.php?entryid=3636
+- id: bell-patent-drawing
+  hash: 7e386af282ad
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Google Patents confirms filing on 14 Feb 1876 and a cone, membrane and electromagnet in Fig. 7. American Heritage
+    confirms Gray's caveat the same day. I viewed all four images; none shows a name or date, and the alt text does not
+    name the answer. Make sure the captions (which name each device) show only after the reveal, like the credit.
+  opened:
+    - https://patents.google.com/patent/US174465A/en
+    - https://www.americanheritage.com/did-bell-steal-telephone
+- id: bubble-wrap-wallpaper
+  hash: fc5c42c6f2ef
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The wallpaper origin is true, but the sources say it was made as wallpaper that did not sell, not that it was first
+    sold as wallpaper (some fact-checks dispute that it was ever marketed so). Change the answer to "Bubble wrap was
+    first made as a textured wallpaper." which also matches the bluffs' "first made" wording. In the explanation,
+    Stevens calls both men inventors (Chavannes is a Swiss inventor); say "two inventors" and keep 1957 (Core77) or
+    "late 1950s".
+  opened:
+    - https://www.stevens.edu/news/pop-sensation-bubble-wrap-appreciation-day-has-stevens-connection
+    - >-
+      https://www.core77.com/posts/79543/Did-You-Know-Bubble-Wrap-was-Invented-in-1957-as-3D-Wallpaper-That-Failed-to-Sell
+    - https://invent.org/inductees/laszlo-josef-biro
+    - https://museums.calderdale.gov.uk/explore/famous-figures/percy-shaw
+    - Smithsonian page gave 403; a web search summary supports the same story
+- id: eiffel-tower-rivets
+  hash: 3f2368c84ef9
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    18,038 pieces and 2.5 million rivets are confirmed by both references. But they disagree on the last sentence:
+    Google Arts says only a third were hammered in on site, while ASCE says the pieces were bolted in the workshop and
+    then permanently riveted on site. Delete the "Only about a third..." sentence, or the question will rest on a
+    disputed claim. Rivets-per-piece of about 140 is only the arithmetic, which is fine.
+  opened:
+    - https://artsandculture.google.com/exhibit/AQIqOkVv
+    - https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eiffel-tower
+- id: airport-scanner-flags
+  hash: 89bc7f6ef0c2
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Arithmetic is right: 20 x 0.75 = 15 true flags, 80 x 0.1 = 8 false flags, 15 of 23 flagged are real, 8 of 23 are
+    about 1 in 3 false. Both references explain the base-rate effect with the same method (two independent sites).
+  opened:
+    - https://www.scientificamerican.com/article/the-false-positive-paradox-explains-why-you-misjudge-risk/
+    - https://plus.maths.org/content/comment/7909
+- id: wald-bomber-armour
+  hash: b6fd944bb73b
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The AMS column (found by search; the page gave 403 to fetch) says the story has thin evidence for its dramatic
+    details, and Wald's own memos say nothing on what the military should do. The explanation hedges, but the prompt
+    states it as fact. Change the opening to "In a famous story about the Second World War, analysts studied..." The CNA
+    page confirms the memoranda and the Korean and Vietnam use.
+  opened:
+    - https://cna.org/reports/1980/a-method-of-estimating-plane-vulnerability
+    - https://www.ams.org/samplings/feature-column/fc-2016-06 (403; read via search summary)
+- id: watt-separate-condenser
+  hash: 8becedc56bd7
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Both references state the separate condenser (1765), the cylinder staying hot and about 75% less fuel. I viewed both
+    images and checked the five marker positions against the pictures: each lands on the part its note names (chimney,
+    beam end, condenser, window, boiler band). The prompt hint about keeping the cylinder hot gives a fair guess without
+    naming the part. Note that the two references are different sites but both are general summaries.
+  opened:
+    - https://www.ebsco.com/research-starters/history/watts-steam-engine
+    - https://courses.lumenlearning.com/suny-worldhistory/chapter/25-3-2-boulton-and-watt/
+- id: transport-firsts-place
+  hash: ae04518a2a9f
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Liverpool and Manchester Railway opened 15 Sept 1830 as the first inter-city passenger and freight railway, steam
+    locomotives. Benz applied for the patent on 29 Jan 1886. The Comet service left London for Johannesburg on 2 May
+    1952. The anchors (1815, 1969) are standard. The dates are far enough apart to be fair.
+  opened:
+    - https://www.liverpool.ac.uk/victoria-gallery-and-museum/blog/2020/liverpool-and-manchester-railway/
+    - https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html
+    - https://www.nms.ac.uk/discover-catalogue/the-worlds-first-passenger-jet-comet-4c
+    - https://sahistory.org.za/dated-event/first-regular-jet-flight-leaves-london-johannesburg
+- id: marconi-atlantic-receiver
+  hash: 07eb0f47d940
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Signal Hill, 12 Dec 1901, about 3,500 km, and the doubts are all supported. But "the nearest point of North America"
+    in the explanation is not exact (Cape Spear and Cape Race on the same island are as near or nearer). Change it to
+    "the nearest part of North America, on the island of Newfoundland" or "among the nearest points". The Parks Canada
+    page does not give the reason for the site, so the "shorter gap" reasoning has no opened source; cite one that does,
+    or keep it as the prompt's own premise.
+  opened:
+    - https://parks.canada.ca/lhn-nhs/nl/signalhill/culture/histoire-history/comm
+    - https://www.mhs.ox.ac.uk/marconi/exhibition/atlanticcrossing.html
+- id: antikythera-zoom
+  hash: 2f7356e4c5f3
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Leak: the correct option ("A machine that predicted eclipses") is the longest and most specific; the other three are
+    short. Lengthen the distractors to a similar form, for example "A navigator's instrument for finding north at sea in
+    cloudy weather", "A polished bronze mirror for a noblewoman's dressing table", "A lock with a toothed wheel for a
+    treasure chest". Facts check out: 2nd or early 1st century BC, eclipse prediction, recovered 1900-01, and Scientific
+    American has the "nothing comparable for a millennium" claim. Image credit: Commons gives CC BY 4.0 in the licence
+    section but CC BY-SA 4.0 in a metadata field; consider crediting CC BY-SA 4.0 to be safe. Alt text does not name the
+    answer.
+  opened:
+    - https://www.scientificamerican.com/article/decoding-an-ancient-computer/
+    - https://isaw.nyu.edu/people/research/antikythera-mechanism
+    - https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_A_(Front).webp
+- id: hero-vending-machine
+  hash: 23ee4af27f40
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Both pages describe Heron's coin-operated holy-water dispenser, EBSCO dates it to the first century AD, which is
+    about 2,000 years ago. The Smith page gives no date, so only EBSCO sources the date. It is the standard claim and no
+    credible source disputes it.
+  opened:
+    - https://www.smith.edu/bigbad/historyscitech/museum/ancient_inventions/hsc18b.htm
+    - https://www.ebsco.com/research-starters/sports-and-leisure/vending-machine
+- id: edison-first-bulb
+  hash: 304c335b11e8
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Swan showed his lamp to over 700 people in Newcastle on 3 Feb 1879; Edison's demonstration was in October 1879 (21
+    Oct). Statement is false as written. The two references are from different institutions.
+  opened:
+    - https://www.lindahall.org/about/news/scientist-of-the-day/joseph-wilson-swan/
+    - https://blogs.ncl.ac.uk/speccoll/?p=2136
+- id: bell-patent-drawing
+  hash: 18ba697f90d8
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Facts hold: Google Patents gives filing 14 Feb 1876 and issue 7 Mar 1876, and the Fig. 7 text names cone A, a
+    stretched membrane, and electromagnets at both ends; American Heritage confirms Gray's caveat on the same day. The
+    four pictures show only figure letters, no names, numbers or dates. But each option has a `caption` that names the
+    invention ("Telephone (Bell, 1876)"), and `caption` is not on the brief's list of fields shown only after the
+    reveal. Change: remove the captions, or confirm that the engine shows `caption` only after the reveal (then this is
+    a pass).
+  opened:
+    - https://patents.google.com/patent/US174465A/en
+    - https://www.americanheritage.com/did-bell-steal-telephone
+- id: bubble-wrap-wallpaper
+  hash: a0c119c965a8
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Stevens confirms Fielding and Chavannes, a New Jersey shop in the late 1950s, a 3-D wall covering first, and IBM's
+    computers as the packaging break; Core77 gives 1957 (it cites Packaging Knowledge). Smithsonian page returned 403
+    but exists in search results. NIHF confirms that Biro took the idea from fast-drying newspaper ink, with no ship
+    decks; Calderdale confirms the cat's-eyes-in-the-dark story, with no buttons. The three options are of similar
+    length and detail.
+  opened:
+    - https://www.stevens.edu/news/pop-sensation-bubble-wrap-appreciation-day-has-stevens-connection
+    - https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/
+    - >-
+      https://www.core77.com/posts/79543/Did-You-Know-Bubble-Wrap-was-Invented-in-1957-as-3D-Wallpaper-That-Failed-to-Sell
+    - https://invent.org/inductees/laszlo-josef-biro
+    - https://museums.calderdale.gov.uk/explore/famous-figures/percy-shaw
+    - https://www.bing.com/search?q=bubble+wrap+invented+1957+Fielding+Chavannes+wallpaper+IBM+1401+Hawthorne
+- id: eiffel-tower-rivets
+  hash: 22e8fd0b12c6
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Google Arts & Culture (content by the tower's operator, SETE) gives 2,500,000 rivets and 18,038 metal parts; ASCE
+    independently gives the same two figures. The steps' 100-200 rivets per piece agree (2.5M / 18,038 = about 139). The
+    official toureiffel.paris key-figures page returned 403.
+  opened:
+    - https://artsandculture.google.com/exhibit/AQIqOkVv
+    - https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eiffel-tower
+    - https://www.toureiffel.paris/en/the-monument/key-figures
+- id: airport-scanner-flags
+  hash: 8c026f9e1a5e
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The numbers are right: 18 true flags + 8 false flags = 26, so 18/26 (about 69%) are real and 8/26 (about 31%,
+    "nearly 1 in 3") are false alarms. Both references exist and explain false positives with base rates. Teaching note:
+    the closing line says "when the thing you look for is rare", but 1 in 5 is not rare and the effect here is mild; a
+    lower base rate (for example 1 in 50) would show the lesson more strongly, or say "the rarer the thing, the worse it
+    gets".
+  opened:
+    - https://www.scientificamerican.com/article/the-false-positive-paradox-explains-why-you-misjudge-risk/
+    - https://plus.maths.org/content/comment/7909
+- id: wald-bomber-armour
+  hash: eabb5cdf0fcb
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    CNA confirms the 1980 reprint of Wald's memoranda and the use of his method on Korean and Vietnam War data. The AMS
+    column (403 on fetch; confirmed by search) says the popular tale has a true core but embellished details; the
+    question frames it as "a famous story" and "as the story is usually told", which covers that.
+  opened:
+    - https://cna.org/reports/1980/a-method-of-estimating-plane-vulnerability
+    - https://www.ams.org/samplings/feature-column/fc-2016-06
+    - https://www.bing.com/search?q=%22legend+of+Abraham+Wald%22+AMS+feature+column
+- id: telephone-homes-depression
+  hash: 785ed576d8b1
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    I downloaded the OWID CSV: the Landline series for 1903-1950 matches every point in the chart exactly, and the Radio
+    series gives 45% in 1930 and 81% in 1940 as stated; the 1929 level (41%) returns in 1942. Hagley independently gives
+    almost 41% in 1930, 2.5 million cancellations by 1933 and under a third of homes by phone. The "monthly bill" hint
+    rules out the two rising decoys but still leaves a choice between the crash decoy and the real dip, which is fair.
+  opened:
+    - https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states
+    - >-
+      https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states.csv?useColumnShortNames=true
+    - https://www.hagley.org/research/news/hagley-vault/1930-almost-41-american-housing-units-featured-telephone
+- id: watt-separate-condenser
+  hash: b1f5a4f70dc8
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Both references give the 1765 condenser idea, cold water injected into the Newcomen cylinder, and about 75% less
+    fuel; Lumen gives 1712. All five markers sit on the parts their notes name in picture B (chimney, beam end,
+    condenser vessel in the tank, window, middle boiler band). The pictures carry no text; the prompt's spray clue makes
+    the answer guessable without giving it away.
+  opened:
+    - https://www.ebsco.com/research-starters/history/watts-steam-engine
+    - https://courses.lumenlearning.com/suny-worldhistory/chapter/25-3-2-boulton-and-watt/
+- id: transport-firsts-place
+  hash: 4acb3e09f607
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    All dates confirmed: railway opened 15 Sep 1830 as the first inter-city line with steam locomotives; Benz applied
+    for patent 37435 on 29 Jan 1886; BOAC Comet London to Johannesburg on 2 May 1952; anchors 1815 and 1969 confirmed.
+    Minor: Mercedes-Benz spells the name "Carl" (both spellings are in use). Each item falls in a clear gap between the
+    anchors.
+  opened:
+    - https://www.liverpool.ac.uk/victoria-gallery-and-museum/blog/2020/liverpool-and-manchester-railway/
+    - https://www.nms.ac.uk/discover-catalogue/the-worlds-first-passenger-jet-comet-4c
+    - https://sahistory.org.za/dated-event/first-regular-jet-flight-leaves-london-johannesburg
+    - https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html
+    - https://www.nam.ac.uk/explore/battle-waterloo
+    - https://www.nasa.gov/mission/apollo-11/
+- id: marconi-atlantic-receiver
+  hash: a328dfa0ff9b
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The answer, the letter S, Poldhu and the 3,500 km figure are sourced. But neither reference supports the
+    explanation's claims that a storm wrecked the Cape Cod aerials or that historians still doubt the reception. Add the
+    IEEE milestone page (it gives the 26 November 1901 Cape Cod mast collapse and the earlier Poldhu storm that pushed
+    the move to St John's) and the APS page (it gives the reasons for doubt). Better still, say that a September storm
+    also cut the Poldhu aerial's power, which was the main reason for the move.
+  opened:
+    - https://parks.canada.ca/lhn-nhs/nl/signalhill/culture/histoire-history/comm
+    - https://www.mhs.ox.ac.uk/marconi/exhibition/atlanticcrossing.html
+    - https://www.nps.gov/caco/learn/historyculture/marconi.htm
+    - https://www.aps.org/apsnews/2019/11/this-month-in-physics-history
+    - https://ethw.org/Milestones:Reception_of_Transatlantic_Radio_Signals%2C_1901
+- id: sound-recording-order
+  hash: 766439d190ed
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The order is right, and the 1877, 1935, 1948 and 1982 dates match the references. But the prompt asks when each was
+    "first made". Magnetic tape was first made earlier: Pfleumer filed his paper-tape patent in 1928, and the CHM page
+    says the 1935 Magnetophon replaced fragile paper strips. Change the explanation to "The first practical tape
+    recorder, the AEG Magnetophon, appeared in Germany in 1935 (paper tape had been patented there in 1928)". The
+    pictures have no readable text that leaks the order.
+  opened:
+    - https://www.nps.gov/edis/learn/historyculture/origins-of-sound-recording-edisons-path-to-the-phonograph.htm
+    - https://www.computerhistory.org/storageengine/audio-recorder-uses-low-cost-magnetic-tape/
+    - https://blogs.loc.gov/now-see-hear/2019/04/inside-the-archival-box-the-first-long-playing-disc/
+    - https://www.whathifi.com/news/cd-30-years-old-today
+    - https://spectrum.ieee.org/magnetophon-laugh-track
+- id: antikythera-zoom
+  hash: a52530f622eb
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The Science Museum confirms that the wreck was found in 1900 and the pieces raised in 1901, plus eclipse prediction,
+    bronze gears and a hand crank. NYU gives the 2nd or early 1st century BC. Scientific American gives "nothing
+    comparable for at least a millennium". The image shows no inscriptions or labels. The options are of similar length,
+    and the shipwreck makes the compass and lock options plausible.
+  opened:
+    - https://www.scientificamerican.com/article/decoding-an-ancient-computer/
+    - https://blog.sciencemuseum.org.uk/ancient-greek-computing/
+    - https://isaw.nyu.edu/people/research/antikythera-mechanism
+- id: bell-patent-drawing
+  hash: 18ba697f90d8
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The patent page confirms the inventor, the 14 February 1876 filing and the cone, membrane and electromagnet figure;
+    American Heritage confirms the same-day caveat. All four drawings show only part letters, no names, numbers or
+    dates, and the alt texts do not name a device. The hint gives a fair line of reasoning.
+  opened:
+    - https://patents.google.com/patent/US174465A/en
+    - https://www.americanheritage.com/did-bell-steal-telephone
+- id: airport-scanner-flags
+  hash: 856d8b007c51
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The numbers check (20 x 0.9 = 18 true flags, 8 false, 8/26 is about 31 %), and both references explain the
+    false-positive effect. Teaching note: a base rate of 1 in 5 is not really "rare", so the last sentence of the
+    explanation could say "uncommon" or use a smaller base rate.
+  opened:
+    - https://www.scientificamerican.com/article/the-false-positive-paradox-explains-why-you-misjudge-risk/
+    - https://plus.maths.org/content/comment/7909
+- id: watt-separate-condenser
+  hash: 469f451edb3e
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    EBSCO and Lumen confirm the cold-water jet in the cylinder, Newcomen 1712, the 1765 condenser idea and about 75 %
+    less fuel. All five markers sit on the parts their notes name (chimney top, left beam end, vessel in the tank,
+    window, middle boiler band); the pictures have no text. The prompt points hard at "somewhere else", but the other
+    markers stay sensible guesses.
+  opened:
+    - https://www.ebsco.com/research-starters/history/watts-steam-engine
+    - https://courses.lumenlearning.com/suny-worldhistory/chapter/25-3-2-boulton-and-watt/
+- id: transport-firsts-place
+  hash: a93a95114c3d
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Every reference confirms its year (railway 15 Sep 1830 as first inter-city railway; Benz patent applied 29 Jan 1886;
+    Comet service 2 May 1952; Waterloo 1815; Apollo 11 1969). The labels name no years.
+  opened:
+    - https://www.liverpool.ac.uk/victoria-gallery-and-museum/blog/2020/liverpool-and-manchester-railway/
+    - https://www.nms.ac.uk/discover-catalogue/the-worlds-first-passenger-jet-comet-4c
+    - https://sahistory.org.za/dated-event/first-regular-jet-flight-leaves-london-johannesburg
+    - https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html
+    - https://www.nam.ac.uk/explore/battle-waterloo
+    - https://www.nasa.gov/mission/apollo-11/
+- id: marconi-atlantic-receiver
+  hash: a63d073a8f52
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    In the explanation, change "carried the first public radio messages between America and Europe in 1903" to "carried
+    the first public two-way radio messages between America and Europe in 1903": the NPS page says "two-way", and the
+    Glace Bay station sent messages across in December 1902. Optional, for fairness: "one of the nearest coasts" all but
+    names the easternmost pin; "on the coast of North America" keeps a sensible guess.
+  opened:
+    - https://parks.canada.ca/lhn-nhs/nl/signalhill/culture/histoire-history/comm
+    - https://www.mhs.ox.ac.uk/marconi/exhibition/atlanticcrossing.html
+    - https://www.aps.org/apsnews/2019/11/this-month-in-physics-history
+    - https://www.nps.gov/caco/learn/historyculture/marconi.htm
+- id: sound-recording-order
+  hash: 1aa534e3ccf0
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    NPS (1877), Library of Congress (June 1948), Philips and What Hi-Fi (1963 Berlin, Ottens on the CD team) and What
+    Hi-Fi (1 Oct 1982, Japan) confirm each label. The cassette photo shows brand and tape-type text, but nothing that
+    dates it or sets the order; the other photos have no text.
+  opened:
+    - https://www.nps.gov/edis/learn/historyculture/origins-of-sound-recording-edisons-path-to-the-phonograph.htm
+    - https://blogs.loc.gov/now-see-hear/2019/04/inside-the-archival-box-the-first-long-playing-disc/
+    - https://www.philips.nl/en/a-w/philips-museum/stories/soundtrack-to-peoples-lives.html
+    - https://www.whathifi.com/news/compact-cassette-tape-inventor-lou-ottens-has-died-aged-94
+    - https://www.whathifi.com/news/cd-30-years-old-today
+- id: eiffel-tower-rivets
+  hash: 2efa2fc8171f
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Both references give 18,038 pieces and 2,500,000 rivets; 2.5 million / 18,000 is about 140 per piece, so the 100-200
+    hint and the 20,000 rounding stay well within the 2x scoring band. The two sources are separate sites.
+  opened:
+    - https://artsandculture.google.com/exhibit/AQIqOkVv
+    - https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eiffel-tower
+- id: watt-separate-condenser
+  hash: 4cfbba9474f4
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    EBSCO confirms the cold-water jet inside the Newcomen cylinder, the separate condenser of 1765 and "three-fourths of
+    the fuel"; Lumen confirms 1712, 1765 and "about 75% less fuel". Images checked: all five markers sit on the parts
+    their notes name (taller chimney, plain beam end without arch head, vessel in the tank, wall window, third boiler
+    band); no text or labels in either picture, and the B alt text lists all five changes evenly, so it does not single
+    out the answer.
+  opened:
+    - https://www.ebsco.com/research-starters/history/watts-steam-engine
+    - https://courses.lumenlearning.com/suny-worldhistory/chapter/25-3-2-boulton-and-watt/
+- id: marconi-atlantic-receiver
+  hash: 4376814269d9
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Parks Canada and Oxford both place the receiver at Signal Hill, St John's, on 12 December 1901 (Oxford names Poldhu
+    and the three dots of S); APS gives 2,200 miles (about 3,500 km) and the daylight and expected-letter doubts; NPS
+    confirms the first public two-way Europe-America messages from South Wellfleet on 18 January 1903. The prompt
+    already hedges with "reported", and pin names show only after the reveal.
+  opened:
+    - https://parks.canada.ca/lhn-nhs/nl/signalhill/culture/histoire-history/comm
+    - https://www.mhs.ox.ac.uk/marconi/exhibition/atlanticcrossing.html
+    - https://www.aps.org/apsnews/2019/11/this-month-in-physics-history
+    - https://www.nps.gov/caco/learn/historyculture/marconi.htm
+- id: fleming-penicillin-mould
+  hash: 6cfda7c7e546
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The chance-mould story, the lab-below spores, "mould juice", Florey and Chain, and 1945 production all check out,
+    but "the first antibiotic" is disputed (pyocyanase 1899, Prontosil 1935 treated infections first, per a web search)
+    and the EBSCO reference itself says only "the first widely used antibiotic". Change the prompt's opening to
+    "Penicillin, the first widely used antibiotic, was found by chance ...".
+  opened:
+    - https://www.ebsco.com/research-starters/history/fleming-discovers-penicillin-molds
+    - https://kids.frontiersin.org/articles/10.3389/frym.2019.00159
+- id: fleming-penicillin-mould
+  hash: f52ec1d7d269
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Both references say the mould contaminated the dish by chance. EBSCO uses "the first widely used antibiotic" and
+    says the spores probably came from the lab below, with Florey and Chain at work in 1940. Frontiers says "chance
+    certainly played a role" and gives 1945 for large-scale production. Historians dispute the open-window detail and
+    the lone-genius story, but they do not dispute the chance contamination, and the prompt claims neither. The prompt
+    has no hedge and no leak, and the explanation teaches more than the answer.
+  opened:
+    - https://www.ebsco.com/research-starters/history/fleming-discovers-penicillin-molds
+    - https://kids.frontiersin.org/articles/10.3389/frym.2019.00159
+    - >-
+      https://www.brunel.ac.uk/news-and-events/news/articles/Myth-about-how-science-progresses-is-built-on-a-misreading-of-the-story-of-penicillin
+    - https://press.asimov.com/articles/penicillin-myth

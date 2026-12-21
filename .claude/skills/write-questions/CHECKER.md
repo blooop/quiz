@@ -16,8 +16,9 @@ For each question:
    date; a myth is hedged ("some say"); the real description in "real or bluff" has more
    detail than the bluffs; a mystery clue names part of the answer; an image or its alt
    text names it. Shown only after the reveal, so never a leak: `answer`, `explanation`,
-   `references`, the image `credit`, an order question's `labels`, and place names on a
-   map's pins.
+   `references`, the image `credit` and picture `caption`, an order question's `labels`,
+   place names on a map's pins, a compare marker's `note`, a chart's `source`, and the
+   clues, zoom steps and hints after the first (each shows only at its own step).
 5. **Check fairness.** Would a person who does not know the answer still have a sensible
    guess? Is any word unexplained jargon?
 

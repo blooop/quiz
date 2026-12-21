@@ -1,0 +1,341 @@
+title: Inventions and discoveries
+description: Clocks, engines, telephones and the people who made them, with every picture format on the TV.
+pass_mark: 0.75
+require_checks: true
+rounds:
+- {id: r1, title: Round 1, mix: [{kind: choice, count: 1}, {kind: picture, count: 1}, {kind: bluff, count: 1}, {kind: fermi, count: 1}, {kind: bayes, count: 1}, {kind: flaw, count: 1}, {kind: chart, count: 1}, {kind: compare, count: 1}, {kind: timeline, count: 1}, {kind: map, count: 1}, {kind: order, count: 1}, {kind: mystery, count: 1}, {kind: mythfact, count: 1}]}
+- {id: confidence, title: How sure are you?, type: confidence, count: 5}
+questions:
+- id: harrison-sea-clock-problem
+  type: choice
+  prompt: In the 1700s, John Harrison spent decades building very accurate clocks for ships. Which problem were his clocks built to solve for sailors?
+  options:
+  - Finding their longitude (east–west position)
+  - Finding their latitude (north–south position)
+  - Measuring the depth of the water below
+  - Measuring the speed of the ship
+  answer: Finding their longitude (east–west position)
+  explanation: Latitude comes from the height of the Sun or the Pole Star, but longitude needs the time. The Earth turns 15° an hour, so a clock that keeps the time of the home port tells you how far east or west you are. In 1714 Britain offered a prize of up to £20,000 for a method that worked at sea.
+  references:
+  - title: Royal Museums Greenwich, What is longitude?
+    url: https://www.rmg.co.uk/stories/time/what-longitude
+  - title: Royal Museums Greenwich, Harrison's clocks and the longitude problem
+    url: https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem
+  - title: Royal Museums Greenwich, What made the search for longitude so important?
+    url: https://www.rmg.co.uk/stories/time/what-made-search-longitude-so-important
+  - title: History of Information, The Longitude Act (1714)
+    url: https://historyofinformation.com/detail.php?entryid=3636
+  tags: [how, impact, navigation]
+- id: bell-patent-drawing
+  type: choice
+  prompt: Each drawing comes from a US patent of the 1800s. Which one is the telephone? (Think about what a telephone needs at each end.)
+  image_options:
+  - src: img/r1-q2-1.webp
+    alt: A line drawing of a large rectangular frame with wires, two metal plates and a coil on a base
+    credit: Guglielmo Marconi, US patent 586,193 (1897), sheet 1, via Wikimedia Commons. Public domain. Cropped to one figure; the heading with name, number and date removed; turned grey; lines thickened.
+    caption: Radio transmitter (Marconi, 1897)
+  - src: img/r1-q2-2.webp
+    alt: A line drawing of a machine with a drum on a frame, a crank screw and a curved tube
+    credit: Thomas Edison, US patent 227,679 (1880), sheet 2, US National Archives via Wikimedia Commons. Public domain. Cropped to one figure; the heading with name, number and date removed; turned grey; lines thickened.
+    caption: Phonograph (Edison, 1880)
+  - src: img/r1-q2-3.webp
+    alt: A line drawing of two cone shapes joined by a wire, each with a small coil block near its narrow end
+    credit: Alexander Graham Bell, US patent 174,465 (1876), sheet 2, US National Archives via Wikimedia Commons. Public domain. Cropped to one figure; the heading with name, number and date removed; turned grey; lines thickened.
+    caption: Telephone (Bell, 1876)
+  - src: img/r1-q2-4.webp
+    alt: A line drawing of a machine with clockwork gears, a coil, a large wheel and a long strip
+    credit: Samuel Morse, telegraph patent drawing, sheet 2, US National Archives via Wikimedia Commons. Public domain. Cropped to one figure; the heading and stamps removed; shading evened out; turned grey; lines thickened.
+    caption: Telegraph that prints dots and dashes on a paper strip (Morse)
+  answer: img/r1-q2-3.webp
+  explanation: Bell's drawing shows a cone that gathers speech onto a stretched membrane beside an electromagnet, a wire, and a second electromagnet and cone that turn the current back into sound. Speech shakes the membrane, which makes the current in the wire rise and fall in step with the sound. Bell's lawyer filed the patent on 14 February 1876, the same day that his rival Elisha Gray filed a notice of a similar idea.
+  references:
+  - title: Google Patents, US174465A, Improvement in telegraphy (A. G. Bell)
+    url: https://patents.google.com/patent/US174465A/en
+  - title: American Heritage, Did Bell steal the telephone?
+    url: https://www.americanheritage.com/did-bell-steal-telephone
+  tags: [how, history, telephone]
+- id: bubble-wrap-wallpaper
+  type: bluff
+  prompt: Only one of these origin stories is true. Which one?
+  answer: Bubble wrap was first made as a textured wallpaper.
+  bluffs:
+  - The ballpoint pen was first made to write on wet ship decks.
+  - Cat's-eye road studs were first made as raincoat buttons.
+  explanation: In 1957 two inventors in New Jersey sealed air bubbles between plastic sheets to make a 3-D wallpaper; it flopped, and the bubbles found their use when IBM needed to ship its new computers safely. The ballpoint came from László Bíró, a Hungarian journalist who saw that the ink used to print newspapers dried much faster than pen ink; Percy Shaw took the idea for cat's eyes from the glowing eyes of a cat in the dark.
+  references:
+  - title: Stevens Institute of Technology, Pop sensation Bubble Wrap Appreciation Day has a Stevens connection
+    url: https://www.stevens.edu/news/pop-sensation-bubble-wrap-appreciation-day-has-stevens-connection
+  - title: Smithsonian Magazine, The accidental invention of Bubble Wrap
+    url: https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/
+  - title: Core77, Did you know Bubble Wrap was invented in 1957 as 3D wallpaper that failed to sell?
+    url: https://www.core77.com/posts/79543/Did-You-Know-Bubble-Wrap-was-Invented-in-1957-as-3D-Wallpaper-That-Failed-to-Sell
+  - title: National Inventors Hall of Fame, László Bíró
+    url: https://invent.org/inductees/laszlo-josef-biro
+  - title: Calderdale Museums, Percy Shaw
+    url: https://museums.calderdale.gov.uk/explore/famous-figures/percy-shaw
+  tags: [history, everyday]
+- id: eiffel-tower-rivets
+  type: fermi
+  prompt: About how many rivets hold the Eiffel Tower together? (A rivet is a hot metal pin, hammered flat at both ends to join two iron parts.)
+  unit: rivets
+  answer: 2500000
+  steps:
+  - The tower is built from about 18,000 separate iron pieces, like a giant kit.
+  - Each piece is joined to its neighbours by rows of rivets along its edges. A typical piece has somewhere between 100 and 200.
+  - Round the pieces to 20,000 to make it easy, then multiply by the rivets for each piece.
+  explanation: About 18,000 iron parts × roughly 140 rivets each ≈ 2.5 million rivets. Each rivet was heated red-hot and hammered flat, so that it shrank as it cooled and pulled the two parts tightly together.
+  references:
+  - title: Google Arts & Culture (Eiffel Tower operator), The construction of the Eiffel Tower
+    url: https://artsandculture.google.com/exhibit/AQIqOkVv
+  - title: American Society of Civil Engineers, Eiffel Tower (historic landmark)
+    url: https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eiffel-tower
+  tags: [how, engineering]
+- id: airport-scanner-flags
+  type: bayes
+  prompt: Imagine an airport scanner that looks for banned items in bags. Of 100 bags, 1 in 5 holds a banned item. The scanner flags 9 in 10 of the bags that hold one, and 1 in 10 of the bags that do not.
+  ask: How many bags with a banned item does the scanner flag?
+  population: 100
+  base_rate: 0.2
+  sensitivity: 0.9
+  false_positive_rate: 0.1
+  explanation: 20 bags hold an item, and the scanner flags 18 of them. It also flags 8 of the 80 clean bags, so nearly 1 in 3 of the 26 flagged bags is a false alarm. When the thing you look for is rare, even a good detector raises many false alarms.
+  references:
+  - title: Scientific American, The false positive paradox explains why you misjudge risk
+    url: https://www.scientificamerican.com/article/the-false-positive-paradox-explains-why-you-misjudge-risk/
+  - title: 'Plus Magazine (University of Cambridge), Maths in a minute: false positives'
+    url: https://plus.maths.org/content/comment/7909
+  tags: [how, detectors]
+- id: wald-bomber-armour
+  type: flaw
+  prompt: In a famous story about the Second World War, analysts studied bombers that came back from missions. Bullet holes clustered on the wings and the body, and there were few on the engines. They proposed adding armour where the holes clustered.
+  answer: selection
+  explanation: As the story is usually told, the statistician Abraham Wald pointed out that they had looked only at planes that made it home. A plane hit in the engines tended not to come back, so the places with few holes on the returning planes were the places that needed armour. His wartime method was later used to study aircraft damage in the Korean and Vietnam wars.
+  references:
+  - title: CNA, A method of estimating plane vulnerability based on damage of survivors (Wald's memoranda, 1980 reprint)
+    url: https://cna.org/reports/1980/a-method-of-estimating-plane-vulnerability
+  - title: American Mathematical Society Feature Column, The legend of Abraham Wald
+    url: https://www.ams.org/samplings/feature-column/fc-2016-06
+  tags: [impact, aircraft]
+- id: telephone-homes-depression
+  type: chart
+  kind: line
+  mode: next
+  prompt: This line shows the share of homes in the USA with a telephone, from 1903 to 1929. The Great Depression began in late 1929, and a phone line was a monthly bill. What happened over the next 20 years?
+  x_title: Year
+  y_title: US homes with a telephone (%)
+  source: Comin and Hobijn (2004) and others, via Our World in Data
+  series:
+  - label: Homes with a telephone
+    points: [[1903, 10.0], [1904, 12.0], [1905, 14.0], [1906, 18.0], [1907, 19.5], [1908, 21.0], [1909, 23.0], [1910, 24.5], [1911, 26.0], [1912, 27.0], [1913, 28.0], [1914, 29.0], [1915, 30.0], [1916, 31.0], [1917, 32.0], [1918, 33.0], [1919, 34.0], [1920, 34.0], [1921, 35.0], [1922, 35.0], [1923, 37.0], [1924, 37.0], [1925, 38.0], [1926, 39.0], [1927, 39.0], [1928, 41.0], [1929, 41.0], [1930, 39.5], [1931, 38.0], [1932, 35.0], [1933, 32.0], [1934, 31.0], [1935, 32.0], [1936, 33.0], [1937, 34.0], [1938, 34.5], [1939, 35.0], [1940, 37.0], [1941, 39.0], [1942, 41.5], [1943, 44.0], [1944, 45.0], [1945, 46.0], [1946, 50.0], [1947, 54.0], [1948, 58.0], [1949, 60.0], [1950, 62.0]]
+  cut: 1929
+  decoys:
+  - [[1930, 42.3], [1931, 43.6], [1932, 44.9], [1933, 46.2], [1934, 47.5], [1935, 48.8], [1936, 50.1], [1937, 51.4], [1938, 52.7], [1939, 54.0], [1940, 55.3], [1941, 56.6], [1942, 57.9], [1943, 59.2], [1944, 60.5], [1945, 61.8], [1946, 63.1], [1947, 64.4], [1948, 65.7], [1949, 67.0], [1950, 68.3]]
+  - [[1930, 42.3], [1931, 44.1], [1932, 46.5], [1933, 49.7], [1934, 53.6], [1935, 58.2], [1936, 63.1], [1937, 68.1], [1938, 72.6], [1939, 76.6], [1940, 79.7], [1941, 82.2], [1942, 84.0], [1943, 85.3], [1944, 86.2], [1945, 86.8], [1946, 87.2], [1947, 87.5], [1948, 87.7], [1949, 87.9], [1950, 87.9]]
+  - [[1930, 34.0], [1931, 27.0], [1932, 20.0], [1933, 14.0], [1934, 14.0], [1935, 14.3], [1936, 14.6], [1937, 14.9], [1938, 15.2], [1939, 15.5], [1940, 15.8], [1941, 16.1], [1942, 16.4], [1943, 16.7], [1944, 17.0], [1945, 17.3], [1946, 17.6], [1947, 17.9], [1948, 18.2], [1949, 18.5], [1950, 18.8]]
+  explanation: Phone ownership fell from about 41% of homes to about 31% by 1934, because a phone line was a monthly bill that a family could cancel; it got back to its 1929 level only in the 1940s. Radio, bought once and free to listen to, kept spreading all through the Depression, from 45% of homes in 1930 to 81% in 1940.
+  references:
+  - title: Our World in Data, Technology adoption by households in the United States (Comin and Hobijn 2004, and others)
+    url: https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states
+  - title: Hagley Museum and Library, By 1930, almost 41% of American housing units featured a telephone
+    url: https://www.hagley.org/research/news/hagley-vault/1930-almost-41-american-housing-units-featured-telephone
+  tags: [impact, telephone]
+- id: watt-separate-condenser
+  type: compare
+  prompt: Engine A cools its steam by spraying cold water inside the hot cylinder. Engine B cools its steam somewhere else and burns far less coal. Which marker shows the change?
+  images:
+  - src: img/r1-q8-a.webp
+    alt: A simple diagram of a beam engine with a chimney, a boiler over a fire, a cylinder under one end of a rocking beam, a blue water tank and a pump rod into a shaft
+    credit: Diagram drawn for this quiz, simplified and not to scale. CC0.
+    label: Engine A
+  - src: img/r1-q8-b.webp
+    alt: The same beam engine with a taller chimney (top left), a straight beam end (top), a window (middle right), a small vessel and pipe in the water tank (lower middle), and a band on the boiler (lower left)
+    credit: Diagram drawn for this quiz, simplified and not to scale. CC0.
+    label: Engine B
+  markers:
+  - {x: 0.12, y: 0.29, note: 'A taller chimney. It helps the fire draw, but the fuel saving came from elsewhere.'}
+  - {x: 0.26, y: 0.27, note: 'A straight beam end in place of a curved arch head. Both kinds were built.'}
+  - {x: 0.4, y: 0.72, note: 'The separate condenser: B cools the steam in a vessel in the cold-water tank, while A sprays cold water inside its cylinder.'}
+  - {x: 0.51, y: 0.57, note: 'A window in the engine house wall. It does nothing for the engine.'}
+  - {x: 0.25, y: 0.75, note: 'An extra iron band on the boiler.'}
+  answer: 3
+  explanation: Newcomen's engine (A, 1712) turned its steam back into water by spraying cold water inside the cylinder, so the cylinder had to be heated up again on every stroke. James Watt's separate condenser (B, his idea of 1765) cooled the steam in a vessel outside, so the cylinder stayed hot, and his engines used about three-quarters less fuel.
+  references:
+  - title: EBSCO Research Starters, Watt's steam engine
+    url: https://www.ebsco.com/research-starters/history/watts-steam-engine
+  - title: Lumen Learning (SUNY), Boulton and Watt
+    url: https://courses.lumenlearning.com/suny-worldhistory/chapter/25-3-2-boulton-and-watt/
+  tags: [how, impact, steam]
+- id: transport-firsts-place
+  type: timeline
+  prompt: Put the three transport firsts on the timeline.
+  events:
+  - {year: 1815, label: Battle of Waterloo}
+  - {year: 1969, label: The first people walk on the Moon}
+  events_to_place:
+  - {label: The first steam railway between two cities opens, year: 1830}
+  - {label: The first jet airliner carries paying passengers, year: 1952}
+  - {label: The first petrol motorcar is patented, year: 1886}
+  explanation: Steam came first, when the Liverpool and Manchester Railway opened in 1830. Karl Benz applied for the patent on his three-wheeled motorcar in January 1886. The first jet airliner service, a British Comet from London to Johannesburg, took off in May 1952, less than 50 years after the first powered flight.
+  references:
+  - title: University of Liverpool, Victoria Gallery & Museum, Liverpool and Manchester Railway
+    url: https://www.liverpool.ac.uk/victoria-gallery-and-museum/blog/2020/liverpool-and-manchester-railway/
+  - title: National Museums Scotland, The world's first passenger jet, Comet 4C
+    url: https://www.nms.ac.uk/discover-catalogue/the-worlds-first-passenger-jet-comet-4c
+  - title: South African History Online, First regular jet flight leaves London for Johannesburg
+    url: https://sahistory.org.za/dated-event/first-regular-jet-flight-leaves-london-johannesburg
+  - title: Mercedes-Benz Group, Benz Patent Motor Car (1885–1886)
+    url: https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html
+  - title: National Army Museum, Battle of Waterloo
+    url: https://www.nam.ac.uk/explore/battle-waterloo
+  - title: NASA, Apollo 11 mission overview
+    url: https://www.nasa.gov/mission/apollo-11/
+  tags: [history, transport]
+- id: marconi-atlantic-receiver
+  type: map
+  prompt: In December 1901, Guglielmo Marconi reported the first radio signal sent across the Atlantic, from Cornwall in England. He put his receiver on the coast of North America nearest to Cornwall. Where was it?
+  region: [-77, 37, -2, 56]
+  pins:
+  - {name: 'New York', lat: 40.71, lon: -74.01}
+  - {name: 'St John''s, Newfoundland', lat: 47.57, lon: -52.68}
+  - {name: 'Halifax, Nova Scotia', lat: 44.65, lon: -63.57}
+  - {name: 'Cape Cod, Massachusetts', lat: 41.91, lon: -69.97}
+  answer: 'St John''s, Newfoundland'
+  explanation: Marconi set up on Signal Hill at St John's, on the island of Newfoundland, about 3,500 km from his transmitter at Poldhu, and listened for a faint signal, the three dots of the letter S in Morse code. Some physicists still doubt that he really heard it, because the test ran in daylight, which weakens long-distance radio, and he knew which letter to expect. His station on Cape Cod carried the first public two-way radio messages between America and Europe in 1903.
+  references:
+  - title: Parks Canada, Signal Hill National Historic Site, history
+    url: https://parks.canada.ca/lhn-nhs/nl/signalhill/culture/histoire-history/comm
+  - title: History of Science Museum, University of Oxford, Atlantic crossing
+    url: https://www.mhs.ox.ac.uk/marconi/exhibition/atlanticcrossing.html
+  - title: American Physical Society, This month in physics history, December 1901
+    url: https://www.aps.org/apsnews/2019/11/this-month-in-physics-history
+  - title: US National Park Service, Marconi and the South Wellfleet wireless
+    url: https://www.nps.gov/caco/learn/historyculture/marconi.htm
+  tags: [history, radio]
+- id: sound-recording-order
+  type: order
+  prompt: Put these ways of recording sound in the order they were first made, oldest first.
+  items:
+  - src: img/r1-q11-3.webp
+    alt: A brass machine with a metal drum on a long screw and a crank
+    credit: Tinfoil phonograph (1878), National Museum of American History, photo by Daderot, via Wikimedia Commons. CC0. Cropped.
+    caption: Tinfoil phonograph
+  - src: img/r1-q11-4.webp
+    alt: A black grooved disc with a plain yellow centre
+    credit: 12-inch LP record, photo by Evan-Amos, via Wikimedia Commons. Public domain. Cropped.
+    caption: Long-playing record
+  - src: img/r1-q11-1.webp
+    alt: A black plastic case with two small reel holes, a window and a white label strip
+    credit: Compact cassette, photo by Thegreenj, via Wikimedia Commons. CC BY-SA 3.0. Scaled down and set on a white background.
+    caption: Compact cassette
+  - src: img/r1-q11-2.webp
+    alt: A shiny silver disc that shows rainbow colours, on a dark background
+    credit: Compact disc, photo by gausanchennai, via Wikimedia Commons. CC BY-SA 4.0. Cropped.
+    caption: Compact disc
+  labels: ['1877', '1948', '1963', '1982']
+  explanation: Edison's phonograph pressed sound into tinfoil on a turning drum in 1877. The vinyl long-playing record came in 1948, and in 1963 Philips showed the compact cassette in Berlin, which put tape in a box small enough for a pocket. The compact disc, read by a laser, went on sale in 1982; the cassette's inventor at Philips, Lou Ottens, also helped to develop it.
+  references:
+  - title: 'US National Park Service, Origins of sound recording: Edison''s path to the phonograph'
+    url: https://www.nps.gov/edis/learn/historyculture/origins-of-sound-recording-edisons-path-to-the-phonograph.htm
+  - title: Library of Congress blog, Inside the archival box, the first long-playing disc
+    url: https://blogs.loc.gov/now-see-hear/2019/04/inside-the-archival-box-the-first-long-playing-disc/
+  - title: Philips Museum, Soundtrack to people's lives
+    url: https://www.philips.nl/en/a-w/philips-museum/stories/soundtrack-to-peoples-lives.html
+  - title: What Hi-Fi?, Compact cassette tape inventor Lou Ottens has died aged 94
+    url: https://www.whathifi.com/news/compact-cassette-tape-inventor-lou-ottens-has-died-aged-94
+  - title: What Hi-Fi?, The CD is 30 years old today
+    url: https://www.whathifi.com/news/cd-30-years-old-today
+  tags: [history, sound]
+- id: antikythera-zoom
+  type: mystery
+  prompt: Divers brought this lump of bronze up from a Greek shipwreck in 1901. What was it?
+  image:
+    src: img/r1-q12-zoom.webp
+    alt: A flat, corroded, green and grey slab of metal with a large round wheel shape in it
+    credit: Fragment A, photo by Logg Tandy, via Wikimedia Commons. CC BY-SA 4.0. Scaled down.
+  zoom_steps:
+  - {x: 0.5, y: 0.47, scale: 5}
+  - {x: 0.5, y: 0.45, scale: 2.8}
+  - {x: 0.5, y: 0.5, scale: 1.6}
+  options:
+  - A ship's compass for finding north
+  - A machine that predicted eclipses
+  - A bronze mirror for a rich household
+  - A lock for a ship's treasure chest
+  answer: A machine that predicted eclipses
+  explanation: It is the Antikythera mechanism, made in the 2nd or early 1st century BC. Turning a handle drove bronze gearwheels that showed the positions of the Sun and Moon and the dates of eclipses decades ahead. Nothing as complex is known from anywhere in the world for at least a thousand years afterwards.
+  references:
+  - title: Scientific American, Decoding an ancient computer
+    url: https://www.scientificamerican.com/article/decoding-an-ancient-computer/
+  - title: Science Museum blog, Ancient Greek computing
+    url: https://blog.sciencemuseum.org.uk/ancient-greek-computing/
+  - title: NYU Institute for the Study of the Ancient World, The Antikythera mechanism
+    url: https://isaw.nyu.edu/people/research/antikythera-mechanism
+  tags: [how, history, astronomy]
+- id: fleming-penicillin-mould
+  type: mythfact
+  prompt: Penicillin, the first widely used antibiotic, was found by chance when a mould grew on a dish of bacteria in a laboratory.
+  answer: fact
+  explanation: In 1928 Alexander Fleming saw that a stray mould, whose spores probably drifted up from the laboratory below, had killed the bacteria around it on one of his dishes. He could not make enough of the "mould juice" to use as a medicine; Howard Florey and Ernst Chain worked out how to purify it around 1940, and large-scale production began only in 1945.
+  references:
+  - title: EBSCO Research Starters, Fleming discovers penicillin in molds
+    url: https://www.ebsco.com/research-starters/history/fleming-discovers-penicillin-molds
+  - title: Frontiers for Young Minds, Alexander Fleming, the discoverer of the antibiotic effects of penicillin
+    url: https://kids.frontiersin.org/articles/10.3389/frym.2019.00159
+  tags: [history, medicine]
+- id: edison-first-bulb
+  round: confidence
+  prompt: Thomas Edison made the first electric light bulb.
+  answer: false
+  explanation: Joseph Swan showed a working carbon bulb to 700 people in Newcastle in February 1879, months before Edison's bulb of October 1879, and others had made short-lived bulbs before both. Edison's team made a long-lasting bulb and, as important, the power stations and wiring to run it.
+  references:
+  - title: Linda Hall Library, Scientist of the day, Joseph Wilson Swan
+    url: https://www.lindahall.org/about/news/scientist-of-the-day/joseph-wilson-swan/
+  - title: Newcastle University Special Collections blog, Sir Joseph Swan, a light that never goes out
+    url: https://blogs.ncl.ac.uk/speccoll/?p=2136
+  tags: [history, light]
+- id: wright-flight-747-wing
+  round: confidence
+  prompt: The first powered aeroplane flight, in 1903, was shorter than the wingspan of a Boeing 747.
+  answer: true
+  explanation: The Wright brothers' first flight covered about 36 m (120 feet) in 12 seconds. Every model of the 747 has a wingspan of about 60 m or more, so the whole first flight would fit along one wing tip to tip.
+  references:
+  - title: Smithsonian National Air and Space Museum, 1903 Wright Flyer
+    url: https://airandspace.si.edu/collection-objects/1903-wright-flyer
+  - title: US National Park Service, The first flight
+    url: https://www.nps.gov/articles/firstflight.htm
+  - title: SKYbrary, Boeing 747-8
+    url: https://skybrary.aero/aircraft/b748
+  tags: [history, aircraft]
+- id: velcro-nasa
+  round: confidence
+  prompt: Velcro was invented by NASA.
+  answer: false
+  explanation: A Swiss engineer, George de Mestral, got the idea in 1941 after burrs stuck to his clothes and his dog on a walk; under a microscope they had hundreds of tiny hooks. He patented it in the 1950s, long before NASA used it to stop things floating away in its spacecraft.
+  references:
+  - title: WIPO, The Velcro IP story
+    url: https://www.wipo.int/en/web/ip-advantage/w/stories/the-velcro-ip-story
+  - title: Lemelson-MIT, George de Mestral
+    url: https://lemelson.mit.edu/resources/george-de-mestral
+  tags: [history, everyday]
+- id: email-before-mobile-call
+  round: confidence
+  prompt: The first email between two computers on a network was sent before the first call on a handheld mobile phone.
+  answer: true
+  explanation: Ray Tomlinson sent the first network email in 1971, between two computers on ARPANET, and chose the @ sign to split the user from the computer. Martin Cooper of Motorola made the first handheld mobile phone call on a New York street in April 1973.
+  references:
+  - title: Lemelson-MIT, Ray Tomlinson
+    url: https://lemelson.mit.edu/resources/ray-tomlinson
+  - title: EBSCO Research Starters, First cellular phone call
+    url: https://www.ebsco.com/research-starters/history/first-cellular-phone-call
+  tags: [history, communication]
+- id: computer-bug-moth
+  round: confidence
+  prompt: The word "bug", for a fault in a machine, was first used when a moth was found inside a computer in 1947.
+  answer: false
+  explanation: Engineers were already saying "bug" in the 1870s; Thomas Edison wrote of the "bugs" in his inventions. The 1947 team taped the moth into their logbook with the joke "First actual case of bug being found", which only works because the word was already in use.
+  references:
+  - title: Computer History Museum, This day in history, 9 September 1947
+    url: https://www.computerhistory.org/tdih/September/9/
+  - title: IEEE Spectrum, Did you know? Edison coined the term "bug"
+    url: https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
+  tags: [history, computing]
