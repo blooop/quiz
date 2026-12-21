@@ -51,10 +51,13 @@ The round's `mix` lists them in this order:
 The host may pass the tablet on during the round (for example every 4 questions); the
 app does not track hosts.
 
-The Confidence kind (`range`) is paused: it waits for details of the calibration game
-it copies. Write no confidence questions until this brief adds it.
+After the main round, each game has a **confidence round** of 5 `confidence` statements
+(see the skill's *Confidence questions*): `{id: confidence, title: How sure are you?,
+type: confidence, count: 5}`. Its questions have `round: confidence`. Its points are
+separate from the pass mark. Each game needs 5 more statements, tagged `history` or
+`life` like the main round. The `range` kind stays unused.
 
-Each batch adds whole games: 12 questions in the counts above.
+Each batch adds whole games: 12 questions in the counts above, plus 5 statements.
 
 ## Pack settings
 

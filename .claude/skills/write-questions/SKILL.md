@@ -41,7 +41,7 @@ question or an answer only when that person asks for it.
 6. **Trial.** Write three panel sheets with `node tools/trial.mjs sheet <quiz.yaml>`:
    plain (`full`), `--blind` (options only) and `--predict` (with the answer). Start 4
    panel subagents with no context, on Sonnet; give each
-   `.claude/skills/write-questions/PANEL.md` and the three sheets, and nothing else.
+   `.claude/skills/write-questions/PANEL.md` and the sheets (full, blind, predict; skip blind when it is empty, as for a set of only confidence or myth-or-fact items), and nothing else.
    Each reply file needs a top-level `mode:` that matches its sheet. The blind sheet
    covers only choice and bluff; check the other kinds' leaks by the *Leaks* rules. Score with `node tools/trial.mjs score <quiz.yaml> <replies>`. The `predicted` column
    is the difficulty estimate (see `tools/benchmark/README.md`: about 6 points of error);
@@ -55,7 +55,9 @@ question or an answer only when that person asks for it.
 7. **Fact-check.** Start independent subagents with no context, about 10 questions each.
    Give each one `.claude/skills/write-questions/CHECKER.md` and the question YAML, and
    nothing else (no notes, no reasons). Record each verdict with
-   `node tools/record-check.mjs <quiz-id> <question-id> <pass|fix|drop> "<note>"`.
+   `node tools/record-check.mjs <quiz-id> <question-id> <pass|fix|drop> "<note>"`
+   as soon as it comes back, before you edit the question, so the log ties it to the
+   text the checker saw.
    An optional note with a `pass` needs no change; applying it changes the question,
    which then needs a new check. A fix that changes what players see before the reveal
    (prompt, options, clues, picture) also needs a new trial of that question.

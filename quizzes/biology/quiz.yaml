@@ -4,6 +4,7 @@ pass_mark: 0.75
 require_checks: true
 rounds:
 - {id: r1, title: Round 1, mix: [{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]}
+- {id: confidence, title: How sure are you?, type: confidence, count: 5}
 questions:
 - id: hooke-cells-material
   type: choice
@@ -289,3 +290,86 @@ questions:
   - title: University of Wisconsin, Tom Volk's Fungus of the Month — Armillaria gallica, the humongous fungus
     url: https://botit.botany.wisc.edu/toms_fungi/apr2002
   tags: [life, records-fungus]
+
+- id: dna-found-1860s
+  round: confidence
+  prompt: >-
+    DNA, the chemical that carries our genes, was first discovered in the 1860s.
+  answer: true
+  explanation: >-
+    In 1869 the Swiss scientist Friedrich Miescher took a new substance out of the nuclei of white blood cells and
+    called it "nuclein": it was DNA. Many people think DNA was found in 1953, but that is when its double-helix shape
+    was worked out. Miescher's work was not published until 1871, and for decades few saw how much it mattered.
+  references:
+  - title: National Human Genome Research Institute — 1869, DNA first isolated
+    url: https://www.genome.gov/25520232/online-education-kit-1869-dna-first-isolated
+  - title: Science History Institute — Friedrich Miescher
+    url: https://www.sciencehistory.org/education/scientific-biographies/friedrich-miescher/
+  tags: [history, dna-discovery]
+
+- id: survival-of-fittest-phrase
+  round: confidence
+  prompt: >-
+    Charles Darwin coined the phrase "survival of the fittest".
+  answer: false
+  explanation: >-
+    The philosopher Herbert Spencer coined it in 1864, five years after Darwin's On the Origin of Species, as another
+    name for natural selection. Darwin added it to later editions of his book from 1869 and called it "Mr. Herbert
+    Spencer's" phrase, which is why many people think the words are Darwin's own. "Fittest" means best suited to
+    the surroundings, not strongest.
+  references:
+  - title: Darwin Correspondence Project, University of Cambridge — Survival of the fittest
+    url: https://www.darwinproject.ac.uk/commentary/survival-fittest
+  - title: Charles Darwin, On the Origin of Species, 6th edition (1872), chapter 3 — Project Gutenberg
+    url: https://www.gutenberg.org/ebooks/2009
+  tags: [history, evolution-words]
+
+- id: bacteria-human-cell-ratio
+  round: confidence
+  prompt: >-
+    A typical adult's body holds roughly as many bacteria cells as human cells.
+  answer: true
+  explanation: >-
+    A careful count in 2016 found about 38 trillion bacteria and 30 trillion human cells in a typical man: roughly
+    one to one. Many books still say bacteria outnumber us ten to one, but that was an old rough estimate that was
+    repeated for decades. Bacteria cells are
+    tiny, so all of them together weigh only about 0.2 kilograms, and most live in the large intestine.
+  references:
+  - title: Sender, Fuchs and Milo (2016), PLoS Biology — Revised estimates for the number of human and bacteria cells in the body
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/
+  - title: Nature news (republished by Scientific American) — Scientists bust myth that our bodies have more bacteria than human cells
+    url: https://www.scientificamerican.com/article/scientists-bust-myth-that-our-bodies-have-more-bacteria-than-human-cells/
+  tags: [life, microbes-body]
+
+- id: tongue-taste-zones
+  round: confidence
+  prompt: >-
+    Each part of the tongue senses only one of the basic tastes: sweet at the tip, bitter at the back, and so on.
+  answer: false
+  explanation: >-
+    Taste buds all over the tongue can sense sweet, salty, sour, bitter and savoury tastes. The "tongue map" in old
+    school books came from a misreading of a German study from 1901, which found only small differences between
+    regions. Some studies find the back of the tongue a little more sensitive to bitter tastes.
+  references:
+  - title: InformedHealth.org (IQWiG, Germany) — How does our sense of taste work?
+    url: https://www.informedhealth.org/how-does-our-sense-of-taste-work.html
+  - title: Spence (2022), Current Research in Food Science — The tongue map and the spatial modulation of taste perception
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8956797/
+  tags: [life, taste]
+
+- id: giraffe-neck-bones
+  round: confidence
+  prompt: >-
+    A giraffe has the same number of bones in its neck as a human.
+  answer: true
+  explanation: >-
+    Both have seven neck bones, or vertebrae: a giraffe's are just far longer. Almost every mammal, from mice to
+    elephants, has exactly seven, and this number has stayed the same for at least 200 million years. A giraffe's
+    first chest vertebra moves almost like an eighth neck bone, but it carries ribs, so it counts as a chest bone.
+    Three-toed sloths are one of the few exceptions, with up to ten.
+  references:
+  - title: University of Cambridge — How sloths got their long neck
+    url: https://www.cam.ac.uk/research/news/how-sloths-got-their-long-neck
+  - title: Gunji and Endo (2016), Royal Society Open Science — Functional cervicothoracic boundary modified by anatomical shifts in the neck of giraffes
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4785981/
+  tags: [life, mammal-skeleton]
