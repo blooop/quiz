@@ -13,11 +13,6 @@ export default {
     const e = [];
     if (!Array.isArray(q.items) || q.items.length < 3) e.push('needs 3 or more items, in the correct order');
     if (q.items && new Set(q.items).size !== q.items.length) e.push('items must be different');
-    // The reveal labels (often dates) must not appear in the items, or the order gives itself away.
-    (q.labels ?? []).forEach((label, i) => {
-      if (label && q.items?.some((it) => String(it).includes(String(label))))
-        e.push(`label "${label}" appears in an item, so the item gives the order away`);
-    });
     if (q.labels && q.labels.length !== q.items?.length) e.push('labels must match the items one for one');
     return e;
   },
@@ -31,6 +26,8 @@ export default {
     }
     return h('ol.options', shown(q, ctx).map((it, i) => h('li.option', h('span.letter', LETTERS[i]), h('span', it))));
   },
+  hidden: (q) => q.labels ?? [],
+  shown: (q) => q.items ?? [],
   answerText: (q, ctx) => `${sequence(q, ctx)} (${q.items.join(' → ')})`,
   speech: (q, ctx) => [q.prompt, ...shown(q, ctx).map((it, i) => `${LETTERS[i]}: ${it}.`)].join(' '),
 };

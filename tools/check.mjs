@@ -1,10 +1,12 @@
 #!/usr/bin/env node
-// Check every quiz listed in quizzes/index.yaml: schema, 2+ references, images exist.
+// Check every quiz listed in quizzes/index.yaml: schema, 2+ references, leaks, images exist,
+// and (with require_checks) a current 'pass' fact-check for every question.
 // Run: node tools/check.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { load } from '../vendor/js-yaml.mjs';
 import { validateQuiz } from '../js/validate.js';
+import { questionHash } from './question-hash.mjs';
 
 const root = join(dirname(new URL(import.meta.url).pathname), '..');
 const index = load(readFileSync(join(root, 'quizzes/index.yaml'), 'utf8'));
@@ -15,6 +17,16 @@ for (const entry of index.quizzes) {
   const errors = validateQuiz(quiz);
   for (const q of quiz?.questions ?? []) {
     if (q.image?.src && !existsSync(join(dirname(path), q.image.src))) errors.push(`question ${q.id}: image ${q.image.src} not found`);
+  }
+  // With require_checks, each question needs a 'pass' for its current text in checks.yaml.
+  if (quiz?.require_checks) {
+    const logPath = join(dirname(path), 'checks.yaml');
+    const log = existsSync(logPath) ? load(readFileSync(logPath, 'utf8')) ?? [] : [];
+    for (const q of quiz.questions ?? []) {
+      const latest = log.filter((c) => c.id === q.id && c.hash === questionHash(q)).at(-1);
+      if (!latest) errors.push(`question ${q.id}: no fact-check for its current text`);
+      else if (latest.verdict !== 'pass') errors.push(`question ${q.id}: latest fact-check is "${latest.verdict}": ${latest.note}`);
+    }
   }
   if (errors.length) {
     failed += errors.length;

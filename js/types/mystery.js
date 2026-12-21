@@ -9,6 +9,8 @@ export default {
     return e;
   },
   steps: (q) => q.clues.length,
+  hidden: (q) => [q.answer],
+  shown: (q) => q.clues ?? [],
   render(q, ctx) {
     const n = ctx.revealed ? q.clues.length : ctx.step;
     return h('div',

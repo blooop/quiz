@@ -16,6 +16,7 @@ export default {
       h('li.option' + (ctx.revealed && opt === q.answer ? '.right' : '') + (ctx.revealed && opt !== q.answer ? '.dim' : ''),
         h('span.letter', i + 1), h('span', opt))));
   },
+  hidden: (q) => [q.answer],
   answerText(q, ctx) {
     return `${order(q, ctx).indexOf(q.answer) + 1}. ${q.answer}`;
   },

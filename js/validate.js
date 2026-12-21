@@ -17,6 +17,7 @@ export function validateQuiz(quiz) {
     if (!r.id || !r.title) err(`round ${r.id ?? '?'}`, 'needs id and title');
     if (!TYPES[r.type]) err(`round ${r.id}`, `unknown type "${r.type}" (known: ${Object.keys(TYPES).join(', ')})`);
     if (roundIds.has(r.id)) err(`round ${r.id}`, 'duplicate id');
+    if (r.count != null && !(Number.isInteger(r.count) && r.count >= 1)) err(`round ${r.id}`, 'count must be a whole number, 1 or more');
     roundIds.set(r.id, r);
   }
 
@@ -40,7 +41,37 @@ export function validateQuiz(quiz) {
       for (const k of ['src', 'alt', 'credit']) if (!q.image[k]) err(where, `image needs ${k}`);
     }
     const type = TYPES[round.type];
-    if (type) for (const m of type.validate(q)) err(where, m);
+    if (type) {
+      const typeErrors = type.validate(q);
+      for (const m of typeErrors) err(where, m);
+      if (!typeErrors.length) for (const m of leaks(q, type)) err(where, m);
+    }
   }
   return errors;
+}
+
+// A leak: text that must stay hidden until the reveal (the answer, an order's dates)
+// appears in text that shows before it (the prompt, the picture's alt text or file
+// name, mystery clues, order items). Whole-word, case-insensitive.
+export function leaks(q, type) {
+  const hidden = (type.hidden?.(q) ?? []).map(String).filter((t) => t.trim().length >= 2);
+  if (!hidden.length) return [];
+  const shown = [
+    ['prompt', q.prompt],
+    ['image alt', q.image?.alt],
+    ['image file name', q.image?.src],
+    ...(type.shown?.(q) ?? []).map((t, i) => [`item ${i + 1}`, t]),
+  ].filter(([, t]) => t != null);
+  const out = [];
+  for (const secret of hidden) {
+    const forms = new Set([secret]);
+    if (/^\d+$/.test(secret)) forms.add(Number(secret).toLocaleString('en-GB'));
+    for (const form of forms) {
+      const re = new RegExp(`(^|[^\\p{L}\\p{N}])${form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu');
+      for (const [where, text] of shown) {
+        if (re.test(String(text))) out.push(`leak: "${secret}" (hidden until the reveal) appears in the ${where}`);
+      }
+    }
+  }
+  return [...new Set(out)];
 }

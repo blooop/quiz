@@ -8,30 +8,37 @@ rounds:
   title: Multiple choice
   type: choice
   how: On the count of three, hold up 1, 2, 3 or 4 fingers.
+  count: 5
 - id: mythfact
   title: Myth or fact
   type: mythfact
   how: 'On the count of three: thumbs down for myth, thumbs up for fact.'
+  count: 4
 - id: order
   title: Put them in order
   type: order
   how: Write the letters in order on your paper, for example C A D B. Only the whole order scores.
+  count: 1
 - id: number
   title: Closest number wins
   type: number
   how: Write your number on your paper. The closest player gets the point.
+  count: 2
 - id: mystery
   title: Mystery disease
   type: mystery
   how: Clues come one at a time. Call out the answer. The first right answer gets the point.
+  count: 2
 - id: chart
   title: Read the picture
   type: choice
   how: Look at the picture. Hold up 1, 2, 3 or 4 fingers.
+  count: 3
 - id: bluff
   title: Real or bluff
   type: bluff
   how: Hold up 1, 2 or 3 fingers for the one you think is real.
+  count: 3
 questions:
 - id: fake-choice-1
   round: choice

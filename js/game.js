@@ -2,6 +2,7 @@
 // No DOM, so node can test it.
 import { shuffled } from './rng.js';
 
+// Each round asks round.count questions (default: perRound).
 // Game N takes the N-th slice of a fixed, seeded deck for each round.
 // Consecutive games never repeat a question until the round's pool runs out;
 // then the next cycle reshuffles. Same quiz + game number => same game on every device.
@@ -9,7 +10,7 @@ export function pickGame(quiz, gameNo, perRound) {
   const rounds = [];
   for (const round of quiz.rounds) {
     const ids = quiz.questions.filter((q) => q.round === round.id).map((q) => q.id).sort();
-    const n = Math.min(perRound, ids.length);
+    const n = Math.min(round.count ?? perRound, ids.length);
     if (n === 0) continue;
     const gamesPerCycle = Math.floor(ids.length / n);
     const idx = gameNo - 1;

@@ -1,0 +1,89 @@
+---
+name: write-questions
+description: Research, write and fact-check real questions for a table-quiz pack. Use when adding, changing or reviewing questions in quizzes/<id>/quiz.yaml, or starting a new quiz pack.
+---
+
+# Write questions
+
+Every question is a claim that a family will argue about at the table. Make each one
+**true** (two sources that say exactly this), **fair** (anybody can reason towards it)
+and **sealed** (nothing on screen before the reveal gives the answer away: no *leak*).
+
+## Secrecy
+
+The person who asks for questions usually plays them. Write questions straight into the
+pack file. In chat, report only counts, check results and the ids of dropped questions;
+quote a question or an answer only when that person asks for it by id.
+
+## Steps
+
+1. **Read the brief.** Read `quizzes/<id>/BRIEF.md` (topic, audience, round mix, content
+   rules) and the `rounds:` block of its `quiz.yaml`. Done when you can state the
+   number of questions each round needs.
+2. **Research.** For each question, find the claim in two independent sources before you
+   write it (see *Sources*). Done when every planned question has two sources that each
+   state its answer.
+3. **Write.** Add the questions to `quiz.yaml` (schema: `README.md`, examples:
+   `quizzes/engine-test/quiz.yaml`). Ids are stable slugs (`plague-1665-deaths`); a
+   changed question keeps its id.
+4. **Seal.** Go through every rule in *Leaks* for every new question. Done when each
+   question passes each rule that applies to its round.
+5. **Check.** Run `node tools/check.mjs`. Done when it is green.
+6. **Fact-check.** Start independent subagents with no context, about 10 questions each.
+   Give each one `.claude/skills/write-questions/CHECKER.md` and the question YAML, and
+   nothing else (no notes, no reasons). Record each verdict with
+   `node tools/record-check.mjs <quiz-id> <question-id> <pass|fix|drop> "<note>"`.
+7. **Apply.** Fix each `fix` and re-check it with a new checker; delete each `drop`.
+   Done when `node tools/check.mjs` is green and every question has a `pass` recorded
+   for its current text (the check enforces this when the quiz sets `require_checks: true`).
+8. **Report** the counts per round, the number fixed and dropped, and the check output.
+
+## Sources
+
+- Two **independent** sources for each answer: not one copying the other, not two pages
+  of one site. At least one is authoritative: a national or international health agency,
+  a museum or university, a peer-reviewed paper, or an edited encyclopedia.
+- A **strange effect** (a parasite that changes behaviour, a fungus that steers a host)
+  needs a peer-reviewed source. Popular articles exaggerate these.
+- Wikipedia is a map to sources, never a reference itself.
+- Each reference supports the exact claim, at the precision stated. A paper about the
+  parasite in general is not a source for a number about it.
+- An estimate that varies between sources becomes a `range`, and the prompt says
+  "historians estimate" or "about".
+- A contested claim becomes a myth-or-fact question about the dispute, or is dropped.
+
+## Leaks
+
+A leak is anything shown before the reveal that points to the answer. `tools/check.mjs`
+catches the answer text in the prompt, alt text, file name, clues and order items; the
+rest is on you and the checker.
+
+- **Order:** items carry no date, number, century or sequence word; dates go in `labels`,
+  shown only on the reveal. Items have a similar length and form.
+- **Multiple choice:** the right option is not the longest, the most precise or the only
+  hedged one. All options have the same kind and grammar (no "an" that fits only one).
+  Wrong options are real and plausible (real diseases, real places, real years), never
+  "all of the above".
+- **Myth or fact:** the statement reads the same either way: no "some people say" on a
+  myth, no oddly exact detail on a fact. Aim for about half myths.
+- **Real or bluff:** the real one has the same length, tone and detail as the bluffs.
+  Each bluff is checked false, not just unfamiliar.
+- **Closest number:** the prompt holds no figure that brackets the answer.
+- **Mystery:** clues run hardest first. No clue holds a word of the disease's name or its
+  cause's name until the last clue.
+- **Picture:** the image itself shows no label, caption or watermark naming the answer.
+  The alt text describes what is visible without naming it.
+- **Across the game:** one fact, one question. An explanation never answers another
+  question in the pack. Tag each question with its topic to keep them apart.
+
+## Fair to every player
+
+- Plain words; define any technical word in the prompt.
+- Reasoning beats recall: a player who knows nothing can still make a good guess.
+- Numbers and charts need reading, never arithmetic.
+- The explanation is 1–3 sentences and carries the surprising part.
+
+## Images
+
+Use public-domain or freely licensed images only, and record the licence and author in
+`credit` (shown after the reveal). Set `graphic: true` on anything gory.

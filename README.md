@@ -35,7 +35,9 @@ Fork the repo, then turn on GitHub Pages (Settings → Pages → deploy from `ma
 2. List it in `quizzes/index.yaml`.
 3. Run `node tools/check.mjs`.
 
-`quizzes/engine-test/quiz.yaml` shows every round type with fake data. Each question
+`quizzes/engine-test/quiz.yaml` shows every round type with fake data. Each round
+can set `count`, the number of questions it asks in one game (default:
+`questions_per_round`). Each question
 needs an `id`, a `round`, a `prompt`, an `explanation` and **at least two
 `references`** (`title` + `url`). The check refuses a question with fewer.
 
@@ -43,7 +45,7 @@ needs an `id`, a `round`, a `prompt`, an `explanation` and **at least two
 | --- | --- |
 | `choice` | `options`, `answer` (one of the options). Add an `image` for a picture round. |
 | `mythfact` | `answer`: `myth` or `fact` |
-| `order` | `items` in the correct order; optional `labels` (shown on reveal) |
+| `order` | `items` in the correct order; optional `labels` (shown on reveal, never inside an item) |
 | `number` | `answer`, optional `unit` and `range: [low, high]` |
 | `mystery` | `clues`, hardest first; `answer` |
 | `bluff` | `answer` (the real one), `bluffs` |
@@ -61,6 +63,7 @@ Write a module in `js/types/` with `validate`, `render`, `answerText` and `speec
 ```sh
 node tools/check.mjs       # quiz files
 node tools/test-game.mjs   # game logic
+node tools/test-check.mjs  # quiz check, including the answer-leak rules
 ```
 
 ## Licence

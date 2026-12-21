@@ -66,14 +66,16 @@ function topbar(title, right) {
     right ? h('span.right', right) : null);
 }
 
-function imageBlock(q) {
+function imageBlock(q, revealed) {
   if (!q.image) return null;
   const img = q.image;
   if (img.graphic && !showImage) {
     return h('div.image', h('button.secondary', { onclick: () => { showImage = true; renderQuestion(); } },
       '🙈 Graphic picture — tap to show'));
   }
-  return h('figure.image', h('img', { src: quiz.base + img.src, alt: img.alt }), h('figcaption', img.credit));
+  // The credit shows only after the reveal: credits often name the species or the disease.
+  return h('figure.image', h('img', { src: quiz.base + img.src, alt: img.alt }),
+    h('figcaption', revealed ? img.credit : 'Picture credit shows with the answer.'));
 }
 
 // ---------- home: pick a quiz and a game number ----------
@@ -162,7 +164,7 @@ function renderQuestion() {
   const body = [
     h('p.kicker', `Round ${r + 1} · ${round.title} · Question ${q + 1} of ${game.rounds[r].questionIds.length}`),
     h('h1.prompt', question.prompt),
-    imageBlock(question),
+    imageBlock(question, revealed),
     type.render(question, ctx),
   ];
   if (!revealed) {
