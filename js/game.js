@@ -51,5 +51,19 @@ export function pickGame(quiz, gameNo, perRound) {
   return rounds;
 }
 
+// How many different question sets (games) the quiz holds before questions repeat.
+export function setCount(quiz, perRound) {
+  const need = new Map();
+  for (const round of quiz.rounds) for (const m of round.mix ?? []) need.set(m.kind, (need.get(m.kind) ?? 0) + m.count);
+  const counts = [];
+  for (const [kind, n] of need) counts.push(Math.floor(quiz.questions.filter((q) => !q.round && q.type && kindOf(q, q.type) === kind).length / n));
+  for (const round of quiz.rounds) {
+    if (round.mix) continue;
+    const pool = quiz.questions.filter((q) => q.round === round.id).length;
+    if (pool) counts.push(Math.floor(pool / Math.min(round.count ?? perRound, pool)));
+  }
+  return counts.length ? Math.min(...counts) : 0;
+}
+
 // Questions needed to pass: the pass mark of the total, rounded up.
 export const passScore = (total, passMark) => Math.ceil(total * passMark - 1e-9);

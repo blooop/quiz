@@ -46,7 +46,10 @@ question or an answer only when that person asks for it.
    covers only choice and bluff; check the other kinds' leaks by the *Leaks* rules. Score with `node tools/trial.mjs score <quiz.yaml> <replies>`. The `predicted` column
    is the difficulty estimate (see `tools/benchmark/README.md`: about 6 points of error);
    the panel's own `right` column is not. Fix every `LEAK?` and `AMBIGUOUS?` flag, and
-   rewrite a question predicted above 90% or below 10%. "Topic known from options" is
+   rewrite a question predicted above 90% or below 10%. Each game (question set) aims at
+   an average prediction of about 60%, with easy and hard questions mixed: when a set
+   averages under 55% or over 65%, swap the hardest or easiest question for one nearer
+   the target. "Topic known from options" is
    not a leak: the panel knows facts that the players do not. Done when no `LEAK?` or
    `AMBIGUOUS?` flag is left; when one stays after two rewrites, report it as open.
 7. **Fact-check.** Start independent subagents with no context, about 10 questions each.

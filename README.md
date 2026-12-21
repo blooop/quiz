@@ -13,7 +13,7 @@ build step, so any fork can host its own quizzes on GitHub Pages.
 
 ## Play
 
-Open the site, pick a game number for a quiz and tap **Start**.
+Open the site, pick a question set for a quiz and tap **Start**.
 
 - The tablet only shows the questions. Players keep their own scores on paper.
 - **Host:** take turns. The host reads the questions aloud, taps **Reveal answer**
@@ -23,11 +23,14 @@ Open the site, pick a game number for a quiz and tap **Start**.
 - **Tap to pick:** the host (or a solo player) can tap an option, a pin or Myth/Fact,
   or press 1–9, to mark the group's pick. Tap it again to clear it. The pick does not
   reveal; on **Reveal answer** a wrong pick shows in red.
-- **Game number:** each game number has different questions until a round runs out.
-  The box starts at the next game not yet played on that device. The same quiz and
-  game number give the same game on any device.
+- **Question set:** each number is a different group of questions, until the pack runs
+  out (each card says how many sets it has). The box starts at the next set not yet
+  played on that device. The same quiz and number give the same questions on any device.
+  In the files and code this number is the game number (`gameNo`).
+- **Hidden quizzes:** a quiz with `hidden: true` in `quizzes/index.yaml` (the fake
+  engine-test quiz) shows only when the address ends in `?all`.
 - **Pass mark:** the end screen says how many points make a pass (75% by default).
-- **Host sheet:** shows every answer for a game number, on a phone or on paper.
+- **Host sheet:** shows every answer for a question set, on a phone or on paper.
 - A game in progress survives a refresh.
 
 ## Run it locally

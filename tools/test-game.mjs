@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Unit tests for the pure game logic. Run: node tools/test-game.mjs
 import assert from 'node:assert/strict';
-import { pickGame, passScore } from '../js/game.js';
+import { pickGame, passScore, setCount } from '../js/game.js';
 
 const quiz = { id: 'q', rounds: [{ id: 'a' }, { id: 'b' }],
   questions: [...Array(9)].map((_, i) => ({ id: `a${i}`, round: 'a' })).concat([...Array(4)].map((_, i) => ({ id: `b${i}`, round: 'b' }))) };
@@ -28,6 +28,9 @@ assert.equal(new Set(g1.flatMap((r) => r.questionIds)).size, 6, 'no question twi
 const g2 = pickGame(mixed, 2, 3);
 assert.equal(new Set([...g1, ...g2].flatMap((r) => r.questionIds)).size, 12, 'games 1 and 2 share no question');
 assert.deepEqual(pickGame(mixed, 2, 3), g2, 'mixed: same game number -> same game');
+
+assert.equal(setCount(quiz, 3), 1, 'single-type rounds: the smallest pool sets the count (4 questions, 3 per game)');
+assert.equal(setCount(mixed, 3), 2, 'mixed: 8 choice / 4 per game = 2, mystery 2/1, picture 2/1');
 
 assert.equal(passScore(24, 0.75), 18, 'Life in the UK: 18 of 24');
 assert.equal(passScore(21, 0.75), 16);
