@@ -1,0 +1,1053 @@
+# FAKE TEST DATA. Nothing in this file is true. It exists to test the engine.
+title: Engine test (fake questions)
+description: Fake questions to try every round type. Nothing here is true. Every reference points to example.org.
+pass_mark: 0.75
+questions_per_round: 3
+rounds:
+- id: choice
+  title: Multiple choice
+  type: choice
+  how: On the count of three, hold up 1, 2, 3 or 4 fingers.
+- id: mythfact
+  title: Myth or fact
+  type: mythfact
+  how: 'On the count of three: thumbs down for myth, thumbs up for fact.'
+- id: order
+  title: Put them in order
+  type: order
+  how: Write the letters in order on your paper, for example C A D B. Only the whole order scores.
+- id: number
+  title: Closest number wins
+  type: number
+  how: Write your number on your paper. The closest player gets the point.
+- id: mystery
+  title: Mystery disease
+  type: mystery
+  how: Clues come one at a time. Call out the answer. The first right answer gets the point.
+- id: chart
+  title: Read the picture
+  type: choice
+  how: Look at the picture. Hold up 1, 2, 3 or 4 fingers.
+- id: bluff
+  title: Real or bluff
+  type: bluff
+  how: Hold up 1, 2 or 3 fingers for the one you think is real.
+questions:
+- id: fake-choice-1
+  round: choice
+  prompt: (Fake 1) Which made-up town first reported Mibble Fever?
+  options:
+  - Mibbleton
+  - Quellanton
+  - Plonkton
+  - Zorbitton
+  answer: Mibbleton
+  explanation: FAKE. This is test question fake-choice-1. It checks the choice layout.
+  references:
+  - title: Fake source A for fake-choice-1
+    url: https://example.org/fake-choice-1/a
+  - title: Fake source B for fake-choice-1
+    url: https://example.org/fake-choice-1/b
+  tags:
+  - fake
+  - biology
+- id: fake-mythfact-1
+  round: mythfact
+  prompt: (Fake 1) The imaginary Snorvel worm can live for 62 years in a teapot.
+  answer: fact
+  explanation: FAKE. This is test question fake-mythfact-1. It checks the mythfact layout.
+  references:
+  - title: Fake source A for fake-mythfact-1
+    url: https://example.org/fake-mythfact-1/a
+  - title: Fake source B for fake-mythfact-1
+    url: https://example.org/fake-mythfact-1/b
+  tags:
+  - fake
+  - history
+- id: fake-order-1
+  round: order
+  prompt: (Fake 1) Put these made-up outbreaks in order, earliest first.
+  items:
+  - The Drabbit Sniffles of 1129
+  - The Drabbit Sniffles of 1196
+  - The Tazzle Sniffles of 1599
+  - The Zorbit Sniffles of 1955
+  labels:
+  - '1129'
+  - '1196'
+  - '1599'
+  - '1955'
+  explanation: FAKE. This is test question fake-order-1. It checks the order layout.
+  references:
+  - title: Fake source A for fake-order-1
+    url: https://example.org/fake-order-1/a
+  - title: Fake source B for fake-order-1
+    url: https://example.org/fake-order-1/b
+  tags:
+  - fake
+  - biology
+- id: fake-number-1
+  round: number
+  prompt: (Fake 1) How many fake people caught Frastic Pox in the year 1404?
+  answer: 27300
+  unit: people
+  range:
+  - 21840
+  - 35490
+  explanation: FAKE. This is test question fake-number-1. It checks the number layout.
+  references:
+  - title: Fake source A for fake-number-1
+    url: https://example.org/fake-number-1/a
+  - title: Fake source B for fake-number-1
+    url: https://example.org/fake-number-1/b
+  tags:
+  - fake
+  - biology
+- id: fake-mystery-1
+  round: mystery
+  prompt: (Fake 1) Name the made-up disease.
+  clues:
+  - 'Clue 1: it is linked to Tazzle beetles (fake, level 1).'
+  - 'Clue 2: it is linked to Tazzle beetles (fake, level 2).'
+  - 'Clue 3: it is linked to Tazzle beetles (fake, level 3).'
+  - 'Clue 4: it is linked to Tazzle beetles (fake, level 4).'
+  - 'Clue 5: it is linked to Tazzle beetles (fake, level 5).'
+  answer: Zorbit Fever
+  explanation: FAKE. This is test question fake-mystery-1. It checks the mystery layout.
+  references:
+  - title: Fake source A for fake-mystery-1
+    url: https://example.org/fake-mystery-1/a
+  - title: Fake source B for fake-mystery-1
+    url: https://example.org/fake-mystery-1/b
+  tags:
+  - fake
+  - history
+- id: fake-chart-1
+  round: chart
+  prompt: (Fake 1) Look at the picture. Which answer is the fake correct one?
+  options:
+  - Alpha
+  - Bravo
+  - Charlie
+  - Delta
+  answer: Alpha
+  image:
+    src: img/graphic.svg
+    alt: A brown blob that stands in for a graphic photo
+    credit: Test image made for this repo. CC0.
+    graphic: true
+  explanation: FAKE. This is test question fake-chart-1. It checks the chart layout.
+  references:
+  - title: Fake source A for fake-chart-1
+    url: https://example.org/fake-chart-1/a
+  - title: Fake source B for fake-chart-1
+    url: https://example.org/fake-chart-1/b
+  tags:
+  - fake
+  - biology
+- id: fake-bluff-1
+  round: bluff
+  prompt: (Fake 1) Only one of these made-up parasites is 'real' in this test. Which one?
+  answer: The Frastic mite, which makes snails hum (the fake real one).
+  bluffs:
+  - The Drabbit fluke, which turns ants blue (bluff).
+  - The Zorbit louse, which lives in teacups (bluff).
+  explanation: FAKE. This is test question fake-bluff-1. It checks the bluff layout.
+  references:
+  - title: Fake source A for fake-bluff-1
+    url: https://example.org/fake-bluff-1/a
+  - title: Fake source B for fake-bluff-1
+    url: https://example.org/fake-bluff-1/b
+  tags:
+  - fake
+  - history
+- id: fake-choice-2
+  round: choice
+  prompt: (Fake 2) Which made-up town first reported Snorvel Fever?
+  options:
+  - Snorvelton
+  - Tazzleton
+  - Frasticton
+  - Mibbleton
+  answer: Snorvelton
+  explanation: FAKE. This is test question fake-choice-2. It checks the choice layout.
+  references:
+  - title: Fake source A for fake-choice-2
+    url: https://example.org/fake-choice-2/a
+  - title: Fake source B for fake-choice-2
+    url: https://example.org/fake-choice-2/b
+  tags:
+  - fake
+  - history
+- id: fake-mythfact-2
+  round: mythfact
+  prompt: (Fake 2) The imaginary Frastic worm can live for 60 years in a teapot.
+  answer: fact
+  explanation: FAKE. This is test question fake-mythfact-2. It checks the mythfact layout.
+  references:
+  - title: Fake source A for fake-mythfact-2
+    url: https://example.org/fake-mythfact-2/a
+  - title: Fake source B for fake-mythfact-2
+    url: https://example.org/fake-mythfact-2/b
+  tags:
+  - fake
+  - history
+- id: fake-order-2
+  round: order
+  prompt: (Fake 2) Put these made-up outbreaks in order, earliest first.
+  items:
+  - The Quellan Sniffles of 1526
+  - The Mibble Sniffles of 1669
+  - The Plonk Sniffles of 1757
+  - The Quellan Sniffles of 1957
+  labels:
+  - '1526'
+  - '1669'
+  - '1757'
+  - '1957'
+  explanation: FAKE. This is test question fake-order-2. It checks the order layout.
+  references:
+  - title: Fake source A for fake-order-2
+    url: https://example.org/fake-order-2/a
+  - title: Fake source B for fake-order-2
+    url: https://example.org/fake-order-2/b
+  tags:
+  - fake
+  - biology
+- id: fake-number-2
+  round: number
+  prompt: (Fake 2) How many fake people caught Glimp Pox in the year 1732?
+  answer: 73900
+  unit: people
+  range:
+  - 59120
+  - 96070
+  explanation: FAKE. This is test question fake-number-2. It checks the number layout.
+  references:
+  - title: Fake source A for fake-number-2
+    url: https://example.org/fake-number-2/a
+  - title: Fake source B for fake-number-2
+    url: https://example.org/fake-number-2/b
+  tags:
+  - fake
+  - history
+- id: fake-mystery-2
+  round: mystery
+  prompt: (Fake 2) Name the made-up disease.
+  clues:
+  - 'Clue 1: it is linked to Tazzle beetles (fake, level 1).'
+  - 'Clue 2: it is linked to Tazzle beetles (fake, level 2).'
+  - 'Clue 3: it is linked to Tazzle beetles (fake, level 3).'
+  - 'Clue 4: it is linked to Tazzle beetles (fake, level 4).'
+  - 'Clue 5: it is linked to Tazzle beetles (fake, level 5).'
+  answer: Plonk Fever
+  explanation: FAKE. This is test question fake-mystery-2. It checks the mystery layout.
+  references:
+  - title: Fake source A for fake-mystery-2
+    url: https://example.org/fake-mystery-2/a
+  - title: Fake source B for fake-mystery-2
+    url: https://example.org/fake-mystery-2/b
+  tags:
+  - fake
+  - biology
+- id: fake-chart-2
+  round: chart
+  prompt: (Fake 2) Look at the picture. Which answer is the fake correct one?
+  options:
+  - Alpha
+  - Bravo
+  - Charlie
+  - Delta
+  answer: Delta
+  image:
+    src: img/graphic.svg
+    alt: A brown blob that stands in for a graphic photo
+    credit: Test image made for this repo. CC0.
+    graphic: true
+  explanation: FAKE. This is test question fake-chart-2. It checks the chart layout.
+  references:
+  - title: Fake source A for fake-chart-2
+    url: https://example.org/fake-chart-2/a
+  - title: Fake source B for fake-chart-2
+    url: https://example.org/fake-chart-2/b
+  tags:
+  - fake
+  - history
+- id: fake-bluff-2
+  round: bluff
+  prompt: (Fake 2) Only one of these made-up parasites is 'real' in this test. Which one?
+  answer: The Snorvel mite, which makes snails hum (the fake real one).
+  bluffs:
+  - The Frastic fluke, which turns ants blue (bluff).
+  - The Drabbit louse, which lives in teacups (bluff).
+  explanation: FAKE. This is test question fake-bluff-2. It checks the bluff layout.
+  references:
+  - title: Fake source A for fake-bluff-2
+    url: https://example.org/fake-bluff-2/a
+  - title: Fake source B for fake-bluff-2
+    url: https://example.org/fake-bluff-2/b
+  tags:
+  - fake
+  - biology
+- id: fake-choice-3
+  round: choice
+  prompt: (Fake 3) Which made-up town first reported Mibble Fever?
+  options:
+  - Mibbleton
+  - Wezzleton
+  - Glimpton
+  - Zorbitton
+  answer: Mibbleton
+  explanation: FAKE. This is test question fake-choice-3. It checks the choice layout.
+  references:
+  - title: Fake source A for fake-choice-3
+    url: https://example.org/fake-choice-3/a
+  - title: Fake source B for fake-choice-3
+    url: https://example.org/fake-choice-3/b
+  tags:
+  - fake
+  - biology
+- id: fake-mythfact-3
+  round: mythfact
+  prompt: (Fake 3) The imaginary Glimp worm can live for 15 years in a teapot.
+  answer: myth
+  explanation: FAKE. This is test question fake-mythfact-3. It checks the mythfact layout.
+  references:
+  - title: Fake source A for fake-mythfact-3
+    url: https://example.org/fake-mythfact-3/a
+  - title: Fake source B for fake-mythfact-3
+    url: https://example.org/fake-mythfact-3/b
+  tags:
+  - fake
+  - biology
+- id: fake-order-3
+  round: order
+  prompt: (Fake 3) Put these made-up outbreaks in order, earliest first.
+  items:
+  - The Snorvel Sniffles of 1130
+  - The Zorbit Sniffles of 1479
+  - The Plonk Sniffles of 1601
+  - The Tazzle Sniffles of 1850
+  labels:
+  - '1130'
+  - '1479'
+  - '1601'
+  - '1850'
+  explanation: FAKE. This is test question fake-order-3. It checks the order layout.
+  references:
+  - title: Fake source A for fake-order-3
+    url: https://example.org/fake-order-3/a
+  - title: Fake source B for fake-order-3
+    url: https://example.org/fake-order-3/b
+  tags:
+  - fake
+  - biology
+- id: fake-number-3
+  round: number
+  prompt: (Fake 3) How many fake people caught Mibble Pox in the year 1472?
+  answer: 66300
+  unit: people
+  range:
+  - 53040
+  - 86190
+  explanation: FAKE. This is test question fake-number-3. It checks the number layout.
+  references:
+  - title: Fake source A for fake-number-3
+    url: https://example.org/fake-number-3/a
+  - title: Fake source B for fake-number-3
+    url: https://example.org/fake-number-3/b
+  tags:
+  - fake
+  - history
+- id: fake-mystery-3
+  round: mystery
+  prompt: (Fake 3) Name the made-up disease.
+  clues:
+  - 'Clue 1: it is linked to Frastic beetles (fake, level 1).'
+  - 'Clue 2: it is linked to Frastic beetles (fake, level 2).'
+  - 'Clue 3: it is linked to Frastic beetles (fake, level 3).'
+  - 'Clue 4: it is linked to Frastic beetles (fake, level 4).'
+  - 'Clue 5: it is linked to Frastic beetles (fake, level 5).'
+  answer: Zorbit Fever
+  explanation: FAKE. This is test question fake-mystery-3. It checks the mystery layout.
+  references:
+  - title: Fake source A for fake-mystery-3
+    url: https://example.org/fake-mystery-3/a
+  - title: Fake source B for fake-mystery-3
+    url: https://example.org/fake-mystery-3/b
+  tags:
+  - fake
+  - history
+- id: fake-chart-3
+  round: chart
+  prompt: (Fake 3) Look at the picture. Which answer is the fake correct one?
+  options:
+  - Alpha
+  - Bravo
+  - Charlie
+  - Delta
+  answer: Charlie
+  image:
+    src: img/map.svg
+    alt: A fake map of cases near three wells
+    credit: Test image made for this repo. CC0.
+  explanation: FAKE. This is test question fake-chart-3. It checks the chart layout.
+  references:
+  - title: Fake source A for fake-chart-3
+    url: https://example.org/fake-chart-3/a
+  - title: Fake source B for fake-chart-3
+    url: https://example.org/fake-chart-3/b
+  tags:
+  - fake
+  - biology
+- id: fake-bluff-3
+  round: bluff
+  prompt: (Fake 3) Only one of these made-up parasites is 'real' in this test. Which one?
+  answer: The Snorvel mite, which makes snails hum (the fake real one).
+  bluffs:
+  - The Plonk fluke, which turns ants blue (bluff).
+  - The Zorbit louse, which lives in teacups (bluff).
+  explanation: FAKE. This is test question fake-bluff-3. It checks the bluff layout.
+  references:
+  - title: Fake source A for fake-bluff-3
+    url: https://example.org/fake-bluff-3/a
+  - title: Fake source B for fake-bluff-3
+    url: https://example.org/fake-bluff-3/b
+  tags:
+  - fake
+  - biology
+- id: fake-choice-4
+  round: choice
+  prompt: (Fake 4) Which made-up town first reported Glimp Fever?
+  options:
+  - Glimpton
+  - Mibbleton
+  - Frasticton
+  - Snorvelton
+  answer: Glimpton
+  explanation: FAKE. This is test question fake-choice-4. It checks the choice layout.
+  references:
+  - title: Fake source A for fake-choice-4
+    url: https://example.org/fake-choice-4/a
+  - title: Fake source B for fake-choice-4
+    url: https://example.org/fake-choice-4/b
+  tags:
+  - fake
+  - history
+- id: fake-mythfact-4
+  round: mythfact
+  prompt: (Fake 4) The imaginary Snorvel worm can live for 48 years in a teapot.
+  answer: myth
+  explanation: FAKE. This is test question fake-mythfact-4. It checks the mythfact layout.
+  references:
+  - title: Fake source A for fake-mythfact-4
+    url: https://example.org/fake-mythfact-4/a
+  - title: Fake source B for fake-mythfact-4
+    url: https://example.org/fake-mythfact-4/b
+  tags:
+  - fake
+  - biology
+- id: fake-order-4
+  round: order
+  prompt: (Fake 4) Put these made-up outbreaks in order, earliest first.
+  items:
+  - The Wezzle Sniffles of 1465
+  - The Zorbit Sniffles of 1524
+  - The Glimp Sniffles of 1596
+  - The Glimp Sniffles of 1932
+  labels:
+  - '1465'
+  - '1524'
+  - '1596'
+  - '1932'
+  explanation: FAKE. This is test question fake-order-4. It checks the order layout.
+  references:
+  - title: Fake source A for fake-order-4
+    url: https://example.org/fake-order-4/a
+  - title: Fake source B for fake-order-4
+    url: https://example.org/fake-order-4/b
+  tags:
+  - fake
+  - biology
+- id: fake-number-4
+  round: number
+  prompt: (Fake 4) How many fake people caught Tazzle Pox in the year 1328?
+  answer: 47000
+  unit: people
+  range:
+  - 37600
+  - 61100
+  explanation: FAKE. This is test question fake-number-4. It checks the number layout.
+  references:
+  - title: Fake source A for fake-number-4
+    url: https://example.org/fake-number-4/a
+  - title: Fake source B for fake-number-4
+    url: https://example.org/fake-number-4/b
+  tags:
+  - fake
+  - history
+- id: fake-mystery-4
+  round: mystery
+  prompt: (Fake 4) Name the made-up disease.
+  clues:
+  - 'Clue 1: it is linked to Glimp beetles (fake, level 1).'
+  - 'Clue 2: it is linked to Glimp beetles (fake, level 2).'
+  - 'Clue 3: it is linked to Glimp beetles (fake, level 3).'
+  - 'Clue 4: it is linked to Glimp beetles (fake, level 4).'
+  - 'Clue 5: it is linked to Glimp beetles (fake, level 5).'
+  answer: Mibble Fever
+  explanation: FAKE. This is test question fake-mystery-4. It checks the mystery layout.
+  references:
+  - title: Fake source A for fake-mystery-4
+    url: https://example.org/fake-mystery-4/a
+  - title: Fake source B for fake-mystery-4
+    url: https://example.org/fake-mystery-4/b
+  tags:
+  - fake
+  - history
+- id: fake-chart-4
+  round: chart
+  prompt: (Fake 4) Look at the picture. Which answer is the fake correct one?
+  options:
+  - Alpha
+  - Bravo
+  - Charlie
+  - Delta
+  answer: Charlie
+  image:
+    src: img/bars.svg
+    alt: A fake bar chart of cases in four towns
+    credit: Test image made for this repo. CC0.
+  explanation: FAKE. This is test question fake-chart-4. It checks the chart layout.
+  references:
+  - title: Fake source A for fake-chart-4
+    url: https://example.org/fake-chart-4/a
+  - title: Fake source B for fake-chart-4
+    url: https://example.org/fake-chart-4/b
+  tags:
+  - fake
+  - history
+- id: fake-bluff-4
+  round: bluff
+  prompt: (Fake 4) Only one of these made-up parasites is 'real' in this test. Which one?
+  answer: The Quellan mite, which makes snails hum (the fake real one).
+  bluffs:
+  - The Tazzle fluke, which turns ants blue (bluff).
+  - The Zorbit louse, which lives in teacups (bluff).
+  explanation: FAKE. This is test question fake-bluff-4. It checks the bluff layout.
+  references:
+  - title: Fake source A for fake-bluff-4
+    url: https://example.org/fake-bluff-4/a
+  - title: Fake source B for fake-bluff-4
+    url: https://example.org/fake-bluff-4/b
+  tags:
+  - fake
+  - biology
+- id: fake-choice-5
+  round: choice
+  prompt: (Fake 5) Which made-up town first reported Zorbit Fever?
+  options:
+  - Zorbitton
+  - Plonkton
+  - Frasticton
+  - Mibbleton
+  answer: Zorbitton
+  explanation: FAKE. This is test question fake-choice-5. It checks the choice layout.
+  references:
+  - title: Fake source A for fake-choice-5
+    url: https://example.org/fake-choice-5/a
+  - title: Fake source B for fake-choice-5
+    url: https://example.org/fake-choice-5/b
+  tags:
+  - fake
+  - history
+- id: fake-mythfact-5
+  round: mythfact
+  prompt: (Fake 5) The imaginary Tazzle worm can live for 25 years in a teapot.
+  answer: fact
+  explanation: FAKE. This is test question fake-mythfact-5. It checks the mythfact layout.
+  references:
+  - title: Fake source A for fake-mythfact-5
+    url: https://example.org/fake-mythfact-5/a
+  - title: Fake source B for fake-mythfact-5
+    url: https://example.org/fake-mythfact-5/b
+  tags:
+  - fake
+  - biology
+- id: fake-order-5
+  round: order
+  prompt: (Fake 5) Put these made-up outbreaks in order, earliest first.
+  items:
+  - The Glimp Sniffles of 1171
+  - The Mibble Sniffles of 1263
+  - The Plonk Sniffles of 1271
+  - The Plonk Sniffles of 1361
+  labels:
+  - '1171'
+  - '1263'
+  - '1271'
+  - '1361'
+  explanation: FAKE. This is test question fake-order-5. It checks the order layout.
+  references:
+  - title: Fake source A for fake-order-5
+    url: https://example.org/fake-order-5/a
+  - title: Fake source B for fake-order-5
+    url: https://example.org/fake-order-5/b
+  tags:
+  - fake
+  - biology
+- id: fake-number-5
+  round: number
+  prompt: (Fake 5) How many fake people caught Wezzle Pox in the year 1808?
+  answer: 72000
+  unit: people
+  range:
+  - 57600
+  - 93600
+  explanation: FAKE. This is test question fake-number-5. It checks the number layout.
+  references:
+  - title: Fake source A for fake-number-5
+    url: https://example.org/fake-number-5/a
+  - title: Fake source B for fake-number-5
+    url: https://example.org/fake-number-5/b
+  tags:
+  - fake
+  - biology
+- id: fake-mystery-5
+  round: mystery
+  prompt: (Fake 5) Name the made-up disease.
+  clues:
+  - 'Clue 1: it is linked to Zorbit beetles (fake, level 1).'
+  - 'Clue 2: it is linked to Zorbit beetles (fake, level 2).'
+  - 'Clue 3: it is linked to Zorbit beetles (fake, level 3).'
+  - 'Clue 4: it is linked to Zorbit beetles (fake, level 4).'
+  - 'Clue 5: it is linked to Zorbit beetles (fake, level 5).'
+  answer: Quellan Fever
+  explanation: FAKE. This is test question fake-mystery-5. It checks the mystery layout.
+  references:
+  - title: Fake source A for fake-mystery-5
+    url: https://example.org/fake-mystery-5/a
+  - title: Fake source B for fake-mystery-5
+    url: https://example.org/fake-mystery-5/b
+  tags:
+  - fake
+  - biology
+- id: fake-chart-5
+  round: chart
+  prompt: (Fake 5) Look at the picture. Which answer is the fake correct one?
+  options:
+  - Alpha
+  - Bravo
+  - Charlie
+  - Delta
+  answer: Charlie
+  image:
+    src: img/map.svg
+    alt: A fake map of cases near three wells
+    credit: Test image made for this repo. CC0.
+  explanation: FAKE. This is test question fake-chart-5. It checks the chart layout.
+  references:
+  - title: Fake source A for fake-chart-5
+    url: https://example.org/fake-chart-5/a
+  - title: Fake source B for fake-chart-5
+    url: https://example.org/fake-chart-5/b
+  tags:
+  - fake
+  - biology
+- id: fake-bluff-5
+  round: bluff
+  prompt: (Fake 5) Only one of these made-up parasites is 'real' in this test. Which one?
+  answer: The Frastic mite, which makes snails hum (the fake real one).
+  bluffs:
+  - The Plonk fluke, which turns ants blue (bluff).
+  - The Quellan louse, which lives in teacups (bluff).
+  explanation: FAKE. This is test question fake-bluff-5. It checks the bluff layout.
+  references:
+  - title: Fake source A for fake-bluff-5
+    url: https://example.org/fake-bluff-5/a
+  - title: Fake source B for fake-bluff-5
+    url: https://example.org/fake-bluff-5/b
+  tags:
+  - fake
+  - biology
+- id: fake-choice-6
+  round: choice
+  prompt: (Fake 6) Which made-up town first reported Glimp Fever?
+  options:
+  - Glimpton
+  - Frasticton
+  - Drabbitton
+  - Snorvelton
+  answer: Glimpton
+  explanation: FAKE. This is test question fake-choice-6. It checks the choice layout.
+  references:
+  - title: Fake source A for fake-choice-6
+    url: https://example.org/fake-choice-6/a
+  - title: Fake source B for fake-choice-6
+    url: https://example.org/fake-choice-6/b
+  tags:
+  - fake
+  - history
+- id: fake-mythfact-6
+  round: mythfact
+  prompt: (Fake 6) The imaginary Frastic worm can live for 4 years in a teapot.
+  answer: fact
+  explanation: FAKE. This is test question fake-mythfact-6. It checks the mythfact layout.
+  references:
+  - title: Fake source A for fake-mythfact-6
+    url: https://example.org/fake-mythfact-6/a
+  - title: Fake source B for fake-mythfact-6
+    url: https://example.org/fake-mythfact-6/b
+  tags:
+  - fake
+  - history
+- id: fake-order-6
+  round: order
+  prompt: (Fake 6) Put these made-up outbreaks in order, earliest first.
+  items:
+  - The Glimp Sniffles of 1136
+  - The Drabbit Sniffles of 1264
+  - The Glimp Sniffles of 1556
+  - The Frastic Sniffles of 1836
+  labels:
+  - '1136'
+  - '1264'
+  - '1556'
+  - '1836'
+  explanation: FAKE. This is test question fake-order-6. It checks the order layout.
+  references:
+  - title: Fake source A for fake-order-6
+    url: https://example.org/fake-order-6/a
+  - title: Fake source B for fake-order-6
+    url: https://example.org/fake-order-6/b
+  tags:
+  - fake
+  - biology
+- id: fake-number-6
+  round: number
+  prompt: (Fake 6) How many fake people caught Glimp Pox in the year 1331?
+  answer: 22900
+  unit: people
+  range:
+  - 18320
+  - 29770
+  explanation: FAKE. This is test question fake-number-6. It checks the number layout.
+  references:
+  - title: Fake source A for fake-number-6
+    url: https://example.org/fake-number-6/a
+  - title: Fake source B for fake-number-6
+    url: https://example.org/fake-number-6/b
+  tags:
+  - fake
+  - biology
+- id: fake-mystery-6
+  round: mystery
+  prompt: (Fake 6) Name the made-up disease.
+  clues:
+  - 'Clue 1: it is linked to Wezzle beetles (fake, level 1).'
+  - 'Clue 2: it is linked to Wezzle beetles (fake, level 2).'
+  - 'Clue 3: it is linked to Wezzle beetles (fake, level 3).'
+  - 'Clue 4: it is linked to Wezzle beetles (fake, level 4).'
+  - 'Clue 5: it is linked to Wezzle beetles (fake, level 5).'
+  answer: Tazzle Fever
+  explanation: FAKE. This is test question fake-mystery-6. It checks the mystery layout.
+  references:
+  - title: Fake source A for fake-mystery-6
+    url: https://example.org/fake-mystery-6/a
+  - title: Fake source B for fake-mystery-6
+    url: https://example.org/fake-mystery-6/b
+  tags:
+  - fake
+  - biology
+- id: fake-chart-6
+  round: chart
+  prompt: (Fake 6) Look at the picture. Which answer is the fake correct one?
+  options:
+  - Alpha
+  - Bravo
+  - Charlie
+  - Delta
+  answer: Charlie
+  image:
+    src: img/bars.svg
+    alt: A fake bar chart of cases in four towns
+    credit: Test image made for this repo. CC0.
+  explanation: FAKE. This is test question fake-chart-6. It checks the chart layout.
+  references:
+  - title: Fake source A for fake-chart-6
+    url: https://example.org/fake-chart-6/a
+  - title: Fake source B for fake-chart-6
+    url: https://example.org/fake-chart-6/b
+  tags:
+  - fake
+  - history
+- id: fake-bluff-6
+  round: bluff
+  prompt: (Fake 6) Only one of these made-up parasites is 'real' in this test. Which one?
+  answer: The Frastic mite, which makes snails hum (the fake real one).
+  bluffs:
+  - The Zorbit fluke, which turns ants blue (bluff).
+  - The Plonk louse, which lives in teacups (bluff).
+  explanation: FAKE. This is test question fake-bluff-6. It checks the bluff layout.
+  references:
+  - title: Fake source A for fake-bluff-6
+    url: https://example.org/fake-bluff-6/a
+  - title: Fake source B for fake-bluff-6
+    url: https://example.org/fake-bluff-6/b
+  tags:
+  - fake
+  - history
+- id: fake-choice-7
+  round: choice
+  prompt: (Fake 7) Which made-up town first reported Quellan Fever?
+  options:
+  - Quellanton
+  - Plonkton
+  - Glimpton
+  - Wezzleton
+  answer: Quellanton
+  explanation: FAKE. This is test question fake-choice-7. It checks the choice layout.
+  references:
+  - title: Fake source A for fake-choice-7
+    url: https://example.org/fake-choice-7/a
+  - title: Fake source B for fake-choice-7
+    url: https://example.org/fake-choice-7/b
+  tags:
+  - fake
+  - history
+- id: fake-mythfact-7
+  round: mythfact
+  prompt: (Fake 7) The imaginary Drabbit worm can live for 74 years in a teapot.
+  answer: fact
+  explanation: FAKE. This is test question fake-mythfact-7. It checks the mythfact layout.
+  references:
+  - title: Fake source A for fake-mythfact-7
+    url: https://example.org/fake-mythfact-7/a
+  - title: Fake source B for fake-mythfact-7
+    url: https://example.org/fake-mythfact-7/b
+  tags:
+  - fake
+  - history
+- id: fake-order-7
+  round: order
+  prompt: (Fake 7) Put these made-up outbreaks in order, earliest first.
+  items:
+  - The Tazzle Sniffles of 1108
+  - The Frastic Sniffles of 1138
+  - The Tazzle Sniffles of 1674
+  - The Snorvel Sniffles of 1970
+  labels:
+  - '1108'
+  - '1138'
+  - '1674'
+  - '1970'
+  explanation: FAKE. This is test question fake-order-7. It checks the order layout.
+  references:
+  - title: Fake source A for fake-order-7
+    url: https://example.org/fake-order-7/a
+  - title: Fake source B for fake-order-7
+    url: https://example.org/fake-order-7/b
+  tags:
+  - fake
+  - history
+- id: fake-number-7
+  round: number
+  prompt: (Fake 7) How many fake people caught Tazzle Pox in the year 1821?
+  answer: 84800
+  unit: people
+  range:
+  - 67840
+  - 110240
+  explanation: FAKE. This is test question fake-number-7. It checks the number layout.
+  references:
+  - title: Fake source A for fake-number-7
+    url: https://example.org/fake-number-7/a
+  - title: Fake source B for fake-number-7
+    url: https://example.org/fake-number-7/b
+  tags:
+  - fake
+  - history
+- id: fake-mystery-7
+  round: mystery
+  prompt: (Fake 7) Name the made-up disease.
+  clues:
+  - 'Clue 1: it is linked to Frastic beetles (fake, level 1).'
+  - 'Clue 2: it is linked to Frastic beetles (fake, level 2).'
+  - 'Clue 3: it is linked to Frastic beetles (fake, level 3).'
+  - 'Clue 4: it is linked to Frastic beetles (fake, level 4).'
+  - 'Clue 5: it is linked to Frastic beetles (fake, level 5).'
+  answer: Drabbit Fever
+  explanation: FAKE. This is test question fake-mystery-7. It checks the mystery layout.
+  references:
+  - title: Fake source A for fake-mystery-7
+    url: https://example.org/fake-mystery-7/a
+  - title: Fake source B for fake-mystery-7
+    url: https://example.org/fake-mystery-7/b
+  tags:
+  - fake
+  - biology
+- id: fake-chart-7
+  round: chart
+  prompt: (Fake 7) Look at the picture. Which answer is the fake correct one?
+  options:
+  - Alpha
+  - Bravo
+  - Charlie
+  - Delta
+  answer: Bravo
+  image:
+    src: img/bars.svg
+    alt: A fake bar chart of cases in four towns
+    credit: Test image made for this repo. CC0.
+  explanation: FAKE. This is test question fake-chart-7. It checks the chart layout.
+  references:
+  - title: Fake source A for fake-chart-7
+    url: https://example.org/fake-chart-7/a
+  - title: Fake source B for fake-chart-7
+    url: https://example.org/fake-chart-7/b
+  tags:
+  - fake
+  - biology
+- id: fake-bluff-7
+  round: bluff
+  prompt: (Fake 7) Only one of these made-up parasites is 'real' in this test. Which one?
+  answer: The Tazzle mite, which makes snails hum (the fake real one).
+  bluffs:
+  - The Frastic fluke, which turns ants blue (bluff).
+  - The Snorvel louse, which lives in teacups (bluff).
+  explanation: FAKE. This is test question fake-bluff-7. It checks the bluff layout.
+  references:
+  - title: Fake source A for fake-bluff-7
+    url: https://example.org/fake-bluff-7/a
+  - title: Fake source B for fake-bluff-7
+    url: https://example.org/fake-bluff-7/b
+  tags:
+  - fake
+  - history
+- id: fake-choice-8
+  round: choice
+  prompt: (Fake 8) Which made-up town first reported Drabbit Fever?
+  options:
+  - Drabbitton
+  - Plonkton
+  - Snorvelton
+  - Zorbitton
+  answer: Drabbitton
+  explanation: FAKE. This is test question fake-choice-8. It checks the choice layout.
+  references:
+  - title: Fake source A for fake-choice-8
+    url: https://example.org/fake-choice-8/a
+  - title: Fake source B for fake-choice-8
+    url: https://example.org/fake-choice-8/b
+  tags:
+  - fake
+  - biology
+- id: fake-mythfact-8
+  round: mythfact
+  prompt: (Fake 8) The imaginary Tazzle worm can live for 53 years in a teapot.
+  answer: fact
+  explanation: FAKE. This is test question fake-mythfact-8. It checks the mythfact layout.
+  references:
+  - title: Fake source A for fake-mythfact-8
+    url: https://example.org/fake-mythfact-8/a
+  - title: Fake source B for fake-mythfact-8
+    url: https://example.org/fake-mythfact-8/b
+  tags:
+  - fake
+  - history
+- id: fake-order-8
+  round: order
+  prompt: (Fake 8) Put these made-up outbreaks in order, earliest first.
+  items:
+  - The Tazzle Sniffles of 1260
+  - The Mibble Sniffles of 1305
+  - The Wezzle Sniffles of 1435
+  - The Drabbit Sniffles of 1978
+  labels:
+  - '1260'
+  - '1305'
+  - '1435'
+  - '1978'
+  explanation: FAKE. This is test question fake-order-8. It checks the order layout.
+  references:
+  - title: Fake source A for fake-order-8
+    url: https://example.org/fake-order-8/a
+  - title: Fake source B for fake-order-8
+    url: https://example.org/fake-order-8/b
+  tags:
+  - fake
+  - history
+- id: fake-number-8
+  round: number
+  prompt: (Fake 8) How many fake people caught Quellan Pox in the year 1688?
+  answer: 27300
+  unit: people
+  range:
+  - 21840
+  - 35490
+  explanation: FAKE. This is test question fake-number-8. It checks the number layout.
+  references:
+  - title: Fake source A for fake-number-8
+    url: https://example.org/fake-number-8/a
+  - title: Fake source B for fake-number-8
+    url: https://example.org/fake-number-8/b
+  tags:
+  - fake
+  - biology
+- id: fake-mystery-8
+  round: mystery
+  prompt: (Fake 8) Name the made-up disease.
+  clues:
+  - 'Clue 1: it is linked to Snorvel beetles (fake, level 1).'
+  - 'Clue 2: it is linked to Snorvel beetles (fake, level 2).'
+  - 'Clue 3: it is linked to Snorvel beetles (fake, level 3).'
+  - 'Clue 4: it is linked to Snorvel beetles (fake, level 4).'
+  - 'Clue 5: it is linked to Snorvel beetles (fake, level 5).'
+  answer: Glimp Fever
+  explanation: FAKE. This is test question fake-mystery-8. It checks the mystery layout.
+  references:
+  - title: Fake source A for fake-mystery-8
+    url: https://example.org/fake-mystery-8/a
+  - title: Fake source B for fake-mystery-8
+    url: https://example.org/fake-mystery-8/b
+  tags:
+  - fake
+  - history
+- id: fake-chart-8
+  round: chart
+  prompt: (Fake 8) Look at the picture. Which answer is the fake correct one?
+  options:
+  - Alpha
+  - Bravo
+  - Charlie
+  - Delta
+  answer: Alpha
+  image:
+    src: img/bars.svg
+    alt: A fake bar chart of cases in four towns
+    credit: Test image made for this repo. CC0.
+  explanation: FAKE. This is test question fake-chart-8. It checks the chart layout.
+  references:
+  - title: Fake source A for fake-chart-8
+    url: https://example.org/fake-chart-8/a
+  - title: Fake source B for fake-chart-8
+    url: https://example.org/fake-chart-8/b
+  tags:
+  - fake
+  - history
+- id: fake-bluff-8
+  round: bluff
+  prompt: (Fake 8) Only one of these made-up parasites is 'real' in this test. Which one?
+  answer: The Mibble mite, which makes snails hum (the fake real one).
+  bluffs:
+  - The Tazzle fluke, which turns ants blue (bluff).
+  - The Glimp louse, which lives in teacups (bluff).
+  explanation: FAKE. This is test question fake-bluff-8. It checks the bluff layout.
+  references:
+  - title: Fake source A for fake-bluff-8
+    url: https://example.org/fake-bluff-8/a
+  - title: Fake source B for fake-bluff-8
+    url: https://example.org/fake-bluff-8/b
+  tags:
+  - fake
+  - history

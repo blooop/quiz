@@ -1,0 +1,6 @@
+# Every quiz the site lists. Each quiz is one folder with a quiz.yaml and its images.
+quizzes:
+  - id: engine-test
+    path: quizzes/engine-test/quiz.yaml
+    title: Engine test (fake questions)
+    description: Fake questions to try every round type. Nothing here is true.

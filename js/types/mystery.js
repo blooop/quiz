@@ -1,0 +1,20 @@
+import { h } from '../dom.js';
+
+export default {
+  label: 'Mystery disease',
+  validate(q) {
+    const e = [];
+    if (!Array.isArray(q.clues) || q.clues.length < 2) e.push('needs 2 or more clues, hardest first');
+    if (typeof q.answer !== 'string' || !q.answer) e.push('answer must be text');
+    return e;
+  },
+  steps: (q) => q.clues.length,
+  render(q, ctx) {
+    const n = ctx.revealed ? q.clues.length : ctx.step;
+    return h('div',
+      h('ol.clues', q.clues.slice(0, n).map((c, i) => h('li' + (i === n - 1 && !ctx.revealed ? '.new' : ''), c))),
+      ctx.revealed ? h('p.big.right', q.answer) : h('p.hint', `Clue ${n} of ${q.clues.length}. First to call the right answer wins.`));
+  },
+  answerText: (q) => q.answer,
+  speech: (q, ctx) => (ctx.step === 1 ? `${q.prompt} Clue 1: ${q.clues[0]}` : `Clue ${ctx.step}: ${q.clues[ctx.step - 1]}`),
+};
