@@ -324,7 +324,7 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
 .marker.right { background: #1f6b39; box-shadow: 0 0 0 4px #fff, 0 0 0 8px #1f6b39; }
 .marker.wrong { background: #b3261e; }
 .marker.dim { opacity: 0.4; }
-.chartfig svg.chart { background: #f4f2ec; display: block; margin: 0 auto; width: min(100%, calc(54vh * 1000 / 560)); aspect-ratio: 1000 / 560; max-height: none; }
+.chartfig svg.chart { background: #f4f2ec; display: block; margin: 0 auto; width: min(100%, calc(46vh * 1000 / 560)); aspect-ratio: 1000 / 560; max-height: none; }
 .chart .grid { stroke: #d9d5ca; stroke-width: 1.5; }
 .chart .axisline { stroke: #333; stroke-width: 2.5; }
 .chart .tick { font-size: 29px; fill: #444; font-family: var(--font); }
@@ -346,6 +346,12 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
 }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .options.thumbs { grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+@media (min-width: 900px) and (min-aspect-ratio: 4/3) {
+  .chartrow { display: grid; grid-template-columns: 3fr 2fr; gap: 1.2rem; align-items: start; }
+  .chartrow .chartfig svg.chart { width: 100%; max-height: 50vh; }
+  .chartrow .options { margin-top: 0; }
+  .chartrow .options.thumbs { grid-template-columns: 1fr 1fr; }
+}
 .option.thumbopt { flex-direction: column; align-items: stretch; gap: 0.2rem; padding: 0.4rem 0.5rem; }
 .option.thumbopt .letter { text-align: center; }
 .thumb { width: 100%; height: auto; border-radius: 0.3rem; display: block; }

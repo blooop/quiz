@@ -335,7 +335,10 @@ function render(q, ctx) {
       q.range ? h('p.hint', `Sources give ${withUnit(q.range[0], q)} to ${withUnit(q.range[1], q)}. Closest to that range wins.`) : null,
       medianLine(false));
   } else if (m === 'next') after = h('p.hint', `Shape ${ri + 1} is the real one.`);
-  return h('div', fig, below, after, q.source && ctx.revealed ? h('p.credit', `Data: ${q.source}`) : null);
+  // On a wide screen (a TV) the options sit beside the chart, so the chart, the options
+  // and the buttons all fit on one screen without scrolling.
+  const main = below ? h('div.chartrow', fig, below) : fig;
+  return h('div', main, after, q.source && ctx.revealed ? h('p.credit', `Data: ${q.source}`) : null);
 }
 
 export default {
