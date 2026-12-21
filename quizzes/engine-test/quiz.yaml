@@ -61,6 +61,12 @@ rounds:
     count: 1
   - kind: mystery
     count: 1
+- id: confidence
+  title: How sure are you?
+  type: confidence
+  count: 3
+  how: 'Write True or False, and how sure you are: 50% (a guess) to 100% (certain). Being honest about how sure you are scores
+    best.'
 questions:
 - id: fake-choice-1
   round: choice
@@ -1562,3 +1568,43 @@ questions:
   answer: Zorblax
   explanation: FAKE.
   references: *id001
+- id: fake-conf-1
+  round: confidence
+  prompt: 'FAKE statement 1: the made-up town of Mibbleton has 1 fake bridges.'
+  answer: true
+  explanation: FAKE.
+  references: &id003
+  - title: Fake reference A
+    url: https://example.org/a
+  - title: Fake reference B
+    url: https://example.org/b
+- id: fake-conf-2
+  round: confidence
+  prompt: 'FAKE statement 2: the made-up town of Mibbleton has 2 fake bridges.'
+  answer: false
+  explanation: FAKE.
+  references: *id003
+- id: fake-conf-3
+  round: confidence
+  prompt: 'FAKE statement 3: the made-up town of Mibbleton has 3 fake bridges.'
+  answer: true
+  explanation: FAKE.
+  references: *id003
+- id: fake-conf-4
+  round: confidence
+  prompt: 'FAKE statement 4: the made-up town of Mibbleton has 4 fake bridges.'
+  answer: false
+  explanation: FAKE.
+  references: *id003
+- id: fake-conf-5
+  round: confidence
+  prompt: 'FAKE statement 5: the made-up town of Mibbleton has 5 fake bridges.'
+  answer: true
+  explanation: FAKE.
+  references: *id003
+- id: fake-conf-6
+  round: confidence
+  prompt: 'FAKE statement 6: the made-up town of Mibbleton has 6 fake bridges.'
+  answer: false
+  explanation: FAKE.
+  references: *id003

@@ -43,7 +43,21 @@ import('../js/types/range.js').then(({ calibrationTable }) => {
   assert.equal(t[8], 2); assert.equal(t[7], 1); assert.equal(t[6], undefined);
   assert.equal(Object.entries(Object.fromEntries(calibrationTable(5, 0.8).map((r) => [r.hits, r.points]))).find(([, p]) => p === 3)[0], '4', '80% of 5: 4 hits best');
   assert.ok(check({ round: 'range', prompt: 'How tall?', answer: 5 }).length === 0);
-  // Mixed rounds
+  // Confidence (calibration) questions
+import('../js/types/confidence.js').then(({ confidencePoints }) => {
+  assert.equal(confidencePoints(50, true), 0); assert.equal(confidencePoints(50, false), 0);
+  assert.equal(confidencePoints(100, true), 5); assert.equal(confidencePoints(100, false), -15);
+  assert.equal(confidencePoints(60, true), 2); assert.equal(confidencePoints(60, false), -2);
+  for (const l of [50, 60, 70, 80, 90]) assert.ok(confidencePoints(l + 10, false) < confidencePoints(l, false), 'more sure and wrong costs more');
+});
+{
+  const refs = [{ title: 'a', url: 'https://example.org/a' }, { title: 'b', url: 'https://example.org/b' }];
+  const bad = validateQuiz({ title: 't', rounds: [{ id: 'r', title: 'R', mix: [{ kind: 'confidence', count: 1 }] }],
+    questions: [{ id: 'c', type: 'confidence', prompt: 'Sky is blue.', answer: true, explanation: 'x', references: refs }] });
+  assert.ok(bad.some((e) => /own round/.test(e)), 'a self-scoring kind cannot sit in a mix');
+}
+
+// Mixed rounds
 {
   const refs = [{ title: 'a', url: 'https://example.org/a' }, { title: 'b', url: 'https://example.org/b' }];
   const base = { title: 't', rounds: [{ id: 'r1', title: 'R', mix: [{ kind: 'choice', count: 1 }, { kind: 'mythfact', count: 1 }] }] };

@@ -23,7 +23,7 @@ level (for example 33% with three options, 50% for true or false) to 100%. Be ho
 the panel is useful only when its confidence means what it says.
 
 - `choice`, `bluff`, `timeline`, `map`: answer with the option number (1, 2, 3 …).
-- `mythfact`: answer `true` or `false`.
+- `mythfact`, `confidence`: answer `true` or `false`.
 - `order`: answer with the letters in order, for example `C A D B`.
 - `number`: answer with a single number.
 - `mystery`: answer with a name.

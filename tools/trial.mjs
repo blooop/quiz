@@ -42,10 +42,11 @@ const rightOption = (q, type) => {
   if (type === 'timeline') return q.options.indexOf(q.answer) + 1;
   if (type === 'map') return q.pins.findIndex((p) => p.name === q.answer) + 1;
 };
-const chance = (q, type) => (type === 'mythfact' ? 0.5 : options(q, type) ? 1 / options(q, type).length : 0);
+const chance = (q, type) => (type === 'mythfact' || type === 'confidence' ? 0.5 : options(q, type) ? 1 / options(q, type).length : 0);
 
 function answerText(q, type) {
   if (type === 'mythfact') return q.answer === 'fact' ? 'true' : 'false';
+  if (type === 'confidence') return String(q.answer);
   if (type === 'order') return q.items.join(' → ');
   if (type === 'map') return q.answer;
   return String(q.answer);
@@ -80,6 +81,7 @@ function sheetItem(q, blind, predict) {
 function isRight(q, type, answer) {
   const a = String(answer ?? '').trim().toLowerCase();
   if (type === 'mythfact') return (a === 'true' ? 'fact' : a === 'false' ? 'myth' : a) === q.answer;
+  if (type === 'confidence') return a === String(q.answer);
   if (options(q, type)) return Number.parseInt(a, 10) === rightOption(q, type);
   if (type === 'order') {
     const shown = shuffled(q.items, `trial|${q.id}`);

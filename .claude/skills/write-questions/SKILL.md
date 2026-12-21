@@ -92,8 +92,8 @@ rest is on you and the checker.
 - **Real or bluff:** the real one has the same length, tone and detail as the bluffs.
   Each bluff is checked false, not just unfamiliar.
 - **Closest number:** the prompt holds no figure that brackets the answer.
-- **Confidence:** the prompt holds no figure that brackets the answer, and no unit
-  that gives its scale away (ask "how far", not "how many km", when km would narrow it).
+- **Confidence:** as *Myth or fact*. (For `range`: no figure that brackets the answer,
+  and no unit that gives its scale away.)
 - **Timeline:** event labels on the axis do not name or date the asked event; the
   positions sit far enough apart to read (the check enforces 6% of the span).
 - **Map:** the prompt names neither the place nor its country when the pins sit in
@@ -116,11 +116,21 @@ rest is on you and the checker.
 
 ## Confidence questions
 
-The Confidence round scores calibration: each player gives a range they are, say, 90%
-sure of. Its questions need a single settled value (a measured length, a dated event, a
-census count), never an estimate that sources dispute; a disputed value goes to the
-closest-number round with a `range`. Mix scales across a round (years, millions,
-millimetres), so that no one habit of range width works for every question.
+The `confidence` kind copies the BIT calibration survey: a true-or-false statement, and
+each player writes True or False plus how sure they are (50% to 100%). Its own round
+(`type: confidence`, after the main round) scores calibration, not knowledge.
+
+- One settled fact per statement, worded as a plain claim. A fact that changes over time
+  says when ("in 2023, …").
+- About half true. Each round mixes kinds of trap: a true fact that sounds false, a false
+  claim that most people feel sure of, a near miss on a number or a date.
+- Aim for statements people feel sure about and often get wrong: predicted right 30–75%.
+  A statement nobody has a feeling about teaches nothing about calibration.
+- The *Myth or fact* leak rules apply: no hedge on a false claim, no oddly exact detail
+  on a true one.
+
+The `range` kind (a low–high range that is, say, 90% sure) stays in the engine but is not
+in use; its questions need a single settled value and mixed scales.
 
 ## Maps and timelines
 

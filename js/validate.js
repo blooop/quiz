@@ -22,6 +22,7 @@ export function validateQuiz(quiz) {
       if (!Array.isArray(r.mix) || !r.mix.length) err(`round ${r.id}`, 'mix must be a list of {kind, count}');
       else for (const m of r.mix) {
         if (!KINDS.includes(m?.kind)) err(`round ${r.id}`, `unknown kind "${m?.kind}" in mix (known: ${KINDS.join(', ')})`);
+        else if (TYPES[m.kind]?.roundEnd) err(`round ${r.id}`, `kind "${m.kind}" scores itself at the end of a round: give it its own round, not a place in a mix`);
         if (!(Number.isInteger(m?.count) && m.count >= 1)) err(`round ${r.id}`, `mix count for ${m?.kind} must be a whole number, 1 or more`);
       }
     } else if (!TYPES[r.type]) err(`round ${r.id}`, `unknown type "${r.type}" (known: ${Object.keys(TYPES).join(', ')})`);

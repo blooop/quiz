@@ -9,5 +9,6 @@ import bluff from './bluff.js';
 import range from './range.js';
 import timeline from './timeline.js';
 import map from './map.js';
+import confidence from './confidence.js';
 
-export const TYPES = { choice, mythfact, order, number, mystery, bluff, range, timeline, map };
+export const TYPES = { choice, mythfact, order, number, mystery, bluff, range, timeline, map, confidence };
