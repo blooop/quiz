@@ -329,3 +329,83 @@
   opened:
     - https://www.cam.ac.uk/research/news/how-sloths-got-their-long-neck
     - https://pmc.ncbi.nlm.nih.gov/articles/PMC4785981/
+- id: trees-on-earth-count
+  hash: f7cfdbef08d3
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The 3.04 trillion count, the 10 cm (3.9 in) breast-height cutoff, the ~430,000 ground plots plus satellite data, the
+    ~46% fall and the >15 billion felled a year all check out (Yale, PBS), and FAO gives 4.06 billion ha = 31% of land.
+    But the previous estimate was ~400 billion, so the new figure is about 7.5 times it, not ten times (Yale says "seven
+    and a half times"; PBS gives 400 billion vs 3.04 trillion). Change "ten times the previous estimate" to "about seven
+    and a half times the previous estimate". (PubMed only showed a cookie wall, so the abstract was confirmed through
+    Yale and PBS, two independent outlets. "About 400 per person" fits the 422 those outlets give.)
+  opened:
+    - https://pubmed.ncbi.nlm.nih.gov/26331545/
+    - https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them
+    - https://www.pbs.org/newshour/science/many-trees-earth
+    - >-
+      https://www.fao.org/newsroom/detail/World's-most-comprehensive-analysis-of-forest-resources-launched-today-in-an-innovative-format/en
+- id: rare-bird-sightings
+  hash: 74f116f79b63
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Engine gives 18 true of 18+49=67, so 27%, and "about a quarter" fits. Farmer et al. 2012 abstract: volunteer
+    observers in a simulated (recorded) point count, false-positive share 0.06 to 0.22, and experts were more likely to
+    report false positives of rare species. McKelvey 2008 and Aubry 2017 call for verifiable evidence (photos, camera,
+    specimens) for rare species. Small point: no source names a feather. "Physical evidence" covers it. The prompt gives
+    no leak.
+  opened:
+    - https://doi.org/10.1525/auk.2012.11129
+    - https://academic.oup.com/auk/article/129/1/76-86/5148747
+    - http://academic.oup.com/bioscience/article/58/6/549/236039/Using-Anecdotal-Occurrence-Data-for-Rare-or
+    - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179152
+- id: galton-tall-parents
+  hash: 64defda267e8
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Galton 1886 (York text): 928/930 adult children of 205 mid-parents, the offspring deviate is two-thirds of the
+    mid-parent deviate, and "in each successive generation there proves to be the same number of men per thousand" in
+    any height range. That supports the stable spread. Bland and Howell both treat this as statistical regression to the
+    mean, not genetic convergence, and Howell says the spread stays stable. The answer is clear among the six choices,
+    and the prompt gives no leak.
+  opened:
+    - https://www.york.ac.uk/depts/maths/histstat/galton_reg.htm
+    - https://www-users.york.ac.uk/~mb55/talks/regmean.htm
+    - https://www.uvm.edu/~statdhtx/StatPages/More_Stuff/RegToMean/RegToMean.html
+- id: trees-on-earth-count
+  hash: 287e30e1df0c
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Crowther et al. (2015) gives 3.04 trillion, a decline of about 46% and over 15 billion lost each year (Europe PMC
+    abstract). Yale and PBS give about 422 per person and a previous estimate of about 400 billion (3.04T / 400B = 7.6x,
+    so "seven and a half times" holds). The paper's tree definition is a stem over 10 cm DBH, so "a big mug" is fair.
+    FAO gives 4.06 billion ha, 31% of land. Fermi tolerance of x2 easily covers the different tree definitions used
+    elsewhere. No leak. The PubMed page did not open (cookie wall); Europe PMC served the same abstract.
+  opened:
+    - https://pubmed.ncbi.nlm.nih.gov/26331545/
+    - >-
+      https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:26331545%20AND%20SRC:MED&resultType=core&format=json
+    - https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them
+    - https://www.pbs.org/newshour/science/many-trees-earth
+    - >-
+      https://www.fao.org/newsroom/detail/World's-most-comprehensive-analysis-of-forest-resources-launched-today-in-an-innovative-format/en
+- id: rare-bird-sightings
+  hash: 57768fafdd9a
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Engine math: 18 true and 49 false calls, so 18 of 67 (27%), and "about a quarter" matches. Farmer et al. (2012) used
+    recorded calls (Macaulay Library) in an online simulated point count. It reports false-positive shares of about 0.06
+    to 0.22, and experts made more false positives on rare species, so the explanation is right. Aubry et al. (2017)
+    recommends verifiable (physical-evidence) records, and McKelvey et al. (2008) calls for stricter standards for rare
+    species, so the closing claim is sourced. The prompt does not leak the answer.
+  opened:
+    - https://doi.org/10.1525/auk.2012.11129
+    - https://academic.oup.com/auk/article/129/1/76-86/5148747
+    - https://doi.org/10.1641/B580611
+    - https://academic.oup.com/bioscience/article/58/6/549/236039/Using-Anecdotal-Occurrence-Data-for-Rare-or
+    - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179152

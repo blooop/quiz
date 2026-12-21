@@ -263,3 +263,23 @@
     - https://www.nhs.uk/conditions/stomach-ulcer/causes/
     - https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes
     - https://my.clevelandclinic.org/health/diseases/10350-peptic-ulcer-disease
+- id: polio-1988-paralysed
+  hash: 93d23e8cbd9d
+  verdict: pass
+  date: '2026-12-21'
+  note: WHO, CDC and GPEI all give 350,000 in 1988; no disagreeing source; no leak.
+- id: malaria-sniffer-dogs
+  hash: 2c014ab02e16
+  verdict: pass
+  date: '2026-12-21'
+  note: Study, 70%/90% (72%/91% in review) and arithmetic confirmed; base rate framed as Imagine; no leak.
+- id: farr-cholera-elevation
+  hash: 624a2e697901
+  verdict: fix
+  date: '2026-12-21'
+  note: 'Explanation overstates the 2004 paper: say water supply had a strong effect of its own, arguably the largest.'
+- id: farr-cholera-elevation
+  hash: 159c27906e18
+  verdict: pass
+  date: '2026-12-21'
+  note: 'Re-check after fix: all three references support the claims; no disagreeing source; sealed.'

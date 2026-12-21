@@ -127,3 +127,48 @@
   note: >-
     Re-check after reference swap: EH Castles through time, History Hit and Herefordshire Through Time all say first
     castles were earth and timber, stone later; stone exceptions rare.
+- id: domesday-population-estimate
+  hash: d91e2dcca191
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Figures confirmed in both PDFs; Domesday counts heads by class, does not name them: change names to counts/records
+    in step 1 and explanation.
+- id: forged-charters-test
+  hash: 62309deda062
+  verdict: pass
+  date: '2026-12-21'
+  note: Arithmetic right; Exeter 1060s forgeries and Westminster post-Conquest forgeries confirmed; sources independent.
+- id: bishops-lifespan-flaw
+  hash: 36dd2466b6bc
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Selection right; DeWitte supports 31.3 at birth / 25.7 more at 25; Campop blog covers 1600-1800 only: add an
+    independent source for medieval figures; prefer 'English people of that time'.
+- id: domesday-population-estimate
+  hash: 26c6e10c42c2
+  verdict: pass
+  date: '2026-12-21'
+  note: Both PDFs back 268,279 heads, 28,100 slaves, 1.1-2.5M range; factor-2 window around 2M covers all estimates.
+- id: forged-charters-test
+  hash: b1ef48688b85
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    Maths right; Westminster forgeries are 12th-century, not around the Conquest: say 'in the 11th and 12th centuries';
+    BHO gives no motive.
+- id: bishops-lifespan-flaw
+  hash: ef998d50bdf0
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    DeWitte 31.3 at birth / 25.7 more at 25; Campop 1841 50:50 to 60 from age five; selection is the only fitting flaw;
+    no leak.
+- id: forged-charters-test
+  hash: cfccb0a6eda8
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Maths right (about a third of flagged are genuine); Exeter 1060s and Westminster 12th-century forgeries supported;
+    no leak.

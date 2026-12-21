@@ -175,7 +175,9 @@ in use; its questions need a single settled value and mixed scales.
   Or write a clearly hypothetical scenario: start the prompt with "Imagine".
 - Whole numbers of people: `population × base_rate` must be whole (the check enforces
   it); pick rates so that the true and false positives are close to whole too.
-- The prompt gives the three rates in words; the `ask` asks for a count of people.
+- The prompt gives the three rates in words; the `ask` asks for a count ("how many",
+  not "what share"), so no player answers with a percentage. The legend speaks of
+  "has it" and "tests positive", so keep the scenario a test or a detector of some kind.
   The engine computes the answer, and the check refuses it in the prompt or the ask
   (even one digit).
 

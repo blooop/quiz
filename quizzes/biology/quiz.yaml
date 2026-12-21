@@ -3,7 +3,7 @@ description: Animals, plants, fungi and microbes, how life works, and the people
 pass_mark: 0.75
 require_checks: true
 rounds:
-- {id: r1, title: Round 1, mix: [{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]}
+- {id: r1, title: Round 1, mix: [{kind: choice, count: 2}, {kind: mythfact, count: 1}, {kind: picture, count: 1}, {kind: bluff, count: 1}, {kind: number, count: 1}, {kind: fermi, count: 1}, {kind: bayes, count: 1}, {kind: flaw, count: 1}, {kind: timeline, count: 1}, {kind: map, count: 1}, {kind: order, count: 1}, {kind: mystery, count: 1}]}
 - {id: confidence, title: How sure are you?, type: confidence, count: 5}
 questions:
 - id: hooke-cells-material
@@ -290,6 +290,82 @@ questions:
   - title: University of Wisconsin, Tom Volk's Fungus of the Month — Armillaria gallica, the humongous fungus
     url: https://botit.botany.wisc.edu/toms_fungi/apr2002
   tags: [life, records-fungus]
+
+- id: trees-on-earth-count
+  type: fermi
+  prompt: >-
+    In 2015 a team of scientists combined satellite pictures with tree counts made on the ground in hundreds of
+    thousands of forest plots around the world. They counted every woody plant with a trunk at least as thick as a
+    big mug at chest height. About how many trees grow on Earth?
+  unit: trees
+  answer: 3040000000000
+  steps:
+  - What share of the world's land is covered by forest?
+  - How many hectares of land does the world have? (A hectare is a square 100 metres by 100 metres, a bit bigger than a football pitch.)
+  - How many trees with a trunk that thick stand on one hectare of forest?
+  explanation: >-
+    About 3 trillion (3.04 trillion), roughly 400 for every person and about seven and a half times the previous estimate. A rough
+    estimate: the world has about 4 billion hectares of forest, about a third of its land, and a hectare of forest holds
+    several hundred trees, so 4 billion × 750 ≈ 3 trillion. The same study found that the number of trees has fallen by
+    almost half since the start of human civilisation, and that over 15 billion are cut down every year.
+  references:
+  - title: Crowther et al. (2015), Nature — Mapping tree density at a global scale (abstract, PubMed)
+    url: https://pubmed.ncbi.nlm.nih.gov/26331545/
+  - title: PBS NewsHour — How many trees are on Earth? (2015)
+    url: https://www.pbs.org/newshour/science/many-trees-earth
+  - title: Yale News — Seeing the forest and the trees, all 3 trillion of them
+    url: https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them
+  - title: FAO — Global Forest Resources Assessment 2020, world forest area of 4.06 billion hectares
+    url: https://www.fao.org/newsroom/detail/World's-most-comprehensive-analysis-of-forest-resources-launched-today-in-an-innovative-format/en
+  tags: [life, trees-count]
+
+- id: rare-bird-sightings
+  type: bayes
+  prompt: >-
+    Imagine a wood where 1,000 birds live. They belong to two kinds that look almost the same, and 2% of the birds are
+    the rare kind. A keen birdwatcher looks once at every bird. The birdwatcher names 90% of the rare birds correctly,
+    but also mistakes 5% of the common birds for the rare kind.
+  population: 1000
+  base_rate: 0.02
+  sensitivity: 0.9
+  false_positive_rate: 0.05
+  ask: Of all the birds the birdwatcher calls the rare kind, how many really are the rare kind?
+  explanation: >-
+    Only about a quarter of the "rare" birds are real: the common kind is so much more numerous that a few small
+    mistakes among it outnumber the true finds. In a test with recorded bird calls, between 6% and 22% of the birds
+    that volunteer observers reported were mistakes, and even experts made more of these mistakes on rare kinds. This is
+    why wildlife scientists ask for physical evidence, such as a photo or a sound recording, before they accept a sighting of a rare
+    animal.
+  references:
+  - title: Farmer, Leonard and Horn (2012), The Auk — Observer effects and avian-call-count survey quality, rare-species biases and overconfidence
+    url: https://doi.org/10.1525/auk.2012.11129
+  - title: McKelvey, Aubry and Schwartz (2008), BioScience — Using anecdotal occurrence data for rare or elusive species
+    url: https://doi.org/10.1641/B580611
+  - title: Aubry, Raley and McKelvey (2017), PLoS ONE — Data quality for distribution models of rare, elusive and cryptic species
+    url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179152
+  tags: [life, species-identification]
+
+- id: galton-tall-parents
+  type: flaw
+  prompt: >-
+    In 1886 the scientist Francis Galton compared the heights of hundreds of grown-up children with the heights of
+    their parents. The children of very tall parents were, on the whole, shorter than their parents, and the children
+    of very short parents were taller. A reader concludes that heredity squeezes people together, so that in a few
+    generations nearly everyone will be the same height.
+  answer: regression_to_mean
+  explanation: >-
+    Very tall parents are tall partly through their genes and partly through luck in how they grew, and the luck is not
+    passed on, so their children land nearer the middle; meanwhile some children of middle-height parents grow very
+    tall. Galton himself saw that each generation has the same spread of heights. His name for the effect,
+    "regression", is where the statistical word comes from.
+  references:
+  - title: Galton (1886), Journal of the Anthropological Institute — Regression towards mediocrity in hereditary stature (text at the University of York)
+    url: https://www.york.ac.uk/depts/maths/histstat/galton_reg.htm
+  - title: Martin Bland, University of York — Regression towards the mean (talk notes on Galton's data)
+    url: https://www-users.york.ac.uk/~mb55/talks/regmean.htm
+  - title: University of Vermont, David Howell — Regression to the mean
+    url: https://www.uvm.edu/~statdhtx/StatPages/More_Stuff/RegToMean/RegToMean.html
+  tags: [history, heredity-statistics]
 
 - id: dna-found-1860s
   round: confidence

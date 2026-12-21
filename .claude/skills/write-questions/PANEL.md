@@ -18,6 +18,10 @@ Read the sheet you were given. Each item has an `id`, a `mode` and the question.
   see. Reply with `predicted_correct` instead of
   `answer` and `confidence`.
 
+Answer formats beyond the options: `number`, `fermi` and `bayes` take one number;
+`flaw` takes the option number (1–6); a timeline with three events to place takes
+the letters in pin order, such as `B, A, C`; a grid map takes a square, such as `C4`.
+
 For every item, give your answer and your confidence that it is right, from the chance
 level (for example 33% with three options, 50% for true or false) to 100%. Be honest:
 the panel is useful only when its confidence means what it says.

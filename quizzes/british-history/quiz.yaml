@@ -3,7 +3,7 @@ description: The year England changed hands, and the fifty years either side of 
 pass_mark: 0.75
 require_checks: true
 rounds:
-- {id: r1, title: Round 1, mix: [{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]}
+- {id: r1, title: Round 1, mix: [{kind: choice, count: 2}, {kind: mythfact, count: 1}, {kind: picture, count: 1}, {kind: bluff, count: 1}, {kind: number, count: 1}, {kind: fermi, count: 1}, {kind: bayes, count: 1}, {kind: flaw, count: 1}, {kind: timeline, count: 1}, {kind: map, count: 1}, {kind: order, count: 1}, {kind: mystery, count: 1}]}
 - {id: confidence, title: How sure are you?, type: confidence, count: 5}
 questions:
 - id: william-crowned-delay
@@ -272,6 +272,72 @@ questions:
   - title: English Heritage — 1066 and the Norman Conquest, after the battle
     url: https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/after-the-battle/
   tags: [1066, year-1066]
+
+- id: domesday-population-estimate
+  type: fermi
+  prompt: >-
+    In 1086 William the Conqueror's officials surveyed his kingdom and wrote the results in Domesday Book.
+    Historians use the survey to estimate how many people lived in England at the time. About how many people
+    was it?
+  answer: 2000000
+  unit: people
+  steps:
+  - Domesday Book records the heads of about a quarter of a million households. How many people lived in a typical household?
+  - The survey cared about who held land. What share of people, such as the landless and servants, might it leave out?
+  explanation: >-
+    Domesday records about 268,000 heads of households; times about 5 people each is about 1.3 million, and adding
+    the many people it did not record gives about 2 million. Estimates run from about 1.1 to 2.5 million,
+    because historians disagree on family size and on how many people were missed, so 2 million is a middle
+    value. The book also counts about 28,000 slaves.
+  references:
+  - title: Broadberry, Campbell and van Leeuwen — English Medieval Population (University of Warwick paper, 2011)
+    url: https://warwick.ac.uk/fac/soc/economics/seminars/seminars/conferences/venice3/programme/english_medieval_population.pdf
+  - title: Records of Buckinghamshire 43 — The population of Buckinghamshire in 1086 (Archaeology Data Service)
+    url: https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-6172-1/dissemination/Records_43/rob_43_0_209.pdf
+  tags: [after, population]
+
+- id: forged-charters-test
+  type: bayes
+  prompt: >-
+    Imagine an abbey that keeps 200 old charters, the documents that prove its right to its lands. Each one claims
+    to date from before 1066, but one in five is really a forgery made by monks later. A modern expert checks the
+    handwriting and wording. The check catches nine in ten of the forgeries, and it also wrongly marks one in ten
+    of the genuine charters as forged.
+  population: 200
+  base_rate: 0.2
+  sensitivity: 0.9
+  false_positive_rate: 0.1
+  ask: Of the charters that the expert marks as forged, how many charters really are forgeries? Give a count, not a percentage.
+  explanation: >-
+    40 charters are forged and the check catches most of them, but 10% of the 160 genuine ones is a big extra
+    group, so about a third of the charters marked as forged are in fact genuine. Forgery was real and common:
+    in the 11th and 12th centuries, churches such as Exeter and Westminster made or reworked charters that
+    claimed to be older, and Exeter's were made to protect lands it could not prove on paper.
+  references:
+  - title: University of Exeter — Exeter Cathedral forged Anglo-Saxon charters in the 1060s
+    url: https://news-archive.exeter.ac.uk/2019/may/title_718194_en.html
+  - title: British History Online — Westminster Abbey Charters 1066–c.1214, appendix on post-conquest forgeries of charters
+    url: https://www.british-history.ac.uk/london-record-soc/vol25/pp321-322
+  tags: [after, forgery]
+
+- id: bishops-lifespan-flaw
+  type: flaw
+  prompt: >-
+    Imagine a historian lists the bishops of England between 1066 and 1116, and finds that most of them lived
+    past 60. He concludes that most English people of that time lived past 60 too.
+  answer: selection
+  explanation: >-
+    To become a bishop, a man first had to survive childhood, and most bishops came from rich families, so they
+    are not typical of everyone born. In the past so many babies and small children died that the average
+    lifespan at birth was short, yet people who got through childhood often lived much longer: for medieval
+    English landowners it was about 31 years at birth, but a 25-year-old could expect about 26 more. Even in
+    1841, a child who reached five had about an even chance of reaching 60.
+  references:
+  - title: University of South Carolina — Sharon DeWitte, Old age isn't a modern phenomenon (2022)
+    url: https://www.sc.edu/uofsc/posts/2022/08/conversation-old-age-is-not-a-modern-phenomenon.php
+  - title: Cambridge Group for the History of Population — Three score and ten? (2024)
+    url: https://www.campop.geog.cam.ac.uk/blog/2024/08/15/three-score-and-ten/
+  tags: [after, lifespan]
 
 - id: harold-crowned-burial-day
   round: confidence

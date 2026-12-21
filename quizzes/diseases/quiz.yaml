@@ -3,7 +3,7 @@ description: Plagues, cures and the odd things that infections do to their hosts
 pass_mark: 0.75
 require_checks: true
 rounds:
-- {id: r1, title: Round 1, mix: [{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]}
+- {id: r1, title: Round 1, mix: [{kind: choice, count: 2}, {kind: mythfact, count: 1}, {kind: picture, count: 1}, {kind: bluff, count: 1}, {kind: number, count: 1}, {kind: fermi, count: 1}, {kind: bayes, count: 1}, {kind: flaw, count: 1}, {kind: timeline, count: 1}, {kind: map, count: 1}, {kind: order, count: 1}, {kind: mystery, count: 1}]}
 - {id: confidence, title: How sure are you?, type: confidence, count: 5}
 questions:
 - id: tick-bite-allergy
@@ -288,6 +288,77 @@ questions:
   - title: Alpers (2008), The epidemiology of kuru, Philosophical Transactions of the Royal Society B
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2577135/
   tags: [biology, incubation]
+
+- id: polio-1988-paralysed
+  type: fermi
+  prompt: >-
+    In 1988 the world began a campaign to wipe out polio, a virus that can paralyse a child for life. Health
+    agencies estimate how many children polio paralysed each year at that time. About how many was it, worldwide?
+  unit: children a year
+  steps:
+  - How many babies are born in the world each year?
+  - In 1988, what share of children had not yet had the polio vaccine?
+  - Most children who catch polio never feel ill. What share of infections might end in paralysis?
+  answer: 350000
+  explanation: >-
+    WHO, CDC and the eradication campaign put it at about 350,000 children a year in 125 countries, nearly 1,000 a
+    day. A rough estimate: about 130 million babies a year, perhaps
+    half of them unprotected, so about 65 million infections; only about 1 in 200 infections paralyses, which gives
+    about 300,000. Vaccination has since cut wild polio cases by more than 99%.
+  references:
+  - title: WHO — Poliomyelitis fact sheet
+    url: https://www.who.int/news-room/fact-sheets/detail/poliomyelitis
+  - title: CDC — Why CDC is Working to End Polio Globally
+    url: https://www.cdc.gov/global-polio-vaccination/why/index.html
+  - title: Global Polio Eradication Initiative — General factsheet (September 2025)
+    url: https://polioeradication.org/wp-content/uploads/2025/09/GPEI-general-factsheet-20250918.pdf
+  tags: [history, polio, vaccine]
+
+- id: malaria-sniffer-dogs
+  type: bayes
+  prompt: >-
+    Imagine a school of 400 children where 1 in 20 carry malaria parasites without feeling ill. A trained dog
+    sniffs a worn sock from every child. Like the dogs in a real study of Gambian schoolchildren, it picks out about
+    7 in 10 socks from children with parasites, and wrongly picks about 1 in 10 socks from children without them.
+  population: 400
+  base_rate: 0.05
+  sensitivity: 0.7
+  false_positive_rate: 0.1
+  ask: Of all the children whose socks the dog picks, how many really carry the parasites?
+  explanation: >-
+    In a 2019 study, two dogs trained in the UK sniffed socks worn overnight by Gambian schoolchildren and found
+    about 70% of the infected children and cleared about 90% of the rest. That sounds good, but when few children
+    carry parasites, the healthy majority makes most of the picks: here 38 false alarms against 14 real cases.
+    Children who carry parasites without symptoms still let mosquitoes spread malaria, which is why a quick,
+    painless screen is worth having.
+  references:
+  - title: Guest et al. (2019), Trained dogs identify people with malaria parasites by their odour, Lancet Infectious Diseases (PubMed)
+    url: https://pubmed.ncbi.nlm.nih.gov/31122774/
+  - title: Jendrny et al. (2021), Canine olfactory detection and its relevance to medical detection, BMC Infectious Diseases
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8375464/
+  - title: Inside Science (AIP) — These dogs have a nose for malaria
+    url: https://www.aip.org/inside-science/these-dogs-have-a-nose-for-malaria
+  tags: [biology, malaria, parasite, test]
+
+- id: farr-cholera-elevation
+  type: flaw
+  prompt: >-
+    In 1852 William Farr, the statistician of England's records office, studied London's 1849 cholera epidemic. Districts on
+    low ground by the River Thames had far more cholera deaths than districts on high ground, and the death rate
+    fell steadily with height. Farr concluded that the foul, damp air of low ground caused cholera.
+  answer: confounding
+  explanation: >-
+    The low riverside districts also drank Thames water drawn near the sewer outlets, and that water carried the
+    cholera germ. John Snow argued for the water at the time; a 2004 re-analysis of Farr's own figures found that
+    the water supply had a strong effect of its own, arguably the largest. Farr himself accepted the water explanation after the 1866 epidemic.
+  references:
+  - title: UCLA Department of Epidemiology — Cholera theories and conflicts (John Snow site)
+    url: https://epi-snow.ph.ucla.edu/Stream5_additionalitems_f.html
+  - title: Bingham, Verlander and Cheal (2004), John Snow, William Farr and the 1849 outbreak of cholera that affected London, Public Health (PubMed)
+    url: https://pubmed.ncbi.nlm.nih.gov/15313591/
+  - title: Friendly (2021), History of Data Visualization, ch. 4 — William Farr, John Snow and cholera, York University
+    url: https://friendly.github.io/HistDataVis/ch04-vital.html
+  tags: [history, cholera, statistics]
 
 - id: tb-hiv-deaths-2025
   round: confidence

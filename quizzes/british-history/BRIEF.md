@@ -30,25 +30,41 @@ a fair guess. Chart and number questions need reading, never calculation.
 
 ## Round mix
 
-One game is one round of 12 questions, played in one session, with a 75% pass mark (9 of
-12). Every round has every kind, so every session has every kind of question. The quiz
-has one mixed round, `r1`; each game number takes a new set of 12. Each question has a
-`type` and no `round`. The counts follow the cost of making a kind: cheap kinds get more.
+One game is one round of 13 questions, played in one session, with a 75% pass mark (10 of
+13), then the confidence round. Every round has every kind, so every session has every
+kind of question. The quiz has one mixed round, `r1`; each game number takes a new set of
+13. Each question has a `type` and no `round`. The counts follow the cost of making a
+kind: cheap kinds get more.
 
 | Kind | Cost | Per round |
 | --- | --- | --- |
-| `choice` | easy | 3 |
-| `mythfact` | easy | 2 |
+| `choice` | easy | 2 |
+| `mythfact` | easy | 1 |
 | `picture` (`choice` with `image`: charts, maps, old prints, photos) | medium | 1 |
-| `number` | medium | 1 |
-| `timeline` | medium | 1 |
-| `order` | medium | 1 |
 | `bluff` | hard | 1 |
-| `mystery` (no race: a final written answer scores) | hard | 1 |
+| `number` | medium | 1 |
+| `fermi` (an estimate, scored by how many times off) | medium | 1 |
+| `bayes` (a test or a witness with known error rates) | hard | 1 |
+| `flaw` (spot the flaw in a claim) | hard | 1 |
+| `timeline` | medium | 1 |
 | `map` | hard | 1 |
+| `order` | medium | 1 |
+| `mystery` (no race: a final written answer scores) | hard | 1 |
 
 The round's `mix` lists them in this order:
-`[{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]`
+`[{kind: choice, count: 2}, {kind: mythfact, count: 1}, {kind: picture, count: 1}, {kind: bluff, count: 1}, {kind: number, count: 1}, {kind: fermi, count: 1}, {kind: bayes, count: 1}, {kind: flaw, count: 1}, {kind: timeline, count: 1}, {kind: map, count: 1}, {kind: order, count: 1}, {kind: mystery, count: 1}]`
+
+Formats that score up to 3 points (`fermi`, `bayes`, place three, grid map) count as a
+right answer for the pass mark only at their top score; the other points are bonus. A
+`mystery` counts as right for any right answer.
+
+`timeline` and `map` may be the classic form (pick one of four) or, in later sets, the
+new form: place three (`timeline` with `events_to_place`) or a grid map (`map` with
+`grid`).
+
+When no real data fits a `bayes` or `flaw` question, it is a clearly hypothetical
+scenario that starts "Imagine", tied to the topic, with real-world grounding in the
+explanation.
 
 The host may pass the tablet on during the round (for example every 4 questions); the
 app does not track hosts.
@@ -58,7 +74,8 @@ After the main round, each game has a **confidence round** of 5 `confidence` sta
 type: confidence, count: 5}`. Its questions have `round: confidence`. Its points are
 separate from the pass mark. Each game needs 5 more statements.
 
-Each batch adds whole games: 12 questions in the counts above.
+Each batch adds whole games: 13 questions in the counts above. The pack holds more
+`choice` and `mythfact` questions than one set uses; the spare ones start question set 2.
 
 ## Pack settings
 
