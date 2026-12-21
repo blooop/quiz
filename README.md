@@ -1,22 +1,21 @@
 # table-quiz
 
-A quiz night on one tablet. Cast it to the TV, take turns as host, and keep score.
+A quiz night on one tablet. Cast it to the TV, take turns as host, and keep score on paper.
 It is a static site with no build step and no accounts.
 
 ## Play
 
-Open the site, pick a quiz, type the players' names and start.
+Open the site, pick a game number for a quiz and tap **Start**.
 
-- **Host:** each round has a new host. The host reads the questions aloud, taps
-  **Reveal answer**, then taps each player who was right. The host does not score
-  that round. Pick "No host" to let everybody play.
+- The tablet only shows the questions. Players keep their own scores on paper.
+- **Host:** take turns. The host reads the questions aloud, taps **Reveal answer**
+  and reads the explanation. A host does not score the round they host.
 - **Answering:** everybody answers at the same time. Fingers for multiple choice,
   thumbs for myth or fact, and paper for numbers and orders.
-- **Players can join or leave between rounds** (open "Players" on the round screen).
-  Each score counts only the questions that the player answered, so percentages stay fair.
-- **Pass mark:** 75% by default.
-- **Game number:** game 1, 2, 3… use different questions until a round runs out.
-  The same quiz, game number and questions per round give the same game on any device.
+- **Game number:** each game number has different questions until a round runs out.
+  The box starts at the next game not yet played on that device. The same quiz and
+  game number give the same game on any device.
+- **Pass mark:** the end screen says how many points make a pass (75% by default).
 - **Host sheet:** shows every answer for a game number, on a phone or on paper.
 - A game in progress survives a refresh.
 

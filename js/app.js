@@ -1,18 +1,19 @@
-// table-quiz: screens and flow. Game logic lives in game.js, question types in types/.
+// table-quiz: screens and flow. The tablet shows the questions; players keep score on paper.
+// Question selection lives in game.js, question types in types/.
 import { load as loadYaml } from '../vendor/js-yaml.mjs';
 import { h } from './dom.js';
 import { TYPES } from './types/index.js';
 import { validateQuiz } from './validate.js';
-import * as G from './game.js';
+import { pickGame, passScore } from './game.js';
 
 const app = document.getElementById('app');
-const STORE = 'tq:game';
+const STORE = 'tq:game:v2';
 const nextKey = (quizId) => `tq:next:${quizId}`;
 
-let catalogue = [];           // [{id, path, title}]
-let quiz = null;              // loaded quiz, with .id and .base
-let game = null;              // current game state (saved to localStorage)
-let view = { showImage: false };
+let catalogue = [];  // [{id, path, title, description}]
+let quiz = null;     // loaded quiz, with .id and .base
+let game = null;     // { quizId, gameNo, rounds, pos } — saved to localStorage
+let showImage = false;
 
 // ---------- loading ----------
 
@@ -31,11 +32,15 @@ async function loadQuiz(id) {
   q.errors = validateQuiz(q);
   q.byId = new Map((q.questions || []).map((x) => [x.id, x]));
   q.roundById = new Map((q.rounds || []).map((x) => [x.id, x]));
+  q.perRound = q.questions_per_round ?? 4;
   return q;
 }
 
 const save = () => localStorage.setItem(STORE, JSON.stringify(game));
+const loadSaved = () => JSON.parse(localStorage.getItem(STORE) || 'null');
 const nextGameNo = (quizId) => Number(localStorage.getItem(nextKey(quizId)) || 1);
+const unfinished = (g) => g && g.pos.phase !== 'done' && catalogue.some((c) => c.id === g.quizId);
+const total = () => game.rounds.reduce((n, r) => n + r.questionIds.length, 0);
 
 // ---------- shared bits ----------
 
@@ -54,53 +59,56 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 
-function topbar(...right) {
+function topbar(title, right) {
   return h('header.topbar',
     h('button.link', { onclick: () => home() }, '⌂ Home'),
-    h('span.title', quiz?.title ?? 'table-quiz'),
-    h('span.right', ...right));
-}
-
-function scoreTable(final = false) {
-  const passMark = quiz.pass_mark ?? 0.75;
-  const rows = G.scores(game).sort((a, b) => G.pct(b) - G.pct(a) || b.points - a.points);
-  return h('table.scores',
-    h('thead', h('tr', h('th', 'Player'), h('th', 'Score'), h('th', '%'), final ? h('th', 'Result') : null)),
-    h('tbody', rows.map((s) => h('tr',
-      h('td', s.name),
-      h('td', `${s.points} / ${s.possible}`),
-      h('td', s.possible ? `${G.pct(s)}%` : '—'),
-      final ? h('td' + (G.passed(s, passMark) ? '.pass' : '.fail'), G.passed(s, passMark) ? 'Pass' : 'Not yet') : null))));
+    h('span.title', title),
+    right ? h('span.right', right) : null);
 }
 
 function imageBlock(q) {
   if (!q.image) return null;
   const img = q.image;
-  if (img.graphic && !view.showImage) {
-    return h('div.image', h('button.secondary', { onclick: () => { view.showImage = true; renderQuestion(); } },
+  if (img.graphic && !showImage) {
+    return h('div.image', h('button.secondary', { onclick: () => { showImage = true; renderQuestion(); } },
       '🙈 Graphic picture — tap to show'));
   }
-  return h('figure.image',
-    h('img', { src: quiz.base + img.src, alt: img.alt }),
-    h('figcaption', img.credit));
+  return h('figure.image', h('img', { src: quiz.base + img.src, alt: img.alt }), h('figcaption', img.credit));
 }
 
-// ---------- home ----------
+// ---------- home: pick a quiz and a game number ----------
 
-async function home() {
-  speechSynthesis?.cancel?.();
-  const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+function home() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const saved = loadSaved();
+
+  const card = (c) => {
+    let num;
+    const no = nextGameNo(c.id);
+    const step = (d) => { num.value = Math.max(1, (+num.value || 1) + d); };
+    return h('section.card',
+      h('strong', c.title),
+      h('span', c.description ?? ''),
+      h('div.row.gamepick',
+        h('span', 'Game'),
+        h('button.icon', { onclick: () => step(-1), 'aria-label': 'Previous game' }, '−'),
+        num = h('input.num', { type: 'number', min: 1, value: no, 'aria-label': 'Game number' }),
+        h('button.icon', { onclick: () => step(1), 'aria-label': 'Next game' }, '+'),
+        h('button.primary', { onclick: () => start(c.id, +num.value || 1) }, 'Start')),
+      h('span.hint', no > 1
+        ? `Games 1–${no - 1} were played on this tablet. Each game number has different questions.`
+        : 'Each game number has different questions.'));
+  };
+
   screen(
     h('header.topbar', h('span.title', 'table-quiz')),
     h('main.home',
-      h('h1', 'Pick a quiz'),
-      h('div.cards', catalogue.map((c) => h('button.card', { onclick: () => setup(c.id) },
-        h('strong', c.title), h('span', c.description ?? '')))),
-      saved && saved.pos.phase !== 'done'
-        ? h('p', h('button.primary', { onclick: () => resume(saved) },
-            `Resume game ${saved.gameNo} (${catalogue.find((c) => c.id === saved.quizId)?.title ?? saved.quizId})`))
+      unfinished(saved)
+        ? h('p', h('button.primary.big', { onclick: () => resume(saved) },
+            `▶ Resume game ${saved.gameNo} (${catalogue.find((c) => c.id === saved.quizId).title})`))
         : null,
-      h('p', h('button.secondary', { onclick: () => hostSheetPicker() }, '📄 Host sheet (answers for a game number)'))));
+      h('div.cards', catalogue.map(card)),
+      h('p', h('button.secondary', { onclick: () => hostSheetPicker() }, '📄 Host sheet: all answers for a game'))));
 }
 
 async function resume(saved) {
@@ -109,71 +117,10 @@ async function resume(saved) {
   route();
 }
 
-// ---------- setup ----------
-
-async function setup(quizId) {
+async function start(quizId, gameNo) {
   quiz = await loadQuiz(quizId);
-  const lastNames = JSON.parse(localStorage.getItem('tq:names') || '[]');
-  const names = lastNames.length ? lastNames : ['', ''];
-  const maxPerRound = Math.max(1, ...quiz.rounds.map((r) => quiz.questions.filter((q) => q.round === r.id).length));
-  const form = {
-    names,
-    hostMode: localStorage.getItem('tq:hostMode') || 'rotate',
-    perRound: Math.min(quiz.questions_per_round ?? 4, maxPerRound),
-    gameNo: nextGameNo(quizId),
-  };
-
-  const draw = () => {
-    const nameRows = form.names.map((n, i) => h('div.row',
-      h('input', { value: n, placeholder: `Player ${i + 1}`, oninput: (e) => { form.names[i] = e.target.value; } }),
-      h('button.icon', { title: 'Remove', onclick: () => { form.names.splice(i, 1); draw(); } }, '✕')));
-    const totalQ = quiz.rounds.length * form.perRound;
-    screen(
-      topbar(),
-      quiz.errors.length ? h('div.errors', h('strong', 'This quiz file has problems:'), h('ul', quiz.errors.map((e) => h('li', e)))) : null,
-      h('main.setup',
-        h('p.desc', quiz.description ?? ''),
-        h('h2', 'Players'),
-        nameRows,
-        h('button.secondary', { onclick: () => { form.names.push(''); draw(); } }, '+ Add player'),
-        h('p.hint', 'You can add or remove players between rounds too.'),
-        h('h2', 'Host'),
-        h('div.choices',
-          radio('hostMode', 'rotate', form, 'Take turns: a new host each round', draw),
-          radio('hostMode', 'none', form, 'No host: everybody plays, anybody taps', draw)),
-        h('h2', 'Game'),
-        h('div.row',
-          h('label', 'Questions per round ',
-            h('input.num', { type: 'number', min: 1, max: maxPerRound, value: form.perRound,
-              oninput: (e) => { form.perRound = clamp(+e.target.value, 1, maxPerRound); draw(); } })),
-          h('label', 'Game number ',
-            h('input.num', { type: 'number', min: 1, value: form.gameNo,
-              oninput: (e) => { form.gameNo = Math.max(1, +e.target.value || 1); } }))),
-        h('p.hint', `${quiz.rounds.length} rounds × ${form.perRound} = about ${totalQ} questions. ` +
-          'A new game number gives new questions. The same number gives the same game on any device.'),
-        h('button.primary.big', { onclick: () => start(form) }, 'Start game')));
-  };
-  draw();
-}
-
-function radio(name, value, form, label, redraw) {
-  return h('label.choice' + (form[name] === value ? '.on' : ''),
-    h('input', { type: 'radio', name, checked: form[name] === value, onchange: () => { form[name] = value; redraw(); } }),
-    label);
-}
-
-const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n || lo));
-
-function start(form) {
-  const names = form.names.map((n) => n.trim()).filter(Boolean);
-  if (!names.length) return alert('Add at least one player.');
-  if (quiz.errors.length && !confirm('The quiz file has problems. Start anyway?')) return;
-  localStorage.setItem('tq:names', JSON.stringify(names));
-  localStorage.setItem('tq:hostMode', form.hostMode);
-  game = G.newGame({
-    quizId: quiz.id, gameNo: form.gameNo, perRound: form.perRound, names,
-    hostMode: form.hostMode, rounds: G.pickGame(quiz, form.gameNo, form.perRound),
-  });
+  if (quiz.errors.length && !confirm(`The quiz file has problems:\n\n${quiz.errors.slice(0, 10).join('\n')}\n\nStart anyway?`)) return;
+  game = { quizId, gameNo, rounds: pickGame(quiz, gameNo, quiz.perRound), pos: { r: 0, q: 0, phase: 'intro', step: 1 } };
   save();
   route();
 }
@@ -181,53 +128,25 @@ function start(form) {
 // ---------- game flow ----------
 
 function route() {
-  const { phase } = game.pos;
-  if (phase === 'intro') return renderIntro();
-  if (phase === 'done') return renderEnd();
+  if (game.pos.phase === 'intro') return renderIntro();
+  if (game.pos.phase === 'done') return renderEnd();
   return renderQuestion();
 }
 
 const curRound = () => quiz.roundById.get(game.rounds[game.pos.r].roundId);
 const curQuestion = () => quiz.byId.get(game.rounds[game.pos.r].questionIds[game.pos.q]);
-const gameLabel = () => `Game ${game.gameNo} · ${game.perRound} per round`;
-const playerName = (id) => game.players.find((p) => p.id === id)?.name ?? '?';
 
 function renderIntro() {
   const r = game.pos.r;
-  const host = G.assignHost(game, r);
-  save();
   const round = curRound();
   screen(
-    topbar(gameLabel()),
+    topbar(quiz.title, `Game ${game.gameNo}`),
     h('main.intro',
-      h('p.kicker', `Round ${r + 1} of ${game.rounds.length}`),
+      h('p.kicker', `Round ${r + 1} of ${game.rounds.length} · ${game.rounds[r].questionIds.length} questions`),
       h('h1', round.title),
       round.how ? h('p.how', round.how) : null,
-      host != null
-        ? h('p.host', '🎤 Host this round: ', h('strong', playerName(host)), '. Pass them the tablet. The host reads and does not score.')
-        : h('p.host', 'No host: everybody plays.'),
-      r > 0 ? h('section', h('h2', 'Scores so far'), scoreTable()) : null,
-      playersEditor(),
-      h('button.primary.big', { onclick: () => { game.pos = { r, q: 0, phase: 'ask', step: 1 }; save(); route(); } },
-        'Start round')));
-}
-
-function playersEditor() {
-  let input;
-  return h('details.players',
-    h('summary', `Players (${G.active(game).length})`),
-    h('ul', game.players.map((p) => h('li',
-      h('label', h('input', { type: 'checkbox', checked: p.active,
-        onchange: (e) => { G.setActive(game, p.id, e.target.checked); save(); renderIntro(); } }),
-        ` ${p.name}`)))),
-    h('div.row',
-      input = h('input', { placeholder: 'New player' }),
-      h('button.secondary', { onclick: () => {
-        const n = input.value.trim();
-        if (!n) return;
-        G.addPlayer(game, n); save(); renderIntro();
-      } }, '+ Add')),
-    h('p.hint', 'Untick a player who leaves. Changes count from this round on.'));
+      r > 0 ? h('p.hint', 'Pass the tablet to the next host.') : null,
+      h('button.primary.big', { onclick: () => { game.pos = { r, q: 0, phase: 'ask', step: 1 }; save(); route(); } }, 'Start round')));
 }
 
 function renderQuestion() {
@@ -238,93 +157,76 @@ function renderQuestion() {
   const revealed = phase === 'reveal';
   const ctx = { seed: `${game.quizId}|${game.gameNo}`, step, revealed };
   const steps = type.steps ? type.steps(question) : 1;
-  const host = game.rounds[r].host;
-  const key = `${r}.${q}`;
-
-  const primary = !revealed && step < steps
-    ? h('button.primary', { onclick: () => { game.pos.step += 1; save(); renderQuestion(); speak(type.speech(question, { ...ctx, step: step + 1 })); } }, 'Next clue')
-    : null;
+  const moreClues = !revealed && step < steps;
 
   const body = [
-    h('p.kicker', `Round ${r + 1} · ${round.title} · Question ${q + 1} of ${game.rounds[r].questionIds.length}`,
-      host != null ? ` · Host: ${playerName(host)}` : ''),
+    h('p.kicker', `Round ${r + 1} · ${round.title} · Question ${q + 1} of ${game.rounds[r].questionIds.length}`),
     h('h1.prompt', question.prompt),
     imageBlock(question),
     type.render(question, ctx),
   ];
-
   if (!revealed) {
     body.push(h('div.actions',
       h('button.secondary', { onclick: () => speak(type.speech(question, ctx)) }, '🔊 Read aloud'),
-      primary,
-      h('button' + (primary ? '.secondary' : '.primary'), { onclick: () => { game.pos.phase = 'reveal'; save(); renderQuestion(); } }, 'Reveal answer')));
+      moreClues ? h('button.primary', { onclick: () => { game.pos.step += 1; save(); renderQuestion(); } }, 'Next clue') : null,
+      h('button' + (moreClues ? '.secondary' : '.primary'), { onclick: () => { game.pos.phase = 'reveal'; save(); renderQuestion(); } }, 'Reveal answer')));
   } else {
-    const right = new Set(game.results[key]?.right ?? []);
     body.push(
       h('section.explain', h('p', question.explanation),
         h('ul.refs', question.references.map((ref) => h('li', h('a', { href: ref.url, target: '_blank', rel: 'noopener' }, ref.title))))),
-      h('section.marking',
-        h('h2', 'Who got it right?'),
-        h('div.toggles', G.answering(game, r).map((p) => h('button.toggle' + (right.has(p.id) ? '.on' : ''), {
-          onclick: () => { right.has(p.id) ? right.delete(p.id) : right.add(p.id); G.record(game, r, q, [...right]); save(); renderQuestion(); },
-        }, (right.has(p.id) ? '✓ ' : '') + p.name)))),
       h('div.actions', h('button.primary', { onclick: next }, 'Next →')));
   }
-  screen(topbar(gameLabel()), h('main.question', ...body));
+  screen(topbar(quiz.title, `Game ${game.gameNo}`), h('main.question', ...body));
 }
 
 function next() {
   const { r, q } = game.pos;
-  const key = `${r}.${q}`;
-  if (!game.results[key]) G.record(game, r, q, []); // nobody right
-  view.showImage = false;
-  speechSynthesis?.cancel?.();
+  showImage = false;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
   if (q + 1 < game.rounds[r].questionIds.length) game.pos = { r, q: q + 1, phase: 'ask', step: 1 };
   else if (r + 1 < game.rounds.length) game.pos = { r: r + 1, q: 0, phase: 'intro', step: 1 };
   else {
     game.pos = { r, q, phase: 'done', step: 1 };
-    const n = nextGameNo(game.quizId);
-    if (game.gameNo >= n) localStorage.setItem(nextKey(game.quizId), String(game.gameNo + 1));
+    if (game.gameNo >= nextGameNo(game.quizId)) localStorage.setItem(nextKey(game.quizId), String(game.gameNo + 1));
   }
   save();
   route();
 }
 
 function renderEnd() {
-  const passMark = Math.round((quiz.pass_mark ?? 0.75) * 100);
+  const mark = quiz.pass_mark ?? 0.75;
+  const n = total();
   screen(
-    topbar(gameLabel()),
+    topbar(quiz.title, `Game ${game.gameNo}`),
     h('main.end',
-      h('h1', 'Final scores'),
-      h('p.hint', `Pass mark: ${passMark}%, as in the Life in the UK test. Each score counts only the questions that the player answered.`),
-      scoreTable(true),
+      h('h1', 'The end'),
+      h('p.big', `${n} questions`),
+      h('p.how', `Add up your scores. ${passScore(n, mark)} or more is a pass (${Math.round(mark * 100)}%, as in the Life in the UK test).`),
+      h('p.hint', 'A player who hosted a round passes with the same percentage of the questions they answered.'),
       h('div.actions',
-        h('button.primary', { onclick: () => setup(game.quizId) }, 'New game'),
+        h('button.primary', { onclick: () => start(game.quizId, game.gameNo + 1) }, `Play game ${game.gameNo + 1}`),
         h('button.secondary', { onclick: () => home() }, 'Home'))));
 }
 
 // ---------- host sheet ----------
 
 function hostSheetPicker() {
-  // Default to this device's last game, so the sheet matches what the tablet shows.
-  const last = JSON.parse(localStorage.getItem(STORE) || 'null');
-  const form = last
-    ? { quizId: last.quizId, gameNo: last.gameNo, perRound: last.perRound }
-    : { quizId: catalogue[0]?.id, gameNo: 1, perRound: 3 };
-  let sel, num, per;
+  const last = loadSaved();
+  const form = last ? { quizId: last.quizId, gameNo: last.gameNo } : { quizId: catalogue[0]?.id, gameNo: 1 };
+  let sel, num;
   screen(
-    h('header.topbar', h('button.link', { onclick: () => home() }, '⌂ Home'), h('span.title', 'Host sheet')),
+    topbar('Host sheet'),
     h('main.setup',
-      h('p', 'Shows every question and answer for one game. Use the same quiz, game number and questions per round as the game on the tablet.'),
-      h('label', 'Quiz ', sel = h('select', catalogue.map((c) => h('option', { value: c.id, selected: c.id === form.quizId }, c.title)))),
-      h('label', ' Game number ', num = h('input.num', { type: 'number', min: 1, value: form.gameNo })),
-      h('label', ' Questions per round ', per = h('input.num', { type: 'number', min: 1, value: form.perRound })),
-      h('p', h('button.primary', { onclick: () => hostSheet(sel.value, +num.value || 1, +per.value || 3) }, 'Show answers'))));
+      h('p', 'Every question and answer for one game. Pick the same game number as the tablet.'),
+      h('div.row',
+        h('label', 'Quiz ', sel = h('select', catalogue.map((c) => h('option', { value: c.id, selected: c.id === form.quizId }, c.title)))),
+        h('label', 'Game ', num = h('input.num', { type: 'number', min: 1, value: form.gameNo }))),
+      h('p', h('button.primary', { onclick: () => hostSheet(sel.value, +num.value || 1) }, 'Show answers'))));
 }
 
-async function hostSheet(quizId, gameNo, perRound) {
+async function hostSheet(quizId, gameNo) {
   quiz = await loadQuiz(quizId);
-  const rounds = G.pickGame(quiz, gameNo, perRound);
+  const rounds = pickGame(quiz, gameNo, quiz.perRound);
   const ctx = { seed: `${quizId}|${gameNo}`, step: 1, revealed: true };
   screen(
     h('header.topbar.noprint', h('button.link', { onclick: () => home() }, '⌂ Home'), h('span.title', 'Host sheet'),
@@ -348,7 +250,7 @@ async function hostSheet(quizId, gameNo, perRound) {
 document.addEventListener('keydown', (e) => {
   if (e.target.matches('input, select, textarea')) return;
   if (e.key === 'ArrowRight' || e.key === ' ') {
-    const btn = app.querySelector('button.primary');
+    const btn = app.querySelector('main button.primary');
     if (btn) { e.preventDefault(); btn.click(); }
   }
 });
@@ -357,13 +259,11 @@ document.addEventListener('keydown', (e) => {
 
 (async () => {
   try {
-    const index = await fetchYaml('quizzes/index.yaml');
-    catalogue = index.quizzes;
-    const want = new URLSearchParams(location.search).get('quiz');
-    const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
-    if (want) await setup(want);
-    else if (saved && saved.pos.phase !== 'done' && catalogue.some((c) => c.id === saved.quizId)) await resume(saved);
-    else await home();
+    catalogue = (await fetchYaml('quizzes/index.yaml')).quizzes;
+    localStorage.removeItem('tq:game'); // the v1 format, with players and scores
+    const saved = loadSaved();
+    if (unfinished(saved)) await resume(saved);
+    else home();
   } catch (err) {
     screen(h('div.errors', h('strong', 'Could not start: '), String(err.message || err)));
   }
