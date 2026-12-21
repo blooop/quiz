@@ -36,7 +36,8 @@ question or an answer only when that person asks for it.
 4. **Seal.** Go through every rule in *Leaks* for every new question. Done when each
    question passes each rule that applies to its round.
 5. **Check.** Run `node tools/check.mjs --draft` (it skips the fact-check rule, and it
-   checks a pack that `index.yaml` does not list yet). Done when it is green.
+   checks a pack that `index.yaml` does not list yet; add the pack id to check only that
+   pack). Done when it is green.
 6. **Trial.** Write three panel sheets with `node tools/trial.mjs sheet <quiz.yaml>`:
    plain (`full`), `--blind` (options only) and `--predict` (with the answer). Start 4
    panel subagents with no context, on Sonnet; give each
@@ -53,7 +54,8 @@ question or an answer only when that person asks for it.
    nothing else (no notes, no reasons). Record each verdict with
    `node tools/record-check.mjs <quiz-id> <question-id> <pass|fix|drop> "<note>"`.
    An optional note with a `pass` needs no change; applying it changes the question,
-   which then needs a new check.
+   which then needs a new check. A fix that changes what players see before the reveal
+   (prompt, options, clues, picture) also needs a new trial of that question.
 8. **Apply.** Fix each `fix` and re-check it with a new checker; delete each `drop`.
    Done when `node tools/check.mjs` is green and every question has a `pass` recorded
    for its current text (the check enforces this when the quiz sets `require_checks: true`).
@@ -147,4 +149,5 @@ map (John Snow's 1854 cholera map, an old plague map) is a picture question inst
 ## Images
 
 Use public-domain or freely licensed images only, and record the licence and author in
-`credit` (shown after the reveal). Set `graphic: true` on anything gory.
+`credit` (shown after the reveal). Crop or cover a printed caption or label that gives a
+hint, strip the file's metadata, and say in `credit` what you changed. Set `graphic: true` on anything gory.

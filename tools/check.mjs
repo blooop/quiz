@@ -4,6 +4,7 @@
 // A pack folder with a quiz.yaml that index.yaml does not list yet is checked too (marked "unlisted").
 // Run: node tools/check.mjs            (everything, fact-checks included)
 //      node tools/check.mjs --draft    (skip the fact-check rule: for writing, before step 7)
+//      node tools/check.mjs <pack-id> … (only those packs; combine with --draft)
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { load } from '../vendor/js-yaml.mjs';
@@ -18,7 +19,8 @@ const unlisted = readdirSync(join(root, 'quizzes'), { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(root, 'quizzes', d.name, 'quiz.yaml')) && !listed.has(`quizzes/${d.name}/quiz.yaml`))
   .map((d) => ({ id: `${d.name} (unlisted)`, path: `quizzes/${d.name}/quiz.yaml` }));
 let failed = 0;
-for (const entry of [...index.quizzes, ...unlisted]) {
+const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+for (const entry of [...index.quizzes, ...unlisted].filter((e) => !only.length || only.includes(e.id.replace(' (unlisted)', '')))) {
   const path = join(root, entry.path);
   const quiz = load(readFileSync(path, 'utf8'));
   const errors = validateQuiz(quiz);

@@ -1,0 +1,128 @@
+# Fact-check log: one entry per check, newest last. Written by tools/record-check.mjs.
+- id: walter-tortoise-homing
+  hash: 3bc845ba1351
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Holland (2003) says the tortoises were built in 1949, and that Walter put a charger and a 20-watt lamp in the hutch:
+    a fresh battery made the lamp repel the tortoise, and a low battery let the lamp draw it in. Holland also says no
+    record shows that the full recharge cycle ever worked. The words "...
+- id: unimate-first-job
+  hash: 0dc24ed07ce5
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The Henry Ford and IEEE Spectrum both say that the first Unimate went to GM in Trenton, NJ, in 1961, where it
+    unloaded a die-casting press. IEEE has "dirty, dreary, and dangerous". Guinness says the robot also welded the parts
+    onto car bodies. Welding is not an option, so the answer stays correct...
+- id: leonardo-knight
+  hash: c8a22034b72c
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Pasek (via Medievalists.net) dates the knight to about 1495, says that it was meant to sit up and to open and close
+    its arms, and says that it survives only as fragments of drawings plus modern reconstructions (Rosheim). Moran's
+    abstract (PubMed blocks automated fetches, so I read it on Europe PM...
+- id: surgery-robot-decides
+  hash: 533a89a60b50
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The answer "myth" is correct. But the explanation is too absolute: the FDA-cleared TSolution One knee robot (2019)
+    cuts bone without hand controls, and it follows a plan that the surgeon makes before the operation. Change the
+    explanation to "In most robot-assisted surgery, such as with the da Vin...
+- id: vaucanson-duck-trick
+  hash: 22f1563db2ab
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Linda Hall gives 1738 (in the late 1730s) and says that the food went to one cavity and the pellet came from a
+    separate container of green-dyed breadcrumbs. APS says "pre-stored bread crumbs dyed green" and that Robert-Houdin
+    found the trick. The image shows a gear mill and a coiled gut. That poi...
+- id: factory-arm-joints
+  hash: 5cce8ae5a930
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    ASME says "Most industrial robots utilize six axes". The UR manual lists base, shoulder, elbow and wrist 1-3, so the
+    answer is correct. But "Each joint turns one way only" can be read as "rotates in one direction only", which is
+    false. Change it to "Each joint makes one simple movement: it bends ...
+- id: robot-word-play-year
+  hash: 405ffd986d40
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The Czech MFA page gives publication in November 1920 and the premiere on 2 January 1921 (Hradec Králové), with the
+    National Theatre premiere on 25 January 1921; Lehigh confirms 1921. The page ties the word's Slavic root to serf
+    labour and Lehigh says it means "drudgery", so the explanation holds...
+- id: robots-by-weight
+  hash: 41b1dded8a2a
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The figures match their sources: NASA gives 1.8 kg (Ingenuity), 10.6 kg (Sojourner, landed 1997) and 899 kg
+    (Curiosity), and Boston Dynamics gives 33.8 kg net with battery (Spot). The Planetary Society rounds Curiosity to
+    900 kg and agrees with the rest. The labels show only after the reveal, so ...
+- id: roomba-cliff-sensor
+  hash: d51b60c0bda3
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The Create 3 docs say "4 sets of IR emitters and receivers" on the bottom detect the floor. Explain that Stuff
+    confirms downward IR cliff sensors. The iRobot patent says very dark, absorptive surfaces can make the sensors
+    trigger falsely, which supports the dark-rug line. The answer and the bluff...
+- id: mystery-robotics-writer
+  hash: 4c758354ea2e
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    The references confirm every clue: Petrovichi c.1920, the move to the US in 1923, the candy store in Brooklyn, the
+    Columbia PhD, biochemistry at the BU medical school, 400 to 500 books, and "robotics" first in "Liar!" (1941). The
+    OUPblog page also supports "one of the few sciences first named in ...
+- id: first-robot-hotel
+  hash: f25d0844faaf
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    Guinness names the Henn-na Hotel in Huis Ten Bosch, Nagasaki, as the first robot-staffed hotel, opened 17 July 2015,
+    with robots at reception and for the luggage. Nippon.com confirms Sasebo, 144 rooms and seven human staff (down from
+    about 40). The pin names show only after the reveal, so they do...
+- id: kiva-floor-stickers
+  hash: 9bcb91751ca4
+  verdict: fix
+  date: '2026-12-21'
+  note: >-
+    IEEE Spectrum (Guizzo, 1 July 2008) confirms the answer and explanation: floor-facing cameras read 2-D barcode
+    stickers laid by hand 1 metre apart in a grid, encoding coordinates; no source disagrees and the options leak
+    nothing. But the second reference is a later Amazon patent that does not men...
+- id: kiva-floor-stickers
+  hash: 8d4ced0be1cf
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    IEEE Spectrum states that the robots point cameras at the floor to read 2-D barcode stickers laid by hand 1 m apart
+    in a grid, and the Kiva AAAI paper independently confirms floor fiducials read by cameras. The options have similar
+    length and the distractors are plausible.
+- id: surgery-robot-decides
+  hash: 68cb5ebb5398
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    The FDA page says that a RAS device "cannot perform surgery without direct human control" and that the surgeon
+    controls it from a console. The MHH page confirms the da Vinci master handles and the tremor filter. Systems like
+    Mako follow a plan that the surgeon makes, so they do not upset "most".
+- id: factory-arm-joints
+  hash: 82b68ce3b895
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    ASME says that "most industrial robots utilize six axes" (x, y, z plus roll, pitch, yaw). The UR manual lists base,
+    shoulder, elbow and wrists 1-3. SCARA (4-axis) robots exist, but the prompt says "most", so 6 holds.
+- id: mystery-robotics-writer
+  hash: 304440f1ddd4
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    SFE and Gale confirm birth in Petrovichi in 1920, emigration in 1923 at age three, the magazines in the Brooklyn
+    candy store, a chemistry PhD, and a biochemistry post at the Boston University School of Medicine. OUPblog (OED
+    editor Prucher) confirms "robotics" first in Liar! (1941). No clue names part of the answer.
