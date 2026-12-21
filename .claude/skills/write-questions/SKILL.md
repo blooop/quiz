@@ -123,6 +123,21 @@ rest is on you and the checker.
 - Numbers and charts need reading, never arithmetic.
 - The explanation is 1–3 sentences and carries the surprising part.
 
+## Players leave knowing more
+
+Fun and fair come first; within them, each question teaches. After a set, a player can
+retell what they learned at dinner.
+
+- Ask about a fact worth keeping: a cause, a mechanism, a turning point, a scale. Trivia
+  that leads nowhere (a date nobody uses, a name with no story) is the last choice.
+- The explanation says why the answer is right, not only what it is, and adds one
+  connected fact the question did not ask. It may say why the favourite wrong answer is
+  tempting, so the mistake itself teaches.
+- Wrong options are real things from the same topic, true elsewhere, so a player who
+  picks one still meets a true fact on the reveal.
+- Across a set, the questions build a rough map of the topic (era, place, people,
+  mechanism) rather than twelve unrelated points; tags keep the spread.
+
 ## Confidence questions
 
 The `confidence` kind copies the BIT calibration survey: a true-or-false statement, and

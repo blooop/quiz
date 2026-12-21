@@ -37,3 +37,8 @@ Reply with one YAML list item for each question:
     - <url>
     - <url>
 ```
+
+## Teaching (a note, not a verdict)
+
+When the explanation only restates the answer, or the question asks trivia that leads
+nowhere, add a note that says so. A teaching note alone never turns a `pass` into a `fix`.
