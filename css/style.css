@@ -73,3 +73,8 @@ input.num { width: 5rem; }
   .noprint { display: none; }
   .sheet section { break-inside: avoid; }
 }
+
+.calib { border-collapse: collapse; font-size: 1.3rem; margin: 1rem 0; }
+.calib th, .calib td { padding: 0.4rem 1.4rem; border-bottom: 1px solid var(--line); text-align: center; }
+.calib th { color: var(--muted); font-weight: 500; }
+.calib tr.best td { color: var(--right); font-weight: 700; }

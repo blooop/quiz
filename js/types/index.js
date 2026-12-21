@@ -6,5 +6,6 @@ import order from './order.js';
 import number from './number.js';
 import mystery from './mystery.js';
 import bluff from './bluff.js';
+import range from './range.js';
 
-export const TYPES = { choice, mythfact, order, number, mystery, bluff };
+export const TYPES = { choice, mythfact, order, number, mystery, bluff, range };

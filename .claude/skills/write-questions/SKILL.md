@@ -69,6 +69,8 @@ rest is on you and the checker.
 - **Real or bluff:** the real one has the same length, tone and detail as the bluffs.
   Each bluff is checked false, not just unfamiliar.
 - **Closest number:** the prompt holds no figure that brackets the answer.
+- **Confidence:** the prompt holds no figure that brackets the answer, and no unit
+  that gives its scale away (ask "how far", not "how many km", when km would narrow it).
 - **Mystery:** clues run hardest first. No clue holds a word of the disease's name or its
   cause's name until the last clue.
 - **Picture:** the image itself shows no label, caption or watermark naming the answer.
@@ -82,6 +84,14 @@ rest is on you and the checker.
 - Reasoning beats recall: a player who knows nothing can still make a good guess.
 - Numbers and charts need reading, never arithmetic.
 - The explanation is 1–3 sentences and carries the surprising part.
+
+## Confidence questions
+
+The Confidence round scores calibration: each player gives a range they are, say, 90%
+sure of. Its questions need a single settled value (a measured length, a dated event, a
+census count), never an estimate that sources dispute; a disputed value goes to the
+closest-number round with a `range`. Mix scales across a round (years, millions,
+millimetres), so that no one habit of range width works for every question.
 
 ## Images
 

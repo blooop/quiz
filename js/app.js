@@ -40,7 +40,8 @@ const save = () => localStorage.setItem(STORE, JSON.stringify(game));
 const loadSaved = () => JSON.parse(localStorage.getItem(STORE) || 'null');
 const nextGameNo = (quizId) => Number(localStorage.getItem(nextKey(quizId)) || 1);
 const unfinished = (g) => g && g.pos.phase !== 'done' && catalogue.some((c) => c.id === g.quizId);
-const total = () => game.rounds.reduce((n, r) => n + r.questionIds.length, 0);
+// Questions that count towards the pass mark: rounds with their own scoring (roundEnd) are left out.
+const total = () => game.rounds.reduce((n, r) => (TYPES[quiz.roundById.get(r.roundId).type].roundEnd ? n : n + r.questionIds.length), 0);
 
 // ---------- shared bits ----------
 
@@ -131,6 +132,7 @@ async function start(quizId, gameNo) {
 
 function route() {
   if (game.pos.phase === 'intro') return renderIntro();
+  if (game.pos.phase === 'outro') return renderOutro();
   if (game.pos.phase === 'done') return renderEnd();
   return renderQuestion();
 }
@@ -157,7 +159,7 @@ function renderQuestion() {
   const type = TYPES[round.type];
   const question = curQuestion();
   const revealed = phase === 'reveal';
-  const ctx = { seed: `${game.quizId}|${game.gameNo}`, step, revealed };
+  const ctx = { seed: `${game.quizId}|${game.gameNo}`, step, revealed, round };
   const steps = type.steps ? type.steps(question) : 1;
   const moreClues = !revealed && step < steps;
 
@@ -185,7 +187,9 @@ function next() {
   const { r, q } = game.pos;
   showImage = false;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const round = curRound();
   if (q + 1 < game.rounds[r].questionIds.length) game.pos = { r, q: q + 1, phase: 'ask', step: 1 };
+  else if (game.pos.phase !== 'outro' && TYPES[round.type].roundEnd) game.pos = { r, q, phase: 'outro', step: 1 };
   else if (r + 1 < game.rounds.length) game.pos = { r: r + 1, q: 0, phase: 'intro', step: 1 };
   else {
     game.pos = { r, q, phase: 'done', step: 1 };
@@ -195,6 +199,18 @@ function next() {
   route();
 }
 
+function renderOutro() {
+  const r = game.pos.r;
+  const round = curRound();
+  screen(
+    topbar(quiz.title, `Game ${game.gameNo}`),
+    h('main.intro.outro',
+      h('p.kicker', `End of round ${r + 1}`),
+      h('h1', round.title),
+      TYPES[round.type].roundEnd(round, game.rounds[r].questionIds.length),
+      h('div.actions', h('button.primary', { onclick: next }, 'Next →'))));
+}
+
 function renderEnd() {
   const mark = quiz.pass_mark ?? 0.75;
   const n = total();
@@ -202,7 +218,7 @@ function renderEnd() {
     topbar(quiz.title, `Game ${game.gameNo}`),
     h('main.end',
       h('h1', 'The end'),
-      h('p.big', `${n} questions`),
+      h('p.big', `${n} questions count to the pass mark`),
       h('p.how', `Add up your scores. ${passScore(n, mark)} or more is a pass (${Math.round(mark * 100)}%, as in the Life in the UK test).`),
       h('p.hint', 'A player who hosted a round passes with the same percentage of the questions they answered.'),
       h('div.actions',
@@ -229,7 +245,7 @@ function hostSheetPicker() {
 async function hostSheet(quizId, gameNo) {
   quiz = await loadQuiz(quizId);
   const rounds = pickGame(quiz, gameNo, quiz.perRound);
-  const ctx = { seed: `${quizId}|${gameNo}`, step: 1, revealed: true };
+  const ctx = { seed: `${quizId}|${gameNo}`, step: 1, revealed: true };  // round added per section
   screen(
     h('header.topbar.noprint', h('button.link', { onclick: () => home() }, '⌂ Home'), h('span.title', 'Host sheet'),
       h('span.right', h('button.secondary', { onclick: () => print() }, '🖨 Print'))),
@@ -238,6 +254,7 @@ async function hostSheet(quizId, gameNo) {
       rounds.map((rd, r) => {
         const round = quiz.roundById.get(rd.roundId);
         const type = TYPES[round.type];
+        ctx.round = round;
         return h('section',
           h('h2', `Round ${r + 1}: ${round.title}`),
           h('ol', rd.questionIds.map((id) => {

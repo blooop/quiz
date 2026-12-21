@@ -5,7 +5,7 @@ import { validateQuiz } from '../js/validate.js';
 
 const refs = [{ title: 'A', url: 'https://example.org/a' }, { title: 'B', url: 'https://example.org/b' }];
 const base = { explanation: 'x', references: refs };
-const rounds = ['choice', 'mythfact', 'order', 'number', 'mystery', 'bluff'].map((t) => ({ id: t, title: t, type: t }));
+const rounds = ['choice', 'mythfact', 'order', 'number', 'mystery', 'bluff', 'range'].map((t) => ({ id: t, title: t, type: t }));
 const check = (q) => validateQuiz({ title: 't', rounds, questions: [{ id: 'q', ...base, ...q }] });
 const leaky = (q) => check(q).some((e) => e.includes('leak'));
 
@@ -24,4 +24,13 @@ assert.ok(leaky({ round: 'choice', prompt: 'Which bug?', options: ['Kissing bug'
 assert.ok(leaky({ round: 'number', prompt: 'About 100,000 died. How many died?', answer: 100000 }), 'number with commas in the prompt');
 assert.ok(!leaky({ round: 'number', prompt: 'How many died in 1665?', answer: 16 }), '16 is not a leak inside 1665');
 
-console.log('quiz check: all tests passed');
+// Confidence round: points peak at the expected hit count.
+import('../js/types/range.js').then(({ calibrationTable }) => {
+  const t = Object.fromEntries(calibrationTable(10, 0.9).map((r) => [r.hits, r.points]));
+  assert.equal(t[9], 3, '9 of 10 at 90%: best');
+  assert.equal(t[10], 2, 'all 10: ranges too wide');
+  assert.equal(t[8], 2); assert.equal(t[7], 1); assert.equal(t[6], undefined);
+  assert.equal(Object.entries(Object.fromEntries(calibrationTable(5, 0.8).map((r) => [r.hits, r.points]))).find(([, p]) => p === 3)[0], '4', '80% of 5: 4 hits best');
+  assert.ok(check({ round: 'range', prompt: 'How tall?', answer: 5 }).length === 0);
+  console.log('quiz check: all tests passed');
+});

@@ -49,6 +49,7 @@ needs an `id`, a `round`, a `prompt`, an `explanation` and **at least two
 | `number` | `answer`, optional `unit` and `range: [low, high]` |
 | `mystery` | `clues`, hardest first; `answer` |
 | `bluff` | `answer` (the real one), `bluffs` |
+| `range` | `answer`, optional `unit`. The round sets `confidence` (default 0.9). Players write a low–high range; the round ends with a points table that rewards hitting about the expected share, so it scores calibration, not accuracy. Its points are separate from the pass mark. |
 
 Images need `src`, `alt` and `credit`. Add `graphic: true` to hide a picture behind
 "tap to show". Use only public-domain or freely licensed images, and credit them.

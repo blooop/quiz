@@ -17,6 +17,7 @@ export function validateQuiz(quiz) {
     if (!r.id || !r.title) err(`round ${r.id ?? '?'}`, 'needs id and title');
     if (!TYPES[r.type]) err(`round ${r.id}`, `unknown type "${r.type}" (known: ${Object.keys(TYPES).join(', ')})`);
     if (roundIds.has(r.id)) err(`round ${r.id}`, 'duplicate id');
+    if (r.confidence != null && !(r.confidence > 0 && r.confidence < 1)) err(`round ${r.id}`, 'confidence must be between 0 and 1, for example 0.9');
     if (r.count != null && !(Number.isInteger(r.count) && r.count >= 1)) err(`round ${r.id}`, 'count must be a whole number, 1 or more');
     roundIds.set(r.id, r);
   }
