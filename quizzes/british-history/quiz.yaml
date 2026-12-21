@@ -3,7 +3,7 @@ description: The year England changed hands, and the fifty years either side of 
 pass_mark: 0.75
 require_checks: true
 rounds:
-- {id: r1, title: Round 1, mix: [{kind: choice, count: 2}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}]}
+- {id: r1, title: Round 1, mix: [{kind: choice, count: 3}, {kind: mythfact, count: 2}, {kind: picture, count: 1}, {kind: number, count: 1}, {kind: timeline, count: 1}, {kind: order, count: 1}, {kind: bluff, count: 1}, {kind: mystery, count: 1}, {kind: map, count: 1}]}
 questions:
 - id: william-crowned-delay
   type: choice
@@ -163,3 +163,111 @@ questions:
   - title: University of Oslo, Coin Cabinet — Harald Hardråde (the Ruthless) 1047–1066
     url: https://www.dokpro.uio.no/umk_eng/myntherr/hhaa.html
   tags: [1066, hardrada]
+
+- id: rufus-succeeds-1087
+  type: choice
+  prompt: >-
+    The first Norman King of England, the Conqueror of 1066, died in 1087. Which of his sons became the next
+    King of England?
+  options:
+  - Robert
+  - William
+  - Henry
+  - Richard
+  answer: William
+  explanation: >-
+    Robert, the eldest son, got Normandy instead. The third son, William Rufus, was crowned at Westminster
+    less than three weeks after his father died. Richard had died young, and Henry had to wait until 1100.
+  references:
+  - title: The Royal Family — William II (known as William Rufus) (r. 1087–1100)
+    url: https://www.royal.uk/william-rufus
+  - title: Encyclopaedia Britannica (1911) — William II, King of England (Wikisource)
+    url: https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/William_II.,_King_of_England
+  tags: [after, succession]
+
+- id: macbeth-killed-year
+  type: timeline
+  prompt: >-
+    Macbeth was a real King of Scots, long before Shakespeare wrote a play about him. He was killed in battle by
+    Malcolm, the son of the king he had beaten. Where on the timeline does his death go?
+  events:
+  - year: 1016
+    label: Cnut becomes king of all England
+  - year: 1066
+    label: Battle of Hastings
+  - year: 1086
+    label: Domesday survey
+  options:
+  - 1030
+  - 1044
+  - 1057
+  - 1074
+  answer: 1057
+  label: Macbeth killed at Lumphanan
+  explanation: >-
+    Macbeth ruled Scotland for seventeen years, from 1040, and even went on pilgrimage to Rome. Malcolm killed him at
+    Lumphanan in Aberdeenshire in August 1057, nine years before Hastings.
+  references:
+  - title: The Royal Family — Macbeth (r. 1040–1057)
+    url: https://www.royal.uk/macbeth-r-1040-1057
+  - title: Dictionary of National Biography (1885–1900) — Macbeth (d. 1057) (Wikisource)
+    url: https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Macbeth_(d.1057)
+  tags: [before, scotland]
+
+- id: norman-fleet-port
+  type: map
+  prompt: >-
+    In 1066, after weeks of waiting for the right wind, William of Normandy's invasion fleet set sail across the
+    Channel to England. From which harbour did it sail?
+  pins:
+  - name: Barfleur
+    lat: 49.671
+    lon: -1.264
+  - name: Fécamp
+    lat: 49.757
+    lon: 0.375
+  - name: Saint-Valery-sur-Somme
+    lat: 50.186
+    lon: 1.633
+  - name: Boulogne-sur-Mer
+    lat: 50.726
+    lon: 1.614
+  answer: Saint-Valery-sur-Somme
+  region: [-3.5, 48.3, 3.5, 52.3]
+  explanation: >-
+    The fleet first gathered at Dives in Normandy, but west winds blew it along the coast to Saint-Valery at the
+    mouth of the Somme. It waited there about a fortnight, then crossed overnight when the wind turned.
+  references:
+  - title: English Heritage — How to organise a Norman invasion fleet
+    url: https://www.english-heritage.org.uk/learn/1066-and-the-norman-conquest/how-to-organise-a-norman-invasion-fleet
+  - title: Medievalists.net — Contrary Winds (on Stephen Morillo's paper and William of Poitiers)
+    url: https://www.medievalists.net/?p=41124
+  tags: [1066, fleet]
+
+- id: events-of-1066-order
+  type: order
+  prompt: >-
+    Put these events of 1066 in order, earliest first.
+  items:
+  - A bright comet is seen in the sky over England
+  - Harold sends home the army that guards the south coast
+  - William's army comes ashore at Pevensey in Sussex
+  - London's leaders choose the boy Edgar as their king
+  labels:
+  - Late April
+  - 8 September
+  - 28 September
+  - October
+  explanation: >-
+    The comet came in spring, months before anyone fought. Harold's men went home when their food ran out, and
+    William landed unopposed less than three weeks later. Edgar was chosen after Harold died, but he was never crowned.
+  references:
+  - title: The Anglo-Saxon Chronicle, entry for 1066 (Avalon Project, Yale Law School)
+    url: https://avalon.law.yale.edu/medieval/ang11.asp
+  - title: English Heritage — Pevensey Castle, the Norman invasion
+    url: https://www.english-heritage.org.uk/visit/places/pevensey-castle/history/norman-invasion/
+  - title: NASA — 955 years ago, Halley's Comet and the Battle of Hastings
+    url: https://www.nasa.gov/history/955-years-ago-halleys-comet-and-the-battle-of-hastings
+  - title: English Heritage — 1066 and the Norman Conquest, after the battle
+    url: https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/after-the-battle/
+  tags: [1066, year-1066]

@@ -65,3 +65,34 @@
   note: >-
     Re-check: Henry of Huntingdon oldest source, over a century later, point is only God controls nature; Medievalists:
     Hume added flattering courtiers.
+- id: macbeth-killed-year
+  hash: 31fcf9e0d081
+  verdict: pass
+  date: '2026-12-21'
+  note: royal.uk and DNB both give Lumphanan, 15 Aug 1057, killed by Malcolm; reign 1040-1057. No leak.
+- id: norman-fleet-port
+  hash: 5771f61bb9ac
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    EH: Dives, storm to Saint-Valery at the Somme, fortnight, crossed night of 27 Sep; Morillo/Poitiers agrees on
+    Saint-Valery. No pin leaks.
+- id: events-of-1066-order
+  hash: 0be3641d3ad1
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    ASC: comet 24 Apr, men sent home 8 Sep, Pevensey Michaelmas eve; EH: 28 Sep, Edgar elected after Hastings. Items
+    carry no dates.
+- id: rufus-succeeds-1087
+  hash: 5c35f2fead51
+  verdict: fix
+  date: '2026-12-21'
+  note: 'Answer right. Crowned 26 Sep 1087, 17 days after 9 Sep death: change ''about two weeks'' to ''less than three weeks''.'
+- id: rufus-succeeds-1087
+  hash: f55b0d7bc2bd
+  verdict: pass
+  date: '2026-12-21'
+  note: >-
+    1911 EB: third son, Robert got Normandy, crowned 26 Sep 1087, 17 days after 9 Sep death; royal.uk reign 1087-1100.
+    No leak.

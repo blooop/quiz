@@ -101,8 +101,8 @@ rest is on you and the checker.
   for a disease, its cause's name) until the last clue.
 - **Picture:** the image itself shows no label, caption or watermark naming the answer.
   The alt text describes what is visible without naming it.
-- **Across the game:** one fact, one question. An explanation never answers another
-  question in the pack. Tag each question with its topic to keep them apart.
+- **Across the game:** one fact, one question. Nothing shown before a reveal (prompt,
+  options, clues, picture) and no explanation answers another question in the pack. Tag each question with its topic to keep them apart.
 
 ## Fair to every player
 
@@ -124,7 +124,8 @@ millimetres), so that no one habit of range width works for every question.
 ## Maps and timelines
 
 The tablet draws `map` and `timeline` questions from data, so they need no image licence.
-A country or world map uses the built-in outline. A city or street map sets
+A country or world map uses the built-in outline; its region spans at least 4° of
+longitude by 3° of latitude. A city or street map sets
 `basemap: streets`; then run `node tools/fetch-streets.mjs` to save its OpenStreetMap data
 (the public servers are often busy: run it again for the ones that failed). A historical
 map (John Snow's 1854 cholera map, an old plague map) is a picture question instead.
