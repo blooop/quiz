@@ -106,7 +106,7 @@ function sheetItem(q, blind, predict) {
   const type = typeOfQ(q);
   const item = { id: neutralId(q, blind), type, mode: predict ? 'predict' : blind ? 'blind' : 'full' };
   if (!blind) item.question = q.prompt;
-  if (!blind && q.image?.alt) item.picture = `(the players see a picture: ${q.image.alt})`;
+  if (!blind && q.image?.alt && q.image.show !== 'reveal') item.picture = `(the players see a picture: ${q.image.alt})`;
   if (type === 'mystery' && isPictureMystery(q)) {
     const start = { zoom: 'starts zoomed in', blur: 'starts blurred', pixelate: 'starts in big pixels' }[revealMode(q)];
     item.picture = `(the players see a picture that ${start} and gets clearer in ${pictureStepCount(q)} steps; the whole picture: ${q.image.alt})`;

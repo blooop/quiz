@@ -11,6 +11,7 @@ import { load } from '../vendor/js-yaml.mjs';
 import { validateQuiz, imagesOf } from '../js/validate.js';
 import { setLand } from '../js/types/map.js';
 import { questionHash } from './question-hash.mjs';
+import { pickGame, setCount, typeOf } from '../js/game.js';
 
 const root = join(dirname(new URL(import.meta.url).pathname), '..');
 setLand(JSON.parse(readFileSync(join(root, 'assets/land.json'), 'utf8'))); // silhouettes need the land shapes
@@ -37,6 +38,19 @@ for (const entry of [...index.quizzes, ...unlisted].filter((e) => !only.length |
       if (kb > WARN_KB) warnings.push(`question ${q.id}: image ${img.src} is ${Math.round(kb)} KB; keep pictures near 150 KB (WebP or JPEG)`);
     }
     if (q.basemap === 'streets' && !existsSync(join(dirname(path), 'maps', `${q.id}.json`))) errors.push(`question ${q.id}: no street data; run node tools/fetch-streets.mjs`);
+  }
+  // A set needs something to look at on most questions: a real picture (on the question or on
+  // its reveal) or a figure that the app draws. Reports positions, never ids.
+  const mixed = quiz?.rounds?.filter((r) => r.mix) ?? [];
+  if (mixed.length && !errors.length) {
+    const byId = new Map(quiz.questions.map((q) => [q.id, q]));
+    const drawn = new Set(['chart', 'map', 'timeline', 'compare']);
+    const withId = { ...quiz, id: entry.id.replace(' (unlisted)', '') };
+    for (let n = 1; n <= setCount(quiz, quiz.questions_per_round ?? 4); n++) {
+      const ids = pickGame(withId, n, quiz.questions_per_round ?? 4).filter((r) => mixed.some((m) => m.id === r.roundId)).flatMap((r) => r.questionIds);
+      const bare = ids.flatMap((id, i) => (imagesOf(byId.get(id)).length || drawn.has(typeOf(quiz, byId.get(id))) ? [] : [i + 1]));
+      if (bare.length > ids.length / 4) warnings.push(`set ${n}: ${bare.length} of ${ids.length} questions have no picture (positions ${bare.join(', ')})`);
+    }
   }
   // With require_checks, each question needs a 'pass' for its current text in checks.yaml.
   if (quiz?.require_checks && !draft) {

@@ -72,7 +72,8 @@ screen shows it, and the link opens the page at those words. `node tools/check-q
 
 A round can also be **mixed**: in place of `type` it has `mix`, a list of
 `{kind, count}` in the order the round asks them. A kind is a type name, or `picture`
-(a `choice` question with an `image`). Questions for mixed rounds have a `type` and no
+(a `choice` question about its `image`). An `image` with `illustrates: true` only goes with
+the question, and one with `show: reveal` appears only with the answer; neither changes the kind. Questions for mixed rounds have a `type` and no
 `round`; each kind has one deck for the whole quiz, so one game never asks a question
 twice. Each question in a mixed round shows its type and how to answer.
 

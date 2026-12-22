@@ -75,6 +75,7 @@ function topbar(title, right) {
 
 function imageBlock(q, revealed) {
   if (!q.image || qType(q).ownsImage?.(q)) return null; // a type that draws its own picture (picture mystery)
+  if (q.image.show === 'reveal' && !revealed) return null; // a picture that would give the answer away
   const img = q.image;
   if (img.graphic && !showImage) {
     return h('div.image', h('button.secondary', { onclick: () => { showImage = true; renderQuestion(); } },

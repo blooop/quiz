@@ -63,6 +63,7 @@ export function validateQuiz(quiz) {
     for (const [name, img] of imagesOf(q)) {
       if (!img || typeof img !== 'object') { err(where, `${name} must be {src, alt, credit}`); continue; }
       for (const k of ['src', 'alt', 'credit']) if (!img[k]) err(where, `${name} needs ${k}`);
+      if (img.show != null && (img.show !== 'reveal' || name !== 'image')) err(where, `${name}: show can only be "reveal", on the question's own image`);
     }
     const type = TYPES[typeName];
     if (type) {
@@ -95,7 +96,7 @@ export function leaks(q, type) {
   if (!hidden.length) return [];
   const shown = [
     ['prompt', q.prompt],
-    ...imagesOf(q).flatMap(([name, img]) => [[`${name} alt`, img?.alt], [`${name} file name`, img?.src]]),
+    ...imagesOf(q).filter(([, img]) => img?.show !== 'reveal').flatMap(([name, img]) => [[`${name} alt`, img?.alt], [`${name} file name`, img?.src]]),
     ...(type.shown?.(q) ?? []).map((t, i) => [`item ${i + 1}`, t]),
   ].filter(([, t]) => t != null);
   const out = [];

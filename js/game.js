@@ -3,8 +3,11 @@
 import { shuffled } from './rng.js';
 
 // A question's kind: its type, except that a multiple-choice question with an image (or
-// with pictures as its options) is a "picture". Mixed rounds ask for questions by kind.
-export const kindOf = (q, type) => (type === 'choice' && (q.image || q.image_options) ? 'picture' : type);
+// with pictures as its options) is a "picture". An image that only illustrates the question
+// (`illustrates: true`) or shows only on the reveal (`show: reveal`) does not change the kind.
+// Mixed rounds ask for questions by kind.
+const aboutImage = (img) => img && !img.illustrates && img.show !== 'reveal';
+export const kindOf = (q, type) => (type === 'choice' && (aboutImage(q.image) || q.image_options) ? 'picture' : type);
 
 // The type of a question: its own `type` (questions for mixed rounds), else its round's type.
 export const typeOf = (quiz, q) => q.type ?? quiz.rounds.find((r) => r.id === q.round)?.type;

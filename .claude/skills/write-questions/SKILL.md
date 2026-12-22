@@ -33,6 +33,7 @@ question or an answer only when that person asks for it.
    `pass_mark: 0.75`, `require_checks: true` and only the rounds whose questions are
    all written. In a mixed round, each question has a `type` and no `round`; a picture
    is `type: choice` with an `image`.
+   Each question also gets its picture now (see *Images*).
 4. **Seal.** Go through every rule in *Leaks* for every new question. Done when each
    question passes each rule that applies to its round.
 5. **Check.** Run `node tools/check.mjs --draft` (it skips the fact-check rule, and it
@@ -218,6 +219,18 @@ longitude by 3° of latitude. A city or street map sets
 map (John Snow's 1854 cholera map, an old plague map) is a picture question instead.
 
 ## Images
+
+**Every question gets a real picture**, of any type, unless the app already draws its figure
+(`chart`, `map`, `timeline`). Look for one as part of the research: the object, the place, the
+person, the document or the organism in the question. Choose where it shows:
+
+- It helps and gives nothing away: set `illustrates: true` on the `image`, and it shows
+  with the question.
+- It would point to the answer: set `show: reveal`, and it shows only with the answer.
+- No free real picture exists after a real search: leave it out. A set stays at 3
+  questions or fewer without one; `tools/check.mjs` warns above that, by position.
+
+A `choice` question *about* its picture has neither key, and its kind is `picture`.
 
 Use public-domain or freely licensed images only, and record the licence and author in
 `credit` (shown after the reveal). Crop or cover a printed caption or label that gives a
