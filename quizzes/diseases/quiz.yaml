@@ -3,432 +3,2232 @@ description: Plagues, cures and the odd things that infections do to their hosts
 pass_mark: 0.75
 require_checks: true
 rounds:
-- {id: r1, title: Round 1, mix: [{kind: choice, count: 2}, {kind: mythfact, count: 1}, {kind: picture, count: 1}, {kind: bluff, count: 1}, {kind: number, count: 1}, {kind: fermi, count: 1}, {kind: bayes, count: 1}, {kind: flaw, count: 1}, {kind: timeline, count: 1}, {kind: map, count: 1}, {kind: order, count: 1}, {kind: mystery, count: 1}]}
-- {id: confidence, title: How sure are you?, type: confidence, count: 5}
+  - id: r1
+    title: Round 1
+    mix:
+      - kind: choice
+        count: 1
+      - kind: picture
+        count: 1
+      - kind: bluff
+        count: 1
+      - kind: fermi
+        count: 1
+      - kind: bayes
+        count: 1
+      - kind: flaw
+        count: 1
+      - kind: chart
+        count: 1
+      - kind: compare
+        count: 1
+      - kind: timeline
+        count: 1
+      - kind: map
+        count: 1
+      - kind: order
+        count: 1
+      - kind: mystery
+        count: 1
+      - kind: mythfact
+        count: 1
+sets:
+  - - tick-bite-allergy
+    - striped-tulip-cause
+    - cicada-wing-flick-fungus
+    - irish-famine-deaths
+    - tb-xray-prison
+    - farr-cholera-elevation
+    - measles-usa-next
+    - malaria-mosquito-pose
+    - rinderpest-gone-timeline
+    - smallpox-last-case
+    - germ-size-order
+    - mystery-round1
+    - koala-chlamydia
+  - - chagas-discovery
+    - crimean-war-diagram
+    - dancing-plague-music
+    - mosquito-nets-shipped
+    - mammogram-gynaecologists
+    - new-hebrides-lice
+    - guinea-worm-log-read
+    - blood-cell-shape
+    - semmelweis-handwashing
+    - smallpox-island-shape
+    - medical-tools-order
+    - car-maker-gift
+    - ulcer-cause-stress
+  - - zombie-ant-height
+    - sleeping-sickness-fly
+    - tanganyika-1962
+    - polio-1988-paralysed
+    - malaria-sniffer-dogs
+    - coffee-pancreas-1981
+    - child-deaths-mystery
+    - bee-passenger
+    - germs-and-cures-place
+    - justinian-plague-port
+    - incubation-order
+    - anson-voyage-illness
+    - flu-1918-ages
 questions:
-- id: tick-bite-allergy
-  type: choice
-  prompt: >-
-    In parts of the United States, a bite from the lone star tick can leave a person allergic to red meat. After
-    eating meat, how long does the allergic reaction usually take to start?
-  options:
-  - A few minutes
-  - A few hours
-  - A few days
-  - A few weeks
-  answer: A few hours
-  explanation: >-
-    Usually 2 to 6 hours. Most food allergies strike within minutes, so a reaction hours after dinner is easy to miss. The tick passes on
-    alpha-gal, a sugar found in the meat of most mammals but not in people, and the body learns to treat it as a threat.
-  references:
-  - title: CDC — Symptoms of Alpha-gal Syndrome
-    url: https://www.cdc.gov/alpha-gal-syndrome/signs-symptoms/index.html
-  - title: CDC — About Alpha-gal Syndrome
-    url: https://www.cdc.gov/alpha-gal-syndrome/about/index.html
-  - title: Virginia Department of Health — Alpha-gal Syndrome fact sheet
-    url: https://www.vdh.virginia.gov/epidemiology/epidemiology/epidemiology-fact-sheets/alpha-gal-syndrome/
-  tags: [biology, tick, allergy]
-
-- id: chagas-discovery
-  type: choice
-  prompt: >-
-    Kissing bugs spread Chagas disease in the Americas. The disease is named after the doctor who discovered it in
-    1909. In which country did he make the discovery?
-  options:
-  - Brazil
-  - Argentina
-  - Mexico
-  - Peru
-  answer: Brazil
-  explanation: >-
-    Carlos Chagas was fighting malaria in a small Brazilian town when he found the new disease. In one report he
-    described the disease, the parasite that causes it and the bug that carries it, a rare feat for one researcher.
-  references:
-  - title: WHO — Chagas disease (American trypanosomiasis) fact sheet
-    url: https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)
-  - title: Pesquisa FAPESP — Chagas (on the 1909 discovery in Lassance, Minas Gerais)
-    url: https://revistapesquisa.fapesp.br/en/chagas/
-  tags: [history, chagas, parasite]
-
-- id: plague-mask-date
-  type: mythfact
-  prompt: Doctors during the Black Death of the 1340s wore the famous beaked plague-doctor mask.
-  answer: myth
-  explanation: >-
-    The beak, stuffed with sweet-smelling herbs, first appears in the 1600s, about three centuries after the
-    Black Death. Doctors in the 1340s held vinegar-soaked bags of herbs to their noses instead.
-  references:
-  - title: University of Münster, Religion and Politics Cluster — The extraordinary career of the Plague Doctor
-    url: https://www.uni-muenster.de/Religion-und-Politik/en/aktuelles/schwerpunkte/epidemien/03_Thema_Masken.html
-  - title: National Geographic — Why plague doctors wore those strange beaked masks
-    url: https://www.nationalgeographic.com/history/article/plague-doctors-beaked-masks-coronavirus
-  tags: [history, plague]
-
-- id: armadillo-leprosy
-  type: mythfact
-  prompt: In the southern United States, scientists have linked some human cases of leprosy to wild armadillos.
-  answer: fact
-  explanation: >-
-    In 2011 researchers found the same strain of the leprosy germ in wild armadillos and in local patients
-    who had never lived abroad. The risk is very low: most people who handle armadillos never catch it.
-  references:
-  - title: Truman et al. (2011), Probable Zoonotic Leprosy in the Southern United States, New England Journal of Medicine
-    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3138484
-  - title: Sharma et al. (2015), Zoonotic Leprosy in the Southeastern United States, Emerging Infectious Diseases (CDC)
-    url: https://wwwnc.cdc.gov/eid/article/21/12/15-0501_article
-  tags: [biology, leprosy]
-
-- id: crimean-war-diagram
-  type: choice
-  prompt: >-
-    Florence Nightingale drew this chart in 1858. Each wedge is one month of the Crimean War, and the pale blue part
-    shows British soldiers who died of disease. In which month did disease kill the most?
-  options:
-  - September 1854
-  - January 1855
-  - March 1855
-  - June 1855
-  answer: January 1855
-  image:
-    src: img/r1-picture.jpg
-    alt: An old printed chart with two circles made of pale blue, pink and grey wedges, one wedge for each month
-    credit: Florence Nightingale, 1858. Public domain, via Wikimedia Commons; the key text has been removed.
-  explanation: >-
-    In January 1855 disease killed 2,761 soldiers, against 83 killed by wounds. Nightingale drew the chart to show
-    that deaths from preventable disease dwarfed deaths in battle, and fell once hygiene improved.
-  references:
-  - title: Nightingale's monthly mortality data (HistData dataset, after Pearson and Short, Understanding Uncertainty), Rdatasets
-    url: https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Nightingale.csv
-  - title: 'Florence Nightingale, Diagram of the Causes of Mortality in the Army in the East (1858): scan of the original, Wikimedia Commons'
-    url: https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg
-  tags: [history, public-health, crimean-war]
-
-- id: guinea-worm-length
-  type: number
-  prompt: >-
-    Guinea worm disease is caused by a worm that lives under the skin and leaves the body through a painful
-    blister, usually on the leg. About how long can the grown female worm be, in centimetres? (A school ruler is
-    30 cm long.)
-  answer: 80
-  unit: cm
-  range: [60, 120]
-  explanation: >-
-    Usually 60 to 100 cm, and sometimes up to about 120 cm. In the mid-1980s the worm infected about 3.5 million people a year; in 2023 only 14 human cases
-    were reported. There is no vaccine or medicine: the fall came from finding and containing every case, filtering drinking
-    water and health education.
-  references:
-  - title: WHO — Dracunculiasis (guinea-worm disease) fact sheet
-    url: https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)
-  - title: CDC — About Guinea Worm
-    url: https://www.cdc.gov/guinea-worm/about/index.html
-  - title: CDC DPDx — Dracunculiasis
-    url: https://www.cdc.gov/dpdx/dracunculiasis/index.html
-  tags: [biology, guinea-worm, parasite]
-
-- id: tanganyika-1962
-  type: bluff
-  prompt: >-
-    In 1962 an outbreak began at a girls' boarding school in Tanganyika (now Tanzania) and spread to nearby villages.
-    What did the people affected have?
-  answer: Fits of laughing
-  bluffs:
-  - Fits of dancing
-  - Fits of yawning
-  explanation: >-
-    Pupils and then villagers had attacks of laughing and crying that lasted hours, and the school had to close.
-    Doctors found no germ: it was mass psychogenic illness, stress that spreads through a close group.
-  references:
-  - title: Hempelmann (2007), The laughter of the 1962 Tanganyika 'laughter epidemic', Humor 20(1)
-    url: https://argia.eus/fitxategiak/ckfinder/files/Hempelmann2007.pdf
-  - title: Investigating 'mass hysteria' in early postcolonial Uganda, Journal of the History of Medicine and Allied Sciences (2015)
-    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4988490
-  tags: [history, mass-hysteria]
-
-- id: mystery-round1
-  type: mystery
-  prompt: Name the disease.
-  clues:
-  - It kills tens of thousands of people every year, mostly in Asia and Africa.
-  - Once its symptoms begin, it is almost always fatal.
-  - Some patients panic at the sight of water, and an old name for it means "fear of water".
-  - In 1885 Louis Pasteur tried his new vaccine against it on a nine-year-old boy who had been bitten.
-  - In up to 99% of human cases, a dog passes it on with a bite.
-  answer: Rabies
-  explanation: >-
-    Rabies is a virus that attacks the brain. A vaccine given soon after the bite almost always saves the person,
-    which is what happened to Pasteur's young patient.
-  references:
-  - title: WHO — Rabies fact sheet
-    url: https://www.who.int/news-room/fact-sheets/detail/rabies
-  - title: Institut Pasteur — The history of the first rabies vaccination in 1885
-    url: https://www.pasteur.fr/en/research-journal/news/history-first-rabies-vaccination-1885
-  tags: [biology, rabies]
-
-- id: zombie-ant-height
-  type: choice
-  prompt: >-
-    In a Thai rainforest, a fungus infects carpenter ants that nest high in the trees. Before the ant dies, the
-    fungus makes it climb down and bite onto the underside of a leaf, where the fungus then grows out of its body.
-    About how high above the ground is that leaf, usually?
-  options:
-  - About 2 cm
-  - About 25 cm
-  - About 2 metres
-  - About 10 metres
-  answer: About 25 cm
-  explanation: >-
-    Researchers found the dead ants clamped to leaves about 25 cm above the soil, on the north side of young trees,
-    where the warmth and damp suit the fungus; when they moved dead ants out of that zone, the fungus did worse.
-    The final bite tends to happen at about midday, and the ant's jaw muscles waste away so that it stays locked on.
-  references:
-  - title: Andersen et al. (2009), The life of a dead ant, The American Naturalist 174(3)
-    url: https://pubmed.ncbi.nlm.nih.gov/19627240/
-  - title: Hughes et al. (2011), Behavioral mechanisms and morphological symptoms of zombie ants dying from fungal infection, BMC Ecology 11:13
-    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3118224/
-  - title: Scientific American — Fungus makes zombie ants do all the work (2009)
-    url: https://www.scientificamerican.com/article/fungus-makes-zombie-ants/
-  tags: [biology, fungus]
-
-- id: semmelweis-handwashing
-  type: timeline
-  prompt: >-
-    When did a doctor in Vienna first make medical students wash their hands in a chlorine solution before they
-    examined women in childbirth?
-  events:
-  - year: 1789
-    label: French Revolution begins
-  - year: 1859
-    label: Darwin publishes On the Origin of Species
-  - year: 1928
-    label: Fleming discovers penicillin
-  options:
-  - 1765
-  - 1847
-  - 1885
-  - 1910
-  answer: 1847
-  label: Semmelweis brings in hand-washing
-  explanation: >-
-    Ignaz Semmelweis brought in the rule in May 1847, years before anyone knew that germs cause disease. Deaths
-    from fever after childbirth on his ward fell from about 10% a year (18% in the worst month) to about 1% in 1848,
-    yet many doctors refused to believe him.
-  references:
-  - title: Loudon (2013), Ignaz Phillip Semmelweis' studies of death in childbirth, James Lind Library
-    url: https://www.jameslindlibrary.org/illustrating/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth
-  - title: Science History Institute — Ignaz Semmelweis
-    url: https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/
-  tags: [history, hygiene]
-
-- id: smallpox-last-case
-  type: map
-  prompt: >-
-    In 1977 a hospital cook became the last person in the world known to catch smallpox in the wild, rather than
-    from a laboratory. Which pin marks the town where he lived?
-  pins:
-  - name: Merca, Somalia
-    lat: 1.72
-    lon: 44.77
-  - name: Addis Ababa, Ethiopia
-    lat: 9.03
-    lon: 38.74
-  - name: Nairobi, Kenya
-    lat: -1.29
-    lon: 36.82
-  - name: Khartoum, Sudan
-    lat: 15.5
-    lon: 32.56
-  answer: Merca, Somalia
-  region: [28, -6, 50, 19]
-  explanation: >-
-    Ali Maow Maalin of Merca, Somalia, fell ill in October 1977 and survived; WHO declared smallpox wiped out in
-    1980. He later spent years helping to wipe out polio in Somalia.
-  references:
-  - title: CDC — History of Smallpox
-    url: https://www.cdc.gov/smallpox/about/history.html
-  - title: CDC MMWR — Smallpox Surveillance, Worldwide (January and May 1978)
-    url: https://www.cdc.gov/mmwr/preview/mmwrhtml/00049694.htm
-  - title: Global Polio Eradication Initiative — Remembering Ali Maalin
-    url: https://polioeradication.org/news/remembering-ali-maalin/
-  tags: [history, smallpox]
-
-- id: incubation-order
-  type: order
-  prompt: >-
-    The incubation period is the time between catching an infection and the first symptoms. Put these in order,
-    shortest usual incubation period first. (Kuru is a rare brain disease of Papua New Guinea.)
-  items:
-  - Flu
-  - Measles
-  - Hepatitis B
-  - Kuru
-  labels:
-  - About 2 days
-  - 1 to 2 weeks
-  - 2 to 5 months
-  - Years, sometimes over 50
-  explanation: >-
-    Kuru spread through funeral rites that mostly ended in the 1950s, yet people were still falling ill from it in the
-    2000s, some of them about 50 years after they were infected. Flu shows up in a day or two, measles in one to
-    two weeks and hepatitis B in two to five months.
-  references:
-  - title: WHO — Influenza (seasonal) fact sheet
-    url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
-  - title: CDC — Key facts about influenza
-    url: https://www.cdc.gov/flu/about/keyfacts.htm
-  - title: WHO — Measles fact sheet
-    url: https://www.who.int/news-room/fact-sheets/detail/measles
-  - title: CDC — Clinical overview of measles
-    url: https://www.cdc.gov/measles/hcp/clinical-overview/index.html
-  - title: CDC — Clinical overview of hepatitis B
-    url: https://www.cdc.gov/hepatitis-b/hcp/clinical-overview/index.html
-  - title: UKHSA — Immunisation against infectious disease (Green Book), chapter 18, hepatitis B
-    url: https://assets.publishing.service.gov.uk/media/699c8d35e1c6bad1576fbc01/Green-book-on-immunisation-hepatitis-B-chapter_-_05022026.pdf
-  - title: Collinge et al. (2006), Kuru in the 21st century, The Lancet 367
-    url: https://pubmed.ncbi.nlm.nih.gov/16798390/
-  - title: Alpers (2008), The epidemiology of kuru, Philosophical Transactions of the Royal Society B
-    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2577135/
-  tags: [biology, incubation]
-
-- id: polio-1988-paralysed
-  type: fermi
-  prompt: >-
-    In 1988 the world began a campaign to wipe out polio, a virus that can paralyse a child for life. Health
-    agencies estimate how many children polio paralysed each year at that time. About how many was it, worldwide?
-  unit: children a year
-  steps:
-  - How many babies are born in the world each year?
-  - In 1988, what share of children had not yet had the polio vaccine?
-  - Most children who catch polio never feel ill. What share of infections might end in paralysis?
-  answer: 350000
-  explanation: >-
-    WHO, CDC and the eradication campaign put it at about 350,000 children a year in 125 countries, nearly 1,000 a
-    day. A rough estimate: about 130 million babies a year, perhaps
-    half of them unprotected, so about 65 million infections; only about 1 in 200 infections paralyses, which gives
-    about 300,000. Vaccination has since cut wild polio cases by more than 99%.
-  references:
-  - title: WHO — Poliomyelitis fact sheet
-    url: https://www.who.int/news-room/fact-sheets/detail/poliomyelitis
-  - title: CDC — Why CDC is Working to End Polio Globally
-    url: https://www.cdc.gov/global-polio-vaccination/why/index.html
-  - title: Global Polio Eradication Initiative — General factsheet (September 2025)
-    url: https://polioeradication.org/wp-content/uploads/2025/09/GPEI-general-factsheet-20250918.pdf
-  tags: [history, polio, vaccine]
-
-- id: malaria-sniffer-dogs
-  type: bayes
-  prompt: >-
-    Imagine a school of 400 children where 1 in 20 carry malaria parasites without feeling ill. A trained dog
-    sniffs a worn sock from every child. Like the dogs in a real study of Gambian schoolchildren, it picks out about
-    7 in 10 socks from children with parasites, and wrongly picks about 1 in 10 socks from children without them.
-  population: 400
-  base_rate: 0.05
-  sensitivity: 0.7
-  false_positive_rate: 0.1
-  ask: Of all the children whose socks the dog picks, how many really carry the parasites?
-  explanation: >-
-    In a 2019 study, two dogs trained in the UK sniffed socks worn overnight by Gambian schoolchildren and found
-    about 70% of the infected children and cleared about 90% of the rest. That sounds good, but when few children
-    carry parasites, the healthy majority makes most of the picks: here 38 false alarms against 14 real cases.
-    Children who carry parasites without symptoms still let mosquitoes spread malaria, which is why a quick,
-    painless screen is worth having.
-  references:
-  - title: Guest et al. (2019), Trained dogs identify people with malaria parasites by their odour, Lancet Infectious Diseases (PubMed)
-    url: https://pubmed.ncbi.nlm.nih.gov/31122774/
-  - title: Jendrny et al. (2021), Canine olfactory detection and its relevance to medical detection, BMC Infectious Diseases
-    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8375464/
-  - title: Inside Science (AIP) — These dogs have a nose for malaria
-    url: https://www.aip.org/inside-science/these-dogs-have-a-nose-for-malaria
-  tags: [biology, malaria, parasite, test]
-
-- id: farr-cholera-elevation
-  type: flaw
-  prompt: >-
-    In 1852 William Farr, the statistician of England's records office, studied London's 1849 cholera epidemic. Districts on
-    low ground by the River Thames had far more cholera deaths than districts on high ground, and the death rate
-    fell steadily with height. Farr concluded that the foul, damp air of low ground caused cholera.
-  answer: confounding
-  explanation: >-
-    The low riverside districts also drank Thames water drawn near the sewer outlets, and that water carried the
-    cholera germ. John Snow argued for the water at the time; a 2004 re-analysis of Farr's own figures found that
-    the water supply had a strong effect of its own, arguably the largest. Farr himself accepted the water explanation after the 1866 epidemic.
-  references:
-  - title: UCLA Department of Epidemiology — Cholera theories and conflicts (John Snow site)
-    url: https://epi-snow.ph.ucla.edu/Stream5_additionalitems_f.html
-  - title: Bingham, Verlander and Cheal (2004), John Snow, William Farr and the 1849 outbreak of cholera that affected London, Public Health (PubMed)
-    url: https://pubmed.ncbi.nlm.nih.gov/15313591/
-  - title: Friendly (2021), History of Data Visualization, ch. 4 — William Farr, John Snow and cholera, York University
-    url: https://friendly.github.io/HistDataVis/ch04-vital.html
-  tags: [history, cholera, statistics]
-
-- id: tb-hiv-deaths-2025
-  round: confidence
-  prompt: In 2025, tuberculosis killed more people worldwide than HIV/AIDS did.
-  answer: true
-  explanation: >-
-    In 2025 tuberculosis (TB) killed about 1.13 million people, and AIDS-related illnesses about 570,000. TB, a
-    bacterial infection that can be cured with antibiotics, kills more people than any other single germ.
-  references:
-  - title: WHO — Tuberculosis fact sheet
-    url: https://www.who.int/news-room/fact-sheets/detail/tuberculosis
-  - title: UNAIDS — Global HIV and AIDS statistics fact sheet
-    url: https://www.unaids.org/en/resources/fact-sheet
-  tags: [biology, tuberculosis]
-
-- id: ulcer-cause-stress
-  round: confidence
-  prompt: Most stomach ulcers are caused by stress.
-  answer: false
-  explanation: >-
-    Most stomach ulcers come from an infection with a bacterium, Helicobacter pylori, or from regular use of
-    painkillers such as ibuprofen and aspirin. Stress and spicy food can make the pain worse, but they are not the
-    main cause.
-  references:
-  - title: NHS — Stomach ulcer, causes
-    url: https://www.nhs.uk/conditions/stomach-ulcer/causes/
-  - title: NIDDK (US National Institutes of Health) — Symptoms and causes of peptic ulcers
-    url: https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes
-  - title: Cleveland Clinic — Peptic ulcer disease
-    url: https://my.clevelandclinic.org/health/diseases/10350-peptic-ulcer-disease
-  tags: [biology, ulcer]
-
-- id: quarantine-forty
-  round: confidence
-  prompt: The word "quarantine" comes from an Italian word for "forty".
-  answer: true
-  explanation: >-
-    From the Italian quaranta, forty. During the Black Death, port cities made ships wait at anchor for 40 days
-    before anyone could land; Ragusa (now Dubrovnik) began with 30 days in 1377, and other cities later made it 40.
-  references:
-  - title: Emerging Infectious Diseases (CDC) — Etymologia, Quarantine (2013)
-    url: https://wwwnc.cdc.gov/eid/article/19/2/ET-1902
-  - title: Science Friday — The origin of the word 'quarantine' (with historian Karl Appuhn)
-    url: https://www.sciencefriday.com/articles/the-origin-of-the-word-quarantine/
-  tags: [history, quarantine]
-
-- id: koala-chlamydia
-  round: confidence
-  prompt: Chlamydia is common in many wild koala populations in Australia.
-  answer: true
-  explanation: >-
-    In some wild populations nearly 90% of koalas carry it; a few populations have none. In koalas it can cause
-    blindness and leave females unable to breed.
-  references:
-  - title: NSW Department of Climate Change, Energy, the Environment and Water — Understanding chlamydia in koalas
-    url: https://www.environment.nsw.gov.au/node/55756
-  - title: Nyari et al. (2017), Epidemiology of chlamydial infection and disease in a free-ranging koala population, PLoS One
-    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5744985/
-  tags: [biology, koala, chlamydia]
-
-- id: flu-1918-ages
-  round: confidence
-  prompt: Most of the people who died in the 1918 flu pandemic were over 65.
-  answer: false
-  explanation: >-
-    People under 65 made up over 99% of the extra flu deaths in 1918–1919, and nearly half were young adults aged
-    20 to 40. Ordinary flu kills mostly old people; the 1918 flu largely spared them.
-  references:
-  - title: Taubenberger and Morens (2006), 1918 Influenza, the Mother of All Pandemics, Emerging Infectious Diseases
-    url: https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
-  - title: Andreasen, Viboud and Simonsen (2008), Epidemiologic characterization of the 1918 influenza pandemic summer wave in Copenhagen, Journal of Infectious Diseases
-    url: https://pandemixcenter.github.io/SpanskSyge/filer/Andreasen,%20Viboud,%20Simonsen%20-%202008%20-%20The%20Journal%20of%20infectious%20diseases%20-%20Epidemiologic%20characterization%20of%20the%201918%20influenza%20pandemic.pdf
-  tags: [history, flu-1918]
+  - id: striped-tulip-cause
+    type: choice
+    prompt: >-
+      This Dutch bouquet was painted in 1639, soon after the great tulip price crash. What gave the most prized tulips of the time their
+      flame-like stripes?
+    image:
+      src: img/a1.webp
+      alt: A dark oil painting of a tall bouquet in a glass vase, with many white tulips striped in red and purple
+      credit: Hans Bollongier, 1639, Rijksmuseum, via Google Art Project and Wikimedia Commons. Public domain. Scaled down.
+    options:
+      - Cross-breeding of colours
+      - A virus in the plants
+      - Salt in the soil
+      - Dye in the water
+    answer: A virus in the plants
+    explanation: >-
+      Aphids carry the tulip breaking virus, which breaks up the solid colour of the petals. It also weakens the bulb, so the most wanted
+      flowers were sick ones, and nobody could be sure of the same pattern next year. Several striped tulips on sale today only copy the
+      look.
+    references:
+      - title: Communications Biology (2025), How the tulip breaking virus creates striped tulips
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11772565/
+        quote: It has been known since 1928 that these patterned tulips suffer from a viral infection by the tulip breaking virus.
+      - title: Royal Horticultural Society, Tulip viruses
+        url: https://www.rhs.org.uk/disease/tulip-viruses
+        quote: Unfortunately, the effect was often not stable and affected bulbs did not repeat the patterns reliably in future years.
+      - title: Cornell Horticulture, Flower bulb thieves and viruses (modern varieties)
+        url: https://blogs.cornell.edu/hort/2021/03/28/flower-bulb-thieves-and-viruses-at-ken-post-lab
+        quote: But there are several varieties on the market with coloration that mimics the effects of the virus.
+      - title: Cornell Horticulture, Flower bulb thieves and viruses
+        url: https://blogs.cornell.edu/hort/2021/03/28/flower-bulb-thieves-and-viruses-at-ken-post-lab
+        quote: >-
+          But TBV is – spread by aphids in the tulip production fields of Europe. Despite the spectacular blooms, the infection reduces the
+          vigor and the size of plants and bulbs
+      - title: Rijksmuseum, Hans Bollongier, Floral Still Life
+        url: https://www.rijksmuseum.nl/en/collection/SK-A-799
+        quote: >-
+          The still life was painted shortly after the Dutch stock market crashed in 1637, when many people went bankrupt due to the
+          speculation in tulip bulbs.
+    tags:
+      - history
+      - plant-virus
+      - tulips
+  - id: sleeping-sickness-fly
+    type: choice
+    prompt: >-
+      All four of these insects feed on blood. Which one spreads sleeping sickness in Africa? Hint: at rest, its mouthpart points straight
+      ahead and its wings fold one over the other.
+    image_options:
+      - src: img/a2-1.webp
+        alt: A shiny insect with bright green spotted eyes and dark patches on its spread wings
+        credit: Photo by camerashake, via Wikimedia Commons. CC BY-SA 2.0. Cropped.
+        caption: 'Deer fly: some African kinds spread a worm, Loa loa'
+      - src: img/a2-2.webp
+        alt: A pale, hairy insect on skin, with raised narrow wings and a red belly
+        credit: Frank Collins, CDC Public Health Image Library, via Wikimedia Commons. Public domain. Cropped.
+        caption: 'Sandfly: spreads leishmaniasis'
+      - src: img/a2-3.webp
+        alt: A brown insect with large red-brown eyes, wings flat along its back and a thin mouthpart that points forward
+        credit: Photo by Judy Gallagher, via Wikimedia Commons. CC BY 2.0. Turned on its side and cropped.
+        caption: 'Tsetse fly: spreads sleeping sickness'
+      - src: img/a2-4.webp
+        alt: A thin insect with long legs on skin, with a swollen red belly
+        credit: James Gathany, CDC Public Health Image Library, via Wikimedia Commons. Public domain. Cropped.
+        caption: 'Culex mosquito: can spread lymphatic filariasis'
+    answer: img/a2-3.webp
+    explanation: >-
+      The tsetse fly carries the parasite from person to person or from animals to people, and without treatment the disease usually kills.
+      At rest, its wings lie over its back like the blades of closed scissors; to feed, it swings its mouthpart down into the skin. The
+      other three spread different parasites.
+    references:
+      - title: World Health Organization, Human African trypanosomiasis (sleeping sickness)
+        url: https://www.who.int/news-room/fact-sheets/detail/trypanosomiasis-human-african-(sleeping-sickness)
+        quote: >-
+          It is caused by protozoans of the genus Trypanosoma, transmitted to humans by bites of tsetse flies (glossina) which have acquired
+          the parasites from infected humans or animals.
+      - title: World Health Organization, Human African trypanosomiasis, key facts
+        url: https://www.who.int/news-room/fact-sheets/detail/trypanosomiasis-human-african-(sleeping-sickness)
+        quote: Without treatment, HAT is generally fatal.
+      - title: MSD Veterinary Manual, Tsetse flies
+        url: https://www.msdvetmanual.com/integumentary-system/flies/tsetse-flies
+        quote: When resting, their wings are held over the back in a scissorlike configuration.
+      - title: Food and Agriculture Organization, Basic biology and anatomy of the tsetse fly
+        url: https://www.fao.org/4/i0535e/i0535e01.pdf
+        quote: >-
+          At rest, the mouthparts point forward (Figure 1.7a) and are protected by a pair of maxillary palps (Figure 1.7c). When the fly
+          feeds, the mouthparts are lowered from the palps and point downwards
+      - title: Infection (2025), Guideline on loiasis
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12137371/
+        quote: Loa loa is transmitted by the deer fly Chrysops dimidiata and C. silacea.
+      - title: World Health Organization, Leishmaniasis
+        url: https://www.who.int/news-room/fact-sheets/detail/leishmaniasis
+        quote: Leishmaniasis is caused by protozoan parasites which are transmitted by the bite of infected female phlebotomine sandflies.
+      - title: World Health Organization, Lymphatic filariasis
+        url: https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis
+        quote: >-
+          Lymphatic filariasis is transmitted by different types of mosquitoes, for example by the Culex mosquito, widespread across urban
+          and semi-urban areas, Anopheles, mainly found in rural areas, and Aedes, mainly in endemic islands in the Pacific.
+    tags:
+      - biology
+      - insects
+      - sleeping-sickness
+  - id: malaria-mosquito-pose
+    type: compare
+    prompt: >-
+      Mosquito A belongs to the group that can spread malaria. B's kind can spread dengue. Which marker shows the clue that gives A's group
+      away, even from across a room?
+    images:
+      - src: img/a3-a.webp
+        alt: A brown mosquito on skin, head down and tail high
+        credit: Anopheles albimanus, James Gathany, CDC Public Health Image Library, via Wikimedia Commons. Public domain. Cropped.
+        label: malaria group
+      - src: img/a3-b.webp
+        alt: A dark mosquito with white spots on skin, its body level
+        credit: Aedes aegypti, James Gathany, CDC Public Health Image Library, via Wikimedia Commons. Public domain. Cropped.
+        label: dengue kind
+    markers:
+      - x: 0.68
+        'y': 0.09
+        note: 'The tail end, high in the air: A''s group rests with its body tilted'
+      - x: 0.36
+        'y': 0.6
+        note: The head end. Both have feelers and a long mouthpart here.
+      - x: 0.56
+        'y': 0.38
+        note: The belly, red with fresh blood. Both have just fed.
+      - x: 0.614
+        'y': 0.52
+        note: A long, thin leg. Both have them.
+      - x: 0.3
+        'y': 0.86
+        note: The spot where the mosquito feeds. Both are on human skin.
+    answer: 1
+    explanation: >-
+      Anopheles mosquitoes, the malaria group, keep head, body and tail in one straight line and rest at a slant, like a tiny dart stuck in
+      the wall. Most other mosquitoes rest level with the surface. Aedes aegypti (B), which can also spread yellow fever, has white marks on
+      its dark body and legs.
+    references:
+      - title: Arizona State University, Ask A Biologist, Mosquito species
+        url: https://askabiologist.asu.edu/mosquito-species
+        quote: >-
+          They are easy to identify when they sit on the wall, as they rest at an angle to the wall. They look a little like a miniature
+          dart arrow that has been thrown into the wall! Most other mosquitoes rest parallel to the surfaces they rest on.
+      - title: University of Texas at El Paso, Mosquito slides
+        url: https://utep.edu/leb/mosquito/adslide27.htm
+        quote: Note that Anopheles rest with the head, thorax, and abdomen in a straight line.
+      - title: Arizona State University, Ask A Biologist (Anopheles)
+        url: https://askabiologist.asu.edu/mosquito-species
+        quote: >-
+          Anopheles: a genus or closely related group of mosquitoes that are widespread across the globe. Many of the species in this group
+          can transmit malaria
+      - title: European Centre for Disease Prevention and Control, Aedes aegypti
+        url: https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-aegypti
+        quote: Aedes aegypti is a known vector of several viruses including yellow fever virus, dengue virus, chikungunya virus, and Zika virus.
+      - title: European Centre for Disease Prevention and Control, Aedes aegypti (appearance)
+        url: https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-aegypti
+        quote: >-
+          Adults of Ae. aegypti are relatively small and have a black and white pattern due to the presence of white/silver scale patches
+          against a black background on the legs and other parts of the body.
+    tags:
+      - biology
+      - insects
+      - malaria
+  - id: blood-cell-shape
+    type: compare
+    prompt: >-
+      A is blood from a healthy adult. B is from a person with an inherited illness that causes bouts of strong pain. Which marker shows the
+      change that does the harm?
+    images:
+      - src: img/a4-a.webp
+        alt: Many round, pale red cells and one larger cell with a dark purple centre, seen through a microscope
+        credit: Photo by Keith Chambers, via Wikimedia Commons. CC BY-SA 3.0. Cropped and enlarged.
+        label: healthy adult
+      - src: img/a4-b.webp
+        alt: Pink cells of many forms and one larger cell with a dark purple centre, seen through a microscope
+        credit: Photo by Ed Uthman, via Wikimedia Commons. CC BY 2.0. Cropped, enlarged and turned upside down.
+        label: inherited illness
+    markers:
+      - x: 0.185
+        'y': 0.61
+        note: A white blood cell, stained purple. A has one here too.
+      - x: 0.535
+        'y': 0.545
+        note: A round cell that took up a more purple stain. Its colour is not the harm.
+      - x: 0.75
+        'y': 0.23
+        note: A long, pointed red blood cell
+      - x: 0.26
+        'y': 0.18
+        note: A round red blood cell with a pale centre, like the cells in A
+    answer: 3
+    explanation: >-
+      This is sickle cell disease. The changed cells, often bent like a sickle, block small blood vessels, while normal discs slide through.
+      The gene stays common because a person with only one copy of it, not two, has protection from malaria.
+    references:
+      - title: US National Heart, Lung, and Blood Institute, What is sickle cell disease?
+        url: https://www.nhlbi.nih.gov/health/sickle-cell-disease
+        quote: Normally, red blood cells are disc-shaped and flexible so they can move easily through the blood vessels.
+      - title: US National Heart, Lung, and Blood Institute, What is sickle cell disease? (pain)
+        url: https://www.nhlbi.nih.gov/health/sickle-cell-disease
+        quote: >-
+          sudden onset of strong episodes of pain, called pain crises, that occur because of blocked blood flow and often require medical
+          attention
+      - title: Malaria Journal (2013), How sickle cell trait protects against malaria
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3847285/
+        quote: >-
+          Homozygotes for haemoglobin S (HbSS) with two affected beta chains develop sickle cell disease, in which polymerized haemoglobin
+          causes red blood cells to sickle and occlude blood vessels
+      - title: Malaria Journal (2013), How sickle cell trait protects against malaria (one copy)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3847285/
+        quote: >-
+          Despite the obvious deleterious nature of HbSS, it is now widely accepted that the persistence of the sickle mutation in human
+          populations is due to the protection from malaria afforded to heterozygous individuals.
+    tags:
+      - biology
+      - blood
+      - sickle-cell
+  - id: bee-passenger
+    type: compare
+    prompt: Both are worker honey bees. Bee B has a problem that can kill a whole hive. Which marker points at it?
+    images:
+      - src: img/a5-a.webp
+        alt: A honey bee seen from above on yellow honeycomb
+        credit: Photo by Todd Huffman, via Wikimedia Commons. CC BY 2.0. Cropped and enlarged.
+      - src: img/a5-b.webp
+        alt: A honey bee seen from above on dark honeycomb, wings half open, with a small shiny red-brown disc behind its head
+        credit: Photo by Piscisgate, via Wikimedia Commons. CC BY-SA 4.0. Cropped.
+    markers:
+      - x: 0.6
+        'y': 0.105
+        note: The dark head and its big eyes. This is normal.
+      - x: 0.45
+        'y': 0.19
+        note: 'The red-brown disc beside this marker: a mite that rides on the bee and feeds on it'
+      - x: 0.8
+        'y': 0.42
+        note: An open wing. Its folds and shine are normal, and its shape is good.
+      - x: 0.58
+        'y': 0.62
+        note: Dark and pale bands on the belly. These are normal.
+    answer: 2
+    explanation: >-
+      The disc is a Varroa mite, the most destructive pest of European honey bees. In 2019 a study showed that on adult bees it mostly eats
+      the fat body, an organ that works a little like our liver; a 2024 study found that on young bees in the comb it drinks mostly blood.
+      It also spreads viruses, such as one that deforms the wings.
+    references:
+      - title: Virginia Tech Extension, Varroa mite biology and feeding damage
+        url: https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/ENTO/ENTO-331/ENTO-331.html
+        quote: They are also reddish-brown in color, oval shaped, and covered in small hairs (setae) that help them stay attached to their hosts.
+      - title: Virginia Tech Extension, Varroa mite biology (importance)
+        url: https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/ENTO/ENTO-331/ENTO-331.html
+        quote: >-
+          Varroa mites are the most destructive pest of European honey bees (Apis mellifera L.), and they have become increasingly abundant
+          in the United States since 1987.
+      - title: PNAS (2019), Varroa destructor feeds primarily on honey bee fat body tissue
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6358713/
+        quote: >-
+          Our work shows that this parasite is not consuming hemolymph, as has been the accepted view, but damages host bees by consuming
+          fat body, a tissue roughly analogous to the mammalian liver.
+      - title: PNAS (2019), Varroa destructor feeds primarily on fat body tissue (losses)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6358713/
+        quote: >-
+          The parasitic mite Varroa destructor (Varroa) is the most significant single driver of managed European honey bee (Apis mellifera)
+          colony losses worldwide
+      - title: Virginia Tech Extension, Varroa mite biology (viruses)
+        url: https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/ENTO/ENTO-331/ENTO-331.html
+        quote: Apparent symptoms of deformed wing virus (DWV), which is one of the many viruses transmitted to bees through Varroa Mites.
+      - title: Nature Communications (2024), Varroa on young bees
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10811344/
+        quote: when V. destructor feed on honey bee pupae during their reproductive stage, they primarily consume hemolymph
+    tags:
+      - biology
+      - parasite
+      - bees
+  - id: anson-voyage-illness
+    type: mystery
+    prompt: Name the illness.
+    image:
+      src: img/a6.webp
+      show: reveal
+      alt: An oil painting of two sailing warships in a sea battle, with smoke between them
+      credit: Samuel Scott, George Anson's ship takes the Spanish treasure galleon, 1700s, via Wikimedia Commons. Public domain. Scaled down.
+    clues:
+      - In the 1740s, it made a man’s old wounds open again, 50 years after he got them.
+      - Its supposed causes once included homesickness, copper pans and too much fresh fruit.
+      - It killed more than two million sailors between the time of Columbus and the age of steam.
+      - In 1747, a ship’s surgeon tested six remedies for it on 12 sick men, two men for each remedy.
+      - 'The two men who ate oranges and lemons got well fast: the others lacked vitamin C.'
+    answer: Scurvy
+    explanation: >-
+      The body needs vitamin C to make collagen, which holds skin, bones and scars together, so without it even old scars can fail. The
+      reopened wounds come from George Anson's voyage of 1740 to 1744; the picture shows his ship's famous battle. James Lind ran the test
+      with six remedies, often called the first controlled experiment.
+    references:
+      - title: Science History Institute, The age of scurvy (the old wound)
+        url: https://www.sciencehistory.org/stories/magazine/the-age-of-scurvy/
+        quote: >-
+          One dying sailor who had been wounded 50 years earlier watched in horror as his wounds “broke out afresh, and appeared as if they
+          had never been healed.”
+      - title: Science History Institute, The age of scurvy (deaths)
+        url: https://www.sciencehistory.org/stories/magazine/the-age-of-scurvy/
+        quote: >-
+          Scurvy killed more than two million sailors between the time of Columbus’s transatlantic voyage and the rise of steam engines in
+          the mid-19th century.
+      - title: Science History Institute, The age of scurvy (supposed causes)
+        url: https://www.sciencehistory.org/stories/magazine/the-age-of-scurvy/
+        quote: >-
+          fatigue and depression to homesickness, contagion, seawater, damp air, copper pans, tobacco, hot climate, cold climate, rats,
+          heredity, contagion, too much fresh fruit
+      - title: Science History Institute, The age of scurvy (collagen)
+        url: https://www.sciencehistory.org/stories/magazine/the-age-of-scurvy/
+        quote: >-
+          In the case of scurvy the issue is collagen, a primary structural protein in our muscle, skin, bones, blood vessels, cartilage,
+          scars, and other connective tissues
+      - title: 'Scurvy: reemergence of nutritional deficiencies (PMC)'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2567249/
+        quote: >-
+          Aware of the lethal effects of scurvy, Lind selected 12 men suffering from the condition aboard the HMS Salisbury and divided them
+          into 6 groups of 2.
+      - title: 'Scurvy: reemergence of nutritional deficiencies (PMC), the result'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2567249/
+        quote: Those given the citrus fruits quickly and fully recovered, leading Lind to conclude that oranges and lemons prevented scurvy.
+      - title: 'Scurvy: reemergence of nutritional deficiencies (PMC), the experiment'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2567249/
+        quote: >-
+          In 1747, James Lind, a British Royal Navy surgeon, conducted what was to be considered the first example of a controlled
+          experiment aboard his ship.
+      - title: MedlinePlus, Scurvy
+        url: https://medlineplus.gov/ency/article/000355.htm
+        quote: Scurvy is a disease that occurs when you have a severe lack of vitamin C (ascorbic acid) in your diet.
+    tags:
+      - history
+      - scurvy
+      - sailors
+  - id: car-maker-gift
+    type: mystery
+    prompt: From 1938, a British car maker built machines like this one and gave them away across the Empire. What is it?
+    image:
+      src: img/a7.webp
+      alt: A long cream-coloured wooden box with round hatches and metal handles, on a wheeled frame
+      credit: Science Museum, London, Wellcome Images L0059089, via Wikimedia Commons. CC BY 4.0. Scaled down.
+    zoom_steps:
+      - x: 0.8
+        'y': 0.13
+        scale: 5
+      - x: 0.66
+        'y': 0.27
+        scale: 3.2
+      - x: 0.66
+        'y': 0.42
+        scale: 1.9
+    answer: Iron lung
+    explanation: >-
+      It breathed for people whose chest muscles polio had paralysed. The patient lay inside with the head out; bellows sucked air from the
+      box, so the lungs expanded and drew in fresh air. This "iron" lung is mostly plywood: Edward Both designed it as a cheap version in
+      Australia, and Lord Nuffield, the maker of Morris cars, built it in his factory.
+    references:
+      - title: Science Museum blog, William Morris and the iron lung
+        url: https://blog.sciencemuseum.org.uk/the-man-behind-the-motor-william-morris-and-the-iron-lung/
+        quote: >-
+          Nuffield began his mission to spread iron lungs across the world in 1938 after hearing a plea for a iron lung on the radio and
+          offered a part of his factory to manufacture them.
+      - title: Science Museum blog, William Morris and the iron lung (the gift)
+        url: https://blog.sciencemuseum.org.uk/the-man-behind-the-motor-william-morris-and-the-iron-lung/
+        quote: >-
+          Well to us medical folk, Lord Nuffield is more well known for providing hospitals across the UK and what was then the British
+          Empire with iron lungs.
+      - title: Science Museum, The iron lung (plywood)
+        url: https://www.sciencemuseum.org.uk/objects-and-stories/medicine/iron-lung
+        quote: The Both respirator was made of plywood.
+      - title: Science Museum, The iron lung (Edward Both)
+        url: https://www.sciencemuseum.org.uk/objects-and-stories/medicine/iron-lung
+        quote: >-
+          When a polio epidemic broke out in Australia in 1937, the cost of buying and transporting Drinker Respirators all the way from
+          America was so high that the South Australian Health Department asked biomedical engineer Edward Both to come up with a cheaper
+          alternative.
+      - title: Science Museum, The iron lung (how it worked)
+        url: https://www.sciencemuseum.org.uk/objects-and-stories/medicine/iron-lung
+        quote: >-
+          The bellows sucked air out of the box in which the patient was sealed. As the air pressure in the box fell, the patient’s lungs
+          automatically expanded, drawing fresh air into the diaphragm.
+      - title: Science Museum, The iron lung (polio)
+        url: https://www.sciencemuseum.org.uk/objects-and-stories/medicine/iron-lung
+        quote: If paralysis affected the chest muscles, the patient couldn’t breathe unaided and might die.
+      - title: 'Negative pressure ventilation: history (PMC)'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7122449/
+        quote: >-
+          Even though she died of pneumonia several days later, this dramatic success for the first reported human use of the iron lung, a
+          device that supported breathing by externally applied alternating pressures, and the terrible polio epidemics, led to their
+          widespread use.
+    tags:
+      - history
+      - polio
+      - machines
+  - id: measles-usa-next
+    type: chart
+    kind: line
+    mode: next
+    prompt: >-
+      This line shows measles cases reported in the USA each year, from 1944 to 1962. The first measles vaccines were licensed there in
+      March 1963. What happened over the next 18 years?
+    x_title: Year
+    y_title: Reported measles cases, USA (thousands)
+    source: US Census Bureau, Public Health Reports and CDC, via Our World in Data
+    series:
+      - label: Reported measles cases
+        points:
+          - - 1944
+            - 630.3
+          - - 1945
+            - 146
+          - - 1946
+            - 649.8
+          - - 1947
+            - 222.4
+          - - 1948
+            - 615.1
+          - - 1949
+            - 625.3
+          - - 1950
+            - 319.1
+          - - 1951
+            - 530.1
+          - - 1952
+            - 683.1
+          - - 1953
+            - 449.1
+          - - 1954
+            - 682.7
+          - - 1955
+            - 555.2
+          - - 1956
+            - 611.9
+          - - 1957
+            - 486.8
+          - - 1958
+            - 763.1
+          - - 1959
+            - 406.2
+          - - 1960
+            - 441.7
+          - - 1961
+            - 423.9
+          - - 1962
+            - 481.5
+          - - 1963
+            - 385.2
+          - - 1964
+            - 458.1
+          - - 1965
+            - 261.9
+          - - 1966
+            - 204.1
+          - - 1967
+            - 62.7
+          - - 1968
+            - 22.2
+          - - 1969
+            - 25.8
+          - - 1970
+            - 47.4
+          - - 1971
+            - 75.3
+          - - 1972
+            - 32.3
+          - - 1973
+            - 26.7
+          - - 1974
+            - 22.1
+          - - 1975
+            - 24.4
+          - - 1976
+            - 41.1
+          - - 1977
+            - 57.3
+          - - 1978
+            - 26.9
+          - - 1979
+            - 13.6
+          - - 1980
+            - 13.5
+    cut: 1962
+    decoys:
+      - - - 1963
+          - 452
+        - - 1964
+          - 398
+        - - 1965
+          - 430
+        - - 1966
+          - 361
+        - - 1967
+          - 402
+        - - 1968
+          - 338
+        - - 1969
+          - 371
+        - - 1970
+          - 309
+        - - 1971
+          - 345
+        - - 1972
+          - 283
+        - - 1973
+          - 322
+        - - 1974
+          - 262
+        - - 1975
+          - 291
+        - - 1976
+          - 238
+        - - 1977
+          - 269
+        - - 1978
+          - 215
+        - - 1979
+          - 243
+        - - 1980
+          - 198
+      - - - 1963
+          - 372
+        - - 1964
+          - 301
+        - - 1965
+          - 244
+        - - 1966
+          - 262
+        - - 1967
+          - 231
+        - - 1968
+          - 275
+        - - 1969
+          - 238
+        - - 1970
+          - 216
+        - - 1971
+          - 259
+        - - 1972
+          - 228
+        - - 1973
+          - 268
+        - - 1974
+          - 221
+        - - 1975
+          - 246
+        - - 1976
+          - 212
+        - - 1977
+          - 257
+        - - 1978
+          - 229
+        - - 1979
+          - 241
+        - - 1980
+          - 223
+      - - - 1963
+          - 385
+        - - 1964
+          - 440
+        - - 1965
+          - 250
+        - - 1966
+          - 190
+        - - 1967
+          - 70
+        - - 1968
+          - 45
+        - - 1969
+          - 60
+        - - 1970
+          - 110
+        - - 1971
+          - 190
+        - - 1972
+          - 280
+        - - 1973
+          - 240
+        - - 1974
+          - 350
+        - - 1975
+          - 410
+        - - 1976
+          - 330
+        - - 1977
+          - 460
+        - - 1978
+          - 390
+        - - 1979
+          - 430
+        - - 1980
+          - 475
+    explanation: >-
+      Reported cases fell from an average of about 530,000 a year before the vaccine to about 22,000 in 1968. The real change was even
+      bigger: before 1963 an estimated 3 to 4 million Americans caught measles each year, and most cases were never reported.
+    references:
+      - title: Our World in Data, Measles cases and deaths in the United States (US Census Bureau, Public Health Reports, CDC)
+        url: https://ourworldindata.org/grapher/measles-cases-and-death
+      - title: 'A Comparison of Vaccination Policies and Immunity Assessment for Measles Control: Insights from the United States and Japan (2025)'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12197691/
+        quote: >-
+          The average annual number of cases before vaccination (1953–1962) was approximately 530,000. However, by 1966, this number had
+          fallen to 204,136 cases and further declined to 22,231 cases by 1968
+      - title: A Review of the Resurgence of Measles, a Vaccine-Preventable Disease (2024)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10946219/
+        quote: >-
+          In the US, before 1963, there were between 3 to 4 million people infected annually, with an average of approximately 550,000
+          annual reported cases of measles
+      - title: A Review of the Resurgence of Measles (2024), on the first US licences
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10946219/
+        quote: >-
+          The history of measles vaccination in the US began 60 years ago, on 21 March 1963, when the first two measles vaccines were
+          licensed
+    tags:
+      - history
+      - measles
+  - id: child-deaths-mystery
+    type: chart
+    kind: line
+    mode: mystery
+    prompt: This line shows a share, in percent, for the whole world from 1800 to 2024. What does it measure?
+    x_title: Year
+    y_title: Children who die before the age of five (%)
+    source: Gapminder and UN Inter-agency Group for Child Mortality Estimation, via Our World in Data
+    series:
+      - label: Children who die before the age of five
+        points:
+          - - 1800
+            - 42.8
+          - - 1810
+            - 42.5
+          - - 1820
+            - 42.1
+          - - 1830
+            - 42.2
+          - - 1840
+            - 42.1
+          - - 1850
+            - 42
+          - - 1860
+            - 42.9
+          - - 1870
+            - 41.9
+          - - 1880
+            - 41.6
+          - - 1890
+            - 41.5
+          - - 1900
+            - 40.9
+          - - 1910
+            - 36.4
+          - - 1920
+            - 34.4
+          - - 1930
+            - 31.6
+          - - 1940
+            - 27.9
+          - - 1950
+            - 24.7
+          - - 1955
+            - 22.3
+          - - 1960
+            - 20.2
+          - - 1965
+            - 15.1
+          - - 1970
+            - 14.2
+          - - 1975
+            - 13.1
+          - - 1980
+            - 11.9
+          - - 1985
+            - 10.6
+          - - 1990
+            - 9.4
+          - - 1995
+            - 8.7
+          - - 2000
+            - 7.7
+          - - 2005
+            - 6.2
+          - - 2010
+            - 5.1
+          - - 2015
+            - 4.3
+          - - 2020
+            - 3.9
+          - - 2024
+            - 3.7
+    options:
+      - Adults who cannot read or write
+      - Children who die before age five
+      - People who live in the countryside
+      - Workers who work on a farm
+    answer: Children who die before age five
+    explanation: >-
+      In 1800, about 43 of every 100 children died before their fifth birthday, in rich and poor countries alike. In 2024 it was fewer than
+      4 in 100. Since 1990 alone the rate has fallen by about 60%, helped by vaccines, better food and better care at birth.
+    references:
+      - title: Our World in Data, Global child mortality since 1800 (Gapminder; UN IGME)
+        url: https://ourworldindata.org/grapher/global-child-mortality-timeseries
+      - title: 'Our World in Data, Mortality in the past: every second child died'
+        url: https://ourworldindata.org/child-mortality-in-the-past
+        quote: >-
+          What is striking about the historical research is how similar child mortality rates were across a wide range of very different
+          historical cultures: No matter where in the world a child was born, about half of them died
+      - title: World Health Organization, Child mortality (under 5 years)
+        url: https://www.who.int/news-room/fact-sheets/detail/children-reducing-mortality
+        quote: The global under‑five mortality rate (U5MR) declined to 37.4 deaths per 1000 live births in 2024, less than half its level in 2000
+      - title: 'World Health Organization, Child mortality: the change since 1990'
+        url: https://www.who.int/news-room/fact-sheets/detail/children-reducing-mortality
+        quote: >-
+          Since 1990, the global under‑five mortality rate has declined by approximately 60%, reflecting expanded access to immunization,
+          improved nutrition, better management of childhood illnesses and wider availability of skilled health personnel at birth
+    tags:
+      - history
+      - child-health
+  - id: guinea-worm-log-read
+    type: chart
+    kind: line
+    mode: read
+    log_y: true
+    prompt: >-
+      Guinea worm is a parasite that people swallow in dirty water. Look closely at the scale: each step up is 10 times more. In which five
+      years did the number of cases fall the most?
+    x_title: Year
+    y_title: Reported cases of Guinea worm in the world (each step is ×10)
+    source: World Health Organization, via Our World in Data
+    series:
+      - label: Reported cases
+        points:
+          - - 1989
+            - 892055
+          - - 1990
+            - 623579
+          - - 1991
+            - 543585
+          - - 1992
+            - 374202
+          - - 1993
+            - 229773
+          - - 1994
+            - 164977
+          - - 1995
+            - 129852
+          - - 1996
+            - 152814
+          - - 1997
+            - 77863
+          - - 1998
+            - 78557
+          - - 1999
+            - 96293
+          - - 2000
+            - 75223
+          - - 2001
+            - 63718
+          - - 2002
+            - 54638
+          - - 2003
+            - 32193
+          - - 2004
+            - 16026
+          - - 2005
+            - 10674
+          - - 2006
+            - 25217
+          - - 2007
+            - 9589
+          - - 2008
+            - 4619
+          - - 2009
+            - 3190
+          - - 2010
+            - 1797
+          - - 2011
+            - 1058
+          - - 2012
+            - 542
+          - - 2013
+            - 148
+          - - 2014
+            - 126
+          - - 2015
+            - 22
+          - - 2016
+            - 25
+          - - 2017
+            - 30
+          - - 2018
+            - 28
+          - - 2019
+            - 54
+          - - 2020
+            - 27
+          - - 2021
+            - 15
+          - - 2022
+            - 13
+          - - 2023
+            - 14
+          - - 2024
+            - 15
+          - - 2025
+            - 10
+    options:
+      - 1989 to 1994
+      - 1994 to 1999
+      - 2000 to 2005
+      - 2010 to 2015
+    answer: 1989 to 1994
+    explanation: >-
+      Cases fell by about 727,000 between 1989 and 1994, but by fewer than 2,000 between 2010 and 2015. The later drop looks steeper because
+      this kind of scale shows how many times smaller a number gets, not how many cases went away. There is no vaccine or cure: cloth water
+      filters and teaching played a big part.
+    references:
+      - title: Our World in Data, Number of reported Guinea worm disease cases (World Health Organization)
+        url: https://ourworldindata.org/grapher/number-of-reported-guinea-worm-dracunculiasis-cases
+      - title: World Health Organization, Dracunculiasis (Guinea-worm disease)
+        url: https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)
+        quote: >-
+          There is no vaccine or cure for dracunculiasis, but prevention and surveillance measures have brought the disease to the brink of
+          eradication
+      - title: 'World Health Organization, Dracunculiasis: the fall in cases'
+        url: https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)
+        quote: Subsequent interventions reduced reported cases to fewer than 10 000 in 2007, then further down to 542 in 2012 and 126 in 2014
+      - title: The Carter Center, Guinea Worm Eradication Program
+        url: https://www.cartercenter.org/health/guinea_worm/index.html
+        quote: >-
+          Community partners and local health ministries help promote behavioral changes by teaching people to filter all drinking water and
+          keep infected people and animals away from water sources
+    tags:
+      - biology
+      - parasite
+  - id: germs-and-cures-place
+    type: timeline
+    prompt: Put the three steps in the fight against germs on the timeline.
+    events:
+      - year: 1620
+        label: The Mayflower sails to America
+      - year: 1969
+        label: The first people walk on the Moon
+    events_to_place:
+      - label: A doctor gives the first vaccine
+        year: 1796
+      - label: Penicillin is found in a mouldy dish
+        year: 1928
+      - label: A person sees bacteria for the first time
+        year: 1676
+    explanation: >-
+      Antonie van Leeuwenhoek, an amateur with home-made microscopes, saw bacteria in 1676. The first vaccine came 120 years later, in 1796,
+      when Edward Jenner used cowpox to protect a boy from smallpox. Penicillin had to wait until 1928, when Alexander Fleming noticed that
+      a mould kept bacteria away.
+    references:
+      - title: 'Antonie van Leeuwenhoek (1632–1723): Master of Fleas and Father of Microbiology (2023)'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10458164/
+        quote: >-
+          In 1674, Antonie van Leeuwenhoek observed for the first time red blood cells and protozoa; in 1676, the 44-year-old amateur
+          naturalist discovered bacteria, and spermatozoa from the testes of an animal. In these pioneering studies, he used his custom-made
+          microscopes, equipped with his own lenses
+      - title: World Health Organization, History of smallpox vaccination
+        url: https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination
+        quote: >-
+          until May 1796 that the world’s first vaccine was demonstrated, using the same principle as variolation but with a less dangerous
+          viral source, cowpox
+      - title: A Review of the Resurgence of Measles (history of vaccines section, 2024)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10946219/
+        quote: >-
+          In 1796, Edward Jenner, FRS, FRCPE (1749–1823), first tested a method to prevent smallpox by inoculation into the skin of an
+          8-year-old boy with matter from a cowpox sore from the hand of a dairy maid
+      - title: Nobel Prize, Alexander Fleming, facts
+        url: https://www.nobelprize.org/prizes/medicine/1945/fleming/facts/
+        quote: >-
+          In 1928 he saw that in addition to bacteria, a mold fungus had begun to grow in a bowl and that the bacteria's growth had been
+          impeded in the vicinity of the mold.
+      - title: Science Museum, How was penicillin developed?
+        url: https://www.sciencemuseum.org.uk/objects-and-stories/how-was-penicillin-developed
+        quote: >-
+          In 1928 Dr Alexander Fleming returned from a holiday to find mould growing on a Petri dish of Staphylococcus bacteria. He noticed
+          the mould seemed to be preventing the bacteria around it from growing.
+      - title: Plimoth Patuxet Museums, Mayflower and the Mayflower Compact
+        url: https://www.plimoth.org/for-students/homework-help/mayflower-and-mayflower-compact
+        quote: That’s what the Pilgrims did in the year 1620, on a ship called Mayflower.
+      - title: NASA, Apollo 11 mission overview
+        url: https://www.nasa.gov/mission/apollo-11/
+        quote: >-
+          20 July 1969—Astronaut Edwin E. Aldrin Jr., lunar module pilot, walks on the surface of the moon near the leg of the Lunar Module
+          (LM) “Eagle” during the Apollo 11 extravehicular activity (EVA).
+    tags:
+      - history
+      - medicine
+  - id: rinderpest-gone-timeline
+    type: timeline
+    prompt: >-
+      Rinderpest, or cattle plague, killed most of Ethiopia's cattle in the late 1800s and helped to cause a terrible famine. When was the
+      whole world declared free of it?
+    events:
+      - year: 1945
+        label: The Second World War ends in Europe
+      - year: 1969
+        label: The first people walk on the Moon
+      - year: 1989
+        label: The Berlin Wall falls
+    options:
+      - 1957
+      - 1979
+      - 1999
+      - 2011
+    answer: 2011
+    label: World declared free of rinderpest
+    explanation: >-
+      The last known case was in 2001, and the world was declared free of the disease in 2011. It is only the second disease that people
+      have wiped out, after smallpox. The Ethiopian famine that it helped to cause killed up to a third of the people there.
+    references:
+      - title: World Organisation for Animal Health, Rinderpest
+        url: https://www.woah.org/en/disease/rinderpest/
+        quote: The world was officially declared free from Rinderpest in 2011 during the 79th WOAH General Session.
+      - title: 'World Organisation for Animal Health, Rinderpest: the last case'
+        url: https://www.woah.org/en/disease/rinderpest/
+        quote: >-
+          With the last identified case dating back to 2001, Rinderpest has been eradicated globally and is now the second infectious
+          disease, after smallpox for humans, for which this remarkable achievement has been made.
+      - title: The Pirbright Institute, Rinderpest virus
+        url: https://www.pirbright.ac.uk/viruses/rinderpest-virus
+        quote: Rinderpest thereby became the second virus disease to be globally eradicated, after smallpox.
+      - title: Transboundary Animal Diseases, an Overview of 17 Diseases (2021)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8300273/
+        quote: >-
+          The loss of most of Ethiopia’s cattle to RP in the late 19th century contributed directly to famine that claimed the lives of up
+          to one-third of the country’s human population
+      - title: US National Archives, Surrender of Germany (1945)
+        url: https://www.archives.gov/milestone-documents/surrender-of-germany
+        quote: >-
+          This instrument of surrender was signed on May 7, 1945, at Gen. Dwight D. Eisenhower's headquarters in Reims by Gen. Alfred Jodl,
+          Chief of Staff of the German Army.
+      - title: NASA, Apollo 11 mission overview
+        url: https://www.nasa.gov/mission/apollo-11/
+        quote: >-
+          20 July 1969—Astronaut Edwin E. Aldrin Jr., lunar module pilot, walks on the surface of the moon near the leg of the Lunar Module
+          (LM) “Eagle” during the Apollo 11 extravehicular activity (EVA).
+      - title: US Office of the Historian, Fall of communism in Eastern Europe, 1989
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        quote: >-
+          On November 9, 1989, thousands of jubilant Germans brought down the most visible symbol of division at the heart of Europe—the
+          Berlin Wall.
+    tags:
+      - history
+      - rinderpest
+  - id: justinian-plague-port
+    type: map
+    prompt: >-
+      In AD 541 the Plague of Justinian began to spread around the Mediterranean, partly on ships that carried grain from Africa. In which
+      port did a historian of the time first report it?
+    region:
+      - -2
+      - 27
+      - 42
+      - 48
+    pins:
+      - name: Constantinople
+        lat: 41.01
+        lon: 28.98
+      - name: Carthage
+        lat: 36.85
+        lon: 10.32
+      - name: Pelusium, Egypt
+        lat: 31.04
+        lon: 32.55
+      - name: Ravenna
+        lat: 44.42
+        lon: 12.2
+    answer: Pelusium, Egypt
+    explanation: >-
+      The historian Procopius wrote that it started at Pelusium, on the coast of Egypt. Grain boats from Egypt are thought to have carried
+      infected rats and their fleas to Constantinople, the capital of the empire, which is the tempting wrong answer.
+    references:
+      - title: 'Plague in Egypt: disease biology, history and contemporary analysis'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4506964/
+        quote: >-
+          The Byzantine historian Procopius first reported the epidemic in 541 A.D. from the port of Pelusium (near Suez in Egypt). The
+          outbreak in Constantinople was thought to have been carried to the city by infected rats (and fleas) on grain boats arriving from
+          Egypt.
+      - title: 'Fordham University, Procopius: The Plague, 542'
+        url: https://sourcebooks.fordham.edu/source/542procopius-plague.asp
+        quote: It started from the Egyptians who dwell in Pelusium.
+      - title: Past pandemics and climate variability across the Mediterranean (2020)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7500992/
+        quote: >-
+          Most historians, following the 6th-century authority Procopius (1914 II.22–23), hold the pandemic enters recorded history in July
+          541 at Pelusium
+    tags:
+      - history
+      - plague
+  - id: smallpox-island-shape
+    type: map
+    prompt: A smallpox epidemic in 1707 to 1709 killed about a quarter of the people on this island. Which island is it?
+    outline:
+      lat: 64.9
+      lon: -18.5
+    rotate: 130
+    options:
+      - Ireland
+      - Tasmania
+      - Iceland
+      - Newfoundland
+    answer: Iceland
+    explanation: >-
+      Iceland had too few people for smallpox to stay there all the time, so when a ship brought it back, adults as well as children caught
+      it. Whole households fell ill at once, and nobody was left to nurse the sick, cook or feed the animals.
+    references:
+      - title: British Society for the History of Medicine, How deadly was smallpox? Rethinking a familiar statistic
+        url: https://bshm.org.uk/?p=21175
+        quote: >-
+          In Iceland, where the population was too small to sustain endemic transmission, outbreaks occurred only intermittently. When they
+          did, they affected both children and adults. The epidemic of 1707–09 was particularly devastating, killing over a quarter of the
+          population.
+      - title: British Society for the History of Medicine, How deadly was smallpox? (why so many died)
+        url: https://bshm.org.uk/?p=21175
+        quote: >-
+          In Iceland, by contrast, entire households fell ill at once. There were too few healthy people to care for the sick, prepare food
+          or even tend livestock.
+      - title: Parents face quantity-quality trade-offs between reproduction and investment in offspring in Iceland (2016)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4892449/
+        quote: The first of these was the smallpox epidemic of 1707–1709, which is projected to have killed 26% of the population
+    tags:
+      - history
+      - smallpox
+  - id: medical-tools-order
+    type: order
+    prompt: Put these medical inventions in the order they were first made, oldest first.
+    items:
+      - src: img/b8-1.webp
+        alt: A wooden tube and a separate wooden plug with a short metal pipe
+        credit: Monaural stethoscope designed by Laennec, Wellcome Collection. CC BY 4.0. Turned on its side.
+        caption: Stethoscope
+      - src: img/b8-3.webp
+        alt: A glass globe with two side arms on a black wooden stand
+        credit: X-ray tube, 19th century, Wellcome Collection. CC BY 4.0. Scaled down.
+        caption: X-ray tube
+      - src: img/b8-4.webp
+        alt: A round clear case that holds five metal discs and small electronic parts
+        credit: Early pacemaker, Wellcome Collection. CC BY 4.0. Cropped.
+        caption: Pacemaker inside the body
+    labels:
+      - '1816'
+      - '1895'
+      - '1958'
+    explanation: >-
+      René Laennec invented the stethoscope in 1816. Wilhelm Röntgen found X-rays in 1895, and the first pacemaker went inside a patient in
+      1958. That patient, Arne Larsson of Sweden, was 43 and very ill; he went through more than 20 pacemakers and lived to 86.
+    references:
+      - title: The first 200 years of cardiac auscultation and future perspectives (2019)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6408918/
+        quote: In 1816, R.T.H. Laënnec invented the stethoscope and in 1819 published his famous masterpiece De l’auscultation médiate.
+      - title: 'Rene Theophile Hyacinthe Laënnec (1781–1826): The Man Behind the Stethoscope (2006)'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1570491/
+        quote: (1781–1826) was a French physician who, in 1816, invented the stethoscope.
+      - title: Nobel Prize, Wilhelm Conrad Röntgen, facts
+        url: https://www.nobelprize.org/prizes/physics/1901/rontgen/facts/
+        quote: >-
+          In 1895, Wilhelm Röntgen studied cathode radiation, which occurs when an electrical charge is applied to two metal plates inside a
+          glass tube filled with rarefied gas.
+      - title: 'American Physical Society, November 8, 1895: Roentgen''s discovery of X-rays'
+        url: https://www.aps.org/publications/apsnews/200111/history.cfm
+        quote: >-
+          On November 8, 1895, Roentgen noticed that when he shielded the tube with heavy black cardboard, the green fluorescent light
+          caused a platinobarium screen nine feet at away to glow
+      - title: A brief history of cardiac pacing (2006)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3232561/
+        quote: >-
+          On October 8th, 1958 the first pacemaker implantation was performed in Sweden. The system had been developed by the surgeon Ake
+          Senning and the physician inventor Rune Elmqvist and implanted on a 43-year old engineer called Arne Larsson.
+      - title: Siemens Healthineers MedMuseum, the first pacemaker
+        url: https://www.medmuseum.siemens-healthineers.com/en/stories-from-the-museum/herzschrittmacher
+        quote: Larsson went on to receive 25 more pacemakers in the 43 years following the first implantation.
+      - title: Siemens Healthineers MedMuseum, the first patient
+        url: https://www.medmuseum.siemens-healthineers.com/en/stories-from-the-museum/herzschrittmacher
+        quote: He died in 2001, aged 86, from causes unrelated to his heart problems or his pacemaker.
+    tags:
+      - history
+      - instruments
+  - id: germ-size-order
+    type: order
+    prompt: >-
+      Something tiny causes each of these illnesses: a virus, a bacterium, a single-celled parasite or an animal. Put the illnesses in order
+      of the size of their cause, smallest first.
+    image:
+      src: img/b9.webp
+      show: reveal
+      alt: A yellow ribbon-like cell among red blood cells, under an electron microscope
+      credit: >-
+        Trypanosome among mouse blood cells, coloured electron micrograph, Gull Lab, courtesy of Samantha Griffiths, Wellcome Collection. CC
+        BY 4.0.
+    items:
+      - Flu
+      - Tuberculosis
+      - Sleeping sickness
+      - Scabies
+    labels:
+      - virus, about 0.0001 mm
+      - bacterium, 0.002–0.004 mm
+      - single-celled parasite, about 0.025 mm
+      - mite, 0.3–0.45 mm
+    explanation: >-
+      Viruses are the smallest: about 20 to 40 flu viruses in a row are as long as one tuberculosis bacterium. The sleeping sickness
+      parasite (yellow in the picture, among blood cells) is one large cell that swims in the blood. Scabies comes from a mite, an animal
+      with eight legs that burrows in the skin.
+    references:
+      - title: 'Florida State University, Molecular Expressions: the influenza virus'
+        url: https://micro.magnet.fsu.edu/cells/viruses/influenzavirus.html
+        quote: the virion particles are usually spherical or ovoid in shape and 80 to 120 nanometers in diameter.
+      - title: CDC Public Health Image Library, Mycobacterium tuberculosis (image 8438)
+        url: https://wwwn.cdc.gov/phil/Details.aspx?pid=8438
+        quote: This bacterium ranges in length between 2.0 – 4.0 µm, and a width between 0.2 - 0.5 µm.
+      - title: Label-free optical vibrational spectroscopy to detect the metabolic state of M. tuberculosis cells (2017)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5575044/
+        quote: typically between 0.5–1 μm in width and 2–4 μm in length
+      - title: World Health Organization, Human African trypanosomiasis (sleeping sickness)
+        url: https://www.who.int/news-room/fact-sheets/detail/trypanosomiasis-human-african-(sleeping-sickness)
+        quote: Human African trypanosomiasis (HAT) is caused by protozoan parasites transmitted by infected tsetse flies.
+      - title: 'Drawing conclusions: Confessions of a scientist who thinks better with a pencil in hand (2026)'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13260322/
+        quote: With about 25 μm in length, a trypanosome would appear to me close to 50 m long, a bit bigger than a blue whale.
+      - title: 'Scabies: Immunopathogenesis and pathological changes (2024)'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10909795/
+        quote: The female measures approximately 0.30–0.45 mm in length and 0.25–0.35 mm in width
+      - title: Colorado State University, Scabies
+        url: https://agsci.colostate.edu/agbio/ipm-pests/scabies-2/
+        quote: Adults of S. scabiei have round, flattened bodies and eight legs that are short and stubby.
+    tags:
+      - biology
+      - germs
+  - id: dancing-plague-music
+    type: bluff
+    prompt: Cities have tried strange things to stop an outbreak. Only one of these really happened. Which one?
+    image:
+      src: img/c1.webp
+      alt: Old drawing of people in medieval clothes who sway and cling to each other in a square, with musicians on a platform behind them
+      credit: >-
+        Charles Spindler, in Elsässer Bilderbogen, 1893, via Wikimedia Commons. Public domain. Cropped to leave out the printed text;
+        metadata removed.
+      show: reveal
+    answer: In 1518, Strasbourg hired musicians to play for people who could not stop dancing.
+    bluffs:
+      - In 1665, London paid families to keep extra cats to hunt the rats in plague streets.
+      - In 1900, Honolulu flooded its Chinatown with sea water to drown the plague rats.
+    explanation: >-
+      The city built a stage and paid dozens of musicians, probably because its physicians thought that the dancers must dance themselves
+      free of the illness. More people joined in, and the council then banned almost all dance and music. London did the opposite with cats:
+      it banned them. Honolulu burned buildings to stop plague, until the wind spread the fire over 38 acres.
+    references:
+      - title: The Public Domain Review, The dancing plague of 1518 (physicians)
+        url: https://publicdomainreview.org/essay/the-dancing-plague-of-1518/
+        quote: >-
+          But the physicians instead recommended the treatment given to past victims of this bizarre disease. They must dance themselves
+          free of it.
+      - title: The Public Domain Review, The dancing plague of 1518 (musicians)
+        url: https://publicdomainreview.org/essay/the-dancing-plague-of-1518/
+        quote: >-
+          To keep the accursed in motion and so expedite their recovery, dozens of musicians were paid to play drums, fiddles, pipes, and
+          horns, with healthy dancers brought in for further encouragement.
+      - title: Popular Science, The mysterious dancing plague (with historian John Waller)
+        url: https://www.popsci.com/science/dancing-plague-medieval-strasbourg/
+        quote: >-
+          City leaders determined that the best course of action was to keep the dancers dancing, so they cleared the outdoor grain market,
+          built a stage, and hired musicians.
+      - title: Discover Magazine, Dancing till death
+        url: https://www.discovermagazine.com/dancing-till-death-the-mystery-behind-dancing-manias-42954
+        quote: >-
+          But the compulsion continued to spread, capturing more and more victims, many of whom were stuck swaying until they ultimately
+          collapsed from fatigue or died.
+      - title: The Public Domain Review, The dancing plague of 1518 (the ban)
+        url: https://publicdomainreview.org/essay/the-dancing-plague-of-1518/
+        quote: The council went further, prohibiting almost all dance and music in the city until September.
+      - title: Royal Museums Greenwich, The Great Plague
+        url: https://www.rmg.co.uk/stories/royal-history/great-plague
+        quote: In the City, the keeping of dogs, cats, and other domestic animals was banned and the dog-catcher destroyed over 4,000 dogs.
+      - title: 'US National Library of Medicine, 1900: Honolulu destroyed in the Great Fire'
+        url: https://www.nlm.nih.gov/nativevoices/timeline/736.html
+        quote: >-
+          buildings are systematically torched by order of the Honolulu Board of Health as a means of stopping the spread of bubonic plague.
+          On January 20, every fireman in Honolulu watches helplessly as the wind scatters embers to the wooden spires of Kaumakapili
+          Church. Soon 38 acres are engulfed.
+    tags:
+      - history
+      - dancing-plague
+  - id: cicada-wing-flick-fungus
+    type: bluff
+    prompt: Some parasites change how their host behaves. Only one of these is real. Which one?
+    image:
+      src: img/c2.webp
+      alt: Underside of a dead cicada; the rear end of its body is replaced by a chalky white plug
+      credit: Katja Schulz, via iNaturalist and Wikimedia Commons. CC BY 4.0. Cropped, metadata removed.
+      show: reveal
+    answer: A fungus makes male cicadas flick their wings like females, which draws in new males to infect.
+    bluffs:
+      - A worm makes crickets climb tall trees at night, where birds eat them and spread its eggs.
+      - A fluke makes the shells of snails glow in the dark, which draws in owls that then carry it.
+    explanation: >-
+      A female cicada answers a singing male with a flick of her wings. Infected males copy the signal, so healthy males try to mate with
+      them and pick up the spores. The bluffs twist two real parasites: hairworms drive crickets into water, where the worms find a mate,
+      and a fluke puts throbbing sacs that look like caterpillars into snails.
+    references:
+      - title: Cooley and others 2018, Scientific Reports (infected males)
+        url: https://www.nature.com/articles/s41598-018-19813-0
+        quote: >-
+          Stage I Massospora infections, which produce spores that are spread directly to other adult cicadas, cause males to wing-flick in
+          response to the calls of other males, with the same species-specific timing used by sexually receptive Magicicada females.
+      - title: Cooley and others 2018, Scientific Reports (healthy males)
+        url: https://www.nature.com/articles/s41598-018-19813-0
+        quote: >-
+          Male wing-flicks attract copulation attempts from conspecific males in the chorus; close contact apparently spreads the infective
+          conidiospores.
+      - title: Lovett and others 2020, PLOS Pathogens
+        url: https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1008598
+        quote: males call and females respond with wing flicks
+      - title: PLOS One 2025, Dehydration does not drive host behavioural manipulation by hairworms
+        url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0332641
+        quote: >-
+          Nematomorphs are parasitic worms of arthropods, which complete their life cycle via behavioural manipulation of their host so that
+          they can enter water to find a mate.
+      - title: National Geographic, New study upholds reputation of classic parasite
+        url: https://www.nationalgeographic.com/science/article/new-study-upholds-reputation-of-classic-parasite
+        quote: >-
+          In the light, these sacs start to throb. The effect was revolting and unforgettable to my young eyes. But it’s also compelling to
+          birds, because the sacs look very much like juicy caterpillars or grubs.
+    tags:
+      - biology
+      - cicada-fungus
+  - id: irish-famine-deaths
+    type: fermi
+    prompt: >-
+      In the 1840s a potato disease destroyed Ireland’s main food. About how many people in Ireland died of hunger and disease in the famine
+      that followed?
+    image:
+      src: img/c3.webp
+      alt: Black-and-white engraving of a thin woman in ragged clothes with two barefoot children
+      credit: >-
+        Illustrated London News, 22 December 1849, via Wikimedia Commons. Public domain. The woman is Bridget O’Donnel. Cropped, metadata
+        removed.
+      illustrates: true
+    unit: people
+    answer: 1000000
+    steps:
+      - About how many people lived in Ireland before the famine?
+      - 'What share of them died: closer to 1 in 100, 1 in 10, or 1 in 2?'
+    explanation: 'About 8 million people × nearly 1 in 8 ≈ 1 million deaths. Even more people left: some 2 million emigrated in about ten years.'
+    references:
+      - title: BBC History, The Irish Famine (Jim Donnelly)
+        url: https://www.bbc.co.uk/history/british/victorians/famine_01.shtml
+        quote: >-
+          Altogether, about a million people in Ireland are reliably estimated to have died of starvation and epidemic disease between 1846
+          and 1851, and some two million emigrated in a period of a little more than a decade (1845-55).
+      - title: BBC History, The Irish Famine (share of the population)
+        url: https://www.bbc.co.uk/history/british/victorians/famine_01.shtml
+        quote: >-
+          the Irish famine of the late 1840s, which killed nearly one-eighth of the entire population, was proportionally much more
+          destructive of human life than the vast majority of famines in modern times.
+      - title: RTÉ, The Great Irish Famine (John Crowley)
+        url: https://www.rte.ie/history/the-great-irish-famine/
+        quote: >-
+          In 1845, a potato blight arrived in Ireland that would lead to the deaths of over a million people and the emigration of even
+          more.
+      - title: Encyclopædia Britannica 1911, Ireland (census figures)
+        url: https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ireland
+        quote: The census commissioners returned the population in 1821 as 6,801,827, in 1831 as 7,767,401, and in 1841 as 8,196,597.
+    tags:
+      - history
+      - irish-famine
+  - id: mosquito-nets-shipped
+    type: fermi
+    prompt: >-
+      Nearly half the world's people live at risk of malaria, which mosquitoes spread. Bed nets treated with insecticide protect sleepers.
+      About how many of these nets were shipped worldwide from 2004 to 2023?
+    image:
+      src: img/c4.webp
+      alt: Two small children stand in front of a large pale net that hangs over a bed
+      credit: Alison Bird / USAID Africa Bureau, via Wikimedia Commons. Public domain. Resized, metadata removed.
+      illustrates: true
+    unit: nets
+    answer: 3000000000
+    steps:
+      - About how many people live where malaria is a danger? Most of these nets went to Africa south of the Sahara.
+      - How many people can sleep under one net?
+      - A net wears out. How many times must it be replaced in 20 years?
+    explanation: >-
+      If about 1 billion people need one: 1 billion ÷ 2 for each net = 500 million nets. A net lasts 3 to 4 years, so that is about 6 rounds
+      in 20 years: 500 million × 6 = 3 billion. Most of them went to Africa south of the Sahara.
+    references:
+      - title: Alliance for Malaria Prevention, 3 billion mosquito nets shipped (ReliefWeb, 2023)
+        url: https://reliefweb.int/report/world/3-billion-mosquito-nets-shipped-prevent-malaria
+        quote: >-
+          Three billion insecticide treated nets (ITNs) have been shipped since 2004 to prevent malaria, most of them to countries in
+          sub-Saharan Africa.
+      - title: PLOS One 2024, on old insecticidal nets (total to 2020)
+        url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279143
+        quote: Globally, more than 2.3 billion insecticide-treated nets
+      - title: Against Malaria Foundation, Why nets?
+        url: https://www.againstmalaria.com/WhyNets.aspx
+        quote: Each net costs about $2.00, lasts for 3 to 4 years, and protects on average two people.
+      - title: WHO, Malaria
+        url: https://www.who.int/health-topics/malaria
+        quote: In 2025, nearly half of the world's population was at risk of malaria.
+    tags:
+      - biology
+      - mosquito-nets
+  - id: mammogram-gynaecologists
+    type: bayes
+    prompt: >-
+      In 2007, 160 gynaecologists got a puzzle like this. Of 1,000 women, 10 have breast cancer. An X-ray test finds 90% of the cancers. It
+      also gives a false alarm to about 1 in 11 of the healthy women.
+    image:
+      src: img/c5.webp
+      alt: A woman seen from behind at a breast X-ray machine, with a technologist in a white coat
+      credit: National Cancer Institute (US), via Wikimedia Commons. Public domain. Cropped, metadata removed.
+      illustrates: true
+    ask: Of the women who test positive, how many really have breast cancer?
+    population: 1000
+    base_rate: 0.01
+    sensitivity: 0.9
+    false_positive_rate: 0.09
+    explanation: >-
+      Ten women have cancer and the test finds 9, but about 89 healthy women also test positive. So only about 1 in 10 positives is cancer,
+      yet just 21% of the doctors chose that answer; most chose 81% or 90%. After they learned to count people instead of percentages, 87%
+      got it right.
+    references:
+      - title: Gigerenzer and others 2007, Helping doctors and patients make sense of health statistics (doctors’ answers)
+        url: https://www.stat.berkeley.edu/~aldous/157/Papers/health_stats.pdf
+        quote: Disconcertingly, the majority of them grossly overestimated the probability of cancer, answering ‘‘90%’’ or ‘‘81%.’’
+      - title: Gigerenzer and others 2007 (share with the best answer)
+        url: https://www.stat.berkeley.edu/~aldous/157/Papers/health_stats.pdf
+        quote: The number of physicians who found the best answer, as documented in medical studies, was slightly less than chance (21%).
+      - title: Gigerenzer and others 2007 (the numbers)
+        url: https://www.stat.berkeley.edu/~aldous/157/Papers/health_stats.pdf
+        quote: Of the 990 women without cancer, about 89 nevertheless test positive
+      - title: Gigerenzer and others 2007 (after training)
+        url: https://www.stat.berkeley.edu/~aldous/157/Papers/health_stats.pdf
+        quote: >-
+          After learning during the training session how to translate conditional probabilities into natural frequencies, the gynecologists’
+          confusion disappeared; 87% of them now understood that 1 in 10 is the best answer (Fig. 2, right).
+      - title: Cochrane Colloquium 2008, Helping doctors to understand screening tests
+        url: https://abstracts.cochrane.org/2008-freiburg/helping-doctors-understand-screening-tests
+        quote: while the PPV for mammography screening is about 10%, the most frequent answer of 160 gynecologists was 90%.
+    tags:
+      - biology
+      - breast-screening
+  - id: tb-xray-prison
+    type: bayes
+    prompt: >-
+      Imagine a prison with 1,000 people, where 40 have tuberculosis (TB). Everyone gets a chest X-ray. It flags 95 in 100 of the people who
+      have TB, and 11 in 100 of the people who do not.
+    image:
+      src: img/c6.webp
+      alt: Black-and-white chest X-ray with cloudy patches in the lungs; small arrows and triangles point at them
+      credit: CDC Public Health Image Library, via Wikimedia Commons. Public domain. Metadata removed.
+      illustrates: true
+    ask: Of the people the X-ray flags, how many really have TB?
+    population: 1000
+    base_rate: 0.04
+    sensitivity: 0.95
+    false_positive_rate: 0.11
+    explanation: >-
+      The X-ray finds 38 of the 40 people with TB, but it also flags about 106 of the 960 without it. So nearly 3 in 4 alarms are false, and
+      a flagged person needs a second test. The rates are real: a Cochrane review gives them for X-rays, and about 4% of prisoners studied
+      in sub-Saharan Africa had TB.
+    references:
+      - title: Cochrane review, Symptom and chest-radiography screening for tuberculosis (finds)
+        url: https://www.cochrane.org/CD010890
+        quote: The summary sensitivity of any CXR abnormality (23 studies) was 94.7% (95% CI 92.2% to 96.4%, very low-certainty evidence)
+      - title: Cochrane review (false alarms)
+        url: https://www.cochrane.org/CD010890
+        quote: specificity was 89.1% (95% CI 85.6% to 91.8%, low-certainty evidence)
+      - title: Cochrane review (more tests)
+        url: https://www.cochrane.org/CD010890
+        quote: the need for more or fewer diagnostic tests to confirm the diagnosis (depending on screening test specificity)
+      - title: Frontiers in Public Health 2023, Tuberculosis among prisoners in sub-Saharan Africa
+        url: https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1235180/full
+        quote: >-
+          A total of 40 articles involving 59,300 prisoners were included in this systematic review and meta-analysis. The pooled prevalence
+          of tuberculosis was 4.02% (95% CI: 2.68–5.36).
+    tags:
+      - biology
+      - tuberculosis-screening
+  - id: new-hebrides-lice
+    type: flaw
+    prompt: >-
+      A classic book on statistics tells of islanders in the New Hebrides, in the Pacific. They saw that healthy people usually had lice,
+      and sick people often had none. They concluded that lice keep you healthy.
+    image:
+      src: img/c7.webp
+      alt: 'Close-up of a body louse on a black background: six clawed legs and a long body, dark red with blood'
+      credit: Janice Harney Carr, CDC, via Wikimedia Commons. Public domain. Resized, metadata removed.
+      illustrates: true
+    answer: reverse_cause
+    explanation: >-
+      The islanders saw correctly, but the cause runs the other way. Lice like a body at normal temperature; when a person gets a high
+      fever, the lice leave. So sickness drives out the lice, and the lice do not keep the sickness out.
+    references:
+      - title: Mental Floss, 10 times correlation was not causation (quotes Darrell Huff)
+        url: https://www.mentalfloss.com/science/10-times-correlation-was-not-causation
+        quote: >-
+          “Observation over the centuries had taught them that people in good health usually had lice and sick people very often did not.
+          The observation itself was accurate and sound,” writes Darrell Huff in How to Lie with Statistics.
+      - title: Mental Floss (the flaw)
+        url: https://www.mentalfloss.com/science/10-times-correlation-was-not-causation
+        quote: >-
+          Healthy people had lice because their body was just the right temperature, a perfect home for bugs. But when people ran a high
+          fever, their flesh became hot, sending the lice scattering. Lice didn’t cause good health—they preyed on it.
+      - title: Purdue University Extension, Human lice
+        url: https://extension.entm.purdue.edu/publichealth/insects/louse.html
+        quote: Body lice also spread when they leave a person with a high fever and crawl across a surface to infest a nearby individual.
+    tags:
+      - history
+      - lice
+  - id: coffee-pancreas-1981
+    type: flaw
+    prompt: >-
+      In 1981, a study compared patients with cancer of the pancreas with other hospital patients. Many of the others had stomach or bowel
+      illness and may have been told to avoid coffee. The cancer patients drank more coffee. So coffee may cause the cancer.
+    image:
+      src: img/c8.webp
+      alt: A patterned cup and saucer beside a glass coffee press on a wooden table
+      credit: Acabashi, via Wikimedia Commons. CC BY-SA 4.0. Resized, metadata removed.
+      illustrates: true
+    answer: selection
+    explanation: >-
+      The comparison group was not typical. Many people with stomach or bowel trouble had been told to avoid coffee, or had cut down by
+      themselves, so they drank less than most people. Next to them, the cancer patients looked like heavy coffee drinkers.
+    references:
+      - title: 'TeachEpi, Bias File 2: The story of coffee and pancreatic cancer (the study)'
+        url: https://www.teachepi.org/wp-content/uploads/OldTE/documents/courses/bfiles/The%20B%20Files_File2_Coffee_Final_Complete.pdf
+        quote: >-
+          Controls in the MacMahon study were selected from a group of patients hospitalized by the same physicians who had diagnosed and
+          hospitalized the cases' disease.
+      - title: TeachEpi, Bias File 2 (the flaw)
+        url: https://www.teachepi.org/wp-content/uploads/OldTE/documents/courses/bfiles/The%20B%20Files_File2_Coffee_Final_Complete.pdf
+        quote: >-
+          Patients with GI tract disease may have been discouraged from drinking coffee, which gave controls a lower prevalence of exposure
+          than seen in the source population.
+      - title: 'CTSpedia, Example: selection bias, pancreatic cancer'
+        url: https://ctspedia.org/ctspedia/egbiascancer
+        quote: >-
+          Most of the MDs were gastroenterologists whose other patients were enriched for having gastrointestinal diseases who were likely
+          advised to stop using coffee - hence these are not representative of the study base.
+    tags:
+      - history
+      - coffee-study
+  - id: tick-bite-allergy
+    type: choice
+    prompt: >-
+      In parts of the United States, a bite from the lone star tick can leave a person allergic to red meat. After eating meat, how long
+      does the allergic reaction usually take to start?
+    options:
+      - A few minutes
+      - A few hours
+      - A few days
+      - A few weeks
+    answer: A few hours
+    image:
+      src: img/d1.webp
+      alt: A small reddish-brown tick with a white dot on its back, on a blade of grass
+      credit: NIAID, 2017. CC BY 2.0, via Wikimedia Commons; cropped.
+      illustrates: true
+    explanation: >-
+      Usually 2 to 6 hours, unlike typical food allergies, so people can wake up ill in the night after an evening meal. The culprit is
+      alpha-gal, a sugar found in most mammals but not in people. The tick carries it in its saliva, and after a bite the immune system can
+      start to react to it.
+    references:
+      - title: Virginia Department of Health — Alpha-gal Syndrome fact sheet
+        url: https://www.vdh.virginia.gov/epidemiology/epidemiology/epidemiology-fact-sheets/alpha-gal-syndrome/
+        quote: >-
+          Unlike typical food allergies, AGS symptoms usually appear two to six hours after exposure and can arise suddenly following years
+          of safe meat consumption. Because these symptoms can occur several hours after exposure, people may wake up with them in the
+          middle of the night after an evening meal.
+      - title: Virginia Department of Health — Alpha-gal Syndrome fact sheet (how the tick causes it)
+        url: https://www.vdh.virginia.gov/epidemiology/epidemiology/epidemiology-fact-sheets/alpha-gal-syndrome/
+        quote: >-
+          The alpha-gal carbohydrate is found in the tick’s saliva, which is injected into a person’s skin through a tick bite. This can
+          later cause an immune response when a person eats or is otherwise exposed to meat or other products that contain the alpha-gal
+          sugar.
+      - title: 'Ticked Off: Allergic Effector Cells in the Pathogenesis of Alpha-gal Syndrome (2025), PubMed Central'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12664840/
+        quote: >-
+          Humans lack alpha-gal because they do not possess a functional GGTA1 gene encoding the alpha-1,3-galactosyltransferase required to
+          attach alpha-gal to lipids and proteins
+    tags:
+      - biology
+      - tick
+      - allergy
+  - id: chagas-discovery
+    type: choice
+    prompt: >-
+      Kissing bugs spread Chagas disease in the Americas. The disease is named after the doctor who discovered it in 1909. In which country
+      did he make the discovery?
+    options:
+      - Brazil
+      - Argentina
+      - Mexico
+      - Peru
+    answer: Brazil
+    image:
+      src: img/d2.webp
+      alt: A long-legged brown insect with a narrow head standing on human skin
+      credit: CDC / World Health Organization, 1976. Public domain, via Wikimedia Commons.
+      illustrates: true
+    explanation: >-
+      Carlos Chagas went to Lassance, a small Brazilian railway town, to fight malaria, and there he found the new disease. He described the
+      illness, the parasite that causes it and the bug that carries it, a unique feat for one researcher.
+    references:
+      - title: WHO — Chagas disease (American trypanosomiasis) fact sheet
+        url: https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)
+        quote: >-
+          Chagas disease is named after Carlos Chagas, a Brazilian physician and researcher who on 14 April 1909 diagnosed the disease in a
+          person for the first time.
+      - title: Pesquisa FAPESP — Chagas (on the 1909 discovery in Lassance, Brazil)
+        url: https://revistapesquisa.fapesp.br/en/chagas/
+        quote: >-
+          Doctor Carlos Ribeiro Justiniano Chagas arrived in Lassance in June 1907, with a mission to battle an outbreak of malaria that had
+          interrupted the work on the extension of the Central do Brasil railway in the northern part of the State of Minas Gerais.
+      - title: 'Heart Failure Awareness Day: A Tribute to the Genius Carlos Chagas (2019), PubMed Central'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6684175/
+        quote: >-
+          A unique fact in the history of Medicine, in which a single researcher describes the vector, the etiological agent, identifies the
+          hosts and attempts to identify the clinical forms of the disease.
+    tags:
+      - history
+      - chagas
+      - parasite
+  - id: plague-mask-date
+    type: mythfact
+    prompt: Doctors during the Black Death of the 1340s wore the famous beaked plague-doctor mask.
+    answer: myth
+    image:
+      src: img/d3.webp
+      alt: An old engraving of a figure in a long coat, a hat and a mask with a long beak
+      credit: Published by Paul Fürst, about 1656. Public domain, via Wikimedia Commons.
+      show: reveal
+    explanation: >-
+      The beak, filled with perfume and herbs, first appears in the 1600s, about three centuries after the Black Death. Doctors in the 1340s
+      held bags of herbs soaked in vinegar to their noses instead.
+    references:
+      - title: University of Münster, Religion and Politics Cluster — The extraordinary career of the Plague Doctor
+        url: https://www.uni-muenster.de/Religion-und-Politik/en/aktuelles/schwerpunkte/epidemien/03_Thema_Masken.html
+        quote: In the Middle Ages, at the time of the Great Plague (1347-1351), doctors did not yet wear masks against the plague.
+      - title: University of Münster, Religion and Politics Cluster — The extraordinary career of the Plague Doctor (what doctors did instead)
+        url: https://www.uni-muenster.de/Religion-und-Politik/en/aktuelles/schwerpunkte/epidemien/03_Thema_Masken.html
+        quote: they held bags of aromatic herbs soaked in vinegar in front of their noses when visiting the sick.
+      - title: National Geographic — Why plague doctors wore those strange beaked masks
+        url: https://www.nationalgeographic.com/history/article/plague-doctors-beaked-masks-coronavirus
+        quote: >-
+          In 17th-century Europe, the physicians who tended to plague victims wore a costume that has since taken on sinister overtones:
+          they covered themselves head to toe and wore a mask with a long bird-like beak.
+    tags:
+      - history
+      - plague
+  - id: armadillo-leprosy
+    type: mythfact
+    prompt: In the southern United States, scientists have linked some human cases of leprosy to wild armadillos.
+    answer: fact
+    image:
+      src: img/d4.webp
+      alt: An armadillo with a banded shell walking through dry grass
+      credit: John and Karen Hollingsworth, US Fish and Wildlife Service. Public domain, via Wikimedia Commons.
+      illustrates: true
+    explanation: >-
+      In 2011 researchers reported the same strain of the leprosy germ in wild armadillos and in many local patients. The risk is low:
+      leprosy does not spread easily, and it is rare in the United States.
+    references:
+      - title: Truman et al. (2011), Probable Zoonotic Leprosy in the Southern United States, New England Journal of Medicine
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3138484
+        quote: >-
+          Wild armadillos and many patients with leprosy in the southern United States are infected with the same strain of M. leprae.
+          Armadillos are a large natural reservoir for M. leprae, and leprosy may be a zoonosis in the region.
+      - title: Sharma et al. (2015), Zoonotic Leprosy in the Southeastern United States, Emerging Infectious Diseases (CDC)
+        url: https://wwwnc.cdc.gov/eid/article/21/12/15-0501_article
+        quote: >-
+          Leprosy is not highly communicable, and knowledge about potential transmission of the infection through armadillos can help reduce
+          the overall risk for disease among persons who come in contact with these animals or environments contaminated by them.
+    tags:
+      - biology
+      - leprosy
+  - id: crimean-war-diagram
+    type: choice
+    prompt: >-
+      Florence Nightingale drew this chart in 1858. Each wedge is one month of the Crimean War, and the pale blue part shows British
+      soldiers who died of disease. In which month did disease kill the most?
+    options:
+      - September 1854
+      - January 1855
+      - March 1855
+      - June 1855
+    answer: January 1855
+    image:
+      src: img/d0.webp
+      alt: An old printed chart with two circles made of pale blue, pink and grey wedges, one wedge for each month
+      credit: Florence Nightingale, 1858. Public domain, via Wikimedia Commons; the key text has been removed.
+    explanation: >-
+      In January 1855 disease killed 2,761 soldiers, against 83 killed by wounds. Nightingale drew the chart to show politicians and army
+      officials at a glance that preventable disease killed far more soldiers than battle did.
+    references:
+      - title: MacTutor History of Mathematics, University of St Andrews — Florence Nightingale
+        url: https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/
+        quote: >-
+          Deaths in the British field hospitals reached a peak during January 1855, when 2,761 soldiers died of contagious diseases, 83 from
+          wounds and 324 from other causes making a total of 3,168.
+      - title: >-
+          Nightingale's monthly mortality data (HistData dataset), Rdatasets: month, year, army size, then deaths from disease, wounds and
+          other causes
+        url: https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Nightingale.csv
+        quote: 1855-01-01,Jan,1855,32393,2761,83,324
+      - title: 'Science Museum, London — Florence Nightingale: The Pioneer Statistician'
+        url: https://www.sciencemuseum.org.uk/objects-and-stories/florence-nightingale-pioneer-statistician
+        quote: >-
+          With her mortality diagram, Nightingale wanted MPs and army officials to get a quick visual understanding of the scale of the
+          problem, counteracting their entrenched belief that soldiers died from wounds rather than unsanitary hospitals.
+    tags:
+      - history
+      - public-health
+      - crimean-war
+  - id: tanganyika-1962
+    type: bluff
+    prompt: >-
+      In 1962 an outbreak began at a girls' boarding school in Tanganyika (now Tanzania) and spread to nearby villages. What did the people
+      affected have?
+    answer: Fits of laughing
+    bluffs:
+      - Fits of dancing
+      - Fits of yawning
+    image:
+      src: img/d5.webp
+      alt: A town spread along a green valley under a cloudy sky
+      credit: 'Bukoba, Tanzania, about 25 miles from the school. Photo: Anders S, 2002. Public domain, via Wikimedia Commons.'
+      illustrates: true
+    explanation: >-
+      Pupils and then villagers had attacks of laughing and crying that lasted for hours, and the school had to close. Tests for food
+      poisoning and toxic substances found nothing: researchers now explain it as mass psychogenic illness, in which symptoms spread through
+      a group with no physical cause.
+    references:
+      - title: Hempelmann (2007), The laughter of the 1962 Tanganyika 'laughter epidemic', Humor 20(1)
+        url: https://argia.eus/fitxategiak/ckfinder/files/Hempelmann2007.pdf
+        quote: Attacks of laughing and crying lasting for a few hours, in a few cases up to a maximum of 16 days, with an average of 7 days
+      - title: Hempelmann (2007), The laughter of the 1962 Tanganyika 'laughter epidemic', Humor 20(1) (the cause)
+        url: https://argia.eus/fitxategiak/ckfinder/files/Hempelmann2007.pdf
+        quote: It is argued that the event is a motor-variant case of mass psychogenic illness of which laughter is one common symptom.
+      - title: Investigating 'mass hysteria' in early postcolonial Uganda, Journal of the History of Medicine and Allied Sciences (2015)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4988490
+        quote: >-
+          described how a “disease” of “laughing, crying and restlessness” had started the previous year at a mission-run girls’ school
+          twenty-five miles from Bukoba, Tanganyika.
+    tags:
+      - history
+      - mass-hysteria
+  - id: mystery-round1
+    type: mystery
+    prompt: Name the disease.
+    clues:
+      - It kills tens of thousands of people every year, mostly in Asia and Africa.
+      - Once its symptoms begin, it is almost always fatal.
+      - Some patients panic at the sight of water.
+      - In 1885 Louis Pasteur tried his new vaccine against it on a nine-year-old boy.
+      - In up to 99% of human cases, a dog passes it on with a bite.
+    answer: Rabies
+    image:
+      src: img/d6.webp
+      alt: A painting of a bearded man in a laboratory who looks at a glass jar
+      credit: Louis Pasteur, painted by Albert Edelfelt, 1885. Public domain, via Wikimedia Commons.
+      show: reveal
+    explanation: >-
+      Rabies is caused by a virus that attacks the nervous system. A vaccine given promptly after the bite can stop the virus before it gets
+      there, and Joseph Meister, the boy whom Pasteur treated, survived.
+    references:
+      - title: WHO — Rabies fact sheet
+        url: https://www.who.int/news-room/fact-sheets/detail/rabies
+        quote: In up to 99% of the human rabies cases, dogs are responsible for virus transmission.
+      - title: WHO — Rabies fact sheet (symptoms)
+        url: https://www.who.int/news-room/fact-sheets/detail/rabies
+        quote: >-
+          Furious rabies results in hyperactivity, excitable behaviour, hallucinations, lack of coordination, hydrophobia (fear of water)
+          and aerophobia (fear of drafts or of fresh air).
+      - title: WHO — Rabies fact sheet (treatment)
+        url: https://www.who.int/news-room/fact-sheets/detail/rabies
+        quote: >-
+          However, rabies deaths are preventable with prompt post exposure prophylaxis (PEP) by stopping the virus from reaching the central
+          nervous system.
+      - title: Institut Pasteur — The history of the first rabies vaccination in 1885
+        url: https://www.pasteur.fr/en/research-journal/news/history-first-rabies-vaccination-1885
+        quote: >-
+          In July 1885, nine-year-old Joseph Meister from Alsace was bitten 14 times by a rabid dog. His mother, Marie-Angélique, had heard
+          of a scientist called Louis Pasteur who was vaccinating rabid dogs. She went to Paris and begged him to save her son.
+    tags:
+      - biology
+      - rabies
+  - id: zombie-ant-height
+    type: choice
+    prompt: >-
+      In a Thai rainforest, a fungus infects carpenter ants that nest high in the trees. Before the ant dies, the fungus makes it climb down
+      and bite onto the underside of a leaf, where the fungus then grows out of its body. About how high above the ground is that leaf,
+      usually?
+    options:
+      - About 2 cm
+      - About 25 cm
+      - About 2 metres
+      - About 10 metres
+    answer: About 25 cm
+    image:
+      src: img/d7.webp
+      alt: A dead ant fixed to a green leaf, with a thin stalk that grows out of its body
+      credit: David P. Hughes and Maj-Britt Pontoppidan, 2009 (PLoS ONE). CC BY 2.5, via Wikimedia Commons.
+      illustrates: true
+    explanation: >-
+      Most of the dead ants hung about 25 cm above the ground, on the north side of the plant, where the conditions suit the fungus; on ants
+      that researchers moved elsewhere, it did not grow normally. The final bite comes at about noon, and the jaw muscles waste away, so the
+      ant stays locked on.
+    references:
+      - title: >-
+          Hughes et al. (2011), Behavioral mechanisms and morphological symptoms of zombie ants dying from fungal infection, BMC Ecology
+          11:13
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3118224/
+        quote: Host mortality is concentrated in patches (graveyards) where ants die on sapling leaves ca. 25 cm above the soil surface
+      - title: >-
+          Hughes et al. (2011), Behavioral mechanisms and morphological symptoms of zombie ants dying from fungal infection, BMC Ecology
+          11:13 (the final bite)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3118224/
+        quote: >-
+          Transitions from erratic wandering to death grips on a leaf vein were abrupt and synchronized around solar noon. We show that the
+          mandibles of ants penetrate deeply into vein tissue and that this is accompanied by extensive atrophy of the mandibular muscles.
+      - title: Scientific American — Fungus makes zombie ants do all the work (2009)
+        url: https://www.scientificamerican.com/article/fungus-makes-zombie-ants/
+        quote: >-
+          Most had: a) found their way to the north side of the plant, b) chomped on a leaf about 25 centimeters above the ground, c)
+          selected a leaf in an environment with 94 to 95 percent humidity and d) ended up in a location with temperatures between 20 and 30
+          degrees Celsius.
+      - title: Scientific American — Fungus makes zombie ants do all the work (the ants that were moved)
+        url: https://www.scientificamerican.com/article/fungus-makes-zombie-ants/
+        quote: >-
+          Those ants that were left where O. unilateralis directed them grew normal, healthy hyphae (fungal threads) within several days,
+          but those that had been moved never did.
+    tags:
+      - biology
+      - fungus
+  - id: semmelweis-handwashing
+    type: timeline
+    prompt: >-
+      When did a doctor in Vienna first make medical students wash their hands in a chlorine solution before they examined women in
+      childbirth?
+    events:
+      - year: 1789
+        label: French Revolution begins
+      - year: 1859
+        label: Darwin publishes On the Origin of Species
+      - year: 1927
+        label: Lindbergh flies the Atlantic alone
+    options:
+      - 1765
+      - 1847
+      - 1885
+      - 1910
+    answer: 1847
+    label: Semmelweis brings in hand-washing
+    explanation: >-
+      Ignaz Semmelweis brought in the rule in May 1847, years before anyone knew that germs cause disease. Deaths of mothers on his ward
+      fell from about 10% a year to about 1% in 1848, yet many doctors refused to believe him.
+    references:
+      - title: Loudon (2013), Ignaz Phillip Semmelweis' studies of death in childbirth, James Lind Library
+        url: https://www.jameslindlibrary.org/illustrating/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth
+        quote: >-
+          It was in May 1847 that Semmelweis insisted that medical students should wash their hands in disinfectants before entering the
+          first clinic.
+      - title: Loudon (2013), Ignaz Phillip Semmelweis' studies of death in childbirth, James Lind Library (death rates before)
+        url: https://www.jameslindlibrary.org/illustrating/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth
+        quote: >-
+          From 1840 through 1846, the maternal mortality rate in the first clinic was 98.4 per 1,000 births, while the rate in the second
+          clinic – the midwives clinic – was only 36.2 per 1,000 births.
+      - title: Loudon (2013), Ignaz Phillip Semmelweis' studies of death in childbirth, James Lind Library (death rate after)
+        url: https://www.jameslindlibrary.org/illustrating/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth
+        quote: In 1848, the maternal mortality rate in the first clinic fell to 12.7 per 1000 births
+      - title: Science History Institute — Ignaz Semmelweis
+        url: https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/
+        quote: >-
+          This significant discovery was not recognized in his lifetime: colleagues in the medical community refused to believe that they
+          were causing patients to die through the transmission of infectious material.
+    tags:
+      - history
+      - hygiene
+  - id: smallpox-last-case
+    type: map
+    prompt: >-
+      In 1977 a hospital cook became the last person in the world known to catch smallpox in the wild, rather than from a laboratory. Which
+      pin marks the town where he lived?
+    pins:
+      - name: Merca, Somalia
+        lat: 1.72
+        lon: 44.77
+      - name: Addis Ababa, Ethiopia
+        lat: 9.03
+        lon: 38.74
+      - name: Nairobi, Kenya
+        lat: -1.29
+        lon: 36.82
+      - name: Khartoum, Sudan
+        lat: 15.5
+        lon: 32.56
+    answer: Merca, Somalia
+    region:
+      - 28
+      - -6
+      - 50
+      - 19
+    explanation: >-
+      Ali Maow Maalin of Merca, Somalia, fell ill in October 1977 and survived; smallpox was declared wiped out in 1979. He later worked for
+      years to help wipe out polio in Somalia.
+    references:
+      - title: Our World in Data — Smallpox
+        url: https://ourworldindata.org/smallpox
+        quote: >-
+          The last variola major infection was recorded in Bangladesh in October 1975, while the last variola minor infection occurred two
+          years later in Merka, Somalia, on October 26th, 1977.
+      - title: Poc (Pox), a term for various infectious diseases in the history of public health and epidemiology (2023), PubMed Central
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10468184/
+        quote: Containment measures were immediately implemented, first in the Merca region, where Maalin lived, and later throughout Somalia.
+      - title: Global Polio Eradication Initiative — Remembering Ali Maalin
+        url: https://polioeradication.org/news/remembering-ali-maalin/
+        quote: Ali Maow Maalin was born in 1954 and worked as a hospital cook. Aged 23, he contracted the smallpox virus.
+      - title: Global Polio Eradication Initiative — Remembering Ali Maalin (his polio work)
+        url: https://polioeradication.org/news/remembering-ali-maalin/
+        quote: At the time, he was still serving with WHO as a district polio officer as part of the global polio eradication programme.
+      - title: WHO — Smallpox, questions and answers
+        url: https://www.who.int/news-room/questions-and-answers/item/smallpox
+        quote: Smallpox was officially declared eradicated in 1979.
+    tags:
+      - history
+      - smallpox
+  - id: incubation-order
+    type: order
+    prompt: >-
+      The incubation period is the time between catching an infection and the first symptoms. Put these in order, shortest usual incubation
+      period first. (Kuru is a rare brain disease of Papua New Guinea.)
+    items:
+      - Flu
+      - Measles
+      - Hepatitis B
+      - Kuru
+    labels:
+      - About 2 days
+      - 1 to 2 weeks
+      - 1 to 6 months
+      - Years, sometimes over 50
+    image:
+      src: img/d8.webp
+      alt: A round virus particle, coloured orange and purple, seen through an electron microscope
+      credit: Influenza virus. CDC / Dr Erskine Palmer and Dr M. L. Martin, 1981. Public domain, via Wikimedia Commons.
+      illustrates: true
+    explanation: >-
+      Kuru spread through funeral rites that were banned in the 1950s, yet people still fell ill from it in this century, some of them more
+      than 50 years after they caught it. Flu shows up in about two days, measles in one to two weeks and hepatitis B in one to six months.
+    references:
+      - title: WHO — Influenza (seasonal) fact sheet
+        url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+        quote: The time from infection to illness, known as the incubation period, is about 2 days, but ranges from 1–4 days.
+      - title: ECDC — Facts about seasonal influenza
+        url: https://www.ecdc.europa.eu/en/seasonal-influenza/facts
+        quote: On average, the incubation period for seasonal influenza is two days, but ranges from one to four days.
+      - title: WHO — Measles fact sheet
+        url: https://www.who.int/news-room/fact-sheets/detail/measles
+        quote: Symptoms of measles usually begin 7–14 days after exposure to the virus.
+      - title: ECDC — Facts about measles
+        url: https://www.ecdc.europa.eu/en/measles/facts
+        quote: >-
+          The prodrome starts after a 10–12-day incubation period and is characterised by fever, conjunctivitis, coryza, cough and
+          bronchiolitis.
+      - title: ECDC — Facts about hepatitis B
+        url: https://www.ecdc.europa.eu/en/hepatitis-b/facts
+        quote: The incubation period is between 30−180 days, with most acute cases being recognised 30−60 days after infection
+      - title: UKHSA — Immunisation against infectious disease (Green Book), chapter 18, hepatitis B
+        url: >-
+          https://assets.publishing.service.gov.uk/media/699c8d35e1c6bad1576fbc01/Green-book-on-immunisation-hepatitis-B-chapter_-_05022026.pdf
+        quote: The incubation period ranges from 40 to 160 days
+      - title: Alpers (2008), The epidemiology of kuru, Philosophical Transactions of the Royal Society B
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2577135/
+        quote: >-
+          The prohibition of this practice in the 1950s led to the decline in the epidemic, which has been prolonged into the present
+          century by incubation periods that may exceed 50 years.
+    tags:
+      - biology
+      - incubation
+  - id: polio-1988-paralysed
+    type: fermi
+    prompt: >-
+      In 1988 the world began a campaign to wipe out polio, a virus that can paralyse a child for life. It was then common in more than 125
+      countries. About how many children did it paralyse each year, worldwide?
+    unit: children a year
+    steps:
+      - How many babies are born in the world each year?
+      - In 1988, what share of children had not yet had the polio vaccine?
+      - Most children who catch polio never feel ill. What share of infections might end in paralysis?
+    answer: 350000
+    image:
+      src: img/d9.webp
+      alt: A long box on wheels; the head of a dummy patient rests outside one end
+      credit: An iron lung, a breathing machine for polio patients, about 1950. Wellcome Collection. CC BY 4.0, via Wikimedia Commons.
+      illustrates: true
+    explanation: >-
+      WHO and the eradication campaign put it at about 350,000 children in 125 countries, nearly 1,000 a day. A rough estimate: about 130
+      million babies a year, perhaps half of them unprotected, gives about 65 million infections; about 1 in 200 infections paralyses, so
+      about 300,000. Wild polio cases have since fallen by more than 99%.
+    references:
+      - title: WHO — Poliomyelitis fact sheet
+        url: https://www.who.int/news-room/fact-sheets/detail/poliomyelitis
+        quote: >-
+          Cases due to wild poliovirus have decreased by over 99% since 1988, from an estimated 350 000 cases in more than 125 endemic
+          countries, to two endemic countries.
+      - title: WHO — Poliomyelitis fact sheet (share of infections)
+        url: https://www.who.int/news-room/fact-sheets/detail/poliomyelitis
+        quote: One in 200 infections leads to irreversible paralysis.
+      - title: Global Polio Eradication Initiative — General factsheet (September 2025)
+        url: https://polioeradication.org/wp-content/uploads/2025/09/GPEI-general-factsheet-20250918.pdf
+        quote: In 1988, polio paralyzed 350,000 children annually across 125 countries.
+    tags:
+      - history
+      - polio
+      - vaccine
+  - id: malaria-sniffer-dogs
+    type: bayes
+    prompt: >-
+      Imagine 400 schoolchildren. 20 of them carry malaria parasites without feeling ill. A trained dog sniffs a sock from each child. As in
+      a real study, it picks about 7 in 10 socks from carriers, and wrongly picks about 1 in 10 from the others.
+    population: 400
+    base_rate: 0.05
+    sensitivity: 0.7
+    false_positive_rate: 0.1
+    ask: Of all the children whose socks the dog picks, how many really carry the parasites?
+    image:
+      src: img/d10.webp
+      alt: A mosquito with a red, blood-filled body feeding on human skin
+      credit: A malaria mosquito. CDC / Jim Gathany, 2004. Public domain, via Wikimedia Commons.
+      illustrates: true
+    explanation: >-
+      In the real study, two dogs in the UK sniffed socks worn overnight by Gambian schoolchildren: they picked out about 70% of the
+      infected children and cleared about 90% of the rest. That sounds good, but when few children carry parasites, the healthy majority
+      makes most of the picks: here 38 false alarms against 14 real cases.
+    references:
+      - title: Inside Science (AIP) — These dogs have a nose for malaria
+        url: https://www.aip.org/inside-science/these-dogs-have-a-nose-for-malaria
+        quote: >-
+          After several weeks of training, the dogs correctly identified socks from infected children 70 percent of the time and correctly
+          identified socks from uninfected children 90 percent of the time.
+      - title: Inside Science (AIP) — These dogs have a nose for malaria (the socks)
+        url: https://www.aip.org/inside-science/these-dogs-have-a-nose-for-malaria
+        quote: >-
+          In a pilot study led by Steven Lindsay, a public health entomologist at Durham University in the U.K., nearly 600 Gambian school
+          children between the ages of 5 and 13 were tested for malaria and fitted with a pair of socks.
+      - title: Jendrny et al. (2021), Canine olfactory detection and its relevance to medical detection, BMC Infectious Diseases
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8375464/
+        quote: >-
+          Even in asymptomatic children the dogs had a sensitivity and specificity of 72% and 91%, respectively. Previously worn nylon socks
+          were presented to the two trained dogs.
+    tags:
+      - biology
+      - malaria
+      - parasite
+      - test
+  - id: farr-cholera-elevation
+    type: flaw
+    prompt: >-
+      In 1849 cholera killed far more people in London's low districts by the Thames than in those on high ground. William Farr, a
+      government statistician, concluded that the foul, damp air of low ground caused cholera.
+    answer: confounding
+    image:
+      src: img/d11.webp
+      alt: An old cartoon of a crowded, dirty London street with children beside a heap of rubbish
+      credit: From Punch magazine, 1852. Wellcome Collection. CC BY 4.0, via Wikimedia Commons.
+      illustrates: true
+    explanation: >-
+      People near the river were probably also more likely to drink dirty river water, and cholera spreads mainly in water. John Snow argued
+      this at the time, and a modern study that reworked the 1849 figures highlights the water supply. Farr himself later changed his mind.
+    references:
+      - title: UCLA Department of Epidemiology — Cholera theories and conflicts (John Snow site)
+        url: https://epi-snow.ph.ucla.edu/Stream5_additionalitems_f.html
+        quote: >-
+          Farr's findings of higher cholera mortality closer to the River Thames might well have been confounded by those living closer to
+          the River Thames being more likely to consume contaminated river water.
+      - title: UCLA Department of Epidemiology — Cholera theories and conflicts (John Snow site) (Farr changes his mind)
+        url: https://epi-snow.ph.ucla.edu/Stream5_additionalitems_f.html
+        quote: Yet later, he changed his mind as Snow's data were published, and other supporting facts appeared.
+      - title: HistData, York University (Canada) — William Farr's Data on Cholera in London, 1849
+        url: https://friendly.github.io/HistData/reference/Cholera.html
+        quote: >-
+          Farr initially believed that cholera arose from bad air ("miasma") associated with low elevation above the River Thames. John Snow
+          (1855) later showed that the disease was principally spread by contaminated water.
+      - title: HistData, York University (Canada) — William Farr's Data on Cholera in London, 1849 (title of the modern study)
+        url: https://friendly.github.io/HistData/reference/Cholera.html
+        quote: >-
+          John Snow, William Farr and the 1849 outbreak of cholera that affected London: a reworking of the data highlights the importance
+          of the water supply.
+    tags:
+      - history
+      - cholera
+      - statistics
+  - id: tb-hiv-deaths-2025
+    type: mythfact
+    prompt: In 2025, tuberculosis killed more people worldwide than HIV/AIDS did.
+    answer: fact
+    image:
+      src: img/d12.webp
+      alt: Rod-shaped bacteria in grey, seen through an electron microscope
+      credit: >-
+        Tuberculosis bacteria. CDC / Janice Carr and Dr Ray Butler, 2006. Public domain, via Wikimedia Commons; the printed scale has been
+        cropped off.
+      illustrates: true
+    explanation: >-
+      In 2025 tuberculosis (TB) killed about 1.13 million people, and AIDS-related illnesses about 570,000. TB can be cured, yet it kills
+      more people than any other single germ.
+    references:
+      - title: WHO — Tuberculosis fact sheet
+        url: https://www.who.int/news-room/fact-sheets/detail/tuberculosis
+        quote: >-
+          A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV). Globally, TB is the
+          world’s leading cause of death from a single infectious agent and ranks 13th among all causes of death.
+      - title: WHO — Tuberculosis fact sheet (cure)
+        url: https://www.who.int/news-room/fact-sheets/detail/tuberculosis
+        quote: TB is preventable and curable.
+      - title: UNAIDS — Global HIV and AIDS statistics fact sheet
+        url: https://www.unaids.org/en/resources/fact-sheet
+        quote: 570 000 [430 000–780 000] people died from AIDS-related illnesses in 2025.
+    tags:
+      - biology
+      - tuberculosis
+  - id: ulcer-cause-stress
+    type: mythfact
+    prompt: Most stomach ulcers are caused by stress.
+    answer: myth
+    image:
+      src: img/d13.webp
+      alt: A microscope view of blue-stained tissue with tiny blue rods in a pale gap
+      credit: 'Helicobacter pylori bacteria (the small rods) in a stomach. Photo: Patho. CC BY-SA 3.0, via Wikimedia Commons.'
+      show: reveal
+    explanation: >-
+      Most come from infection with a bacterium, Helicobacter pylori, or from regular use of painkillers such as ibuprofen. Stress and spicy
+      food can make the symptoms worse, but they are not the main cause.
+    references:
+      - title: NIDDK (US National Institutes of Health) — Symptoms and causes of peptic ulcers
+        url: https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes
+        quote: >-
+          The most common causes of peptic ulcers are Helicobacter pylori (H. pylori) infection and nonsteroidal anti-inflammatory drugs
+          (NSAIDs). Other causes of peptic ulcers are uncommon or rare.
+      - title: NHS — Stomach ulcer
+        url: https://www.nhs.uk/conditions/stomach-ulcer/causes/
+        quote: getting help with stress, anxiety and depression, as these things can make your symptoms worse
+      - title: NHS — Stomach ulcer (painkillers)
+        url: https://www.nhs.uk/conditions/stomach-ulcer/causes/
+        quote: regular use of anti-inflammatory painkillers (NSAIDs), such as ibuprofen
+      - title: Cleveland Clinic — Peptic ulcer disease
+        url: https://my.clevelandclinic.org/health/diseases/10350-peptic-ulcer-disease
+        quote: Foods don’t cause peptic ulcers, but some can make symptoms worse, especially spicy or acidic foods.
+    tags:
+      - biology
+      - ulcer
+  - id: quarantine-forty
+    type: mythfact
+    prompt: The word "quarantine" comes from an Italian word for "forty".
+    answer: fact
+    image:
+      src: img/d14.webp
+      alt: An old stone building with small windows and a palm tree above a rocky shore
+      credit: >-
+        The old lazaretto of Dubrovnik, Croatia, where travellers were kept apart. Photo: LBM1948, 2010. CC BY-SA 4.0, via Wikimedia
+        Commons.
+      illustrates: true
+    explanation: >-
+      From the Italian quaranta, forty. During the Black Death, port cities made ships wait at anchor for 40 days before anyone could land;
+      Ragusa (now Dubrovnik) began with 30 days in 1377, and other cities later made it 40.
+    references:
+      - title: Emerging Infectious Diseases (CDC) — Etymologia, Quarantine (2013)
+        url: https://wwwnc.cdc.gov/eid/article/19/2/ET-1902
+        quote: >-
+          From the Italian quaranta (forty), “quarantine” refers to the practice established in European port cities during the Black Death
+          requiring vessels to lie at anchor for 40 days before landing.
+      - title: Emerging Infectious Diseases (CDC) — Etymologia, Quarantine (30 days, then 40)
+        url: https://wwwnc.cdc.gov/eid/article/19/2/ET-1902
+        quote: >-
+          In 1377, the Great Council of Ragusa (modern-day Dubrovnik) established a 30-day separation period (trentino) for visitors from
+          plague-endemic areas. In the following decades, the practice spread to other cities and was extended from 30 to 40 days
+          (quarantino).
+      - title: Science Friday — The origin of the word 'quarantine'
+        url: https://www.sciencefriday.com/articles/the-origin-of-the-word-quarantine/
+        quote: >-
+          Within a century, cities extended the isolation period from 30 to 40 days, and the term changed from trentino to quarantino—the
+          root of the English word quarantine that we use today.
+    tags:
+      - history
+      - quarantine
+  - id: koala-chlamydia
+    type: mythfact
+    prompt: Chlamydia is common in many wild koala populations in Australia.
+    answer: fact
+    image:
+      src: img/d15.webp
+      alt: A koala holding on to a sloping tree trunk
+      credit: Diliff, Great Otway National Park, Australia, 2004. CC BY-SA 3.0, via Wikimedia Commons.
+      illustrates: true
+    explanation: >-
+      In some wild populations nearly 90% of koalas carry it; a few populations have none. In koalas it can cause blindness and leave
+      females unable to breed.
+    references:
+      - title: NSW Department of Climate Change, Energy, the Environment and Water — Understanding chlamydia in koalas
+        url: https://www.environment.nsw.gov.au/node/55756
+        quote: >-
+          The number of koalas infected with chlamydia varies widely between wild populations, from 0% to nearly 90% (Wildlife Health
+          Australia, 2023).
+      - title: NSW Government — Understanding chlamydia in koalas (what it does)
+        url: https://www.environment.nsw.gov.au/node/55756
+        quote: >-
+          The disease can cause infertility, particularly in female koalas. It can also result in blindness, weakness and make koalas more
+          susceptible to other threats such as dog attacks and extreme weather events like severe heat or rainfall.
+      - title: Nyari et al. (2017), Epidemiology of chlamydial infection and disease in a free-ranging koala population, PLoS One
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5744985/
+        quote: >-
+          Previous studies conducted on the prevalence of infection in wild koala populations have had varying results with some parts of
+          the country reporting high levels of infection (100%), while others have reported none
+    tags:
+      - biology
+      - koala
+      - chlamydia
+  - id: flu-1918-ages
+    type: mythfact
+    prompt: Most of the people who died in the 1918 flu pandemic were over 65.
+    answer: myth
+    image:
+      src: img/d16.webp
+      alt: A huge hall filled with rows of beds, with patients and nurses
+      credit: Emergency hospital at Camp Funston, Kansas, about 1918. National Museum of Health and Medicine. CC BY 2.0, via Wikimedia Commons.
+      show: reveal
+    explanation: >-
+      People under 65 made up over 99% of the extra flu deaths in 1918–1919, and nearly half of the dead were young adults aged 20 to 40. In
+      most flu outbreaks the very young and the very old die most.
+    references:
+      - title: Taubenberger and Morens (2006), 1918 Influenza, the Mother of All Pandemics, Emerging Infectious Diseases
+        url: https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
+        quote: persons <65 years of age accounted for >99% of all excess influenza-related deaths in 1918–1919.
+      - title: Taubenberger and Morens (2006), 1918 Influenza, the Mother of All Pandemics, Emerging Infectious Diseases (young adults)
+        url: https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
+        quote: >-
+          Overall, nearly half of the influenza-related deaths in the 1918 pandemic were in young adults 20–40 years of age, a phenomenon
+          unique to that pandemic year.
+      - title: Taubenberger and Morens (2006), 1918 Influenza, the Mother of All Pandemics, Emerging Infectious Diseases (the usual pattern)
+        url: https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
+        quote: >-
+          The curve of influenza deaths by age at death has historically, for at least 150 years, been U-shaped (Figure 2), exhibiting
+          mortality peaks in the very young and the very old, with a comparatively low frequency of deaths at all ages in between.
+      - title: >-
+          Andreasen, Viboud and Simonsen (2008), Epidemiologic characterization of the 1918 influenza pandemic summer wave in Copenhagen,
+          Journal of Infectious Diseases
+        url: >-
+          https://pandemixcenter.github.io/SpanskSyge/filer/Andreasen,%20Viboud,%20Simonsen%20-%202008%20-%20The%20Journal%20of%20infectious%20diseases%20-%20Epidemiologic%20characterization%20of%20the%201918%20influenza%20pandemic.pdf
+        quote: >-
+          Second, it had the 1918-pandemic “signature” mortality age pattern, with the highest mortality rate in young adults and sparing of
+          the elderly
+    tags:
+      - history
+      - flu-1918

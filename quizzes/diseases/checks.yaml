@@ -283,3 +283,744 @@
   verdict: pass
   date: '2026-12-21'
   note: 'Re-check after fix: all three references support the claims; no disagreeing source; sealed.'
+- id: striped-tulip-cause
+  hash: 47f672cd6c65
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; Rijksmuseum confirms 1639 and Commons confirms public domain. The picture shows only the striped
+    tulips; no leak.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC11772565/
+    - https://www.rhs.org.uk/disease/tulip-viruses
+    - https://blogs.cornell.edu/hort/2021/03/28/flower-bulb-thieves-and-viruses-at-ken-post-lab
+    - https://www.rijksmuseum.nl/en/collection/SK-A-799
+- id: sleeping-sickness-fly
+  hash: f573bae2b9cc
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; all four pictures and licences match Commons (Deer_Fly.jpg by camerashake is CC BY-SA 2.0). Only
+    the third picture fits the hint, and captions show after the reveal.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/trypanosomiasis-human-african-(sleeping-sickness)
+    - https://www.msdvetmanual.com/integumentary-system/flies/tsetse-flies
+    - https://www.fao.org/4/i0535e/i0535e01.pdf
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC12137371/
+    - https://www.who.int/news-room/fact-sheets/detail/leishmaniasis
+    - https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis
+- id: malaria-mosquito-pose
+  hash: 31e04359d5ad
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found and marker 1 sits on the raised tail of A. Anopheles picture confirmed public domain; the exact
+    Aedes file was not matched on Commons, but every Gathany/CDC Aedes file seen there is public domain. Optional:
+    marker 2 sits at the neck of A, so y 0.68 fits "head end" better.
+  opened:
+    - https://askabiologist.asu.edu/mosquito-species
+    - https://utep.edu/leb/mosquito/adslide27.htm
+    - https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-aegypti
+- id: blood-cell-shape
+  hash: 3e0b39cbcb90
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; marker 3 sits on a long pointed cell and the others match their notes. Commons confirms a healthy
+    adult smear (CC BY-SA 3.0) and Sickle Cell Anemia (5610746554) (CC BY 2.0), turned as the credit says.
+  opened:
+    - https://www.nhlbi.nih.gov/health/sickle-cell-disease
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3847285/
+- id: bee-passenger
+  hash: 5e0edbbeab5f
+  verdict: fix
+  date: '2026-12-22'
+  note: >-
+    The explanation says a 2019 study showed that the mite eats fat body, not blood. A 2024 Nature Communications study
+    (PMC10811344) found that this holds on adult bees, but that mites feed mainly on bee blood (hemolymph) on pupae.
+    Reword, for example: "In 2019 a study showed that on adult bees it mostly eats the fat body, an organ that works a
+    little like our liver; a 2024 study found that on young bees in the comb it does drink mostly blood." Add that paper
+    as a reference. Prompt, answer, markers, pictures and licences are right.
+  opened:
+    - https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/ENTO/ENTO-331/ENTO-331.html
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC6358713/
+    - https://pubmed.ncbi.nlm.nih.gov/38272866/
+- id: anson-voyage-illness
+  hash: 4237cfcaf704
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; the article ties the reopened wounds to the Anson voyage of 1740-1744. No clue names the answer,
+    the picture is hidden until the reveal, and Commons confirms it is public domain. Optional: the source says the man
+    was wounded 50 years earlier, so "50 years after he got them" is closer than "after they had healed".
+  opened:
+    - https://www.sciencehistory.org/stories/magazine/the-age-of-scurvy/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC2567249/
+    - https://medlineplus.gov/ency/article/000355.htm
+- id: car-maker-gift
+  hash: 192a640a2334
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Blog quotes found live. The Science Museum site gave 403 to curl, so its four quotes were confirmed on an archived
+    copy. Wellcome L0059089 is CC BY 4.0; the zoom steps hide the head until the whole picture shows.
+  opened:
+    - https://blog.sciencemuseum.org.uk/the-man-behind-the-motor-william-morris-and-the-iron-lung/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC7122449/
+    - https://web.archive.org/web/2025/https://www.sciencemuseum.org.uk/objects-and-stories/medicine/iron-lung
+- id: measles-usa-next
+  hash: 785958c490d5
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Every point matches the Our World in Data file and all quotes are found. The decoys start near the real line and
+    give nothing away.
+  opened:
+    - https://ourworldindata.org/grapher/measles-cases-and-death
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC12197691/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC10946219/
+- id: child-deaths-mystery
+  hash: 3967d043b097
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Every point matches the Our World in Data file and all quotes are found; the axis titles are hidden before the
+    reveal. Optional: "a share of people in the whole world" is loose, because the share is of children born; "a share,
+    in percent, for the whole world" is safer.
+  opened:
+    - https://ourworldindata.org/grapher/global-child-mortality-timeseries
+    - https://ourworldindata.org/child-mortality-in-the-past
+    - https://www.who.int/news-room/fact-sheets/detail/children-reducing-mortality
+- id: guinea-worm-log-read
+  hash: 13432d05b356
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Every point matches the Our World in Data file. The falls are 727,078, 68,684, 64,549 and 1,775, so the answer
+    holds. Optional: the sources name filters and teaching but do not say "most of the work"; "played a big part" is
+    safer.
+  opened:
+    - https://ourworldindata.org/grapher/number-of-reported-guinea-worm-dracunculiasis-cases
+    - https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)
+    - https://www.cartercenter.org/health/guinea_worm/index.html
+- id: germs-and-cures-place
+  hash: 7a7fee9e8952
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Dates 1676, 1796, 1928, 1620 and 1969 are confirmed. The Science Museum page gave 403 to curl, and its quote was
+    confirmed on an archived copy. Labels hold no dates.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC10458164/
+    - https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC10946219/
+    - https://www.nobelprize.org/prizes/medicine/1945/fleming/facts/
+    - https://www.plimoth.org/for-students/homework-help/mayflower-and-mayflower-compact
+    - https://www.nasa.gov/mission/apollo-11/
+    - https://web.archive.org/web/2025/https://www.sciencemuseum.org.uk/objects-and-stories/how-was-penicillin-developed
+- id: rinderpest-gone-timeline
+  hash: 6db2987fa217
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found. Last case 2001, declaration 2011, smallpox first: consistent across WOAH and Pirbright. The
+    Ethiopia claim matches PMC8300273.
+  opened:
+    - https://www.woah.org/en/disease/rinderpest/
+    - https://www.pirbright.ac.uk/viruses/rinderpest-virus
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC8300273/
+    - https://www.archives.gov/milestone-documents/surrender-of-germany
+    - https://www.nasa.gov/mission/apollo-11/
+    - https://history.state.gov/milestones/1989-1992/fall-of-communism
+- id: justinian-plague-port
+  hash: 68e1e4302ea2
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found, and the pin is in the right place. The true origin of the plague is debated, but the prompt asks
+    only where a historian first reported it, so the answer holds.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC4506964/
+    - https://sourcebooks.fordham.edu/source/542procopius-plague.asp
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC7500992/
+- id: smallpox-island-shape
+  hash: d1fd3cd5f5bb
+  verdict: pass
+  date: '2026-12-22'
+  note: All quotes found. Two independent sources give over a quarter and 26%; a search found no conflicting share.
+  opened:
+    - https://bshm.org.uk/?p=21175
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC4892449/
+    - https://en.wikipedia.org/wiki/1707%E2%80%9308_Iceland_smallpox_epidemic
+- id: medical-tools-order
+  hash: 724228ca8338
+  verdict: fix
+  date: '2026-12-22'
+  note: >-
+    Order, dates, pictures and licences are right. (1) The explanation says "he went through 25 more pacemakers", but
+    the cited PMC3232561 says he needed 22 pulse generators and five lead systems; write "he went through more than 20
+    pacemakers". (2) The PMC3232561 quote is not verbatim: the page says "On October 8th, 1958", not "On October 8,
+    1958".
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC6408918/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC1570491/
+    - https://www.nms.ac.uk/discover-catalogue/the-story-of-syringes
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC10504912/
+    - https://www.nobelprize.org/prizes/physics/1901/rontgen/facts/
+    - https://www.aps.org/publications/apsnews/200111/history.cfm
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3232561/
+    - https://www.medmuseum.siemens-healthineers.com/en/stories-from-the-museum/herzschrittmacher
+    - https://iiif.wellcomecollection.org/image/L0035416/info.json
+    - https://iiif.wellcomecollection.org/image/S0004181/info.json
+    - https://iiif.wellcomecollection.org/image/N0009637/info.json
+    - https://api.wellcomecollection.org/catalogue/v2/images?query=Monaural+stethoscope+designed+by+Laennec
+- id: germ-size-order
+  hash: bcee70492406
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; the sizes do not overlap and 20 to 40 flu viruses per TB bacterium is right. The picture matches
+    its credit and is CC BY.
+  opened:
+    - https://micro.magnet.fsu.edu/cells/viruses/influenzavirus.html
+    - https://wwwn.cdc.gov/phil/Details.aspx?pid=8438
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC5575044/
+    - https://www.who.int/news-room/fact-sheets/detail/trypanosomiasis-human-african-(sleeping-sickness)
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC13260322/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC10909795/
+    - https://agsci.colostate.edu/agbio/ipm-pests/scabies-2/
+    - https://api.wellcomecollection.org/catalogue/v2/works/ybej2na2
+- id: dancing-plague-music
+  hash: f35cd53a04a6
+  verdict: fix
+  date: '2026-12-22'
+  note: >-
+    The answer is true, and no source was found for either bluff. The explanation states the city's motive as fact
+    ("physicians said ... so the city built a stage"), but the cited Popular Science page says the leaders "didn't
+    explain their rationale in any known, surviving documents, so historians don't know exactly why they did this".
+    Change the first sentence to: "The city built a stage and paid dozens of musicians, probably because its physicians
+    thought that the dancers must dance themselves free of the illness." Optional: the full Spindler print is headed
+    "Anno 1418"; the crop hides this and Commons files it under 1518.
+  opened:
+    - https://publicdomainreview.org/essay/the-dancing-plague-of-1518/
+    - https://www.popsci.com/science/dancing-plague-medieval-strasbourg/
+    - https://www.discovermagazine.com/dancing-till-death-the-mystery-behind-dancing-manias-42954
+    - https://www.rmg.co.uk/stories/royal-history/great-plague
+    - https://www.nlm.nih.gov/nativevoices/timeline/736.html
+    - https://commons.wikimedia.org/wiki/File:Danse_Saint_Guy_1518_Charles_Spindler.jpg
+- id: cicada-wing-flick-fungus
+  hash: 99c93f054e57
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found. The bluffs are false as worded and as detailed as the answer. The picture is the Katja Schulz
+    photo, CC BY 4.0, shown only at the reveal.
+  opened:
+    - https://www.nature.com/articles/s41598-018-19813-0
+    - https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1008598
+    - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0332641
+    - https://www.nationalgeographic.com/science/article/new-study-upholds-reputation-of-classic-parasite
+    - https://commons.wikimedia.org/wiki/File:Massospora_cicadina_132525918.jpg
+- id: irish-famine-deaths
+  hash: 10d18580f98f
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; 8 million times one-eighth gives 1 million. The picture and its public domain status are confirmed
+    on Commons.
+  opened:
+    - https://www.bbc.co.uk/history/british/victorians/famine_01.shtml
+    - https://www.rte.ie/history/the-great-irish-famine/
+    - https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ireland
+    - https://commons.wikimedia.org/wiki/File:Irish_potato_famine_Bridget_O'Donnel.jpg
+- id: mosquito-nets-shipped
+  hash: 00d8bd56e6a6
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found. The 3 billion total was announced on 30 November 2023, so the period is right, and the estimate
+    works out. The picture is Alison Bird/USAID, public domain.
+  opened:
+    - https://reliefweb.int/report/world/3-billion-mosquito-nets-shipped-prevent-malaria
+    - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279143
+    - https://www.againstmalaria.com/WhyNets.aspx
+    - https://commons.wikimedia.org/wiki/File:Angolan_children_with_bednets_(5686769577).jpg
+    - https://www.ifrc.org/press-release/3-billion-mosquito-nets-shipped-prevent-malaria
+- id: mammogram-gynaecologists
+  hash: c41a6c6003f5
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found and the arithmetic is right (9 of about 98). Optional: both sources come from the same Gigerenzer
+    study group, so they count as one source, but it is the primary source for this 2007 session.
+  opened:
+    - https://www.stat.berkeley.edu/~aldous/157/Papers/health_stats.pdf
+    - https://abstracts.cochrane.org/2008-freiburg/helping-doctors-understand-screening-tests
+    - https://commons.wikimedia.org/wiki/File:Mammogram.jpg
+- id: tb-xray-prison
+  hash: 1bb0d2dd2826
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found and the arithmetic is right (38 of about 144, so 73% of alarms are false). The picture is the CDC
+    X-ray, public domain.
+  opened:
+    - https://www.cochrane.org/CD010890
+    - https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1235180/full
+    - https://commons.wikimedia.org/wiki/File:Tuberculosis-x-ray-1.jpg
+- id: new-hebrides-lice
+  hash: 710cc6602fae
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All three quotes are on their pages and support the reversed cause; NYC Health also says that body lice leave a
+    person with a high fever. The picture is the CDC body louse, public domain. Optional: Mental Floss speaks of head
+    lice, and the picture and the Purdue source are about body lice.
+  opened:
+    - https://www.mentalfloss.com/science/10-times-correlation-was-not-causation
+    - https://extension.entm.purdue.edu/publichealth/insects/louse.html
+    - https://commons.wikimedia.org/wiki/File:Body_lice.jpg
+- id: coffee-pancreas-1981
+  hash: defb1bad01e4
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages, and two separate teaching sources name the same selection bias. TeachEpi also
+    supports 'cut down by themselves'. Picture and CC BY-SA 4.0 licence match the Commons page.
+  opened:
+    - >-
+      https://www.teachepi.org/wp-content/uploads/OldTE/documents/courses/bfiles/The%20B%20Files_File2_Coffee_Final_Complete.pdf
+    - https://ctspedia.org/ctspedia/egbiascancer
+    - https://commons.wikimedia.org/wiki/File:Brickendon_The_Farmers_Boy_pub_cup_of_coffee_Hertfordshire_England_01.jpg
+- id: tick-bite-allergy
+  hash: b712f321a9eb
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages. CDC and Mayo Clinic also give 2 to 6 hours. The picture is a NIAID female lone star
+    tick, 2017, CC BY 2.0.
+  opened:
+    - https://www.vdh.virginia.gov/epidemiology/epidemiology/epidemiology-fact-sheets/alpha-gal-syndrome/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC12664840/
+    - https://commons.wikimedia.org/wiki/File:Female_Lone_Star_Tick_(37507787652).jpg
+- id: chagas-discovery
+  hash: 6a7fd7b7b6e0
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages; WHO gives 14 April 1909, and FAPESP places Chagas in Lassance, Brazil, and supports
+    the 'unique feat'. The picture is a Triatoma infestans nymph, CDC/WHO, public domain. Optional: the prompt could say
+    that the options are countries in the Americas, but it is fair as it is.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)
+    - https://revistapesquisa.fapesp.br/en/chagas/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC6684175/
+    - https://commons.wikimedia.org/wiki/File:Triatoma_infestans.jpg
+- id: plague-mask-date
+  hash: b692f34dcc3d
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Both sources support it; Muenster says that there is no evidence of plague masks before the 17th century. The
+    engraving shows only at the reveal, which is needed because it carries the date 1656. Public domain.
+  opened:
+    - https://www.uni-muenster.de/Religion-und-Politik/en/aktuelles/schwerpunkte/epidemien/03_Thema_Masken.html
+    - https://www.nationalgeographic.com/history/article/plague-doctors-beaked-masks-coronavirus
+    - https://commons.wikimedia.org/wiki/File:Paul_F%C3%BCrst,_Der_Doctor_Schnabel_von_Rom_(Holl%C3%A4nder_version).png
+- id: armadillo-leprosy
+  hash: 7ba20e8f40dd
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Both quotes are on their pages, and the NEJM paper also says that leprosy is rare in the United States. Some Florida
+    patients had no armadillo contact, but the prompt says only 'some human cases', so it holds. Picture and public
+    domain licence match.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3138484
+    - https://wwwnc.cdc.gov/eid/article/21/12/15-0501_article
+    - https://commons.wikimedia.org/wiki/File:Dasypus_novemcinctus.jpg
+- id: crimean-war-diagram
+  hash: c6377fec4f4a
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    MacTutor and the dataset both give 2,761 disease deaths in January 1855, the highest month (next is February,
+    2,120). The Science Museum page refuses curl (403), but WebFetch showed the quoted sentence. The chart shows the
+    answer only through its wedges, which is the task; public domain. Optional: the wedges plot yearly death rates per
+    1,000, not counts, but January 1855 is the peak by both.
+  opened:
+    - https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/
+    - https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Nightingale.csv
+    - https://www.sciencemuseum.org.uk/objects-and-stories/florence-nightingale-pioneer-statistician
+    - https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg
+- id: tanganyika-1962
+  hash: c0aba19c4d67
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages; Hempelmann also supports the school closure, the spread to villages and the negative
+    tests. Some writers criticise the 'mass hysteria' label, but the laughing is not in dispute. The picture is Bukoba,
+    2002, Anders S, public domain, and gives nothing away.
+  opened:
+    - https://argia.eus/fitxategiak/ckfinder/files/Hempelmann2007.pdf
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC4988490
+    - https://commons.wikimedia.org/wiki/File:Bukoba_View.JPG
+- id: mystery-round1
+  hash: e2902dd1a6f6
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    WHO and Institut Pasteur support every clue, and no clue names the answer. The Pasteur portrait shows only at the
+    reveal; public domain. Optional: 'Rabies is a virus' is loose; 'Rabies is caused by a virus that attacks the nervous
+    system' is more exact.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/rabies
+    - https://www.pasteur.fr/en/research-journal/news/history-first-rabies-vaccination-1885
+    - https://commons.wikimedia.org/wiki/File:Albert_Edelfelt_-_Louis_Pasteur_-_1885.jpg
+- id: zombie-ant-height
+  hash: 5bafb56e27a7
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages; the 2011 paper gives 25 cm, plus or minus 3 cm. The picture gives no scale for
+    height. CC BY 2.5 matches the Commons page. Optional: both sources go back to one research group, but that is normal
+    for this field finding.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3118224/
+    - https://www.scientificamerican.com/article/fungus-makes-zombie-ants/
+    - https://commons.wikimedia.org/wiki/File:Ophiocordyceps_unilateralis_B.png
+- id: semmelweis-handwashing
+  hash: 664f27304062
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages; May 1847 is not disputed. The rate of 98.4 per 1,000 before and 12.7 per 1,000 in
+    1848 supports 'about 10% to about 1%'. The question has no picture.
+  opened:
+    - https://www.jameslindlibrary.org/illustrating/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth
+    - https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/
+- id: smallpox-last-case
+  hash: 0fa5e076966b
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; Maalin, Merca and 1977 agree across sources, and the pin is in the right place. Optional: the
+    World Health Assembly made the formal declaration in May 1980; "certified wiped out in December 1979" would avoid a
+    challenge.
+  opened:
+    - https://ourworldindata.org/smallpox
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC10468184/
+    - https://polioeradication.org/news/remembering-ali-maalin/
+    - https://www.who.int/news-room/questions-and-answers/item/smallpox
+- id: incubation-order
+  hash: c18b5d63108d
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; the ranges do not overlap in a way that changes the order. Image, credit and public-domain licence
+    confirmed. Optional: the particle is lopsided, so drop "round" from the alt.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+    - https://www.ecdc.europa.eu/en/seasonal-influenza/facts
+    - https://www.who.int/news-room/fact-sheets/detail/measles
+    - https://www.ecdc.europa.eu/en/measles/facts
+    - https://www.ecdc.europa.eu/en/hepatitis-b/facts
+    - >-
+      https://assets.publishing.service.gov.uk/media/699c8d35e1c6bad1576fbc01/Green-book-on-immunisation-hepatitis-B-chapter_-_05022026.pdf
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC2577135/
+    - https://commons.wikimedia.org/wiki/File:Influenza_virus_particle_color.jpg
+- id: polio-1988-paralysed
+  hash: e70cb60c99f9
+  verdict: fix
+  date: '2026-12-22'
+  note: >-
+    Answer and quotes confirmed. The image alt is wrong: this is a Both-type iron lung, a design made with a plywood
+    cabinet. Change "A long metal box on wheels" to "A long box on wheels". Credit and CC BY 4.0 confirmed.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/poliomyelitis
+    - https://polioeradication.org/wp-content/uploads/2025/09/GPEI-general-factsheet-20250918.pdf
+    - >-
+      https://commons.wikimedia.org/wiki/File:Both-type_iron_lung_c._1950_presented_by_Viscount_Nuffield_t_Wellcome_L0059082.jpg
+    - https://en.wikipedia.org/wiki/Both_respirator
+    - https://collection.sciencemuseumgroup.org.uk/objects/co142778/both-type-iron-lung
+- id: malaria-sniffer-dogs
+  hash: 95bdbb73c8bf
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found. 20 carriers give 14 true picks and 380 others give 38 false picks, so 14 of 52. Image, 2004 date
+    and public-domain licence confirmed.
+  opened:
+    - https://www.aip.org/inside-science/these-dogs-have-a-nose-for-malaria
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC8375464/
+    - https://commons.wikimedia.org/wiki/File:Anopheles_stephensi.jpeg
+- id: farr-cholera-elevation
+  hash: ef7087019eef
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; the UCLA page itself names confounding. Image, 1852 date and CC BY 4.0 confirmed. Optional: the
+    modern study (Bingham 2004) also found an independent effect of elevation, so keep the wording "highlights the water
+    supply" and claim no more.
+  opened:
+    - https://epi-snow.ph.ucla.edu/Stream5_additionalitems_f.html
+    - https://friendly.github.io/HistData/reference/Cholera.html
+    - https://commons.wikimedia.org/wiki/File:A_court_for_King_Cholera_Wellcome_L0003001.jpg
+- id: tb-hiv-deaths-2025
+  hash: e0e91f2ce8de
+  verdict: fix
+  date: '2026-12-22'
+  note: >-
+    Answer true (1.13 million against 570,000; still true without the 137,000 TB deaths in people with HIV). The first
+    WHO quote is not verbatim: the page says "ranks 13th among all causes of death"; change "ranks 13 among" to "ranks
+    13th among". Image and public-domain licence confirmed.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/tuberculosis
+    - https://www.unaids.org/en/resources/fact-sheet
+    - https://commons.wikimedia.org/wiki/File:Mycobacterium_tuberculosis.jpg
+- id: ulcer-cause-stress
+  hash: 3e87eb4eef68
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found. Some studies link stress to a higher ulcer risk, but none makes it the cause of most ulcers.
+    Image, author and CC BY-SA 3.0 confirmed; it shows only at the reveal.
+  opened:
+    - https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes
+    - https://www.nhs.uk/conditions/stomach-ulcer/causes/
+    - https://my.clevelandclinic.org/health/diseases/10350-peptic-ulcer-disease
+    - https://commons.wikimedia.org/wiki/File:Helicobacter_pylori_in_a_case_of_gastritis.jpg
+- id: quarantine-forty
+  hash: 15cf7070d6be
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; no credible source disputes the origin. Image, author, 2010 date and CC BY-SA 4.0 confirmed.
+    Optional: the explanation says 40 days "during the Black Death" and then 30 days in 1377; put the 30 days first so
+    that the order is clear.
+  opened:
+    - https://wwwnc.cdc.gov/eid/article/19/2/ET-1902
+    - https://www.sciencefriday.com/articles/the-origin-of-the-word-quarantine/
+    - https://commons.wikimedia.org/wiki/File:Dubrovnik,_lazareto_3.jpg
+- id: koala-chlamydia
+  hash: f6cfd42e714d
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; other reports give about 50% in many Queensland and New South Wales populations. Image, author and
+    CC BY-SA 3.0 confirmed.
+  opened:
+    - https://www.environment.nsw.gov.au/node/55756
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC5744985/
+    - https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg
+- id: flu-1918-ages
+  hash: e73efe002a62
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found. Image and CC BY 2.0 confirmed; it shows only at the reveal. Optional: older people were not spared
+    everywhere (for example parts of South America), and "extra flu deaths" could be explained as deaths above the
+    normal number.
+  opened:
+    - https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
+    - >-
+      https://pandemixcenter.github.io/SpanskSyge/filer/Andreasen,%20Viboud,%20Simonsen%20-%202008%20-%20The%20Journal%20of%20infectious%20diseases%20-%20Epidemiologic%20characterization%20of%20the%201918%20influenza%20pandemic.pdf
+    - >-
+      https://commons.wikimedia.org/wiki/File:Emergency_hospital_during_influenza_epidemic_(NCP_1603),_National_Museum_of_Health_and_Medicine.jpg
+- id: mosquito-nets-shipped
+  hash: 08f0cd0e18e6
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All four quotes are on their pages. The 2.3 billion total to 2020 (PLOS One) agrees with 3 billion by November 2023.
+    The picture matches its alt.
+  opened:
+    - https://reliefweb.int/report/world/3-billion-mosquito-nets-shipped-prevent-malaria
+    - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279143
+    - https://www.againstmalaria.com/WhyNets.aspx
+    - https://www.who.int/health-topics/malaria
+- id: mammogram-gynaecologists
+  hash: 8be8defada81
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes found; 9 / (9 + 89) is about 1 in 10. The paper confirms 2007, 160 gynaecologists, 21% before and 87%
+    after training. Both sources are by Gigerenzer, who ran the session, so they count as one source. Picture matches
+    its alt.
+  opened:
+    - https://www.stat.berkeley.edu/~aldous/157/Papers/health_stats.pdf
+    - https://abstracts.cochrane.org/2008-freiburg/helping-doctors-understand-screening-tests
+- id: tb-xray-prison
+  hash: e6d081127874
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Quotes found; 38 true and about 106 false alarms is correct. Optional: the Cochrane rates are for 'any abnormality'
+    on the X-ray and are low or very low certainty; the explanation could say so. Picture matches its alt.
+  opened:
+    - https://www.cochrane.org/CD010890
+    - https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1235180/full
+- id: coffee-pancreas-1981
+  hash: 84695079d497
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Quotes found; TeachEpi also supports 'had cut down by themselves'. Optional: 'may have been told to avoid coffee'
+    gives most of the reasoning, so the player only has to name the flaw; the explanation could add what later studies
+    found. Picture matches its alt.
+  opened:
+    - >-
+      https://www.teachepi.org/wp-content/uploads/OldTE/documents/courses/bfiles/The%20B%20Files_File2_Coffee_Final_Complete.pdf
+    - https://ctspedia.org/ctspedia/egbiascancer
+- id: mystery-round1
+  hash: e91418dae4cd
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Quotes found; WHO also supports the deaths, Asia and Africa, and fatality clues, and the Pasteur page supports 1885,
+    the bites and survival. Clues go from general to specific. The picture shows Pasteur and is held until the reveal.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/rabies
+    - https://www.pasteur.fr/en/research-journal/news/history-first-rabies-vaccination-1885
+- id: polio-1988-paralysed
+  hash: 6b8a44d6738c
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Quotes found; the estimate sum is right (65 million / 200 = 325,000). WHO is a partner in the GPEI campaign, so both
+    sources give one shared estimate; no credible conflicting figure was seen, but no separate search was made for one.
+    Picture and alt give no number.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/poliomyelitis
+    - https://polioeradication.org/wp-content/uploads/2025/09/GPEI-general-factsheet-20250918.pdf
+- id: malaria-sniffer-dogs
+  hash: 11b990ec6c7b
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Quotes found; 14 real and 38 false picks is correct. The published figures (72% and 91%) agree with the rounded
+    ones, and the study used children without symptoms. Picture matches its alt.
+  opened:
+    - https://www.aip.org/inside-science/these-dogs-have-a-nose-for-malaria
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC8375464/
+- id: tb-hiv-deaths-2025
+  hash: e0e91f2ce8de
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    WHO quotes found. UNAIDS blocked curl; WebFetch, which reads through a small model, reported the quoted sentence on
+    the page. The WHO HIV fact sheet also gives 570 000. The answer holds even without the 137 000 TB deaths among
+    people with HIV. Picture matches its alt.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/tuberculosis
+    - https://www.unaids.org/en/resources/fact-sheet
+    - https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+- id: striped-tulip-cause
+  hash: 8ae8c924681a
+  verdict: pass
+  date: '2026-12-22'
+  note: 'All five quotes are on their pages. The image is Bollongier 1639 (Commons: public domain) and shows no answer.'
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC11772565/
+    - https://www.rhs.org.uk/disease/tulip-viruses
+    - https://blogs.cornell.edu/hort/2021/03/28/flower-bulb-thieves-and-viruses-at-ken-post-lab
+    - https://www.rijksmuseum.nl/en/collection/SK-A-799
+- id: bee-passenger
+  hash: 0c9b00b4289d
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages, and marker 2 sits next to the mite. Commons confirms Piscisgate and CC BY-SA 4.0 for
+    bee B; I could not confirm the Todd Huffman credit for bee A because Commons search was down. Optional: the alt of
+    bee B describes the disc, so it hints at the answer to a player who reads alt text.
+  opened:
+    - https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/ENTO/ENTO-331/ENTO-331.html
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC6358713/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC10811344/
+- id: anson-voyage-illness
+  hash: 6d93a904832a
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages; the old wound is from Anson's voyage of 1740-1744. The picture shows only on the
+    reveal and matches its alt. I could not confirm the Samuel Scott credit on Commons, because its search was down.
+  opened:
+    - https://www.sciencehistory.org/stories/magazine/the-age-of-scurvy/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC2567249/
+    - https://medlineplus.gov/ency/article/000355.htm
+- id: child-deaths-mystery
+  hash: 50305d818d5f
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All points match the Our World in Data file, and the engine hides the axis title and series name before the reveal.
+    Optional: 'in rich and poor countries alike' is broader than the quote, which compares historical cultures, with no
+    1800 figures by country; 'high almost everywhere' is safer.
+  opened:
+    - https://ourworldindata.org/grapher/global-child-mortality-timeseries
+    - https://ourworldindata.org/child-mortality-in-the-past
+    - https://www.who.int/news-room/fact-sheets/detail/children-reducing-mortality
+- id: guinea-worm-log-read
+  hash: df4869c46166
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All points match the Our World in Data file. The falls are about 727,000, 69,000, 65,000 and 1,800, so the answer is
+    clear.
+  opened:
+    - https://ourworldindata.org/grapher/number-of-reported-guinea-worm-dracunculiasis-cases
+    - https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)
+    - https://www.cartercenter.org/health/guinea_worm/index.html
+- id: justinian-plague-port
+  hash: fd0ede9a670a
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages. Some late sources put the origin elsewhere, but the prompt asks only where a
+    historian first reported it, so it stands. Optional: 'grain from Africa' narrows the choice to two of the four pins.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC4506964/
+    - https://sourcebooks.fordham.edu/source/542procopius-plague.asp
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC7500992/
+- id: medical-tools-order
+  hash: 9a8a203c5282
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages and the dates give the order 1816, 1895, 1958. The three pictures match their alts,
+    show no date, and match CC BY titles in the Wellcome catalogue.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC6408918/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC1570491/
+    - https://www.nobelprize.org/prizes/physics/1901/rontgen/facts/
+    - https://www.aps.org/publications/apsnews/200111/history.cfm
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3232561/
+    - https://www.medmuseum.siemens-healthineers.com/en/stories-from-the-museum/herzschrittmacher
+- id: dancing-plague-music
+  hash: fe35618eec44
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All quotes are on their pages. A search found no support for either bluff: sources say London banned or killed cats,
+    and Honolulu burned buildings. The picture (Commons: Charles Spindler, public domain) shows only on the reveal.
+  opened:
+    - https://publicdomainreview.org/essay/the-dancing-plague-of-1518/
+    - https://www.popsci.com/science/dancing-plague-medieval-strasbourg/
+    - https://www.discovermagazine.com/dancing-till-death-the-mystery-behind-dancing-manias-42954
+    - https://www.rmg.co.uk/stories/royal-history/great-plague
+    - https://www.nlm.nih.gov/nativevoices/timeline/736.html
+- id: mystery-round1
+  hash: 461dd1063dab
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    All clues are true and together fit only rabies; all four quotes are verbatim on their pages, and the picture
+    matches its alt and credit. Optional: WHO attributes the 99% to dog "bites and scratches", so the last clue could
+    end "usually with a bite". Optional: Pasteur was not a physician; Dr Grancher gave the doses, which the explanation
+    could mention.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/rabies
+    - https://www.pasteur.fr/en/research-journal/news/history-first-rabies-vaccination-1885
+    - https://commons.wikimedia.org/wiki/File:Albert_Edelfelt_-_Louis_Pasteur_-_1885.jpg
+    - https://en.wikipedia.org/wiki/Joseph_Meister
+    - https://en.wikipedia.org/wiki/Rabies

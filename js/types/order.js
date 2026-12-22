@@ -53,7 +53,7 @@ function card(it, letter, ctx, label, k, i) {
 
 export default {
   label: (q) => (isPics(q) ? 'Put the pictures in order' : 'Put them in order'),
-  how: 'Write the letters in order on your paper, for example C A D B. Only the whole order scores.',
+  how: 'Write the letters in order on your paper, from first to last. Only the whole order scores.',
   validate(q) {
     const e = [];
     if (!Array.isArray(q.items) || q.items.length < 3) e.push('needs 3 or more items, in the correct order');

@@ -17,7 +17,7 @@ rounds:
 - id: order
   title: Put them in order
   type: order
-  how: Write the letters in order on your paper, for example C A D B. Only the whole order scores.
+  how: Write the letters in order on your paper, from first to last. Only the whole order scores.
   count: 1
 - id: number
   title: Closest number wins

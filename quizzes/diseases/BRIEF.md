@@ -38,8 +38,9 @@ kind of question. The quiz has one mixed round, `r1`; each game number takes a n
   falling points of `mystery`) count as right for the pass mark only at their top score
   (mystery: any right answer); the other points are bonus.
 
-The pack holds three sets. Spare `mythfact` questions wait for a later set. No topic
-repeats anywhere in the pack, so no question can answer another one.
+The pack holds three sets, fixed by `sets:` in `quiz.yaml`. Spare `mythfact` questions wait
+for a later set. A topic may return in another set, but never twice in one set, and no
+question gives the answer to a question that comes after it.
 
 ## Pack settings
 
