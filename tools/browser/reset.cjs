@@ -13,6 +13,6 @@ const { chromium } = require('playwright');
   console.log('cancel:', await keys(), '| resume shown:', !!(await p.$('p.resume')));
   p.once('dialog', (d) => d.accept()); await p.click('text=Reset this device'); await p.waitForTimeout(800);
   console.log('accept:', await keys(), '| resume shown:', !!(await p.$('p.resume')), '| home:', !!(await p.$('li.quiz')), '| played hint:', (await p.textContent('li.quiz p.hint')).includes('played'), '| errors:', errs.length ? errs : 'none');
-  await p.screenshot({ path: 'reset.png', fullPage: true });
+  await p.screenshot({ path: (process.env.OUT || '.') + '/reset.png', fullPage: true });
   await b.close();
 })();
