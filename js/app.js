@@ -128,11 +128,21 @@ function home() {
             `Resume question set ${saved.gameNo} (${catalogue.find((c) => c.id === saved.quizId).title})`))
         : null,
       h('ul.quizzes', catalogue.map(item)),
-      h('p.sheetlink', h('button.link', { onclick: () => hostSheetPicker() }, 'Host sheet: all answers for a game'))),
+      h('p.sheetlink', h('button.link', { onclick: () => hostSheetPicker() }, 'Host sheet: all answers for a game'), ' · ',
+        h('button.link', { onclick: reset }, 'Reset this device'))),
     h('footer.site-footer',
       h('p', h('a', { href: REPO }, 'Source'), ' · ', h('a', { href: `${REPO}/blob/main/LICENSE` }, 'MIT licence'), ' · Maps: ',
         h('a', { href: 'https://www.naturalearthdata.com/' }, 'Natural Earth'), ', © ',
         h('a', { href: 'https://www.openstreetmap.org/copyright' }, 'OpenStreetMap contributors'), ' · Picture credits show with each answer.')));
+}
+
+// Forget the saved game and the sets played on this device. Only keys of this app go: other
+// sites on the same origin (GitHub Pages) share the storage.
+function reset() {
+  if (!confirm('Reset this device? It forgets the game in progress and which question sets were played.')) return;
+  for (const k of Object.keys(localStorage)) if (k.startsWith('tq:')) localStorage.removeItem(k);
+  game = null;
+  home();
 }
 
 // A saved game resumes only while the pack still deals the same questions for that set.
