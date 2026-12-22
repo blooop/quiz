@@ -142,6 +142,18 @@ node tools/test-trial.mjs  # trial panel sheets and scoring
 node tools/test-shape.mjs  # shape preview: redaction and the stripped copy
 ```
 
+Browser tests need Chrome and Playwright. They are not part of CI.
+
+```sh
+(cd tools/browser && npm install)      # once
+tools/browser/run.sh                   # app checks, and the screen fit of engine-test and diseases (about 2 minutes)
+tools/browser/run.sh inventions        # app checks and the screen fit of one quiz
+```
+
+`run.sh` starts its own server and prints counts, never question ids. The details go to a
+temporary folder. Set `CHROME` when Chrome is not at `/usr/bin/google-chrome`. `probe.cjs`
+takes a screenshot of one question and `sheet.cjs` of a whole quiz; both need a server and `BASE`.
+
 ## Licence
 
 MIT. `vendor/js-yaml.mjs` is MIT, © Vitaly Puzrin. Outline maps use

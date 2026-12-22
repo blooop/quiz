@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Browser tests of the quiz app",
+  "dependencies": { "playwright": "1.66.1" }
+}

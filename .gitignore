@@ -1,1 +1,3 @@
 tools/benchmark/private/
+tools/browser/node_modules/
+tools/browser/package-lock.json
