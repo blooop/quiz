@@ -143,7 +143,7 @@ p.big.right { color: var(--accent); }
 
 .image { margin: 1rem 0; text-align: center; }
 .image img { max-width: 100%; max-height: 45vh; border-radius: var(--radius); background: #fff; }
-.image figcaption { color: var(--faint); font-size: 0.875rem; margin-top: 0.4rem; }
+.explain p.piccredit { color: var(--faint); font-size: 0.875rem; margin-top: 1rem; }
 
 .explain { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 1.25rem; }
 .explain .label { margin: 0 0 0.2rem; color: var(--muted); font-size: 0.875rem; font-weight: 600; }
@@ -234,7 +234,8 @@ main.setup label { display: inline-flex; align-items: center; gap: 0.5rem; font-
 .timeline .strong { font-weight: 700; fill: #1f6b39; }
 .timeline .wrongmark { font-weight: 700; fill: #b3261e; }
 .pin { --pc: #fff; }
-.pin .ring { fill: none; stroke: var(--pc); stroke-width: 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1px #000); }
+.pin .ring { fill: none; stroke: var(--pc); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.pin .ringedge { fill: none; stroke: #1a1a1a; stroke-width: 6; vector-effect: non-scaling-stroke; }
 .pin .core { fill: #1a1a1a; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .pin .badge { fill: #1a1a1a; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .pin .pinlabel { fill: #fff; font-weight: 700; text-anchor: middle; font-family: var(--font); pointer-events: none; }
@@ -244,6 +245,7 @@ main.setup label { display: inline-flex; align-items: center; gap: 0.5rem; font-
 .pin.selected .badge, .pin.selected .core { fill: #fff; stroke: #1a1a1a; }
 .pin.selected .pinlabel { fill: #1a1a1a; }
 .pin.selected .ring { stroke-width: 7; }
+.pin.selected .ringedge { stroke-width: 10; }
 .pin.right { --pc: #2e9e55; }
 .pin.right .badge, .pin.right .core { fill: #1f6b39; }
 .pin.wrong { --pc: #e0453b; }
@@ -532,6 +534,15 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
   :is(.stage:has(> figure.image), .stage:has(figure.picreveal):has(.options), .stage:has(svg.silhouette):has(.options), main.revealed .stage:has(.chartfig):not(:has(.chartrow)),
     main.revealed .stage:has(svg.map):has(table), main.revealed .stage:has(svg.icons)) > div:not([class]) > :not(.figure, figure) { grid-column: 2; }
   .stage:has(> figure.image) .options, .stage:has(figure.picreveal) .options, .stage:has(svg.silhouette) .options { grid-template-columns: 1fr; }
+  /* Myth or fact beside a picture: the 2 x 6 grid and the points table fit half the screen. */
+  .stage:has(> figure.image) .confask { margin: 0; }
+  .stage:has(> figure.image) .confrow { grid-template-columns: 4.4rem repeat(6, minmax(0, 1fr)); gap: 0.35rem; }
+  .stage:has(> figure.image) .conflabel { font-size: 1.2rem; }
+  .stage:has(> figure.image) .confcell { font-size: 1.05rem; }
+  .stage:has(> figure.image) .confpick + p.how { display: none; } /* the line under the prompt says it */
+  .stage:has(> figure.image) .confask .calib { width: 100%; font-size: 1.05rem; margin: 0.6rem 0; }
+  .stage:has(> figure.image) .confask .calib :is(th, td) { padding-inline: 0.2rem; }
+  .stage:has(> figure.image) .confask .calib :is(th, td):first-child { white-space: nowrap; text-align: left; }
   /* Six flaw cards beside a picture: tighter cards, so all six fit the column. */
   .stage:has(> figure.image) .options.flaws { gap: 0.35rem; margin: 0; }
   .stage:has(> figure.image) .options.flaws .option { padding-block: 0.25rem; min-height: max(44px, 2.2rem); }

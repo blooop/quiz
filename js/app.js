@@ -76,14 +76,14 @@ function topbar(title, right) {
 function imageBlock(q, revealed) {
   if (!q.image || qType(q).ownsImage?.(q)) return null; // a type that draws its own picture (picture mystery)
   if (q.image.show === 'reveal' && !revealed) return null; // a picture that would give the answer away
+  if (revealed && qType(q).revealFigure) return null; // the reveal draws its own figure in that place
   const img = q.image;
   if (img.graphic && !showImage) {
     return h('div.image', h('button.secondary', { onclick: () => { showImage = true; renderQuestion(); } },
       'Graphic picture: tap to show'));
   }
-  // The credit shows only after the reveal: credits often name the species or the disease.
-  return h('figure.image', h('img', { src: quiz.base + img.src, alt: img.alt }),
-    h('figcaption', revealed ? img.credit : 'Picture credit shows with the answer.'));
+  // The credit shows only after the reveal, under the sources (credits often name the answer).
+  return h('figure.image', h('img', { src: quiz.base + img.src, alt: img.alt }));
 }
 
 // ---------- home: pick a quiz and a question set (game number) ----------
@@ -286,7 +286,8 @@ function renderQuestion({ keep = false } = {}) {
           h('a', { href: refLink(ref), target: '_blank', rel: 'noopener' },
             h('span.reftitle', ref.title),
             ref.quote ? h('q.refquote', ref.quote) : null,
-            h('span.refurl', `${(ref.url ?? '').replace(/^https?:\/\/(www\.)?/, '')} ↗`)))))),
+            h('span.refurl', `${(ref.url ?? '').replace(/^https?:\/\/(www\.)?/, '')} ↗`))))),
+        question.image && !type.ownsImage?.(question) ? h('p.piccredit', `Picture: ${question.image.credit}`) : null),
       h('div.actions', h('button.secondary.back', { onclick: back }, '← Back'), h('button.primary', { onclick: next }, 'Next →')));
   }
   // Animate in only when a new question arrives, not on each clue or the reveal.

@@ -81,6 +81,7 @@ function bandTable(answer) {
 }
 
 export default {
+  revealFigure: true, // every person as a square
   label: 'Test results',
   how: 'Write one whole number. Within 10% of the answer scores 3 points, within 25% scores 1.',
   validate(q) {

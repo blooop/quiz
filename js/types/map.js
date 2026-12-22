@@ -263,6 +263,7 @@ function draw(q, ctx, svg, base) {
     const bx = x + r * 1.5, by = y - r * 1.5, br = r * 1.05;
     body.append(s('g', { class: svgClass('.pin' + st.cls), ...st.attrs },
       st.attrs.onclick ? s('circle', { cx: x + r * 0.6, cy: y - r * 0.6, r: r * 3, class: 'hit' }) : null,
+      s('circle', { cx: x, cy: y, r, class: 'ringedge' }),
       s('circle', { cx: x, cy: y, r, class: 'ring' }),
       s('circle', { cx: x, cy: y, r: r * 0.22, class: 'core' }),
       s('circle', { cx: bx, cy: by, r: br, class: 'badge' }),
