@@ -94,12 +94,15 @@ function home() {
   const item = (c) => {
     let num;
     const no = nextGameNo(c.id);
-    const step = (d) => { num.value = Math.max(1, (+num.value || 1) + d); };
+    let max = Infinity; // the number of sets, once the pack file loads
+    const step = (d) => { num.value = Math.min(max, Math.max(1, (+num.value || 1) + d)); };
     const sets = h('span', '');
-    // Fill in how many sets the pack holds, once its file loads.
+    // Fill in how many sets the pack holds, once its file loads. A set past the last one
+    // only repeats questions, so the picker stops at the last set.
     fetchYaml(c.path).then((qz) => {
       const n = setCount(qz, qz.questions_per_round ?? 4);
       sets.textContent = n === 1 ? '1 question set so far.' : `${n} question sets.`;
+      if (n >= 1) { max = n; num.max = n; if (+num.value > n) num.value = n; }
     }).catch(() => {});
     return h('li.quiz',
       h('div.about', h('h2', c.title), c.description ? h('p', c.description) : null,
@@ -132,8 +135,13 @@ function home() {
         h('a', { href: 'https://www.openstreetmap.org/copyright' }, 'OpenStreetMap contributors'), ' · Picture credits show with each answer.')));
 }
 
+// A saved game resumes only while the pack still deals the same questions for that set.
+// After a pack edit (a round added or removed, a question swapped) the old game would
+// show questions in a shape the pack no longer has, so it is dropped.
 async function resume(saved) {
   quiz = await loadQuiz(saved.quizId);
+  const now = JSON.stringify(pickGame(quiz, saved.gameNo, quiz.perRound));
+  if (now !== JSON.stringify(saved.rounds)) { localStorage.removeItem(STORE); game = null; return void home(); }
   game = saved;
   route();
 }
