@@ -374,6 +374,7 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
   display: grid; place-items: center; padding: 0 0.15em; border-radius: 999px; background: #1a1a1a; color: #fff; border: 1.5px solid #fff;
   font-weight: 700; font-size: clamp(0.75rem, 2.6cqw, 1.05rem); line-height: 1;
 }
+.marker.low > b { bottom: auto; top: 78%; } /* near the top edge: the number goes below */
 .marker.pick { cursor: pointer; }
 .marker.pick::before { content: ''; position: absolute; inset: -0.6rem; border-radius: 50%; }
 .marker.selected { border-width: 5px; }

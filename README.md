@@ -77,6 +77,10 @@ the question, and one with `show: reveal` appears only with the answer; neither 
 `round`; each kind has one deck for the whole quiz, so one game never asks a question
 twice. Each question in a mixed round shows its type and how to answer.
 
+A pack with one mixed round can fix its question sets with `sets`, a list of question id
+lists, one per set, in the order of the mix. Use it to balance the sets and to keep two
+questions that touch the same fact apart. Questions in no set are spares.
+
 ```yaml
 rounds:
   - id: r1

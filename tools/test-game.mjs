@@ -30,6 +30,9 @@ assert.equal(new Set([...g1, ...g2].flatMap((r) => r.questionIds)).size, 12, 'ga
 assert.deepEqual(pickGame(mixed, 2, 3), g2, 'mixed: same game number -> same game');
 
 assert.equal(setCount(quiz, 3), 1, 'single-type rounds: the smallest pool sets the count (4 questions, 3 per game)');
+const fixed = { rounds: [{ id: 'r1', mix: [{ kind: 'choice', count: 1 }, { kind: 'mystery', count: 1 }] }], questions: mixed.questions, sets: [['choice3', 'mystery1'], ['choice0', 'mystery0']] };
+assert.deepEqual([1, 2, 3].map((n) => pickGame(fixed, n, 3)[0].questionIds), [fixed.sets[0], fixed.sets[1], fixed.sets[0]], 'fixed sets deal their own questions, then start again');
+assert.equal(setCount(fixed, 3), 2, 'fixed sets set the count');
 assert.equal(setCount(mixed, 3), 2, 'mixed: 8 choice / 4 per game = 2, mystery 2/1, picture 2/1');
 
 assert.equal(passScore(24, 0.75), 18, 'Life in the UK: 18 of 24');

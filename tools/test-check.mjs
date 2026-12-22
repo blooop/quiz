@@ -228,6 +228,10 @@ import('../js/types/index.js').then(({ TYPES }) => {
   const quoted = (quote) => ({ ...ok.questions[0], references: refs.map((r) => ({ ...r, quote })) });
   assert.deepEqual(validateQuiz({ ...ok, questions: [quoted('The sky is blue.'), ok.questions[1]] }), [], 'a reference can have a quote');
   assert.ok(validateQuiz({ ...ok, questions: [quoted('x'.repeat(301)), ok.questions[1]] }).some((e) => /quote/.test(e)), 'a long quote is refused');
+  const oneRound = { ...ok, rounds: [{ id: 'r', title: 'R', mix: [{ kind: 'choice', count: 1 }, { kind: 'mythfact', count: 1 }] }] };
+  assert.deepEqual(validateQuiz({ ...oneRound, sets: [['c', 'm']] }), [], 'fixed sets pass');
+  for (const [sets, re] of [[[['m', 'c']], /needs kind/], [[['c']], /mix has 2/], [[['c', 'x']], /unknown question/], [[['c', 'm'], ['c', 'm']], /used twice/]])
+    assert.ok(validateQuiz({ ...oneRound, sets }).some((e) => re.test(e)), `sets: ${re}`);
   const pic = (o) => validateQuiz({ ...ok, questions: [ok.questions[0], { ...ok.questions[1], answer: 'myth', image: { src: 'img/a.webp', alt: 'the answer is a myth', credit: 'x', ...o } }] });
   assert.deepEqual(pic({ show: 'reveal' }), [], 'the alt of a reveal picture may name the answer');
   assert.ok(pic({ show: 'ask' }).some((e) => /show/.test(e)), 'show takes only "reveal"');

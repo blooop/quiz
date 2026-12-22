@@ -32,7 +32,10 @@ function slice(ids, n, gameNo, seed) {
 // - mixed: `mix: [{kind, count}, ...]`; takes questions that have their own `type` (and no
 //   `round`), in the order of the list. Each kind has one deck for the whole quiz, so the
 //   rounds of one game never share a question.
+// A pack with one mixed round may fix its sets: `sets`, a list of question id lists, one per
+// game, each in the order of the mix. Games past the last one start again at the first.
 export function pickGame(quiz, gameNo, perRound) {
+  if (quiz.sets?.length) return [{ roundId: quiz.rounds[0].id, questionIds: [...quiz.sets[(gameNo - 1) % quiz.sets.length]] }];
   const need = new Map(); // kind -> questions per game across all mixed rounds
   for (const round of quiz.rounds) for (const m of round.mix ?? []) need.set(m.kind, (need.get(m.kind) ?? 0) + m.count);
   const taken = new Map(); // kind -> this game's ids, consumed round by round
@@ -56,6 +59,7 @@ export function pickGame(quiz, gameNo, perRound) {
 
 // How many different question sets (games) the quiz holds before questions repeat.
 export function setCount(quiz, perRound) {
+  if (quiz.sets?.length) return quiz.sets.length;
   const need = new Map();
   for (const round of quiz.rounds) for (const m of round.mix ?? []) need.set(m.kind, (need.get(m.kind) ?? 0) + m.count);
   const counts = [];

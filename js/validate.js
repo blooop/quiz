@@ -72,7 +72,26 @@ export function validateQuiz(quiz) {
       if (!typeErrors.length) for (const m of leaks(q, type)) err(where, m);
     }
   }
+  if (quiz.sets != null) checkSets(quiz, err);
   return errors;
+}
+
+// Fixed sets: each one follows the mix of the single mixed round, and no question repeats.
+function checkSets(quiz, err) {
+  if (!Array.isArray(quiz.sets) || !quiz.sets.length || !quiz.sets.every(Array.isArray)) return err('sets', 'must be a list of question id lists');
+  if (quiz.rounds.length !== 1 || !Array.isArray(quiz.rounds[0].mix)) return err('sets', 'needs exactly one round, with a mix');
+  const kinds = quiz.rounds[0].mix.flatMap((m) => Array(m.count).fill(m.kind));
+  const byId = new Map(quiz.questions.map((q) => [q.id, q])), used = new Set();
+  quiz.sets.forEach((ids, i) => {
+    if (ids.length !== kinds.length) err(`set ${i + 1}`, `has ${ids.length} questions, the mix has ${kinds.length}`);
+    ids.forEach((id, k) => {
+      const q = byId.get(id);
+      if (!q) err(`set ${i + 1}`, `unknown question "${id}"`);
+      else if (kindOf(q, q.type) !== kinds[k]) err(`set ${i + 1}`, `position ${k + 1} needs kind "${kinds[k]}", not "${kindOf(q, q.type)}"`);
+      if (used.has(id)) err(`set ${i + 1}`, `question "${id}" is used twice`);
+      used.add(id);
+    });
+  });
 }
 
 // Every picture of a question, as [name, image]: the question's own `image`, picture
