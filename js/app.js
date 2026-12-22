@@ -97,23 +97,26 @@ function home() {
     let max = Infinity; // the number of sets, once the pack file loads
     const step = (d) => { num.value = Math.min(max, Math.max(1, (+num.value || 1) + d)); };
     const sets = h('span', '');
+    const played = h('span', no > 1 ? (no === 2 ? ' Set 1 was played on this device.' : ` Sets 1–${no - 1} were played on this device.`) : '');
+    let startBtn;
     // Fill in how many sets the pack holds, once its file loads. A set past the last one
     // only repeats questions, so the picker stops at the last set.
     fetchYaml(c.path).then((qz) => {
       const n = setCount(qz, qz.questions_per_round ?? 4);
       sets.textContent = n === 1 ? '1 question set so far.' : `${n} question sets.`;
+      if (n >= 1 && no > n) { played.textContent = ' You played them all on this device; a replay has the same questions.'; startBtn.textContent = 'Play again'; }
       if (n >= 1) { max = n; num.max = n; if (+num.value > n) num.value = n; }
     }).catch(() => {});
     return h('li.quiz',
       h('div.about', h('h2', c.title), c.description ? h('p', c.description) : null,
-        h('p.hint', sets, no > 1 ? ` Sets 1–${no - 1} were played on this device.` : '')),
+        h('p.hint', sets, played)),
       h('div.gamepick',
         h('span.label', 'Question set'),
         h('span.stepper',
           h('button.icon', { onclick: () => step(-1), 'aria-label': 'Previous question set' }, '−'),
           num = h('input.num', { type: 'number', min: 1, value: no, 'aria-label': 'Question set number' }),
           h('button.icon', { onclick: () => step(1), 'aria-label': 'Next question set' }, '+')),
-        h('button.primary', { onclick: () => start(c.id, +num.value || 1) }, 'Start'),
+        startBtn = h('button.primary', { onclick: () => start(c.id, +num.value || 1) }, 'Start'),
         h('button.link.shapelink', { onclick: () => { location.search = `?shape=${encodeURIComponent(c.id)}&set=${+num.value || 1}`; } }, 'Shape preview')));
   };
 
@@ -159,6 +162,7 @@ async function resume(saved) {
 async function start(quizId, gameNo) {
   quiz = await loadQuiz(quizId);
   if (quiz.errors.length && !confirm(`The quiz file has problems:\n\n${quiz.errors.slice(0, 10).join('\n')}\n\nStart anyway?`)) return;
+  gameNo = Math.min(gameNo, setCount(quiz, quiz.perRound) || gameNo); // no set past the last one
   game = { quizId, gameNo, rounds: pickGame(quiz, gameNo, quiz.perRound), pos: { r: 0, q: 0, phase: 'intro', step: 1 } };
   save();
   route();
@@ -370,6 +374,7 @@ function renderOutro() {
 function renderEnd() {
   const mark = quiz.pass_mark ?? 0.75;
   const n = total();
+  const last = game.gameNo >= setCount(quiz, quiz.perRound); // a set past the last one only repeats questions
   screen(
     topbar(quiz.title, `Set ${game.gameNo}`),
     h('main.end.enter',
@@ -381,9 +386,10 @@ function renderEnd() {
       h('p.how', `Count your right answers: ${n} questions count to the pass mark. ${passScore(n, mark)} or more is a pass (${Math.round(mark * 100)}%, as in the Life in the UK test).`),
       h('p.hint', 'Each reveal says what counts as right. Bonus points do not count to the pass mark; the most points in all wins.'),
       h('p.hint', 'A player who hosted a round passes with the same percentage of the questions they answered.'),
+      last ? h('p.hint', 'That was the last question set of this quiz. There are no new questions yet.') : null,
       h('div.actions',
-        h('button.primary', { onclick: () => start(game.quizId, game.gameNo + 1) }, `Play question set ${game.gameNo + 1}`),
-        h('button.secondary', { onclick: () => home() }, 'Home'))));
+        last ? null : h('button.primary', { onclick: () => start(game.quizId, game.gameNo + 1) }, `Play question set ${game.gameNo + 1}`),
+        h(last ? 'button.primary' : 'button.secondary', { onclick: () => home() }, 'Home'))));
 }
 
 // ---------- host sheet ----------
