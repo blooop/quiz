@@ -459,6 +459,7 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
   .stage p.credit { margin: 0; }
   .stage .options.placelist.long { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stage .options.placelist .option { padding-block: 0.4rem; }
+  .stage .options.placelist.long .option { font-size: 1.15rem; line-height: 1.25; padding-inline: 0.8rem; gap: 0.6rem; }
   main.question > .actions { height: var(--bar); margin: 0; padding: 0; gap: 0.8rem; flex-wrap: nowrap; }
   main.question > .actions button { min-height: max(44px, 2.5rem); padding-block: 0.3rem; }
   main.question .explain { margin-top: 0.8rem; margin-bottom: 0.8rem; }

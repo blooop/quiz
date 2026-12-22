@@ -151,7 +151,8 @@ tools/browser/run.sh inventions        # app checks and the screen fit of one qu
 ```
 
 `run.sh` starts its own server and prints counts, never question ids. The details go to a
-temporary folder. Set `CHROME` when Chrome is not at `/usr/bin/google-chrome`. `probe.cjs`
+temporary folder. Set `CHROME` when Chrome is not at `/usr/bin/google-chrome`, or when every test fails at
+`newPage` (then use the `chrome-headless-shell` from `npx playwright install chromium`). `probe.cjs`
 takes a screenshot of one question and `sheet.cjs` of a whole quiz; both need a server and `BASE`.
 
 ## Licence

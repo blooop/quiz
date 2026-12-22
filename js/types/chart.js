@@ -338,7 +338,7 @@ function render(q, ctx) {
   // On a wide screen (a TV) the options sit beside the chart, so the chart, the options
   // and the buttons all fit on one screen without scrolling.
   const main = below ? h('div.chartrow', fig, below) : fig;
-  return h('div', main, after, q.source && ctx.revealed ? h('p.credit', `Data: ${q.source}`) : null);
+  return h('div', main, after);
 }
 
 export default {
@@ -371,6 +371,7 @@ export default {
     return [...titles, ...t.x, ...t.y];
   },
   render,
+  credits: (q) => (q.source ? `Data: ${q.source}` : null),
   pick: (q, ctx) => (mode(q) === 'next' ? { n: 4, answer: rightIndex(q, ctx.seed) } : q.options ? { n: q.options.length, answer: rightIndex(q, ctx.seed) } : null),
   answerText: (q, ctx) => {
     const m = mode(q), ri = rightIndex(q, ctx.seed);

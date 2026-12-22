@@ -287,7 +287,8 @@ function renderQuestion({ keep = false } = {}) {
             h('span.reftitle', ref.title),
             ref.quote ? h('q.refquote', ref.quote) : null,
             h('span.refurl', `${(ref.url ?? '').replace(/^https?:\/\/(www\.)?/, '')} ↗`))))),
-        question.image && !type.ownsImage?.(question) ? h('p.piccredit', `Picture: ${question.image.credit}`) : null),
+        question.image && !type.ownsImage?.(question) ? h('p.piccredit', `Picture: ${question.image.credit}`) : null,
+        type.credits?.(question) ? h('p.piccredit', type.credits(question)) : null),
       h('div.actions', h('button.secondary.back', { onclick: back }, '← Back'), h('button.primary', { onclick: next }, 'Next →')));
   }
   // Animate in only when a new question arrives, not on each clue or the reveal.

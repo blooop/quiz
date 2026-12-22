@@ -90,10 +90,10 @@ export default {
       fig,
       pinRow(ctx, q.markers.length, right(q)),
       ctx.revealed
-        ? h('div', h('p.big.right', `Marker ${q.answer}${m.note ? `: ${m.note}` : ''}`),
-          h('p.credit', 'Pictures: ', [...new Set(q.images.map((im) => im.credit))].join(' · ')))
+        ? h('p.big.right', `Marker ${q.answer}${m.note ? `: ${m.note}` : ''}`)
         : h('p.hint', isError(q) ? 'Find the marker on the mistake.' : 'Compare the two pictures. Only one marker shows the difference that matters.'));
   },
+  credits: (q) => `Pictures: ${[...new Set(q.images.map((im) => im.credit))].join(' · ')}`,
   pick: (q) => ({ n: q.markers.length, answer: right(q) }),
   answerText: (q) => `Marker ${q.answer}${q.markers[right(q)].note ? `: ${q.markers[right(q)].note}` : ''}`,
   speech: (q) => `${q.prompt} ${isError(q) ? 'Look at the picture.' : isFlicker(q) ? 'Watch the picture change.' : 'Compare the two pictures.'} Hold up 1 to ${q.markers.length} fingers.`,

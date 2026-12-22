@@ -71,8 +71,7 @@ export default {
         return h('div',
           h('p.sequence', sequence(q, ctx)),
           h('ol.options.picorder.ordered', q.items.map((it, i) => card(it, LETTERS[shown(q, ctx).indexOf(it)], ctx, q.labels?.[i], shown(q, ctx).indexOf(it), i))),
-          orderVerdict(q, ctx),
-          h('p.credit', 'Pictures: ', [...new Set(q.items.map((it) => it.credit))].join(' · ')));
+          orderVerdict(q, ctx));
       }
       return h('ol.options.picorder', shown(q, ctx).map((it, i) => card(it, LETTERS[i], ctx, null, i)));
     }
@@ -91,6 +90,7 @@ export default {
   },
   // Tap to answer: the items in the order tapped (app.js: game.pos.seq).
   sequence: (q) => ({ n: q.items.length }),
+  credits: (q) => (isPics(q) ? `Pictures: ${[...new Set(q.items.map((it) => it.credit))].join(' · ')}` : null),
   hidden: (q) => q.labels ?? [],
   // Picture alt texts and file names are scanned by the leak check itself (validate.js).
   shown: (q) => (q.items ?? []).map((it) => (it && typeof it === 'object' ? it.caption : it)).filter((t) => t != null),
