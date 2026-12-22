@@ -107,6 +107,10 @@ questions:
 - id: wald-bomber-armour
   type: flaw
   prompt: In a famous story about the Second World War, analysts studied bombers that came back from missions. Bullet holes clustered on the wings and the body, and there were few on the engines. They proposed adding armour where the holes clustered.
+  image:
+    src: img/r1-q6.webp
+    alt: Top view of a twin-engine bomber outline, with red dots for bullet holes on the wings, the body and the tail, and none on the engines
+    credit: Martin Grandjean (vector), McGeddon (picture), US Air Force (hit plot concept), via Wikimedia Commons. CC BY-SA 4.0. A drawing of an imagined damage pattern, not real data. Changed from SVG to WebP, file metadata removed.
   answer: selection
   explanation: As the story is usually told, the statistician Abraham Wald pointed out that they had looked only at planes that made it home. A plane hit in the engines tended not to come back, so the places with few holes on the returning planes were the places that needed armour. His wartime method was later used to study aircraft damage in the Korean and Vietnam wars.
   references:

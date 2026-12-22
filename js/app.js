@@ -276,7 +276,12 @@ function renderQuestion({ keep = false } = {}) {
   } else {
     body.push(
       h('section.explain', h('p.label', 'Why'), h('p', question.explanation),
-        h('ul.refs', question.references.map((ref) => h('li', h('a', { href: ref.url, target: '_blank', rel: 'noopener' }, ref.title))))),
+        h('p.label', 'Sources'),
+        h('ol.refs', question.references.map((ref) => h('li',
+          h('a', { href: refLink(ref), target: '_blank', rel: 'noopener' },
+            h('span.reftitle', ref.title),
+            ref.quote ? h('q.refquote', ref.quote) : null,
+            h('span.refurl', `${(ref.url ?? '').replace(/^https?:\/\/(www\.)?/, '')} ↗`)))))),
       h('div.actions', h('button.secondary.back', { onclick: back }, '← Back'), h('button.primary', { onclick: next }, 'Next →')));
   }
   // Animate in only when a new question arrives, not on each clue or the reveal.
@@ -295,6 +300,16 @@ function renderQuestion({ keep = false } = {}) {
 function promptEl(text) {
   const n = String(text).length;
   return h('h1.prompt' + (n > 140 ? '.longer' : n > 80 ? '.long' : ''), text);
+}
+
+// The link of a reference opens the page at its quote, highlighted (a text fragment; a
+// browser that does not know them, or does not find the words, opens the top of the page).
+// Long quotes go in as first words,last words: the browser marks everything between.
+function refLink({ url, quote }) {
+  if (!quote || url.includes('#')) return url;
+  const enc = (s) => encodeURIComponent(s).replace(/-/g, '%2D');
+  const w = quote.trim().split(/\s+/);
+  return `${url}#:~:text=${w.length > 12 ? `${enc(w.slice(0, 5).join(' '))},${enc(w.slice(-5).join(' '))}` : enc(w.join(' '))}`;
 }
 
 function fold(head, stage) {

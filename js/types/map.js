@@ -254,15 +254,20 @@ function draw(q, ctx, svg, base) {
   }
 
   if (isGrid(q)) return drawGrid(q, ctx, body, [vx, vy, vw, vh]);
-  const r = vw / 34;
+  // A hollow ring on the place, so the land under it stays visible, and the number in a
+  // small badge up and to the right of the ring.
+  const r = vw / 60;
   q.pins.forEach((p, i) => {
     const [x, y] = proj.fwd(p.lon, p.lat);
     const st = pickState(ctx, i, p.name === q.answer);
+    const bx = x + r * 1.5, by = y - r * 1.5, br = r * 1.05;
     body.append(s('g', { class: svgClass('.pin' + st.cls), ...st.attrs },
-      st.attrs.onclick ? s('circle', { cx: x, cy: y, r: r * 1.6, class: 'hit' }) : null,
-      s('circle', { cx: x, cy: y, r }),
-      s('text', { x, y: y + r * 0.38, class: 'pinlabel', style: `font-size:${r * 1.1}px` }, String(i + 1)),
-      revealed ? s('text', { x, y: y + r * 2.4, class: 'placelabel', style: `font-size:${r * 0.9}px` }, p.name) : null));
+      st.attrs.onclick ? s('circle', { cx: x + r * 0.6, cy: y - r * 0.6, r: r * 3, class: 'hit' }) : null,
+      s('circle', { cx: x, cy: y, r, class: 'ring' }),
+      s('circle', { cx: x, cy: y, r: r * 0.22, class: 'core' }),
+      s('circle', { cx: bx, cy: by, r: br, class: 'badge' }),
+      s('text', { x: bx, y: by + br * 0.4, class: 'pinlabel', style: `font-size:${br * 1.15}px` }, String(i + 1)),
+      revealed ? s('text', { x, y: y + r * 3, class: 'placelabel', style: `font-size:${vw / 38}px` }, p.name) : null));
   });
 }
 

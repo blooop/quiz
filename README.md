@@ -65,7 +65,10 @@ Fork the repo, then turn on GitHub Pages (Settings → Pages → deploy from `ma
 can set `count`, the number of questions it asks in one game (default:
 `questions_per_round`). Each question
 needs an `id`, a `round`, a `prompt`, an `explanation` and **at least two
-`references`** (`title` + `url`). The check refuses a question with fewer.
+`references`** (`title` + `url`). The check refuses a question with fewer. A reference
+can also have a `quote`: the exact words on the page that support the answer. The answer
+screen shows it, and the link opens the page at those words. `node tools/check-quotes.mjs
+<quiz-id>` checks that each quote is on its page.
 
 A round can also be **mixed**: in place of `type` it has `mix`, a list of
 `{kind, count}` in the order the round asks them. A kind is a type name, or `picture`

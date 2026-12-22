@@ -738,3 +738,14 @@
   opened:
     - https://www.computerhistory.org/tdih/September/9/
     - https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
+- id: wald-bomber-armour
+  hash: 763f860f352f
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    Picture added. The picture has no label or text and matches the prompt; credit and CC BY-SA 4.0 match the Commons
+    page. CNA reprint confirms Wald's survivor-damage memo and its later use in Korea and Vietnam; the prompt's 'famous
+    story' wording hedges the legend. AMS page gave 403.
+  opened:
+    - https://commons.wikimedia.org/wiki/File:Survivorship-bias.svg
+    - https://cna.org/reports/1980/a-method-of-estimating-plane-vulnerability

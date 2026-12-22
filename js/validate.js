@@ -3,6 +3,7 @@ import { TYPES } from './types/index.js';
 import { kindOf } from './game.js';
 
 export const MIN_REFERENCES = 2;
+export const MAX_QUOTE = 300;
 const KINDS = [...Object.keys(TYPES), 'picture'];
 
 export function validateQuiz(quiz) {
@@ -57,6 +58,7 @@ export function validateQuiz(quiz) {
     refs.forEach((ref, i) => {
       if (!ref || !ref.title) err(where, `reference ${i + 1} needs a title`);
       if (!ref || !/^https?:\/\//.test(ref.url ?? '')) err(where, `reference ${i + 1} needs an http(s) url`);
+      if (ref?.quote != null && (typeof ref.quote !== 'string' || !ref.quote.trim() || ref.quote.length > MAX_QUOTE)) err(where, `reference ${i + 1}: quote must be text of ${MAX_QUOTE} characters at most`);
     });
     for (const [name, img] of imagesOf(q)) {
       if (!img || typeof img !== 'object') { err(where, `${name} must be {src, alt, credit}`); continue; }

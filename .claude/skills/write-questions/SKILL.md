@@ -81,6 +81,11 @@ question or an answer only when that person asks for it.
   a university, museum, government agency or open-access paper.
 - Each reference supports the exact claim, at the precision stated. A paper about the
   parasite in general is not a source for a number about it.
+- Each reference has a `quote`: the one or two sentences on the page (300 characters at
+  most) that support the answer, copied word for word, from one paragraph. The answer
+  screen shows it, so a player can check the answer without a search. Together the quotes
+  cover every fact the answer depends on. Run `node tools/check-quotes.mjs <quiz-id>`:
+  fix each NOT FOUND, and read each NO PAGE by hand.
 - An estimate that varies between sources becomes a `range`, and the prompt says
   "historians estimate" or "about".
 - A contested claim becomes a myth-or-fact question about the dispute, or is dropped.
@@ -231,6 +236,8 @@ Every picture is a real one: a photograph, a scan, a print, a patent drawing, an
 engraving, a published diagram. Never draw a diagram or an illustration yourself (SVG
 or otherwise) to stand in for one; hand-made drawings look cheap on a TV and may be
 wrong. Graphics that the app draws from data (charts, maps, timelines) are fine.
+When a story or result is usually told with one well-known real picture (a famous photo,
+chart or scan), the question shows that picture, on any question type.
 
 - **Zoom out, blurred, pixel picture** (`mystery` with `zoom_steps`, or `reveal: blur |
   pixelate` with `reveal_steps`): give 3 to 5 steps, hardest first. Check each crop by

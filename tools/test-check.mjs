@@ -2,6 +2,7 @@
 // Tests for the quiz check, mostly the answer-leak rules. Run: node tools/test-check.mjs
 import assert from 'node:assert/strict';
 import { validateQuiz } from '../js/validate.js';
+import { questionHash } from './question-hash.mjs';
 
 const refs = [{ title: 'A', url: 'https://example.org/a' }, { title: 'B', url: 'https://example.org/b' }];
 const base = { explanation: 'x', references: refs };
@@ -224,6 +225,11 @@ import('../js/types/index.js').then(({ TYPES }) => {
     { id: 'c', type: 'choice', prompt: 'Which?', options: ['Aa', 'Bb', 'Cc'], answer: 'Bb', explanation: 'x', references: refs },
     { id: 'm', type: 'mythfact', prompt: 'Sky is green.', answer: 'myth', explanation: 'x', references: refs }] };
   assert.deepEqual(validateQuiz(ok), [], 'a valid mixed quiz passes');
+  const quoted = (quote) => ({ ...ok.questions[0], references: refs.map((r) => ({ ...r, quote })) });
+  assert.deepEqual(validateQuiz({ ...ok, questions: [quoted('The sky is blue.'), ok.questions[1]] }), [], 'a reference can have a quote');
+  assert.ok(validateQuiz({ ...ok, questions: [quoted('x'.repeat(301)), ok.questions[1]] }).some((e) => /quote/.test(e)), 'a long quote is refused');
+  assert.equal(questionHash(quoted('a')), questionHash(ok.questions[0]), 'a quote does not expire a fact-check');
+  assert.notEqual(questionHash({ ...ok.questions[0], prompt: 'Who?' }), questionHash(ok.questions[0]), 'a new prompt does');
   const bad = (patch, re, msg) => assert.ok(validateQuiz({ ...ok, ...patch }).some((e) => re.test(e)), msg);
   bad({ rounds: [{ id: 'r1', title: 'R', mix: [{ kind: 'nope', count: 1 }] }] }, /unknown kind/, 'unknown kind in mix');
   bad({ questions: [{ ...ok.questions[0], round: 'r1' }] }, /is mixed/, 'question with a round that is mixed');

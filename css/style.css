@@ -148,8 +148,16 @@ p.big.right { color: var(--accent); }
 .explain { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 1.25rem; }
 .explain .label { margin: 0 0 0.2rem; color: var(--muted); font-size: 0.875rem; font-weight: 600; }
 .explain p { margin: 0.3rem 0; }
-.refs { font-size: 0.875rem; color: var(--muted); padding-left: 1.2rem; margin: 0.8rem 0 0; }
-.refs a { color: var(--muted); }
+.explain .refs { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.5rem; }
+.refs a {
+  display: grid; gap: 0.3rem; min-height: 48px; box-sizing: border-box; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line-2); border-radius: 0.5rem; color: var(--text); text-decoration: none; line-height: 1.35;
+}
+.refs a:hover, .refs a:focus-visible { border-color: currentColor; }
+.refs .reftitle { font-size: 1rem; font-weight: 600; }
+.refs .refquote { font-size: 1.05rem; }
+.refs .refurl { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+.explain p + .label { margin-top: 1.1rem; }
 
 
 /* ---------- shape preview (words as bars, pictures blurred) ---------- */
@@ -225,16 +233,29 @@ main.setup label { display: inline-flex; align-items: center; gap: 0.5rem; font-
 .timeline .eventlabel { font-size: 19px; fill: #1a1a1a; text-anchor: middle; font-weight: 500; }
 .timeline .strong { font-weight: 700; fill: #1f6b39; }
 .timeline .wrongmark { font-weight: 700; fill: #b3261e; }
-.pin circle { fill: #1a1a1a; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
-.pin .pinlabel { fill: #fff; font-weight: 700; text-anchor: middle; font-size: 22px; font-family: var(--font); pointer-events: none; }
+.pin { --pc: #fff; }
+.pin .ring { fill: none; stroke: var(--pc); stroke-width: 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1px #000); }
+.pin .core { fill: #1a1a1a; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pin .badge { fill: #1a1a1a; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.pin .pinlabel { fill: #fff; font-weight: 700; text-anchor: middle; font-family: var(--font); pointer-events: none; }
 .pin circle.hit { fill: transparent; stroke: none; }
 .pin.pick { cursor: pointer; }
-.pin.pick:hover circle:not(.hit) { fill: #444; }
-.pin.selected circle:not(.hit) { fill: #fff; stroke: #1a1a1a; stroke-width: 4; }
+.pin.pick:hover .badge { fill: #444; }
+.pin.selected .badge, .pin.selected .core { fill: #fff; stroke: #1a1a1a; }
 .pin.selected .pinlabel { fill: #1a1a1a; }
-.pin.right circle:not(.hit) { fill: #1f6b39; stroke: #fff; stroke-width: 3; }
-.pin.wrong circle:not(.hit) { fill: #b3261e; stroke: #fff; stroke-width: 3; }
+.pin.selected .ring { stroke-width: 7; }
+.pin.right { --pc: #2e9e55; }
+.pin.right .badge, .pin.right .core { fill: #1f6b39; }
+.pin.wrong { --pc: #e0453b; }
+.pin.wrong .badge, .pin.wrong .core { fill: #b3261e; }
 .pin.dim { opacity: 0.3; }
+/* Timeline pins sit under the line, not on an item, so they stay solid discs. */
+.timeline .pin circle:not(.hit) { fill: #1a1a1a; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.timeline .pin .pinlabel { font-size: 22px; }
+.timeline .pin.pick:hover circle:not(.hit) { fill: #444; }
+.timeline .pin.selected circle:not(.hit) { fill: #fff; stroke: #1a1a1a; stroke-width: 4; }
+.timeline .pin.right circle:not(.hit) { fill: #1f6b39; stroke-width: 3; }
+.timeline .pin.wrong circle:not(.hit) { fill: #b3261e; stroke-width: 3; }
 .pinrow { list-style: none; padding: 0; margin: 0.8rem 0 0; display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
 .pinbtn {
   min-width: max(48px, 3rem); min-height: max(48px, 3rem); display: grid; place-items: center;
@@ -340,15 +361,25 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
 @keyframes flick { 0%, 30% { opacity: 0; } 45%, 80% { opacity: 1; } 95%, 100% { opacity: 0; } }
 @keyframes flicklabel { 0%, 30% { opacity: 0.3; } 45%, 80% { opacity: 1; } 95%, 100% { opacity: 0.3; } }
 @keyframes flicklabel-a { 0%, 30% { opacity: 1; } 45%, 80% { opacity: 0.3; } 95%, 100% { opacity: 1; } }
+/* A hollow ring on the spot, so the detail under it stays visible, and the number in a
+   small badge up and to the right of the ring. */
 .marker {
-  position: absolute; z-index: 2; transform: translate(-50%, -50%); width: clamp(1.9rem, 7cqw, 2.8rem); height: clamp(1.9rem, 7cqw, 2.8rem);
-  display: grid; place-items: center; border-radius: 50%; background: #1a1a1a; color: #fff; border: 2px solid #fff;
-  font-weight: 700; font-size: clamp(1rem, 4cqw, 1.5rem); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  position: absolute; z-index: 2; transform: translate(-50%, -50%); width: clamp(1.4rem, 4.5cqw, 2rem); height: clamp(1.4rem, 4.5cqw, 2rem);
+  border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px #1a1a1a, inset 0 0 0 1.5px #1a1a1a; background: transparent;
+}
+.marker > b {
+  position: absolute; left: 78%; bottom: 78%; min-width: clamp(1.15rem, 3.6cqw, 1.6rem); height: clamp(1.15rem, 3.6cqw, 1.6rem);
+  display: grid; place-items: center; padding: 0 0.15em; border-radius: 999px; background: #1a1a1a; color: #fff; border: 1.5px solid #fff;
+  font-weight: 700; font-size: clamp(0.75rem, 2.6cqw, 1.05rem); line-height: 1;
 }
 .marker.pick { cursor: pointer; }
-.marker.selected { background: #fff; color: #1a1a1a; border-color: #1a1a1a; box-shadow: 0 0 0 3px #fff; }
-.marker.right { background: #1f6b39; box-shadow: 0 0 0 4px #fff, 0 0 0 8px #1f6b39; }
-.marker.wrong { background: #b3261e; }
+.marker.pick::before { content: ''; position: absolute; inset: -0.6rem; border-radius: 50%; }
+.marker.selected { border-width: 5px; }
+.marker.selected > b { background: #fff; color: #1a1a1a; border-color: #1a1a1a; }
+.marker.right { border-color: #2e9e55; }
+.marker.right > b { background: #1f6b39; }
+.marker.wrong { border-color: #e0453b; }
+.marker.wrong > b { background: #b3261e; }
 .marker.dim { opacity: 0.4; }
 .chartfig svg.chart { background: #f4f2ec; display: block; margin: 0 auto; width: min(100%, calc(46vh * 1000 / 560)); aspect-ratio: 1000 / 560; max-height: none; }
 .chart .grid { stroke: #d9d5ca; stroke-width: 1.5; }
@@ -457,7 +488,8 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
   .stage .pinrow { margin: 0; gap: 0.5rem; }
   .stage .pinbtn { min-width: max(44px, 2.7rem); min-height: max(44px, 2.7rem); }
   .stage .figure .credit, .stage .figfoot { margin: 0; }
-  .stage figure.image img { max-width: 100%; max-height: calc(100cqh - 1.6rem); }
+  /* The picture gives way to its credit, however many lines the credit takes. */
+  .stage figure.image > img { flex: 0 1 auto; min-height: 0; max-width: 100%; max-height: calc(100cqh - 1.6rem); object-fit: contain; }
   .stage .revealbox { width: min(100%, calc((100cqh - 2.8rem) * var(--ar))); }
   /* Two pictures side by side (compare): each picture box fits its half. */
   .stage .compare { display: grid; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
@@ -475,9 +507,11 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
   /* A chart beside its options (chart.js: .chartrow). */
   .stage .chartrow { display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: minmax(0, 1fr); gap: 1.2rem; align-items: center; }
   .stage .chartrow .chartfig { flex: none; height: 100%; }
-  .stage .chartrow .chartfig svg.chart { width: min(100%, calc(100cqh * 1.7857)); max-height: none; }
-  .stage .chartrow .options.thumbs { grid-template-columns: 1fr 1fr; }
-  .stage .thumbopt .thumb { max-height: calc(50cqh - 3rem); }
+  .stage .chartrow .chartfig svg.chart { width: min(100%, calc((100cqh - var(--foot)) * 1.7857)); max-height: none; }
+  /* The option charts share the height of the row, so they never grow past it. */
+  .stage .chartrow .options.thumbs { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); height: 100%; margin: 0; }
+  .stage .chartrow .option.thumbopt { min-height: 0; }
+  .stage .chartrow .thumbopt .thumb { flex: 1 1 0; min-height: 0; }
   .stage .options.thumbs:not(.chartrow *) .thumb { max-height: calc(100cqh - 2.5rem); }
   .stage .options.flaws .option { padding-block: 0.45rem; }
 
@@ -498,6 +532,11 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
   :is(.stage:has(> figure.image), .stage:has(figure.picreveal):has(.options), .stage:has(svg.silhouette):has(.options), main.revealed .stage:has(.chartfig):not(:has(.chartrow)),
     main.revealed .stage:has(svg.map):has(table), main.revealed .stage:has(svg.icons)) > div:not([class]) > :not(.figure, figure) { grid-column: 2; }
   .stage:has(> figure.image) .options, .stage:has(figure.picreveal) .options, .stage:has(svg.silhouette) .options { grid-template-columns: 1fr; }
+  /* Six flaw cards beside a picture: tighter cards, so all six fit the column. */
+  .stage:has(> figure.image) .options.flaws { gap: 0.35rem; margin: 0; }
+  .stage:has(> figure.image) .options.flaws .option { padding-block: 0.25rem; min-height: max(44px, 2.2rem); }
+  .stage:has(> figure.image) .options.flaws .flaw { gap: 0; line-height: 1.2; }
+  .stage:has(> figure.image) .options.flaws .flaw small { font-size: 0.9rem; }
   main.revealed .stage:has(svg.icons) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
   .stage p.arith, .stage p.ask.muted { font-size: 1.05rem; line-height: 1.35; margin: 0; }
   main.revealed .stage .calib.bands { margin: 0; }

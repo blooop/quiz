@@ -5,4 +5,9 @@ const canon = (v) => Array.isArray(v) ? v.map(canon)
   : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])]))
   : v;
 
-export const questionHash = (q) => createHash('sha256').update(JSON.stringify(canon(q))).digest('hex').slice(0, 12);
+// A reference's quote is evidence for the question, not part of it (check-quotes.mjs checks it
+// against the page), so a new quote does not expire the recorded check.
+const content = (q) => (Array.isArray(q?.references)
+  ? { ...q, references: q.references.map((r) => { if (!r || typeof r !== 'object') return r; const { quote, ...rest } = r; return rest; }) } : q);
+
+export const questionHash = (q) => createHash('sha256').update(JSON.stringify(canon(content(q)))).digest('hex').slice(0, 12);

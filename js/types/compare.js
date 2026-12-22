@@ -17,7 +17,7 @@ const aspects = new Map();
 function markers(q, ctx) {
   return q.markers.map((m, i) => {
     const st = pickState(ctx, i, i === right(q));
-    return h('span.marker' + st.cls, { ...st.attrs, style: `left:${m.x * 100}%;top:${m.y * 100}%`, 'aria-label': `Marker ${i + 1}` }, String(i + 1));
+    return h('span.marker' + st.cls, { ...st.attrs, style: `left:${m.x * 100}%;top:${m.y * 100}%`, 'aria-label': `Marker ${i + 1}` }, h('b', String(i + 1)));
   });
 }
 
