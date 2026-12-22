@@ -749,3 +749,25 @@
   opened:
     - https://commons.wikimedia.org/wiki/File:Survivorship-bias.svg
     - https://cna.org/reports/1980/a-method-of-estimating-plane-vulnerability
+- id: mf-wright-flight-747-wing
+  hash: baf1e7290b22
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    First flight 36 m (120 ft); 747-8 span 68.45 m, 747-200B 59.6 m. No source disagrees, no leak. All quotes on their
+    pages (SKYbrary: a table row, read by hand).
+  opened:
+    - https://airandspace.si.edu/collection-objects/1903-wright-flyer
+    - https://www.nps.gov/articles/firstflight.htm
+    - https://skybrary.aero/aircraft/b748
+- id: mf-computer-bug-moth
+  hash: 6d803a35bd29
+  verdict: pass
+  date: '2026-12-22'
+  note: >-
+    The word for a fault was in print in 1875 and Edison used it in 1876 and 1878. The explanation says only that he was
+    already writing it, not that he coined it. No leak. All quotes on their pages.
+  opened:
+    - https://www.computerhistory.org/tdih/September/9/
+    - https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
+    - https://www.wordorigins.org/big-list-entries/bug

@@ -18,12 +18,16 @@ questions:
   references:
   - title: Royal Museums Greenwich, What is longitude?
     url: https://www.rmg.co.uk/stories/time/what-longitude
+    quote: "The Earth rotates through 360° in twenty-four hours, so one hour of time difference is equivalent to 15° of longitude."
   - title: Royal Museums Greenwich, Harrison's clocks and the longitude problem
     url: https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem
+    quote: "In order to solve the problem of longitude, Harrison aimed to devise a portable clock which kept time to within three seconds a day."
   - title: Royal Museums Greenwich, What made the search for longitude so important?
     url: https://www.rmg.co.uk/stories/time/what-made-search-longitude-so-important
+    quote: "The call for a British scheme to echo the Spanish and Dutch was answered on 9 July 1714, when Queen Anne gave her royal assent to an ‘Act for Providing a Publick Reward for such Person or Persons as Shall Discover the Longitude at Sea’."
   - title: History of Information, The Longitude Act (1714)
     url: https://historyofinformation.com/detail.php?entryid=3636
+    quote: "Harrison perfected a chronometer accurate enough to measure time at a steady rate over long periods, thus permitting the measurement of longitude by comparison of local solar time with an established standard time."
   tags: [how, impact, navigation]
 - id: bell-patent-drawing
   type: choice
@@ -50,8 +54,10 @@ questions:
   references:
   - title: Google Patents, US174465A, Improvement in telegraphy (A. G. Bell)
     url: https://patents.google.com/patent/US174465A/en
+    quote: "The undulatory current passing through the electro-magnet f influences its armature h to copy the motion of the armature c. A similar sound to that uttered into A is then heard to proceed from L."
   - title: American Heritage, Did Bell steal the telephone?
     url: https://www.americanheritage.com/did-bell-steal-telephone
+    quote: "Nearly a month before, on February 14, 1876, Bell’s attorneys had submitted his application for a patent that included the idea of a talking telegraph, or telephone."
   tags: [how, history, telephone]
 - id: bubble-wrap-wallpaper
   type: bluff
@@ -64,14 +70,19 @@ questions:
   references:
   - title: Stevens Institute of Technology, Pop sensation Bubble Wrap Appreciation Day has a Stevens connection
     url: https://www.stevens.edu/news/pop-sensation-bubble-wrap-appreciation-day-has-stevens-connection
+    quote: "At first the inventors were stumped as to its best use — an arty three-dimensional wallpaper, their original idea, was quickly tossed aside, as was insulation (which probably made more sense)."
   - title: Smithsonian Magazine, The accidental invention of Bubble Wrap
     url: https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/
+    quote: "They were trying to create a textured wallpaper in 1957 that would appeal to the burgeoning Beat generation. They put two pieces of plastic shower curtain through a heat-sealing machine but were disappointed—at first—by the results: a sheet of film with trapped air bubbles."
   - title: Core77, Did you know Bubble Wrap was invented in 1957 as 3D wallpaper that failed to sell?
     url: https://www.core77.com/posts/79543/Did-You-Know-Bubble-Wrap-was-Invented-in-1957-as-3D-Wallpaper-That-Failed-to-Sell
+    quote: "Alfred Fielding and Marc Chavannes succeeded in creating bubble wrap--but failed to sell it as 3D freaking wallpaper. Undeterred, the pair subsequently formed the Sealed Air Corporation and began selling their invention for packaging applications."
   - title: National Inventors Hall of Fame, László Bíró
     url: https://invent.org/inductees/laszlo-josef-biro
+    quote: "Ink for fountain pens was easy to smudge because it needed time to dry, yet ink used in newspaper printing presses dried much faster, leaving dry paper with a smudge-free product."
   - title: Calderdale Museums, Percy Shaw
     url: https://museums.calderdale.gov.uk/explore/famous-figures/percy-shaw
+    quote: "One foggy night when Percy was driving down the same road, he noticed a cat, sitting on a fence and noticed how its eyes pierced the darkness."
   tags: [history, everyday]
 - id: eiffel-tower-rivets
   type: fermi
@@ -86,8 +97,10 @@ questions:
   references:
   - title: Google Arts & Culture (Eiffel Tower operator), The construction of the Eiffel Tower
     url: https://artsandculture.google.com/exhibit/AQIqOkVv
+    quote: "The Tower's construction in a few figures: 18,038 metal parts ; 5,300 workshop drawings ; 50 engineers and draughtsmen ; 150 workers employed at the Levallois-Perret factory ; between 150 and 300 workers on the construction site ; 2,500,000 rivets ; 7,300 tonnes of iron ; 60 tonnes of paint."
   - title: American Society of Civil Engineers, Eiffel Tower (historic landmark)
     url: https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eiffel-tower
+    quote: "There, the bolts were removed and the segments permanently riveted together, using a total of 2,500,000 rivets."
   tags: [how, engineering]
 - id: airport-scanner-flags
   type: bayes
@@ -101,8 +114,10 @@ questions:
   references:
   - title: Scientific American, The false positive paradox explains why you misjudge risk
     url: https://www.scientificamerican.com/article/the-false-positive-paradox-explains-why-you-misjudge-risk/
+    quote: "When a disease has a small-enough base rate in the population, even highly accurate tests will produce more false positives than true positives."
   - title: 'Plus Magazine (University of Cambridge), Maths in a minute: false positives'
     url: https://plus.maths.org/content/comment/7909
+    quote: "Continuing on, the 10 women with breast cancer split into 9 women (or 90%) who correctly test positive, and 1 woman (or 10%) who incorrectly tests negative."
   tags: [how, detectors]
 - id: wald-bomber-armour
   type: flaw
@@ -116,8 +131,10 @@ questions:
   references:
   - title: CNA, A method of estimating plane vulnerability based on damage of survivors (Wald's memoranda, 1980 reprint)
     url: https://cna.org/reports/1980/a-method-of-estimating-plane-vulnerability
+    quote: "Unfortunately, this work was never published externally, although some copies of his original memoranda have been available and his methodology has been employed in the analysis of data from both the Korean and Vietnam Wars."
   - title: American Mathematical Society Feature Column, The legend of Abraham Wald
     url: https://www.ams.org/samplings/feature-column/fc-2016-06
+    quote: "It follows that hits on the more vulnerable parts were less likely to be found on returning planes than hits on the less vulnerable parts, since planes receiving hits on the more vulnerable parts were less likely to return to provide data."
   tags: [impact, aircraft]
 - id: telephone-homes-depression
   type: chart
@@ -141,6 +158,7 @@ questions:
     url: https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states
   - title: Hagley Museum and Library, By 1930, almost 41% of American housing units featured a telephone
     url: https://www.hagley.org/research/news/hagley-vault/1930-almost-41-american-housing-units-featured-telephone
+    quote: "But the Depression undid many of these gains. By 1933, more than 2.5 million households had cancelled their service and fewer than a third of American homes were reachable by phone."
   tags: [impact, telephone]
 - id: penny-red-corner-letters
   type: compare
@@ -164,8 +182,10 @@ questions:
   references:
   - title: The Penny Red Collector, The Penny Red
     url: http://www.pennyreds.co.uk/
+    quote: "The reason that letters in all four corners was introduced was to significantly reduce the opportunity for people to reconstruct an unused stamp from the uncancelled parts of 2 used stamps."
   - title: Paleophilatelie.eu, The Penny Red stamp and the first dinosaur discovery, part 5
     url: https://www.paleophilatelie.eu/articles/1840s_p5.html
+    quote: "To prevent such forgeries, the Post Office introduced a new design on 1st April 1864, replacing the star-like ornaments in the upper corners with the same check letters used in the lower corners, but in reverse order (see example on the right)."
   tags: [how, history, stamps]
 - id: transport-firsts-place
   type: timeline
@@ -181,16 +201,22 @@ questions:
   references:
   - title: University of Liverpool, Victoria Gallery & Museum, Liverpool and Manchester Railway
     url: https://www.liverpool.ac.uk/victoria-gallery-and-museum/blog/2020/liverpool-and-manchester-railway/
+    quote: "They show the earliest days of the Liverpool and Manchester Railway which opened on 15 September 1830 and was the first inter-city passenger and freight railway in the world, running a timetabled service and using carriages hauled by new-fangled steam locomotives."
   - title: National Museums Scotland, The world's first passenger jet, Comet 4C
     url: https://www.nms.ac.uk/discover-catalogue/the-worlds-first-passenger-jet-comet-4c
+    quote: "The Comet's first fare-paying passenger-carrying flight was on 2 May 1952. It flew from London Heathrow to Johannesburg, South Africa and was the first commercial journey by a jet aircraft."
   - title: South African History Online, First regular jet flight leaves London for Johannesburg
     url: https://sahistory.org.za/dated-event/first-regular-jet-flight-leaves-london-johannesburg
+    quote: "On 2 May 1952 the first regular jet flight, with a Havilland Comet, left London with 36 passengers on board. It arrived in Johannesburg 18 hours later."
   - title: Mercedes-Benz Group, Benz Patent Motor Car (1885–1886)
     url: https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html
+    quote: "On January 29, 1886, Carl Benz applied for a patent for his “vehicle powered by a gas engine.” The patent – number 37435 – may be regarded as the birth certificate of the automobile."
   - title: National Army Museum, Battle of Waterloo
     url: https://www.nam.ac.uk/explore/battle-waterloo
+    quote: "The Battle of Waterloo was fought on 18 June 1815 between Napoleon’s French Army and a coalition led by the Duke of Wellington and Marshal Blücher."
   - title: NASA, Apollo 11 mission overview
     url: https://www.nasa.gov/mission/apollo-11/
+    quote: "20 July 1969—Astronaut Edwin E. Aldrin Jr., lunar module pilot, walks on the surface of the moon near the leg of the Lunar Module (LM) “Eagle” during the Apollo 11 extravehicular activity (EVA)."
   tags: [history, transport]
 - id: marconi-atlantic-receiver
   type: map
@@ -206,12 +232,16 @@ questions:
   references:
   - title: Parks Canada, Signal Hill National Historic Site, history
     url: https://parks.canada.ca/lhn-nhs/nl/signalhill/culture/histoire-history/comm
+    quote: "On December 12, 1901, Guglielmo Marconi received the first trans-Atlantic, wireless signal on Signal Hill."
   - title: History of Science Museum, University of Oxford, Atlantic crossing
     url: https://www.mhs.ox.ac.uk/marconi/exhibition/atlanticcrossing.html
+    quote: "Two wireless stations were set up in 1901: a transmitter of unprecedented power at Poldhu in Cornwall and a receiving station at St John’s in Newfoundland, where the aerial was to be raised by a balloon or a kite."
   - title: American Physical Society, This month in physics history, December 1901
     url: https://www.aps.org/apsnews/2019/11/this-month-in-physics-history
+    quote: "He supported his antenna with a kite to get better reception, and on December 12, 1901, claimed he had made a successful transmission between a power station in Cornwall to Newfoundland—a distance of 2,200 miles."
   - title: US National Park Service, Marconi and the South Wellfleet wireless
     url: https://www.nps.gov/caco/learn/historyculture/marconi.htm
+    quote: "On December 12, 1901 in St. John’s, Newfoundland, Marconi raised a kite with an antenna dangling from it. He sought to prove that radio waves could cross the Atlantic."
   tags: [history, radio]
 - id: sound-recording-order
   type: order
@@ -238,14 +268,19 @@ questions:
   references:
   - title: 'US National Park Service, Origins of sound recording: Edison''s path to the phonograph'
     url: https://www.nps.gov/edis/learn/historyculture/origins-of-sound-recording-edisons-path-to-the-phonograph.htm
+    quote: "Directly above: Edison's cylinder tinfoil phonograph of 1877."
   - title: Library of Congress blog, Inside the archival box, the first long-playing disc
     url: https://blogs.loc.gov/now-see-hear/2019/04/inside-the-archival-box-the-first-long-playing-disc/
+    quote: "Columbia Records released the first long-playing microgroove record, spinning at 33 1/3 revolutions per minute and holding about 23 minutes each side, in June, 1948."
   - title: Philips Museum, Soundtrack to people's lives
     url: https://www.philips.nl/en/a-w/philips-museum/stories/soundtrack-to-peoples-lives.html
+    quote: "The new device, the Philips Pocket Recorder EL 3300 and the accompanying cassette EL1903 were first presented to the public at the Internationale Funkausstellung [IFA] 1963 in Berlin."
   - title: What Hi-Fi?, Compact cassette tape inventor Lou Ottens has died aged 94
     url: https://www.whathifi.com/news/compact-cassette-tape-inventor-lou-ottens-has-died-aged-94
+    quote: "The cassette was debuted at the Berlin Radio Show in 1963, and was marketed as being 'smaller than a pack of cigarettes'."
   - title: What Hi-Fi?, The CD is 30 years old today
     url: https://www.whathifi.com/news/cd-30-years-old-today
+    quote: "Today’s a significant anniversary in the history of recorded music: the world's first CD players were announced in Japan on October 1st, 1982."
   tags: [history, sound]
 - id: antikythera-zoom
   type: mystery
@@ -268,10 +303,13 @@ questions:
   references:
   - title: Scientific American, Decoding an ancient computer
     url: https://www.scientificamerican.com/article/decoding-an-ancient-computer/
+    quote: "The mechanism calculated the dates of lunar and solar eclipses, modeled the moon’s subtle apparent motions through the sky to the best of the available knowledge, and kept track of the dates of events of social significance, such as the Olympic Games."
   - title: Science Museum blog, Ancient Greek computing
     url: https://blog.sciencemuseum.org.uk/ancient-greek-computing/
+    quote: "Studies conducted since have shown that the mechanism could predict astronomical positions and eclipses decades in advance, incorporating cycles from Babylonian astronomy with the Greek flair for geometry."
   - title: NYU Institute for the Study of the Ancient World, The Antikythera mechanism
     url: https://isaw.nyu.edu/people/research/antikythera-mechanism
+    quote: "The Antikythera Mechanism was a bronze gearwork device displaying chronological cycles and motions and phenomena of the heavenly bodies, made somewhere in the Hellenistic world in the second or early first century B.C."
   tags: [how, history, astronomy]
 - id: fleming-penicillin-mould
   type: mythfact
@@ -281,8 +319,10 @@ questions:
   references:
   - title: EBSCO Research Starters, Fleming discovers penicillin in molds
     url: https://www.ebsco.com/research-starters/history/fleming-discovers-penicillin-molds
+    quote: "In September, 1928, Fleming noticed that a mold was growing in a petri dish containing strains of staphylococci and that bacteria surrounding the mold were being destroyed."
   - title: Frontiers for Young Minds, Alexander Fleming, the discoverer of the antibiotic effects of penicillin
     url: https://kids.frontiersin.org/articles/10.3389/frym.2019.00159
+    quote: "Chance certainly played a role in the discovery of the first antibiotic, but the training and laboratory practice of Fleming were essential for him to identify one of the most important drugs in human history."
   tags: [history, medicine]
 - id: mf-edison-first-bulb
   type: mythfact
@@ -292,21 +332,26 @@ questions:
   references:
   - title: Linda Hall Library, Scientist of the day, Joseph Wilson Swan
     url: https://www.lindahall.org/about/news/scientist-of-the-day/joseph-wilson-swan/
+    quote: "Then, in early October of 1879, he read an article in Scientific American about an English experimenter, Joseph Swan, who had had success using carbon as a filament."
   - title: Newcastle University Special Collections blog, Sir Joseph Swan, a light that never goes out
     url: https://blogs.ncl.ac.uk/speccoll/?p=2136
+    quote: "Unsatisfied with the lamps short lifespan and inefficiency, Swan continued to work on his invention until he finally presented it to the public on 3 February 1879 when over seven hundred people viewed it in action at the Literary and Philosophical Society in Newcastle."
   tags: [history, light]
 - id: mf-wright-flight-747-wing
   type: mythfact
   prompt: The first powered aeroplane flight, in 1903, was shorter than the wingspan of a Boeing 747.
   answer: fact
-  explanation: The Wright brothers' first flight covered about 36 m (120 feet) in 12 seconds. Every model of the 747 has a wingspan of about 60 m or more, so the whole first flight would fit along one wing tip to tip.
+  explanation: The Wright brothers' first flight covered about 36 m (120 feet) in 12 seconds. The wings of a 747-8 span about 68 m, so the whole first flight would fit along one wing tip to tip.
   references:
   - title: Smithsonian National Air and Space Museum, 1903 Wright Flyer
     url: https://airandspace.si.edu/collection-objects/1903-wright-flyer
+    quote: "After building and testing three full-sized gliders, the Wrights' first powered airplane flew at Kitty Hawk, North Carolina, on December 17, 1903, making a 12-second flight, traveling 36 m (120 ft), with Orville piloting."
   - title: US National Park Service, The first flight
     url: https://www.nps.gov/articles/firstflight.htm
+    quote: "The flight lasted only 12 seconds, and the distance covered was less than the total length of a modern passenger airliner."
   - title: SKYbrary, Boeing 747-8
     url: https://skybrary.aero/aircraft/b748
+    quote: "Wing span (metric) 68.45 m"
   tags: [history, aircraft]
 - id: mf-velcro-nasa
   type: mythfact
@@ -316,8 +361,10 @@ questions:
   references:
   - title: WIPO, The Velcro IP story
     url: https://www.wipo.int/en/web/ip-advantage/w/stories/the-velcro-ip-story
+    quote: "It certainly was the case for George de Mestral, a Swiss inventor who got inspired by burrs sticking to his dog’s fur during a mountain stroll in 1941."
   - title: Lemelson-MIT, George de Mestral
     url: https://lemelson.mit.edu/resources/george-de-mestral
+    quote: "It may be difficult to imagine a world without Velcro®, but the fastening mechanism did not exist before George de Mestral created it in 1955."
   tags: [history, everyday]
 - id: mf-email-before-mobile-call
   type: mythfact
@@ -327,17 +374,21 @@ questions:
   references:
   - title: Lemelson-MIT, Ray Tomlinson
     url: https://lemelson.mit.edu/resources/ray-tomlinson
+    quote: "In 1971, he developed ARPANET's first application for network email by combining the SNDMSG and CPYNET programs, allowing messages to be sent to users on other computers."
   - title: EBSCO Research Starters, First cellular phone call
     url: https://www.ebsco.com/research-starters/history/first-cellular-phone-call
+    quote: "The first cellular phone call marks a pivotal moment in communication technology, occurring on April 3, 1973, when Dr. Martin Cooper of Motorola made a call in New York City using a handheld mobile phone prototype."
   tags: [history, communication]
 - id: mf-computer-bug-moth
   type: mythfact
   prompt: The word "bug", for a fault in a machine, was first used when a moth was found inside a computer in 1947.
   answer: myth
-  explanation: Engineers were already saying "bug" in the 1870s; Thomas Edison wrote of the "bugs" in his inventions. The 1947 team taped the moth into their logbook with the joke "First actual case of bug being found", which only works because the word was already in use.
+  explanation: Thomas Edison was already writing of "bugs" in his inventions in the 1870s. The 1947 team taped the moth into their logbook with the joke "First actual case of bug being found", which only works because the word was already in use.
   references:
   - title: Computer History Museum, This day in history, 9 September 1947
     url: https://www.computerhistory.org/tdih/September/9/
+    quote: "Originating with Thomas Edison in the 1800s, the term “bug” is still used widely to describe a mistake or failure in a technical system."
   - title: IEEE Spectrum, Did you know? Edison coined the term "bug"
     url: https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
+    quote: "The term itself appeared in his notebooks in 1876, first occurring that July in connection with his experiments on another approach to multiplexing signals over a wire."
   tags: [history, computing]
