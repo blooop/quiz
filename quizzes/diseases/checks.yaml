@@ -1024,3 +1024,428 @@
     - https://commons.wikimedia.org/wiki/File:Albert_Edelfelt_-_Louis_Pasteur_-_1885.jpg
     - https://en.wikipedia.org/wiki/Joseph_Meister
     - https://en.wikipedia.org/wiki/Rabies
+- id: toxoplasma-rat-fear
+  hash: eaf7cf25bf8a
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The answer is sound and every quote was found, but 'their other fears stay normal' is disputed: Gonzalez et al.
+    (2007) found that infected rats explored the open arms of a plus-maze more, which they read as reduced general
+    anxiety. Change the sentence to 'In one careful study, infected rats even drifted towards cat smell, while their
+    other fears stayed normal', and replace the option 'Bright open spaces' (the disputed fear) with another, such as
+    'The smell of smoke'.
+- id: fish-tongue-isopod
+  hash: 63abf8458891
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The answer is right and the three quotes were found. The last sentence of the explanation is too strong: a 2013
+    Marine Biology paper is titled 'The tongue-replacing isopod Cymothoa borbonica...' (seen as a search result, not
+    opened in full), so a close relative is also described this way. Change it to 'Biologists know no parasites outside
+    this family that take the place of a host's organ.'
+- id: vaccine-orphan-voyage
+  hash: c5ebb37c5131
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes were found; the 22 boys, the pairs, the loss of potency in heat and the later use of enslaved children
+    are all in the sources. The three options are about equal in length and detail, and the picture shows only at the
+    reveal.
+- id: flu-1918-total-deaths
+  hash: e65e67b63513
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes were found. The low estimate is a real dispute (17.4 million, Spreeuwenberg 2018), but the explanation
+    gives the full 17 to 100 million range and 50 million is the usual figure. The 1.8 billion people and the 400,000
+    deaths a year are in Our World in Data.
+- id: aspirin-star-signs
+  hash: 25e05b79b509
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    The Diabetologia paper confirms the 23% overall fall, no apparent effect for Libra or Gemini, and 50% for Capricorn,
+    so 'twice as well' holds. I could open only the record of the JRSM article (its topic is the play of chance), not
+    its body, so the quote on why the authors printed the result is not confirmed word for word.
+- id: whooping-cough-scare-next
+  hash: b8d5629f522c
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    Every point from 1957 to 1981 matches the official spreadsheet after rounding. I could not parse the newer .xls for
+    1982 to 1984, but the all-ages rates in the 1985 Hansard answer (132.7, 38.9 and 11.1 per 100,000) agree with 65.8,
+    19.3 and 5.5 thousand. The 77 to 31 per cent fall is for children under 2, 1974 to 1978; all quotes were found.
+- id: three-turning-points-place
+  hash: f89680be5c5e
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The three years and all quotes are confirmed. 'The smell of the Thames stopped work in Parliament' is doubtful: the
+    Science Museum says that Parliament closed, but Hansard records sittings through the summer (for example 30 June and
+    15 July 1858), and the sewage bill had its first reading then. Change it to 'the smell of the Thames made work in
+    Parliament miserable'.
+- id: coffee-to-tea-island
+  hash: d82992bdf8e8
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The answer is right (APS page read through an archive copy, because the site blocks automated reads). The last
+    sentence is disputed: Brazil was already the largest coffee producer by the 1840s, with about 40% of the world crop,
+    before the rust came. Change it to 'Brazil, already the biggest coffee grower, pulled further ahead.' and add a
+    source for Brazil. I could open only the abstract of the PNAS article, so its two quotes (90% abandoned, third
+    largest producer) are not confirmed.
+- id: bleeding-royals-mystery
+  hash: '662163058731'
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes were found. The bone tests, the F9 mutation, the link through Queen Victoria to Spain and Russia, and the
+    trust in Rasputin are all supported. The clues go from hard to easy, none names the answer, and the picture shows
+    only at the reveal.
+- id: swollen-corn-mexico
+  hash: ccead0c539aa
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    Quotes found on both sources, which are independent; no source disagrees. The options are balanced and the picture
+    gives nothing away. Small point: the 2023 review also words the 20 to 50 times figure as net gain from growing it,
+    not only as price.
+- id: gut-worms-people
+  hash: f2a40149f809
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    WHO still states 1.5 billion (24%), and the prompt names WHO, so the answer holds. The 2021 Global Burden of Disease
+    estimate is about 643 million, far lower; the explanation already says that newer studies give a lower number.
+    Optional: the photo appears to show 13 worms, so 'About a dozen' is safer than 'Twelve' in the alt text. The lower
+    figure comes from a search extract of PMC11515461; I did not open that paper.
+- id: vaccinated-school-outbreak
+  hash: 39912d637d88
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The paper contradicts itself: one sentence gives 36 two-dose and 13 unvaccinated cases, but Table 1 and the hospital
+    sentence give 35 and 14. The prompt uses 36 and the explanation uses 14, which add up to 50, not 49; the 5.8% rate
+    also matches 35 of 601. Change 'about 36 had had both doses' to '35 had had both doses', and replace the first quote
+    with 'none of the 35 children who had received two doses of the vaccine were hospitalised' (or cite Table 1). The
+    base-rate reasoning is right. PMC was read through the NCBI E-utilities copy.
+- id: toilets-child-deaths-scatter
+  hash: 8e77c8688506
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All 18 points match the two data sets for 2022. I computed Pearson r = -0.76, so -0.75 is the only close option. The
+    caution on cause is correct.
+- id: first-antiseptic-surgery
+  hash: f42bd323bc10
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    Admission on 12 August 1865, the boy, the cart and the age are all confirmed by independent sources. Optional:
+    'badly broken leg' fits the sources better than 'crushed leg', because the injury was a compound fracture.
+- id: canal-fever-grid
+  hash: 426f0e0e86da
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    Quotes found on independent sites. Sources give 20,000 to 22,000 deaths, so 'about 20,000' is fair. The point is
+    well inside its grid square (longitude -87 to -78, latitude 6 to 18). The oil, screens and 18 months are confirmed.
+- id: how-deadly-order
+  hash: 9d296a629145
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    The order is safe: a cold is mild and self-limiting, flu is about 0.03 to 0.07% from the WHO figures, smallpox about
+    30%, rabies virtually 100%. Smallpox stays third even if the milder form (about 1%) is meant. No leak.
+- id: hooke-1665-zoom
+  hash: da017825d9ca
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The answer is right and the first zoom step does not give it away. The explanation says that Simond 'showed that in
+    1898', but the cited 2023 paper says that his experiment 'was botched' and that he misreported ambiguous findings.
+    Change the last sentence to: 'A French doctor, Paul-Louis Simond, published the first experiment that pointed to
+    fleas in 1898.' The fold-out size (17 x 10 inches) is confirmed; the Oxford Cabinet page did not open, but a search
+    extract gives 305 x 440 mm, larger than the book.
+- id: mary-mallon-mystery
+  hash: 0548bf0729b3
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes found. Two independent articles agree on the healthy carrier, the 1910 release and the 26 years over two
+    stays. No leak: the photo and its alt text name no disease.
+- id: crab-false-mother
+  hash: 810d99b4295d
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes found in two independent sources, male crabs included. A search found no octopus or scorpion case that
+    would make a bluff true. The three statements match in length and form, and the photo shows the sac as described.
+    The picture licence was not confirmed: Wikimedia Commons limited automated reads.
+- id: bowel-kit-post
+  hash: dcc06e0fb36f
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The numbers hold: 8 of about 68 positives is about 1 in 8, and the error rates match the 0.79 and 0.94 of the
+    meta-analysis. But 'the UK posts one every 2 years to people aged 50 to 74' is false for Northern Ireland, which
+    starts at age 59 and plans to reach 50 only by 2031 (nidirect). Change the last clause to 'the NHS in England posts
+    one every 2 years to people aged 50 to 74'. The picture licence was not confirmed: Wikimedia Commons limited
+    automated reads.
+- id: vaccinated-school-outbreak
+  hash: 7bae46272b9b
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes found. Table 1 gives 601 pupils with two doses and 35 cases (5.8%), and 14 unvaccinated pupils with 14
+    cases (100%). One sentence of the paper says 36 and 13 instead, but the table, the abstract rates and the hospital
+    data all use 35 and 14, so keep the numbers. The picture licence was not confirmed: Wikimedia Commons limited
+    automated reads.
+- id: soho-map-two-editions
+  hash: 5dcbe450670b
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    Both quotes found in two independent sources. All four markers sit on the feature that their note names: a dashed
+    line and a dotted line that are only on B, and the workhouse and a stack of bars that are on both. UCLA confirms
+    that the second map also added sub-district lines, so the first marker note is right. The picture licence was not
+    confirmed: Wikimedia Commons limited automated reads.
+- id: hooke-1665-zoom
+  hash: 1068e8a970db
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The answer and all quotes hold, and no zoom step names the animal. But the explanation says that Simond 'published
+    the first experiment that pointed to fleas in 1898', and the cited article (PMC9869101) says that Ogata Masanori
+    first showed transmission by fleas, in a paper of 1897. Change the last sentence to: 'In 1897 a Japanese scientist,
+    Ogata Masanori, showed that fleas from dead rats carried the plague germ, and in 1898 a French doctor, Paul-Louis
+    Simond, published a famous experiment on how they spread it.' The picture licence was not confirmed: Wikimedia
+    Commons limited automated reads.
+- id: sniffer-clinic-animal
+  hash: 1faf8616f1a1
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    The study gives 35,766 patients, 2,029 extra cases (52% of 3,929) and 100 samples in 20 minutes; a separate paper
+    and APOPO support the landmine claim. The pictures match their captions, and neither the pictures nor the alt texts
+    name the answer.
+- id: vaccine-lives-fifty-years
+  hash: b29a2730d273
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    WHO and the Lancet paper state 154 million, 94 million for measles and 146 million under five (95%). They are one
+    study, so they count as one source; Li and others is separate and of a compatible size, and one search found no
+    published dispute. The sum of 130 million x 50 / 40 = 162 million holds.
+- id: dipstick-river-school
+  hash: 13bcd8122d6c
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    The Cochrane review states sensitivity 75%, specificity 87% and median prevalence 41%. The sums hold: 30 true
+    positives and 7.8 false positives, so about 79%.
+- id: pressure-tea-second-visit
+  hash: e72599e258c7
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    Both sources state the effect and use blood pressure as the example. I did not see the list of flaws that the player
+    gets: if it also holds a "no control group" option, make sure that this option is not a second right answer.
+- id: two-water-companies-bars
+  hash: 791b520bace5
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    Two reproductions and the text of the 1855 book (Project Gutenberg) all give 315, 37 and 59. Optional note: 1,422
+    deaths in 256,423 houses is really 55, so 59 is a slip in the 1855 table; the source line could say "rates as
+    printed". The answer does not change.
+- id: playground-sight-loss
+  hash: 6f40d7912ff4
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All the quotes are present, and marker 2 lies in the centre of the dark patch over the faces. The other four markers
+    lie on the objects that their notes name.
+- id: ancient-epidemics-place
+  hash: 0753eae6caec
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The three dates and their order are right. The explanation is wrong in one place: it puts the death of Pericles in
+    430 BC, but he died in 429 BC; "besieged" is also loose, because the sources describe an overcrowded city behind its
+    walls. Change the sentence to: "From 430 BC, disease killed tens of thousands of people in the crowded, walled city
+    of Athens, and its leader Pericles a year later."
+- id: virus-river-name
+  hash: 4c5a03a1e96a
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    WHO, the CDC journal and the NBC report of the Piot memoir agree on the village, the river and the reason for the
+    name. The four pins look right against the known places (checked from my own knowledge, not a gazetteer).
+- id: body-worm-length-order
+  hash: 103a71a501d5
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    The sources support all four lengths, and the ranges do not overlap. Animal Diversity Web says that the longest one
+    is generally under 5 m and has reached 25 m, which fits the label and the explanation. The jar in the picture has a
+    readable species label, so keep "show: reveal". The CDC page on this parasite refused the automated read (403).
+- id: hospital-bloodsucker-zoom
+  hash: 25a7849f8c67
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    The picture shows the answer, and the zoom steps go from texture to a whole body. A second paper gives over 57
+    million imports in 1832, which supports "over fifty million in one year"; the figure for 1833 is lower, near 42
+    million (seen in search results only).
+- id: banana-clone-risk
+  hash: f2a0b9e4d8d9
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes found in four independent sources: clones, the collapse of Gros Michel by the 1960s, Cavendish resistance
+    to race 1, and no infection of the fruit. The options are of like length and the other three are false. Small point:
+    Gros Michel was wiped out as an export crop, not as a plant, and the wording allows that reading. The picture
+    licence was not confirmed: Wikimedia Commons limited automated reads.
+- id: fever-cure-nobel
+  hash: 23c2b4daf739
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes found (the two PMC articles through the Europe PMC full text, because PMC showed a robot check). The
+    Nobel site and a review agree on 1917, malaria and the 1927 prize. The bluffs have the same form and length as the
+    answer, and no source shows that either was used as a cure. The picture licence was not confirmed: Wikimedia Commons
+    limited automated reads.
+- id: ancient-epidemics-place
+  hash: 3b2671b4c66b
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes found (the PMC articles through the Europe PMC full text, because PMC showed a robot check). The dates
+    1145 BC, 430 BC and AD 165 hold, and one source also states the tens of thousands of dead and the death of Pericles.
+    Smallpox is a likely cause and not a proved one, and the text says 'perhaps' and 'probably'. No label holds a date.
+    Teaching note: 'disease followed the great powers of each age' is a loose claim that no reference supports.
+- id: toxoplasma-rat-fear
+  hash: 61ecf5e6d8c3
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All four quotes match their pages; the two rat studies are independent and the wording 'in one careful study' is
+    suitably cautious. Search found supporting replications and no solid refutation. The options are fair and even.
+- id: fish-tongue-isopod
+  hash: e0cd5f80bdf3
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All three quotes match; tongue loss, the stub and continued feeding are all supported by the 1983 paper. Optional:
+    'this family' has no name before it, so say 'its family of fish parasites'. The third quote says the one species is
+    the only example in nature, which is a little stronger than the explanation's 'no parasites outside this family'.
+- id: strep-swab-children
+  hash: b6aeebffea42
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    The arithmetic is right (27 true positives, 7 false, 79% of 34) and the 86 in 100 and 5 in 100 figures match the
+    Cochrane review (85.6% and 95.4% specificity; median 29.5% had the bacteria). The 'ask' is a count of 27, so the
+    prompt, ask and explanation agree.
+- id: bat-hibernation-pair
+  hash: 12d9e897bd85
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    Change the note of marker 3 to 'An ear. Both bats have dark ears.': in Bat B the ear at the marker has small pale
+    patches and the other ear has a pale rim, and USGS and Cornell say that this fungus also grows on ears, so 'healthy'
+    is not supported. Markers 1, 2 and 3 sit on their features in both pictures; marker 4 is on the claw in A, but in B
+    it falls just beside the thumb, so moving it to about x 0.835, y 0.175 would sit better on B. All quotes match.
+- id: three-turning-points-place
+  hash: 307266735a88
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The dates are right, but the Science Museum quote says that the smell 'caused Parliament to close', which is more
+    than the explanation says ('made work in Parliament miserable') and is doubtful: other accounts say that members
+    only thought about a move. Cut the quote to the end part, 'Londoners decided to do something about the city's
+    sanitation crisis', and add a source for work in Parliament (Royal Museums Greenwich,
+    https://www.rmg.co.uk/stories/maritime-history/library-archive/dickens-great-stink-1858 : 'In the House of Commons,
+    the curtains were soaked in chloride of lime to try and make it possible for parliamentary sittings to be
+    endured.').
+- id: coffee-to-tea-island
+  hash: c28492175f30
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    The outline point is on the right island and every claim is supported; the 90% and third-largest quotes were read in
+    an archive copy of the PNAS paper. The APS page refuses automated reads (403), so its quotes were read in the
+    Wayback copy, where both match. Optional: remove the APS quote that production 'shifted to the Americas', because it
+    sits badly beside 'Brazil, already the biggest coffee grower'.
+- id: deadly-animals-order
+  hash: 99282ad0c59e
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes match and the order is safe: even the high estimate of about 1,000 crocodile deaths a year does not
+    change it. Optional: the snake in picture 3 looks like a rat snake, which has no dangerous venom, so a cobra or
+    viper picture would fit 'Snakes kill with venom' better.
+- id: bowel-kit-post
+  hash: 0a03c6df4c16
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The arithmetic is right (8 true, about 60 false, about 1 in 8), and the rates match the 2014 review (79% and 94%).
+    But 'close to those of real kits; the NHS in England posts one' implies that the NHS kit has these rates, and it
+    does not: at the English threshold of 120 the pilot study found only 47.8% of cancers, with about 2 in 100 people
+    positive. Change the last sentence to: 'The error rates are close to the average in a 2014 review of such kits; a
+    real programme can set its kit to give fewer false alarms but miss more cancers. The NHS in England posts a kit
+    every 2 years to people aged 50 to 74.'
+- id: vaccinated-school-outbreak
+  hash: 8bda231779bf
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    The abstract, Table 1 and the vaccine-effect table support 49 cases, 35 of 601 with two doses (5.8%) and 14 of 14
+    unvaccinated. One sentence in the paper's results says 36 and 13 instead, but this is an inconsistency inside the
+    paper and the rest of it uses 35 and 14. The flaw is named correctly.
+- id: hooke-1665-zoom
+  hash: 69c89c3e998c
+  verdict: fix
+  date: '2026-12-23'
+  note: >-
+    The facts are right, but no quote supports the sentence on Ogata. Add one from the 2023 article already cited:
+    'Ogata’s conclusion was that fleas could carry plague and spread it to animals, as well as potentially humans'. The
+    article gives 1897 for the paper and describes crushed fleas from a dead rat that killed one of two mice. The zoom
+    steps start on an unclear leg and do not give the answer away.
+- id: bat-hibernation-pair
+  hash: c4d4105f3a62
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes are on the cited pages, and USGS and Cornell pages found by search agree that droplets are normal and
+    white fuzz on the nose is the sign. Markers 1, 2 and 3 sit on their features in both pictures. Taste only: marker 4
+    is on the claw in A, but in B it sits at the edge of the thumb, below the claw; a small move up (about y 0.19)
+    splits the difference, or the note can say 'the thumb and its claw'.
+- id: three-turning-points-place
+  hash: ba9f28419bab
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    1858, 1922 and 1983 are each confirmed by the sources opened, and no label shows a date. The Science Museum page
+    blocked a direct read, but an archive copy holds the quote. Taste only: Zuelzer injected people with crude
+    pancreatic extract in 1906, so 'the first person to be treated with insulin' is a little safer than 'to get
+    insulin', but the cited sources state it as written.
+- id: bowel-kit-post
+  hash: c679c3be497a
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    The sum is right: 8 of about 67 or 68 positives, close to 1 in 8. The 2014 review gives 0.79 and 0.94, and the NHS
+    page gives ages 50 to 74 every 2 years. Taste only: the reference title 'the cutoff of a real programme' is dated,
+    because search results say England began a phased move from 120 to 80 in 2026; the question text does not state a
+    cutoff, so it stays true.
+- id: hooke-1665-zoom
+  hash: 7013620367cd
+  verdict: pass
+  date: '2026-12-23'
+  note: >-
+    All quotes are on the cited pages, and the picture is the plate for Observation 53. The library gives 17 inches (43
+    cm) and the 2023 paper supports both the 1897 and the 1898 claim; search results give 43 to 44 cm for this plate.
+    The zoom steps go from legs to body to head without a leak, and the alt text does not name the animal.

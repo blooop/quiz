@@ -72,6 +72,45 @@ sets:
     - incubation-order
     - anson-voyage-illness
     - flu-1918-ages
+  - - toxoplasma-rat-fear
+    - fish-tongue-isopod
+    - vaccine-orphan-voyage
+    - flu-1918-total-deaths
+    - strep-swab-children
+    - aspirin-star-signs
+    - whooping-cough-scare-next
+    - bat-hibernation-pair
+    - three-turning-points-place
+    - coffee-to-tea-island
+    - deadly-animals-order
+    - bleeding-royals-mystery
+    - plague-mask-date
+  - - mary-mallon-mystery
+    - swollen-corn-mexico
+    - crab-false-mother
+    - gut-worms-people
+    - bowel-kit-post
+    - vaccinated-school-outbreak
+    - toilets-child-deaths-scatter
+    - soho-map-two-editions
+    - first-antiseptic-surgery
+    - canal-fever-grid
+    - how-deadly-order
+    - hooke-1665-zoom
+    - armadillo-leprosy
+  - - banana-clone-risk
+    - sniffer-clinic-animal
+    - fever-cure-nobel
+    - vaccine-lives-fifty-years
+    - dipstick-river-school
+    - pressure-tea-second-visit
+    - two-water-companies-bars
+    - playground-sight-loss
+    - ancient-epidemics-place
+    - virus-river-name
+    - body-worm-length-order
+    - hospital-bloodsucker-zoom
+    - quarantine-forty
 questions:
   - id: striped-tulip-cause
     type: choice
@@ -2232,3 +2271,1722 @@ questions:
     tags:
       - history
       - flu-1918
+  - id: toxoplasma-rat-fear
+    type: choice
+    prompt: >-
+      The parasite Toxoplasma infects rats, but it can only breed inside one other kind of animal. Infected rats lose a fear that they are
+      born with. Which fear?
+    image:
+      src: img/s4-q1.webp
+      alt: A brown rat on short grass and bare soil in sunlight
+      credit: Photo by Mike Prince, via Wikimedia Commons. CC BY 2.0. Cropped, metadata removed.
+      illustrates: true
+    options:
+      - The smell of cats
+      - The smell of smoke
+      - Deep water
+      - Sudden loud noises
+    answer: The smell of cats
+    explanation: >-
+      The parasite breeds only in the gut of a cat, so it gains when a cat eats the rat. In one careful study, infected rats even drifted towards cat smell, while their other fears stayed normal. People can catch it too, from cat poo or undercooked meat, and it is usually harmless.
+    references:
+      - title: PNAS (2007), Behavioral changes induced by Toxoplasma infection of rodents
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1851063/
+        quote: >-
+          The protozoan parasite Toxoplasma gondii blocks the innate aversion of rats for cat urine, instead producing an attraction to the
+          pheromone; this may increase the likelihood of a cat predating a rat.
+      - title: PNAS (2007), Behavioral changes induced by Toxoplasma (other fears)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1851063/
+        quote: >-
+          Such loss of fear is remarkably specific, because infection did not diminish learned fear, anxiety-like behavior, olfaction, or
+          nonaversive learning.
+      - title: Proceedings of the Royal Society B (2000), Fatal attraction in rats infected with Toxoplasma gondii
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1690701/
+        quote: >-
+          T. gondii's manipulation appears to alter the rat's perception of cat predation risk, in some cases turning their innate aversion
+          into an imprudent attraction.
+      - title: NHS, Toxoplasmosis
+        url: https://www.nhs.uk/conditions/toxoplasmosis/
+        quote: >-
+          Toxoplasmosis is a common infection that you can catch from the poo of infected cats, or infected meat. It's usually harmless but
+          can cause serious problems in some people.
+    tags:
+      - biology
+      - parasite
+      - toxoplasma
+  - id: fish-tongue-isopod
+    type: choice
+    prompt: >-
+      Something is in this fish's mouth: a small sea animal, related to woodlice. In one well-known kind, the animal destroys a part of the
+      fish and then sits in its place. Which part?
+    image:
+      src: img/s4-q2.webp
+      alt: A hand holds a small golden fish with its mouth open; a pale, shiny animal shows inside the mouth
+      credit: Photo by Marco Vinci, via Wikimedia Commons. CC BY-SA 3.0. Cropped, metadata removed.
+    options:
+      - The lower jaw
+      - The front teeth
+      - The tongue
+      - The gills
+    answer: The tongue
+    explanation: >-
+      Cymothoa exigua feeds on blood from the tongue until the tongue wastes away, then holds on to the stub. The fish lives on, and may use
+      the parasite to handle its food. Biologists know no parasites outside this family that take the place of a host's organ.
+    references:
+      - title: Brusca and Gilligan (1983), Tongue replacement in a marine fish by a parasitic isopod, Copeia
+        url: https://isopods.nhm.org/pdfs/2799/2799.pdf
+        quote: >-
+          the isopods were firmly attached to the floor of the mouth in a position that superficially resembled a tongue
+      - title: New records of fish parasitic isopods from the Gulf of Thailand (2020)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7761986/
+        quote: >-
+          Cymothoa exigua sucks so much blood from its host fish’s tongue that the tongue atrophies and is destroyed and the isopod remains
+          attached to the remaining tongue stub and is used by the host as a replacement tongue for food manipulation
+      - title: Hooked on you, attachment structures in cymothoid isopods (2019)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6839256/
+        quote: >-
+          Individuals of the infamous Cymothoa exigua supplant their hosts’ tongues — the only example in nature of ‘anatomical replacement’
+          by another organism
+    tags:
+      - biology
+      - parasite
+      - fish
+  - id: vaccine-orphan-voyage
+    type: bluff
+    prompt: >-
+      In 1803, Spain sent a ship to take the new smallpox vaccine to its American colonies. The vaccine soon spoiled in warm weather. How did
+      it survive the voyage? Only one of these is real.
+    image:
+      src: img/s4-q3.webp
+      alt: An engraving of a three-masted ship that leaves a harbour while people on the rocky shore wave
+      credit: Francisco Pérez, the ship María Pita leaves A Coruña in 1803, via Wikimedia Commons. Public domain. Enlarged.
+      show: reveal
+    answer: Orphan boys were vaccinated two at a time, each pair from the last pair's sores.
+    bluffs:
+      - Infected cows travelled on the deck, and sailors milked them for fresh vaccine.
+      - Barrels of mountain snow kept the vaccine cold, with new snow at every island.
+    explanation: >-
+      The vaccine was live cowpox, a mild relative of smallpox. The ship carried 22 boys, and fluid from the sores on one pair's arms
+      vaccinated the next pair. It worked, at a price: later the vaccine also travelled in the bodies of enslaved children. The voyage is
+      often called the first international health expedition.
+    references:
+      - title: Vaccine voyages, where science meets slavery (2022)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9023002/
+        quote: >-
+          Each pair of boys had lymph fluid harvested from pustules on their arms used to vaccinate the next pair.
+      - title: Vaccine voyages, where science meets slavery (slavery)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9023002/
+        quote: >-
+          the first global vaccination campaign used a far more sinister method to transport its inoculations—the bodies of enslaved and
+          orphaned children
+      - title: Technological resources during the early dissemination of the smallpox vaccine (2026)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13719173/
+        quote: >-
+          the mission opted to use human reservoirs to transport the vaccine, transferring it from arm to arm, creating a vital chain formed
+          by a succession of children, most of whom were drawn from foundling homes and orphanages
+      - title: Technological resources during the early dissemination of the smallpox vaccine (heat)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13719173/
+        quote: >-
+          both methods proved inadequate for long voyages, particularly in hot climates, as the pus would deteriorate and lose its
+          infectious potency
+      - title: The smallpox vaccine in Latin America, a new approach (2023)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10302900/
+        quote: >-
+          The Royal Philanthropic Vaccine Expedition is considered in the history of medicine as the first international health expedition
+          aimed at the global elimination of a contagious disease
+    tags:
+      - history
+      - smallpox
+      - vaccine
+  - id: flu-1918-total-deaths
+    type: fermi
+    prompt: The 1918 flu went round the whole world in about two years. About how many people did it kill?
+    image:
+      src: img/s4-q4.webp
+      alt: Black-and-white photo of rows of policemen in long dark coats and helmets, all with white cloth masks
+      credit: Police in Seattle, December 1918, US National Archives, via Wikimedia Commons. Public domain. Scaled down.
+      illustrates: true
+    unit: people
+    answer: 50000000
+    steps:
+      - About how many people lived on Earth in 1918? Today it is about 8 billion.
+      - 'What share of them caught it: closer to 1 in 100, 1 in 3, or nearly all?'
+      - 'What share of the sick died: closer to 1 in 1,000, 1 in 10, or 1 in 2?'
+    explanation: >-
+      About 1.8 billion people × 1 in 3 ill = 600 million; × nearly 1 in 10 dead ≈ 50 million. Nobody counted well, so estimates run from 17
+      million to 100 million. In recent years, flu kills about 400,000 people a year.
+    references:
+      - title: Taubenberger and Morens (2006), 1918 Influenza, Emerging Infectious Diseases
+        url: https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
+        quote: >-
+          The "Spanish" influenza pandemic of 1918–1919, which caused ≈50 million deaths worldwide, remains an ominous warning to public
+          health.
+      - title: Taubenberger and Morens (2006), 1918 Influenza (share who were infected and fell ill)
+        url: https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
+        quote: >-
+          An estimated one third of the world's population
+      - title: Our World in Data, The Spanish flu
+        url: https://ourworldindata.org/spanish-flu-largest-influenza-pandemic-in-history
+        quote: >-
+          The estimate of 50 million deaths published by Johnson and Mueller implies that the Spanish flu killed 2.7% of the world
+          population.
+      - title: Our World in Data, The Spanish flu (low estimate and today)
+        url: https://ourworldindata.org/spanish-flu-largest-influenza-pandemic-in-history
+        quote: >-
+          Current estimates for the annual number of deaths from influenza are around 400,000 deaths per year.
+      - title: Spreeuwenberg and others (2018), Reassessing the global mortality burden of the 1918 influenza pandemic
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7314216/
+        quote: >-
+          recent estimates have suggested that there were 50 million to 100 million deaths worldwide
+    tags:
+      - history
+      - flu-1918
+  - id: strep-swab-children
+    type: bayes
+    prompt: >-
+      Imagine 100 children with a sore throat. 30 have strep throat, which is caused by bacteria, and 70 do not. A quick swab test is positive
+      for 9 in 10 of the children who have it. By mistake, it is also positive for 1 in 10 of the children who do not.
+    image:
+      src: img/s4-q5.webp
+      alt: Close-up of a wide open mouth with a red throat and a pale tongue with red dots
+      credit: Photo by Whispyhistory, via Wikimedia Commons. CC BY-SA 4.0. Cropped, metadata removed.
+      illustrates: true
+    ask: How many children have strep throat and also test positive?
+    population: 100
+    base_rate: 0.3
+    sensitivity: 0.9
+    false_positive_rate: 0.1
+    explanation: >-
+      The swab also wrongly flags 7 of the other 70 children, so about 8 in 10 positives are right. When an illness is common among the people
+      you test, you can trust a positive much more than when it is rare. These are round numbers: a review of real studies found 86 in 100 and
+      5 in 100.
+    references:
+      - title: Cochrane review (2016), Rapid antigen detection test for group A streptococcus (the test)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6457926/
+        quote: >-
+          RADT had a summary sensitivity of 85.6%; 95% confidence interval (CI) 83.3 to 87.6 and a summary specificity of 95.4%; 95% CI 94.5
+          to 96.2.
+      - title: Cochrane review (2016), Rapid antigen detection test (how common)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6457926/
+        quote: Group A streptococcus (GAS) accounts for 20% to 40% of cases of pharyngitis in children; the remaining cases are caused by viruses.
+      - title: UK Health Technology Assessment (2020), Point-of-care tests for sore throat
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7355404/
+        quote: point estimates were 0.829 to 0.946 for sensitivity and 0.849 to 0.991 for specificity
+      - title: Rapid antigen testing for group A Streptococcus, Malta (2026)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13372285/
+        quote: >-
+          Group A streptococcus (GAS) is the leading cause of bacterial pharyngitis in children and adolescents, accounting for up to 40% of
+          all cases of pharyngitis in children aged 5 to 15 years.
+    tags:
+      - biology
+      - strep-throat
+  - id: aspirin-star-signs
+    type: flaw
+    prompt: >-
+      A large 1980s study gave aspirin to people after a heart attack. Overall, it saved many lives. Then the results were split by star sign,
+      and aspirin seemed to give no help to Geminis and Libras. So people with those signs should not take it.
+    image:
+      src: img/s4-q6.webp
+      alt: Old woodcut of a man with lines that join parts of his body to small pictures of animals and people
+      credit: Woodcut of an astrological man, 1529, Wellcome Collection L0006175, via Wikimedia Commons. CC BY 4.0. Scaled down.
+      illustrates: true
+    answer: chance
+    explanation: >-
+      Cut any result into enough small groups, and luck makes one or two look odd. The researchers printed the star sign result to warn other
+      doctors about this trap. In the same study, aspirin seemed to work twice as well as usual for Capricorns.
+    references:
+      - title: 'Journal of the Royal Society of Medicine (2023), Key concepts for informed health choices: the play of chance'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10164267/
+        quote: >-
+          The authors included this subgroup analysis in their report to illustrate the likelihood of misleading subgroup analyses.
+      - title: Diabetologia (2022), Diabetes precision medicine (on subgroups)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9522689/
+        quote: >-
+          Overall, aspirin led to a highly significant 23% reduction in mortality at 1 month, but when stratified by astrological sign,
+          because of the play of chance, the apparent effects differed from one subgroup to another.
+      - title: Diabetologia (2022), Diabetes precision medicine (the star signs)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9522689/
+        quote: >-
+          while there was no apparent effect of aspirin among people with the star signs Libra or Gemini, aspirin appeared to reduce the
+          mortality rate by 50% in people born under the star sign of Capricorn
+    tags:
+      - history
+      - heart-attack
+      - statistics
+  - id: whooping-cough-scare-next
+    type: chart
+    kind: line
+    mode: next
+    prompt: >-
+      This line shows whooping cough cases in England and Wales from 1957, when wide use of a vaccine began, to 1976. In the mid-1970s, a scare
+      about the vaccine's safety made many parents refuse it. What happened next?
+    x_title: Year
+    y_title: Reported whooping cough cases (thousands)
+    source: UK Health Security Agency, notifiable diseases, annual totals
+    series:
+      - label: Reported whooping cough cases
+        points: [[1957, 85.0], [1958, 33.4], [1959, 33.3], [1960, 58.0], [1961, 24.5], [1962, 8.3], [1963, 34.7], [1964, 31.6], [1965, 12.9], [1966, 19.4], [1967, 33.5], [1968, 17.4], [1969, 5.0], [1970, 16.6], [1971, 16.8], [1972, 2.1], [1973, 2.4], [1974, 16.2], [1975, 8.9], [1976, 3.9], [1977, 17.5], [1978, 66.0], [1979, 30.8], [1980, 21.1], [1981, 19.4], [1982, 65.8], [1983, 19.3], [1984, 5.5]]
+    cut: 1976
+    decoys:
+      - [[1977, 5.1], [1978, 9.8], [1979, 6.2], [1980, 3.4], [1981, 7.9], [1982, 4.6], [1983, 2.8], [1984, 3.3]]
+      - [[1977, 7.2], [1978, 11.5], [1979, 14.1], [1980, 19.3], [1981, 23.6], [1982, 27.2], [1983, 32.8], [1984, 36.9]]
+      - [[1977, 14.2], [1978, 27.6], [1979, 21.3], [1980, 9.4], [1981, 3.7], [1982, 1.9], [1983, 1.2], [1984, 0.8]]
+    explanation: >-
+      Two big epidemics came, with about 66,000 reported cases in 1978 and again in 1982. The share of small children who got the vaccine had
+      dropped from 77% to 31% in four years. The germ had never gone away, so it came back when fewer children were protected.
+    references:
+      - title: UK Health Security Agency, Notifiable diseases, historic annual totals (data)
+        url: https://www.gov.uk/government/publications/notifiable-diseases-historic-annual-totals
+        quote: Annual total figures for cases of notifiable infectious diseases from 1912 to 2021.
+      - title: Hansard, Whooping cough, 2 April 1980 (vaccination)
+        url: https://api.parliament.uk/historic-hansard/written_answers/1980/apr/02/whooping-cough
+        quote: The vaccination rate declined from 77 to 31 per cent.
+      - title: Hansard, Whooping cough, 26 November 1985 (cases in children, year by year)
+        url: https://api.parliament.uk/historic-hansard/written-answers/1985/nov/26/whooping-cough
+        quote: Corrected number of notifications of whooping cough in 0–14 age-group 1974–1985 England and Wales
+      - title: A Disability Act? The British government's response to the pertussis vaccine scare (2017)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5410922/
+        quote: >-
+          Sections of the medical community backed the parents’ position, and the vaccination rate for pertussis plummeted.
+      - title: Can vaccine legacy explain the British pertussis resurgence? (2013), first use
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3856947/
+        quote: effective vaccines have been widely used in England & Wales since 1957
+      - title: Can vaccine legacy explain the British pertussis resurgence? (2013)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3856947/
+        quote: >-
+          incidence in our model declines with the onset of pediatric vaccination and rebounds during the early 1980s, after several years of
+          low uptake due to the mid-1970s vaccine scare
+    tags:
+      - history
+      - whooping-cough
+  - id: bat-hibernation-pair
+    type: compare
+    prompt: >-
+      Two bats sleep through the winter. Bat B has a deadly disease. Which marker shows a sign of it?
+    images:
+      - src: img/s4-q8-a.webp
+        alt: A brown bat hangs head down on a pale rock wall, its face to the lower right. It has dry fur, a dark nose, dark ears, and a small metal band on its folded wing
+        credit: NABat, US Geological Survey, via Wikimedia Commons. Public domain. Mirrored, turned and cropped.
+      - src: img/s4-q8-b.webp
+        alt: A brown bat hangs head down on a rock wall, its face to the lower right. It has shiny drops of water on its fur, a pale nose, dark ears, and a folded wing
+        credit: Jonathan Mays, Maine Department of Inland Fisheries and Wildlife, from the US Fish and Wildlife Service, via Wikimedia Commons. Public domain. Cropped.
+    markers:
+      - x: 0.279
+        'y': 0.304
+        note: 'Drops of water on the fur. They look strange, but they are only water.'
+      - x: 0.622
+        'y': 0.64
+        note: 'White fuzz around the nose: a fungus that grows on the skin'
+      - x: 0.483
+        'y': 0.821
+        note: An ear. Both bats have dark ears.
+      - x: 0.82
+        'y': 0.212
+        note: The claw on the thumb. Both bats have one on each wing.
+    answer: 2
+    explanation: >-
+      Bat B has white-nose syndrome, which has killed millions of North American bats since 2006. The fungus makes bats wake up more often, so they burn
+      their store of fat and often starve before spring. It probably came from Europe or Asia.
+    references:
+      - title: US National Park Service, What is white-nose syndrome? (the sign)
+        url: https://www.nps.gov/articles/what-is-white-nose-syndrome.htm
+        quote: >-
+          The disease is called “white-nose syndrome” (WNS) because of the visible white fungal growth on infected bats’ muzzles and wings.
+      - title: US National Park Service, What is white-nose syndrome? (starvation)
+        url: https://www.nps.gov/articles/what-is-white-nose-syndrome.htm
+        quote: >-
+          Hibernating bats affected by WNS wake up to warm temperatures more frequently, which results in using up fat reserves and often
+          starve to death before spring arrives.
+      - title: US National Park Service, What is white-nose syndrome? (deaths)
+        url: https://www.nps.gov/articles/what-is-white-nose-syndrome.htm
+        quote: >-
+          resulting in unusual and large die-offs of bats first observed in New York in 2006. Since then, the disease has spread to most US
+          states and Canadian provinces, leaving millions of dead bats in its path.
+      - title: US National Park Service, What is white-nose syndrome? (origin)
+        url: https://www.nps.gov/articles/what-is-white-nose-syndrome.htm
+        quote: >-
+          The fungus, named Pseudogymnoascus destructans (or Pd for short) likely originated in Europe or Asia.
+      - title: Survival of hibernating little brown bats unaffected by white-nose syndrome (2024)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10846716/
+        quote: >-
+          which grows on the exposed skin of hibernating bats, often resulting in a characteristic fuzzy white muzzle, which gives the
+          disease its name
+    tags:
+      - biology
+      - bats
+      - fungus
+  - id: three-turning-points-place
+    type: timeline
+    prompt: Put these three turning points in health on the timeline.
+    events:
+      - year: 1815
+        label: The Battle of Waterloo
+      - year: 1945
+        label: The Second World War ends
+    events_to_place:
+      - label: A boy with diabetes gets an injection of insulin
+        year: 1922
+      - label: Scientists in Paris find the virus that causes AIDS
+        year: 1983
+      - label: London acts on the stink of the Thames
+        year: 1858
+    explanation: >-
+      In the hot summer of 1858 the smell of the Thames made work in Parliament miserable, and London then decided to fix its sewage problem. In January 1922
+      Leonard Thompson, aged 14, became the first person to get insulin; before that, his kind of diabetes killed. The virus found in 1983 is
+      HIV.
+    references:
+      - title: Science Museum, Cholera in Victorian London
+        url: https://www.sciencemuseum.org.uk/objects-and-stories/medicine/cholera-victorian-london
+        quote: >-
+          Londoners decided to do something about the city's sanitation crisis
+      - title: Royal Museums Greenwich, Dickens and the Great Stink of 1858
+        url: https://www.rmg.co.uk/stories/maritime-history/library-archive/dickens-great-stink-1858
+        quote: >-
+          In the House of Commons, the curtains were soaked in chloride of lime to try and make it possible for parliamentary sittings to be
+          endured.
+      - title: Britain's harnessing of the Thames (2023)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10320074/
+        quote: >-
+          In 1858, the summer in London became very hot, and the smell of the polluted Thames River became unbearable
+      - title: Diabetes UK, Discovery of insulin
+        url: https://www.diabetes.org.uk/our-research/about-our-research/our-impact/discovery-of-insulin
+        quote: >-
+          In January 1922, Leonard Thompson, a 14-year-old boy dying from type 1 diabetes, became the first person to receive an injection of
+          insulin.
+      - title: Diabetes UK, Discovery of insulin (before insulin)
+        url: https://www.diabetes.org.uk/our-research/about-our-research/our-impact/discovery-of-insulin
+        quote: >-
+          For the first time in history, type 1 diabetes was not a death sentence.
+      - title: Frederick G Banting, a pioneer in diabetes treatment (2024)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11650121/
+        quote: >-
+          The primary injection in a human patient was given on January 11, 1922, to Leonard Thompson, a 14-year-old Type 1 diabetic.
+      - title: '1985: Forty years ago, the world opened its eyes to AIDS (2025)'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12643078/
+        quote: >-
+          in May 1983 the French virologist Luc Montagnier (1932-2022) and Françoise Barré Sinoussi (b. 1947) (Fig. 1-2) at the Pasteur
+          Institute in Paris isolated a new virus
+      - title: Immune evasion, pathogenesis and control of HIV infection (2025)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12692205/
+        quote: >-
+          The human immunodeficiency virus (HIV) is a retrovirus discovered in 1983 as the causative agent of acquired immunodeficiency
+          syndrome (AIDS).
+    tags:
+      - history
+      - public-health
+      - diabetes
+      - hiv
+  - id: coffee-to-tea-island
+    type: map
+    prompt: >-
+      In the 1870s a leaf disease ruined the coffee farms on this island. The planters changed to another crop, which made the island famous.
+      Which island is it?
+    outline:
+      lat: 7.5
+      lon: 80.7
+    rotate: 100
+    options:
+      - Madagascar
+      - Cuba
+      - Sri Lanka
+      - Taiwan
+    answer: Sri Lanka
+    explanation: >-
+      The new crop was tea. Ceylon, as the island was then called, had been one of the world's top coffee growers. A rust fungus attacked the
+      leaves, coffee prices fell too, and by the 1890s nine in ten coffee farms were abandoned. Brazil, already the biggest coffee grower, pulled further ahead.
+    references:
+      - title: American Phytopathological Society, Coffee rust
+        url: https://www.apsnet.org/edcenter/pdlessons/Pages/CoffeeRust.aspx
+        quote: >-
+          Following a period of severe economic and social upheaval, British planters shifted to planting tea as extensively as they had
+          coffee, and the British coffee drinkers began drinking tea.
+      - title: American Phytopathological Society, Coffee rust (the Americas)
+        url: https://www.apsnet.org/edcenter/pdlessons/Pages/CoffeeRust.aspx
+        quote: >-
+          the center of coffee production shifted to the Americas, where the rust had not yet appeared
+      - title: PNAS (2021), Epidemics and the future of coffee production
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8271816/
+        quote: >-
+          By the 1890s, 90% of coffee farms in Ceylon had been abandoned, triggered in part by production declines due to the rust epidemic
+          but also due to the fallout in coffee prices in the early 1880s
+      - title: PNAS (2021), Epidemics and the future of coffee production (before)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8271816/
+        quote: >-
+          causing a destructive epidemic in Ceylon in the 1870s. Prior to the epidemic, Ceylon was the world’s third largest coffee producer.
+      - title: Klein and Luna, Feeding the World, chapter 1, Cambridge University Press (Brazil)
+        url: https://www.cambridge.org/core/product/9B74B43EA0950B55E64905E240AA880B/core-reader
+        quote: >-
+          By 1850 Brazil accounted for half of world production, and coffee in turn accounted for half the value of national exports. As world
+          demand increased, Brazilian coffee production expanded at an even faster pace
+    tags:
+      - history
+      - plant-disease
+      - coffee
+  - id: deadly-animals-order
+    type: order
+    prompt: How many people does each animal kill in the world each year? Put them in order, fewest deaths first.
+    items:
+      - src: img/s4-q11-1.webp
+        alt: A large grey shark swims through a cloud of small fish in blue water
+        credit: Photo by Terry Goss, via Wikimedia Commons. CC BY 2.5. Cropped, metadata removed.
+        caption: Shark
+      - src: img/s4-q11-2.webp
+        alt: A crocodile lies on a grassy river bank with its long jaws open
+        credit: Photo by Charles J. Sharp, Sharp Photography, via Wikimedia Commons. CC BY-SA 4.0. Cropped, metadata removed.
+        caption: Crocodile
+      - src: img/s4-q11-3.webp
+        alt: A dark snake holds its head and neck up out of bright green plants
+        credit: Photo by Bharath Sambasivam, via Wikimedia Commons. CC BY-SA 4.0. Cropped, metadata removed.
+        caption: Snake
+      - src: img/s4-q11-4.webp
+        alt: A mosquito with a red belly stands on skin in front of a blue background
+        credit: US Department of Agriculture, via Wikimedia Commons. Public domain. Cropped, metadata removed.
+        caption: Mosquito
+    labels:
+      - fewer than 20
+      - about 150 or more
+      - about 100,000
+      - about 760,000
+    explanation: >-
+      Mosquitoes kill by the germs they carry, above all malaria. Snakes kill with venom, mostly in poor country areas. Sharks and crocodiles
+      look worse, but it is much easier to keep away from a big hunter than from a mosquito.
+    references:
+      - title: Our World in Data, The deadliest animals (mosquitoes)
+        url: https://ourworldindata.org/deadliest-animals
+        quote: >-
+          They have been one of our biggest threats for millennia, and still kill approximately 760,000 people every year.
+      - title: World Health Organization, Malaria
+        url: https://www.who.int/news-room/fact-sheets/detail/malaria
+        quote: Globally in 2025, there were an estimated 287 million malaria cases and 634 000 malaria deaths in 80 countries.
+      - title: Our World in Data, The deadliest animals (snakes)
+        url: https://ourworldindata.org/deadliest-animals
+        quote: But the figure is likely to be around 100,000 deaths per year.
+      - title: World Health Organization, Snakebite envenoming
+        url: https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming
+        quote: Around 81 410 to 137 880 people die each year because of snake bites
+      - title: Our World in Data, The deadliest animals, sources and methods (crocodiles)
+        url: https://docs.owid.io/projects/etl/analyses/deadliest_animals/
+        quote: In the visualization, we assumed that crocodiles kill more than 150 people per year.
+      - title: National Geographic (2014), Saltwater crocodile attacks in Australia (crocodiles and sharks)
+        url: https://www.nationalgeographic.com/animals/article/140127-saltwater-crocodiles-salties-australia-attack-aggression-animals
+        quote: >-
+          Crocodiles have killed about 700 people worldwide over the past five years, compared with an annual average of 5 people killed by
+          sharks
+      - title: Florida Museum, Yearly worldwide shark attack summary (2025)
+        url: https://www.floridamuseum.ufl.edu/shark-attacks/yearly-worldwide-summary/
+        quote: There were 12 confirmed shark-related fatalities this year, nine of which are assigned as unprovoked.
+    tags:
+      - biology
+      - animals
+      - mosquito
+      - snakebite
+  - id: bleeding-royals-mystery
+    type: mystery
+    prompt: Name the illness.
+    image:
+      src: img/s4-q12.webp
+      show: reveal
+      alt: Black-and-white photo of a small boy in a white sailor suit with a toy drum, on the deck of a ship
+      credit: >-
+        Alexei, son of the last Tsar of Russia, 1909, Bain News Service, via Wikimedia Commons. Public domain. Cropped to leave out the
+        handwritten caption.
+    clues:
+      - Scientists found the cause of one family's illness in their bones, long after they were murdered.
+      - It runs in families, and mostly boys and men fall ill with it.
+      - It helped the holy man Rasputin to win the trust of a sick boy's mother.
+      - Queen Victoria passed it on to the royal families of Spain and Russia.
+      - A small cut or a knock on the knee can bleed for a long time.
+    answer: Haemophilia
+    explanation: >-
+      The boy was Alexei, heir to the last Tsar. Rasputin seemed able to calm him, so the Tsar's wife trusted the holy man, and he gained
+      enemies who feared his influence. Tests on the family's bones showed haemophilia B: the body makes too little of one protein that helps blood to clot.
+    references:
+      - title: Investigative Genetics (2011), Genes and queens
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3123638/
+        quote: >-
+          Queen Victoria herself was a carrier of this X-linked blood-clotting disorder, which at the time was untreatable in the affected
+          males.
+      - title: Investigative Genetics (2011), Genes and queens (Spain)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3123638/
+        quote: >-
+          The first dramatic evidence of haemophilia was at her baby son Alfonso's circumcision.
+      - title: The death of Rasputin, a forensic evaluation (2025)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11953134/
+        quote: >-
+          The defining issues that led to Rasputin’s rise in power involved the Tsarevitch Alexis who suffered significant health issues from
+          the ‘Royal disease’, haemophilia, that he had inherited through his mother from Queen Victoria
+      - title: The death of Rasputin, a forensic evaluation (his influence)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11953134/
+        quote: >-
+          Rasputin was observed to have a settling effect on the young Tsarevitch, and it has been suggested that this may have been due to
+          his ability to calm the Tsarina.
+      - title: The clinical genetics of hemophilia B (2021), the protein
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8627312/
+        quote: >-
+          Hemophilia B (HB) is a bleeding disorder caused by deficiency of or defect in blood coagulation factor IX (FIX) inherited in an
+          X-linked manner.
+      - title: The clinical genetics of hemophilia B (2021)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8627312/
+        quote: >-
+          The famous hemophilia family descended from Queen Victoria of England has been shown to have HB; their specific mutation in the F9
+          gene was identified in the recently discovered remains of the Russian royal family.
+      - title: NHS, Haemophilia (symptoms)
+        url: https://www.nhs.uk/conditions/haemophilia/
+        quote: >-
+          Haemophilia is a rare condition that affects the way your blood clots, meaning you bleed more easily than other people.
+      - title: NHS, Haemophilia (women)
+        url: https://www.nhs.uk/conditions/haemophilia/
+        quote: >-
+          Women with the altered gene (carriers of haemophilia) can have symptoms of haemophilia, but this is less common and the symptoms are
+          less severe than in men.
+    tags:
+      - biology
+      - inherited
+      - blood
+      - royal-families
+  - id: mary-mallon-mystery
+    type: choice
+    prompt: >-
+      In 1907, New York locked up a cook, Mary Mallon, on a small island. She said that she was well, and she was. Why did they hold her?
+    image:
+      src: img/s5-q1.webp
+      alt: A woman lies in the nearest of a row of iron beds in a hospital ward and looks at the camera
+      credit: Unknown photographer, via Wikimedia Commons. Public domain. Resized, metadata removed.
+      illustrates: true
+    options:
+      - She had refused a smallpox vaccine
+      - She had given others typhoid
+      - She had hidden a case of plague
+      - She had fled a cholera ship
+    answer: She had given others typhoid
+    explanation: >-
+      She carried the typhoid germ without feeling ill, and passed it on through her cooking. She was the first healthy carrier known in the United States. In 1910 they let
+      her go if she stopped work as a cook, but she cooked again, so they locked her up for the rest of her life: 26 years in all.
+    references:
+      - title: Marineli and others (2013), Mary Mallon and the history of typhoid fever, Annals of Gastroenterology
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3959940/
+        quote: >-
+          Mary Mallon, the first known case of a healthy carrier in the United States, was proven responsible for the contamination of at least
+          one hundred and twenty two people, including five dead
+      - title: Marineli and others (2013), Mary Mallon and the history of typhoid fever (time in quarantine)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3959940/
+        quote: She was forced into quarantine on two separate occasions on North Brother Island for a total of 26 years
+      - title: 'Invisible epidemics: ethics and asymptomatic infection (2020)'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7738616/
+        quote: >-
+          Mallon was a cook working in New York who, although showing no signs of typhoid disease herself, spread typhoid bacteria to many other
+          people, resulting in several deaths
+    tags:
+      - history
+      - typhoid
+      - new-york
+  - id: swollen-corn-mexico
+    type: choice
+    prompt: >-
+      A fungus makes these grey swellings on maize. Farmers in most countries hate it. What do people in Mexico do with it?
+    image:
+      src: img/s5-q2.webp
+      alt: A maize cob on the plant; large, smooth, grey-white swellings have replaced many of the yellow grains
+      credit: Photo by Jamain, via Wikimedia Commons. CC BY-SA 3.0. Cropped, metadata removed.
+    options:
+      - Burn it to drive off insects
+      - Eat it as a special treat
+      - Grind it up for black dye
+      - Feed it to their turkeys
+    answer: Eat it as a special treat
+    explanation: >-
+      The disease is corn smut. In Mexico it is a food called huitlacoche, eaten since before the Spanish came, in soups and other dishes. It
+      can sell for 20 to 50 times the price of the maize itself, so what ruins a harvest elsewhere is a prize there.
+    references:
+      - title: American Phytopathological Society, Common smut of corn
+        url: https://www.apsnet.org/edcenter/pdlessons/Pages/CornSmut.aspx
+        quote: >-
+          Throughout most of the world, common smut is considered to be a troublesome disease of corn, but in central Mexico, galls on ears of
+          corn are considered an edible delicacy known as cuitlacoche
+      - title: American Phytopathological Society, Common smut of corn (history)
+        url: https://www.apsnet.org/edcenter/pdlessons/Pages/CornSmut.aspx
+        quote: In central Mexico, cuitlacoche is a highly prized delicacy that has been eaten since Pre-Columbian times.
+      - title: Huitlacoche, an iconic Mexican fungal resource (2023), Molecules
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10254540/
+        quote: >-
+          it has been reported that huitlacoche as a crop can be more profitable than maize itself, increasing the value of maize cultivars by
+          20 to 50 times their market price
+    tags:
+      - biology
+      - plant-disease
+      - maize
+  - id: crab-false-mother
+    type: bluff
+    prompt: Some parasites trick another animal into caring for their young. Only one of these is real. Which one?
+    image:
+      src: img/s5-q3.webp
+      alt: The underside of a green-brown crab with a smooth yellow sac under its tail
+      credit: Photo by Auguste Le Roux, via Wikimedia Commons. CC BY-SA 4.0. Resized, metadata removed.
+      show: reveal
+    answer: A barnacle makes crabs look after its eggs as if they were their own.
+    bluffs:
+      - A worm makes octopuses guard its eggs as if they were their own.
+      - A fly makes scorpions carry its grubs as if they were their own.
+    explanation: >-
+      The barnacle grows like roots through the crab and pushes out a sac of its own eggs where a female crab keeps hers. Even a male gets a wide,
+      female-like belly and looks after the sac. Its relatives are the hard shells that you see on rocks and ships.
+    references:
+      - title: Frontiers for Young Minds (2020), on parasites of mud crabs (peer reviewed)
+        url: https://kids.frontiersin.org/articles/10.3389/frym.2020.00094
+        quote: >-
+          Infected male crabs were turned into females and had female-like wide, dark abdomens. The infected crabs take care of the parasite’s
+          eggs as if they were their own!
+      - title: Frontiers for Young Minds (2020), on parasites of mud crabs (roots)
+        url: https://kids.frontiersin.org/articles/10.3389/frym.2020.00094
+        quote: >-
+          From there, the parasite grows roots, very similar to the roots of trees, and uses the roots to absorb nutrients from the host.
+      - title: Study of a parasitic barnacle and the crab nervous system (2023), PeerJ
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10655712/
+        quote: >-
+          infected males become more similar morphologically to females and exhibit behavior patterns of ovigerous females
+    tags:
+      - biology
+      - parasite
+      - crab
+  - id: gut-worms-people
+    type: fermi
+    prompt: >-
+      Some worms live in the human gut. People catch them from soil that holds human waste. About how many people have them now, by the estimate
+      of the World Health Organization?
+    image:
+      src: img/s5-q4.webp
+      alt: Twelve long, pale worms laid out on a stone beside scissors and tweezers
+      credit: National Museum of Health and Medicine (US), via Wikimedia Commons. CC BY 2.0. Resized, metadata removed.
+      illustrates: true
+    unit: people
+    answer: 1500000000
+    steps:
+      - How many people live on Earth?
+      - >-
+        Many live in warm countries, and many of those have no safe toilet. Is the share with worms nearer 1 in 100, 1 in 5 or 4 in 5?
+    explanation: >-
+      8 billion people × about 1 in 5 = 1.6 billion. The WHO figure is 1.5 billion, though some newer studies give a lower number. Most cases
+      are mild, and a cheap tablet clears the worms, but toilets stop them for good.
+    references:
+      - title: World Health Organization, Soil-transmitted helminth infections
+        url: https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections
+        quote: >-
+          Soil-transmitted helminth (STH) infections are among the most common infections worldwide with an estimated 1.5 billion infected people
+          or 24% of the world’s population.
+      - title: Pullan and others (2014), Global numbers of infection in 2010, Parasites & Vectors
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3905661/
+        quote: The proportion of the global population infected (1.45 billion)
+    tags:
+      - biology
+      - gut-worms
+  - id: bowel-kit-post
+    type: bayes
+    prompt: >-
+      Imagine that 1,000 adults take a home test for bowel cancer. 10 of them have the cancer. The test misses 2 of those 10. It also gives a
+      false alarm to about 60 healthy people.
+    image:
+      src: img/s5-q5.webp
+      alt: A small plastic sample bottle beside a flat white test cassette
+      credit: Photo by Cbalentine, via Wikimedia Commons. CC BY-SA 4.0. Resized, metadata removed.
+      illustrates: true
+    ask: Of the people who test positive, how many really have bowel cancer?
+    population: 1000
+    base_rate: 0.01
+    sensitivity: 0.8
+    false_positive_rate: 0.06
+    explanation: >-
+      The test finds 8 of the 10 cancers, but about 60 healthy people test positive too, so only about 1 in 8 positives is cancer. The error
+      rates are close to the average in a 2014 review of such kits; a real programme can set its kit to give fewer false alarms but miss more
+      cancers. The NHS in England posts a kit every 2 years to people aged 50 to 74.
+    references:
+      - title: >-
+          Lee and others (2014), Accuracy of fecal immunochemical tests for colorectal cancer, Annals of Internal Medicine
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4189821/
+        quote: >-
+          The pooled sensitivity, specificity, positive likelihood ratio, and negative likelihood ratio of FITs for CRC were 0.79 (95% CI, 0.69
+          to 0.86), 0.94 (CI, 0.92 to 0.95)
+      - title: Lee and others (2014), a higher cutoff finds fewer of the cancers
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4189821/
+        quote: >-
+          Sensitivity decreased with increasing cutoff values, from 0.86 (CI, 0.75 to 0.92) at cutoff values less than 20 μg/g to 0.67 (CI, 0.59
+          to 0.74) at cutoff values greater than 50 μg/g
+      - title: Lee and others (2014), a higher cutoff gives fewer false alarms
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4189821/
+        quote: >-
+          However, specificity increased from 0.91 (CI, 0.89 to 0.93) at cutoff values less than 20 μg/g to 0.96 (CI, 0.94 to 0.98) at those
+          greater than 50 μg/g.
+      - title: Study of the screening kit in England (2020), the cutoff of a real programme
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8366184/
+        quote: >-
+          The current programme threshold used in England of 120 μg/g was estimated to identify 47.8% of CRC and 25.0% of HRA.
+      - title: NHS, Bowel cancer screening
+        url: https://www.nhs.uk/conditions/bowel-cancer-screening/
+        quote: >-
+          If you're aged 50 to 74 and registered with a GP, you'll automatically get a bowel cancer screening home test kit (FIT kit) through
+          the post every 2 years.
+    tags:
+      - biology
+      - bowel-screening
+  - id: vaccinated-school-outbreak
+    type: flaw
+    prompt: >-
+      In 2023, measles broke out at a school in France where nearly every pupil was vaccinated. Of the 49 pupils who caught it, 35 had had
+      both doses. A parent concludes: “Most of the sick were vaccinated, so the vaccine does not work.”
+    image:
+      src: img/s5-q6.webp
+      alt: A boy with a red, blotchy rash on his face and chest
+      credit: >-
+        US Centers for Disease Control and Prevention, via Wikimedia Commons. Public domain. Resized, metadata removed.
+      illustrates: true
+    answer: base_rate
+    explanation: >-
+      Compare rates, not counts. About 600 pupils had both doses, and only about 6 in 100 of them fell ill. Of the 14 with no vaccine, every one
+      fell ill. When almost everybody is vaccinated, even rare failures add up to most of the cases.
+    references:
+      - title: >-
+          Bénet and others (2025), Investigation of a measles outbreak in a highly vaccinated middle school, France, 2023, Eurosurveillance
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12639275/
+        quote: >-
+          none of the 35 children who had received two doses of the vaccine were hospitalised
+      - title: Bénet and others (2025), measles outbreak in France (the rates)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12639275/
+        quote: >-
+          with an AR of 100% among unvaccinated students, 0% among those vaccinated with one dose and 5.8% among those vaccinated with two doses
+      - title: Bénet and others (2025), measles outbreak in France (the school)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12639275/
+        quote: >-
+          601 (93.5%) were vaccinated against measles with two doses, seven (1.1%) with one dose, 14 (2.2%) were not vaccinated and 21 (3.3%)
+          had unknown status
+      - title: 'American Society for Microbiology, Measles vaccination and infection: questions and misconceptions'
+        url: https://asm.org/articles/2019/july/measles-vaccination-and-infection-questions-and-mi
+        quote: >-
+          even if only a tiny fraction of vaccinated individuals become infected, this can account for a substantial number of cases
+      - title: Our World in Data, How to compare deaths by vaccination status
+        url: https://ourworldindata.org/covid-deaths-by-vaccination
+        quote: >-
+          make a mistake known in statistics as a ‘base rate fallacy’: it ignores that one group is much larger than the other
+    tags:
+      - biology
+      - measles-vaccine
+      - statistics
+  - id: toilets-child-deaths-scatter
+    type: chart
+    kind: scatter
+    mode: correlation
+    prompt: >-
+      How strong is the link between toilets and child deaths in these 18 countries? 1 means both rise together, 0 no link, -1 one falls as the
+      other rises.
+    x_title: People with at least a basic toilet, 2022 (%)
+    y_title: Deaths before age five (per 1,000 births)
+    series:
+      - label: 18 countries
+        points:
+          - [63.7, 30.7]
+          - [91.0, 14.6]
+          - [96.6, 23.5]
+          - [9.7, 68.1]
+          - [99.1, 4.5]
+          - [28.9, 56.2]
+          - [77.8, 29.5]
+          - [99.9, 2.4]
+          - [39.5, 40.5]
+          - [92.7, 13.8]
+          - [15.4, 116.0]
+          - [46.6, 117.5]
+          - [71.8, 59.7]
+          - [22.9, 41.9]
+          - [12.9, 103.9]
+          - [23.2, 50.0]
+          - [92.3, 18.4]
+          - [76.2, 34.3]
+    options:
+      - -0.75
+      - -0.2
+      - 0.3
+      - 0.9
+    source: World Bank, from WHO/UNICEF and the UN child mortality group
+    explanation: >-
+      The dots fall from left to right, so the link is strong and negative. Waste in water spreads diarrhoea, a big killer of small children.
+      But the chart alone proves no cause: richer countries have more toilets and also better food and clinics.
+    references:
+      - title: Our World in Data, Share of people with basic sanitation (WHO/UNICEF), data table
+        url: https://ourworldindata.org/grapher/share-of-population-with-improved-sanitation-faciltities.csv
+        quote: Nigeria,NGA,2022,46.570675
+      - title: World Bank, Under-five mortality rate (UN IGME), 2022 data
+        url: >-
+          https://api.worldbank.org/v2/country/GBR;JPN;BRA;IND;NGA;TCD;ETH;KEN;BGD;MEX;EGY;UGA;PNG;VNM;ZAF;NER;HTI;PAK/indicator/SH.DYN.MORT?date=2022&format=json&per_page=100
+        quote: '"countryiso3code":"NGA","date":"2022","value":117.5'
+      - title: World Health Organization, Sanitation
+        url: https://www.who.int/news-room/fact-sheets/detail/sanitation
+        quote: >-
+          The countries where open defecation is most widespread have the highest number of deaths of children aged under 5 years
+    tags:
+      - biology
+      - sanitation
+  - id: soho-map-two-editions
+    type: compare
+    mode: flicker
+    prompt: >-
+      John Snow blamed one street pump for the cholera of 1854 in Soho, London. On his next map (B), he added something to show which homes
+      were nearest to that pump. Which marker is on it?
+    images:
+      - src: img/s5-q8-a.webp
+        alt: An old street map with small black bars stacked along the streets
+        credit: Wellcome Collection, via Wikimedia Commons. CC BY 4.0. Cropped, contrast raised, metadata removed.
+        label: first map
+      - src: img/s5-q8-b.webp
+        alt: The same old street map with small black bars along the streets, and some changes
+        credit: >-
+          Wellcome Collection, via Wikimedia Commons. CC BY 4.0. Cropped, lined up with A, contrast raised, metadata removed.
+        label: next edition
+    markers:
+      - x: 0.415
+        y: 0.747
+        note: A dashed border between two sub-districts. It is new too, but it says nothing about water.
+      - x: 0.2
+        y: 0.655
+        note: The workhouse. It is on both maps.
+      - x: 0.44
+        y: 0.278
+        note: A dotted line. Inside it, the Broad Street pump was the nearest pump on foot.
+      - x: 0.685
+        y: 0.872
+        note: A stack of deaths, one bar each. It is on both maps.
+    answer: 3
+    explanation: >-
+      Snow measured the walk along real streets, not straight lines. Inside the dotted line, the Broad Street pump was the nearest one, so that
+      is where people would drink its water. Map makers still use this idea, for example to plan where a new hospital should go.
+    references:
+      - title: John Snow Archive, Michigan State University, notes on the first map
+        url: https://johnsnow.matrix.msu.edu/documentUploads/15-78-1DB/15-78-1DB-22-1855-01-SnowMCC2-map1-rev.pdf
+        quote: >-
+          displayed a revised version of his map, containing a dotted line that demarcates equal walking distances between the Broad Street pump
+          and the nearest rival pump at every point
+      - title: UCLA Department of Epidemiology, on the maps of the Broad Street outbreak
+        url: https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_f.html
+        quote: >-
+          The most important was the addition of a dotted line enclosing the area that was closer to the Broad Street pump (in walking distance)
+          than to any other street pump
+    tags:
+      - history
+      - cholera
+      - london
+  - id: first-antiseptic-surgery
+    type: timeline
+    prompt: >-
+      When did Joseph Lister, a surgeon in Glasgow, first save a crushed leg by treating the wound with carbolic acid, to kill germs?
+    events:
+      - year: 1815
+        label: Battle of Waterloo
+      - year: 1914
+        label: First World War begins
+      - year: 1969
+        label: First people on the Moon
+    options:
+      - 1790
+      - 1865
+      - 1925
+      - 1950
+    answer: 1865
+    label: Lister treats a wound with carbolic acid
+    explanation: >-
+      In August 1865 a cart ran over James Greenlees, aged 11, and broke his leg through the skin. Such a wound often led to amputation or death,
+      but he kept the leg. Lister had read that Louis Pasteur blamed germs for rot, at a time when most surgeons did not believe in germs.
+    references:
+      - title: Joseph Lister and the performance of antiseptic surgery (2013), Notes and Records of the Royal Society
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3744349/
+        quote: >-
+          The cases discussed in the first article were from the previous two years, starting with Greenlees's admission to Glasgow Royal Infirmary
+          on 12 August 1865.
+      - title: Royal College of Physicians and Surgeons of Glasgow, Lister’s antiseptic practice
+        url: https://heritage.rcpsg.ac.uk/exhibits/show/lister-exhibition/lister-antiseptic-practice
+        quote: Lister's first case was that of a young boy by the name of James Greenlees in 1865.
+      - title: Review of surgical antisepsis (2022)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9854334/
+        quote: >-
+          Lister experimented with this substance by dipping a pad in carbolic acid solution and then applying it on the wound of an 11-year-old
+          boy.
+    tags:
+      - history
+      - antiseptic
+      - scotland
+  - id: canal-fever-grid
+    type: map
+    grid:
+      - 8
+      - 5
+    region:
+      - -105
+      - -30
+      - -33
+      - 30
+    prompt: >-
+      In the 1880s, a French company tried to cut a ship canal between two oceans here. Yellow fever and malaria killed thousands of its workers,
+      and it went bankrupt. In which square was it?
+    answer:
+      name: Panama
+      lat: 9.1
+      lon: -79.7
+    explanation: >-
+      About 20,000 people died in the French attempt at Panama. Then doctors proved that mosquitoes carry both diseases. The Americans drained
+      pools, put oil on water and screened windows, and within about 18 months yellow fever was gone. The canal opened in 1914.
+    references:
+      - title: US Office of the Historian, Building the Panama Canal
+        url: https://history.state.gov/milestones/1899-1913/panama-canal
+        quote: >-
+          Malaria, yellow fever, and other tropical diseases conspired against the de Lesseps campaign and after 9 years and a loss of approximately
+          20,000 lives, the French attempt went bankrupt.
+      - title: Linda Hall Library, Fighting fever
+        url: https://panama.lindahall.org/fighting-fever
+        quote: >-
+          Over 22,000 workers died during the French effort to build the Canal, many of them from malaria and yellow fever.
+      - title: Smithsonian Libraries, Make the Dirt Fly
+        url: https://www.sil.si.edu/Exhibitions/Make-the-Dirt-Fly/bugwar.html
+        quote: >-
+          American tropical disease expert William Gorgas used their research and his own experience to rid the isthmus of yellow fever in 18
+          months.
+      - title: US Office of the Historian, Building the Panama Canal (title)
+        url: https://history.state.gov/milestones/1899-1913/panama-canal
+        quote: Building the Panama Canal, 1903–1914
+    tags:
+      - history
+      - yellow-fever
+      - canal
+  - id: how-deadly-order
+    type: order
+    prompt: Of the people who fall ill with each disease, what share die? Put them in order, the smallest share first.
+    image:
+      src: img/s5-q11.webp
+      alt: A man sneezes; a cloud of fine drops flies out of his mouth and nose
+      credit: Photo by James Gathany, CDC, via Wikimedia Commons. Public domain. Resized, metadata removed.
+      illustrates: true
+    items:
+      - Common cold
+      - Seasonal flu
+      - Smallpox
+      - Rabies
+    labels:
+      - almost nobody
+      - fewer than 1 in 1,000
+      - about 3 in 10
+      - almost everybody
+    explanation: >-
+      Rabies kills almost everybody once the first signs show, yet a vaccine soon after the bite prevents it. How deadly a disease is and how
+      many it kills are two things: flu kills few of the sick, but it reaches about a billion people a year.
+    references:
+      - title: Common cold (2023), review
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10324571/
+        quote: >-
+          a mild, self-limiting, upper respiratory tract infection characterized by nasal stuffiness and discharge, sneezing, sore throat, and
+          cough
+      - title: 'World Health Organization, Influenza (seasonal): cases'
+        url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+        quote: >-
+          There are around a billion cases of seasonal influenza annually, including 3–5 million cases of severe illness.
+      - title: 'World Health Organization, Influenza (seasonal): deaths'
+        url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+        quote: It causes 290 000 to 650 000 respiratory deaths annually.
+      - title: World Health Organization, Smallpox
+        url: https://www.who.int/health-topics/smallpox
+        quote: Smallpox was fatal in up to 30% of cases.
+      - title: US Food and Drug Administration, Smallpox
+        url: https://www.fda.gov/vaccines-blood-biologics/vaccines/smallpox
+        quote: Historically, variola major has a case-fatality rate of about 30%.
+      - title: World Health Organization, Rabies
+        url: https://www.who.int/news-room/fact-sheets/detail/rabies
+        quote: Once clinical symptoms appear, rabies is virtually 100% fatal.
+    tags:
+      - biology
+      - death-rate
+  - id: hooke-1665-zoom
+    type: mystery
+    prompt: Robert Hooke drew this animal through his microscope and printed it in a book in 1665. What is it?
+    image:
+      src: img/s5-q12.webp
+      alt: A detailed old engraving of an animal seen through a microscope
+      credit: Robert Hooke, Micrographia, 1665, via Wikimedia Commons. Public domain. Resized, metadata removed.
+    zoom_steps:
+      - x: 0.36
+        y: 0.84
+        scale: 5
+      - x: 0.16
+        y: 0.3
+        scale: 4
+      - x: 0.72
+        y: 0.45
+        scale: 3
+      - x: 0.72
+        y: 0.5
+        scale: 1.8
+    answer: A flea
+    explanation: >-
+      In the book, the picture folds out to about 43 cm wide. In the same year the Great Plague hit London, and nobody knew that the
+      bite of a flea could pass it on. In 1897 a Japanese scientist, Ogata Masanori, showed that fleas from dead rats carried the plague germ,
+      and in 1898 a French doctor, Paul-Louis Simond, published a famous experiment on how they spread it.
+    references:
+      - title: Robert Hooke, Micrographia (1665), Observation 53, Project Gutenberg
+        url: https://www.gutenberg.org/files/15491/15491-h/15491-h.htm
+        quote: >-
+          But, as for the beauty of it, the Microscope manifests it to be all over adorn'd with a curiously polish'd suit of sable Armour, neatly
+          jointed
+      - title: Linda Hall Library, Robert Hooke
+        url: https://lindahall.org/about/news/scientist-of-the-day/robert-hooke-2
+        quote: One must remember that, in 1665, no one had ever seen what a flea or a louse really looks like
+      - title: Linda Hall Library, Robert Hooke (the fold-out plates)
+        url: https://lindahall.org/about/news/scientist-of-the-day/robert-hooke-2
+        quote: >-
+          On plates that unfolded to 17” x 10” in size, Hooke revealed the complexity – and the alien nature – of the flea and the louse
+      - title: UK National Archives, The Great Plague of 1665–1666
+        url: https://www.nationalarchives.gov.uk/education/resources/great-plague/
+        quote: >-
+          the Great Plague of 1665–1666, which may have killed more than 100,000 Londoners
+      - title: In search of lost fleas (2023), on Ogata
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9869101/
+        quote: >-
+          Ogata’s conclusion was that fleas could carry plague and spread it to animals, as well as potentially humans
+      - title: In search of lost fleas (2023), on who was first
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9869101/
+        quote: >-
+          this had already been demonstrated a year earlier by the Japanese bacteriologist Ogata
+      - title: In search of lost fleas (2023), on Simond and plague
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9869101/
+        quote: >-
+          Paul-Louis Simond’s 1898 experiment demonstrating fleas as the vector of plague is today recognised as one of the breakthrough moments
+          in modern epidemiology
+      - title: World Health Organization, Plague
+        url: https://www.who.int/news-room/fact-sheets/detail/plague
+        quote: Bubonic plague is the most common form of plague and is caused by the bite of an infected flea.
+    tags:
+      - history
+      - microscope
+      - insects
+  - id: banana-clone-risk
+    type: choice
+    prompt: >-
+      By about 1960, a fungus in the soil had wiped out the main export banana. A new strain now attacks the Cavendish, the banana in UK
+      shops. Why can one fungus threaten nearly every Cavendish plant?
+    image:
+      src: img/s6-q1.webp
+      alt: Two hands hold the cut end of a thick, round plant stem, white in the middle with a brown, rotten ring near the edge
+      credit: >-
+        A banana plant with this disease, cut across. Plant pests and diseases (Scot Nelson), via Wikimedia Commons. CC0. Resized, metadata
+        removed.
+      illustrates: true
+    options:
+      - The plants are copies of one another
+      - The ripe fruit carries it to new farms
+      - Bees carry it from one farm to another
+      - Breeding for sweetness weakened the roots
+    answer: The plants are copies of one another
+    explanation: >-
+      The bananas we eat have no seeds, so farmers grow each new plant from a piece of an old one: every Cavendish is a clone, and a germ
+      that can kill one can kill them all. The fungus travels in soil, water and young plants, but it does not infect the fruit. The old
+      export banana, the Gros Michel, fell into the same trap, and the Cavendish took its place because it resisted the first strain.
+    references:
+      - title: American Society for Microbiology, Clone Wars, how Fusarium fungi control the banana industry (2021)
+        url: https://asm.org/articles/2021/june/clone-wars-how-fusarium-fungi-control-the-banana-i
+        quote: Clones share susceptibility, so a field of clones can be open season for a fungal pathogen.
+      - title: American Society for Microbiology, Clone Wars (how bananas are grown)
+        url: https://asm.org/articles/2021/june/clone-wars-how-fusarium-fungi-control-the-banana-i
+        quote: As a result, plantations are full of bananas plants that are clones of each other.
+      - title: Ordonez and others (2015), Worse Comes to Worst, Bananas and Panama Disease, PLoS Pathogens
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4652896/
+        quote: >-
+          Clearly, the current expansion of the Panama disease epidemic is particularly destructive due to the massive monoculture of
+          susceptible Cavendish bananas.
+      - title: Ordonez and others (2015), PLoS Pathogens (the old banana)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4652896/
+        quote: Hence, by the 1960s, the epidemic reached a tipping point with the total collapse of “Gros Michel”
+      - title: Dita and others (2018), Fusarium wilt of banana, Frontiers in Plant Science
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6202804/
+        quote: >-
+          The devastation caused by Foc race 1 was mitigated by a shift to resistant Cavendish cultivars, which are currently the source of
+          99% of banana exports.
+      - title: Queensland Government, Panama disease tropical race 4 (the fruit)
+        url: https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/plants/priority-pest-disease/panama-disease
+        quote: Panama TR4 does not infect fruit, so the fruit is good to eat.
+    tags:
+      - biology
+      - plant-disease
+      - banana
+      - fungus
+  - id: sniffer-clinic-animal
+    type: choice
+    prompt: >-
+      Trained animals in Tanzania sniff out tuberculosis that clinics missed. The same kind also finds landmines, as
+      it is too light to set most of them off. Which animal is it?
+    image_options:
+      - src: img/s6-q2-1.webp
+        alt: A large brown rodent with round ears on dry leaves
+        credit: Photo by Carrie Seltzer, via Wikimedia Commons. CC BY 4.0. Cropped, metadata removed.
+        caption: African giant pouched rat
+      - src: img/s6-q2-2.webp
+        alt: A white, black and tan dog stands on grass
+        credit: Beagle. Photo by Taz80 / SEDIRI Eddy, via Wikimedia Commons. CC BY-SA 3.0. Cropped, metadata removed.
+        caption: Beagle
+      - src: img/s6-q2-3.webp
+        alt: A pale pig with a muddy snout stands on grass
+        credit: Photo by Modris Putns, via Wikimedia Commons. CC BY-SA 3.0. Cropped, metadata removed.
+        caption: Pig
+      - src: img/s6-q2-4.webp
+        alt: A small, dark, furry animal with a pointed nose and a long tail sits on sand
+        credit: Dwarf mongoose. Photo by Oleg Yunakov, via Wikimedia Commons. CC BY-SA 4.0. Cropped, metadata removed.
+        caption: Dwarf mongoose
+    answer: img/s6-q2-1.webp
+    explanation: >-
+      African giant pouched rats smell the chemicals that the bacteria give off, and one rat can check 100 samples in 20 minutes. In one
+      Tanzanian study of 35,766 patients, the rats found 2,029 cases that the clinics had missed, about half of all the cases.
+    references:
+      - title: Agizew and others (2024), Increased tuberculosis case detection in Tanzania, BMC Infectious Diseases
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11017552/
+        quote: >-
+          Of those with negative results, 2029 TB cases were detected using rats, contributing to 52% (2029/3929 of total TB identified),
+          which otherwise would have been missed.
+      - title: Agizew and others (2024) (speed)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11017552/
+        quote: The trained rats have very high sample throughput, as they can screen 100 sputum samples in 20 minutes
+      - title: Agizew and others (2024) (how they do it)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11017552/
+        quote: >-
+          The rats’ identification of pulmonary TB is based on smelling TB-specific volatile organic compounds (VOCs) in sputum.
+      - title: Using Trained Pouched Rats to Detect Land Mines (2011)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3120071/
+        quote: >-
+          We used giant African pouched rats (Cricetomys gambianus) as land mine-detection animals in Mozambique because they have an
+          excellent sense of smell, weigh too little to activate mines
+      - title: APOPO, HeroRATs
+        url: https://apopo.org/herorats/
+        quote: >-
+          The highly developed sense of smell and light weight of our African giant pouched rats, or ‘HeroRATs’, make them ideal scent
+          detectors.
+    tags:
+      - biology
+      - tuberculosis
+      - animals
+      - africa
+  - id: fever-cure-nobel
+    type: bluff
+    prompt: Before antibiotics, doctors tried desperate cures. Only one of these really happened. Which one?
+    image:
+      src: img/s6-q3.webp
+      alt: Old black-and-white photo of about 25 people, most in white coats, in rows in front of a large building
+      credit: >-
+        Julius Wagner-Jauregg (front row, dark coat) and his co-workers in Vienna. Unknown author, via Wikimedia Commons. Public domain.
+        Resized, metadata removed.
+      show: reveal
+    answer: From 1917, doctors gave patients malaria to fight syphilis of the brain.
+    bluffs:
+      - From 1892, doctors gave patients cholera to fight worms in the gut.
+      - From 1900, doctors gave patients yellow fever to fight tuberculosis.
+    explanation: >-
+      In Vienna, Julius Wagner-Jauregg saw that a high fever sometimes helped people with late syphilis, so he gave them malaria, which
+      brings high fevers, and then stopped it with quinine. Some recovered and some died, and it won him the Nobel Prize in 1927. Two
+      scientists did swallow cholera in 1892, and volunteers did catch yellow fever in 1900, but those were tests of what causes and spreads
+      a disease, not cures.
+    references:
+      - title: Nobel Prize, Julius Wagner-Jauregg, facts
+        url: https://www.nobelprize.org/prizes/medicine/1927/wagner-jauregg/facts/
+        quote: >-
+          In 1917 Julius Wagner-Jauregg exposed patients to malaria-infected blood and could in this way cure or alleviate general paralysis.
+      - title: Nobel Prize, Julius Wagner-Jauregg, facts (the illness)
+        url: https://www.nobelprize.org/prizes/medicine/1927/wagner-jauregg/facts/
+        quote: >-
+          General paralysis is a stage in syphilis when the brain and psyche are attacked and the patient ends up in a lethargic and
+          paralytic state that can end in death.
+      - title: Tsay (2013), Julius Wagner-Jauregg and the Legacy of Malarial Therapy
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3670443/
+        quote: >-
+          Julius Wagner-Jauregg, a preeminent Austrian psychiatrist was awarded the Nobel Prize in Medicine in 1927 for the development of
+          malaria therapy for the treatment of neurosyphilis, or general paresis of the insane.
+      - title: Tsay (2013) (the first patients)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3670443/
+        quote: >-
+          Of the nine, one passed away, two were sent to asylums, and six demonstrated considerable improvement; however, four of these last
+          six later suffered from relapses.
+      - title: Tsay (2013) (quinine)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3670443/
+        quote: >-
+          After 7 to 12 days of the fever, patients were administered quinine bisphosphate and Neosalvarsan, which were malaria and syphilis
+          drugs, respectively
+      - title: Jamrozik and Selgelid (2020), History of Human Challenge Studies (cholera, 1892)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7431914/
+        quote: >-
+          For example, two scientists deliberately infected themselves with cholera bacteria in 1892. One developed clinical cholera, and
+          this was taken as significant evidence linking the microbe with the disease
+      - title: Jamrozik and Selgelid (2020), History of Human Challenge Studies (yellow fever, 1900)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7431914/
+        quote: >-
+          In 1900 experiments by Reed and other members of the Yellow Fever Commission in Cuba demonstrated the transmission of yellow fever
+          to healthy volunteers
+    tags:
+      - history
+      - syphilis
+      - malaria
+      - nobel
+  - id: vaccine-lives-fifty-years
+    type: fermi
+    prompt: >-
+      In 1974 the World Health Organization began a drive to vaccinate every child in the world. A study estimates how many lives vaccines
+      saved in the next 50 years. About how many?
+    image:
+      src: img/s6-q4.webp
+      alt: A health worker in a white coat squeezes drops into the open mouth of a small boy
+      credit: >-
+        Polio vaccine drops in Cameroon. CDC Global, via Wikimedia Commons. CC BY 2.0. Resized, metadata removed.
+      illustrates: true
+    unit: lives
+    answer: 154000000
+    steps:
+      - About how many babies are born in the world each year? (The UK has well under 1 million.)
+      - How many children is that in 50 years?
+      - 'What share of them did vaccines save: closer to 1 in 4, 1 in 40, or 1 in 4,000?'
+    explanation: >-
+      About 130 million births a year × 50 years = 6.5 billion children, and 1 in 40 of them is about 160 million. The study says 154
+      million: six lives every minute for 50 years. Nearly all were children under five, and the measles vaccine alone saved about 94
+      million.
+    references:
+      - title: World Health Organization, Global immunization efforts have saved at least 154 million lives (2024)
+        url: https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-saved-at-least-154-million-lives-over-the-past-50-years
+        quote: >-
+          global immunization efforts have saved an estimated 154 million lives – or the equivalent of 6 lives every minute of every year –
+          over the past 50 years.
+      - title: World Health Organization (measles)
+        url: https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-saved-at-least-154-million-lives-over-the-past-50-years
+        quote: >-
+          Nearly 94 million of the estimated 154 million lives saved since 1974, were a result of protection by measles vaccines.
+      - title: Shattock and others (2024), Contribution of vaccination to improved survival, The Lancet
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11140691/
+        quote: >-
+          Since 1974, vaccination has averted 154 million deaths, including 146 million among children younger than 5 years
+      - title: Li and others (2021), Estimating the health impact of vaccination, The Lancet (a separate study of 20 of the years, in 98 countries)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7846814/
+        quote: >-
+          We estimate that vaccination of the ten selected pathogens will have averted 69 million (95% credible interval 52–88) deaths
+          between 2000 and 2030, of which 37 million (30–48) were averted between 2000 and 2019.
+      - title: Our World in Data, Births and deaths
+        url: https://ourworldindata.org/births-and-deaths
+        quote: 132 million babies were born in 2025.
+    tags:
+      - history
+      - vaccines
+      - child-health
+  - id: dipstick-river-school
+    type: bayes
+    prompt: >-
+      Imagine a school of 100 pupils beside a lake in Africa. 40 of them have a worm that lives in blood vessels. A paper strip looks for
+      blood in urine. It turns positive for 3 in 4 pupils with the worm, and for 13 in 100 pupils without it.
+    image:
+      src: img/s6-q5.webp
+      alt: Blue lake water with a green bank of reeds, and wooded hills behind it
+      credit: Lake Malawi at Cape McLear. Photo by Joachim Huber, via Wikimedia Commons. CC BY-SA 2.0. Resized, metadata removed.
+      illustrates: true
+    ask: Of the pupils who test positive, how many really have the worm?
+    population: 100
+    base_rate: 0.4
+    sensitivity: 0.75
+    false_positive_rate: 0.13
+    explanation: >-
+      Three in four of 40 is 30, and only about 8 of the 60 healthy pupils test positive too. So most positives are right: a cheap test
+      does well where an illness is common. The disease is schistosomiasis, or snail fever; the young worms leave water snails and go in
+      through the skin of people who wade or swim.
+    references:
+      - title: Cochrane review (2015), Urine tests for schistosomiasis (how good the strip is)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4455231/
+        quote: >-
+          the detection of microhaematuria on test strips had the highest sensitivity and specificity (sensitivity 75%, 95% CI 71% to 79%;
+          specificity 87%, 95% CI 84% to 90%; 74 studies, 102,447 participants)
+      - title: Cochrane review (2015) (how common it was in the places studied)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4455231/
+        quote: >-
+          We included 90 studies; 88 from field settings in Africa. The median S. haematobium infection prevalence was 41% (range 1% to 89%)
+      - title: World Health Organization, Schistosomiasis (the sign)
+        url: https://www.who.int/news-room/fact-sheets/detail/schistosomiasis
+        quote: The classic sign of urogenital schistosomiasis is haematuria (blood in urine).
+      - title: World Health Organization, Schistosomiasis (how people catch it)
+        url: https://www.who.int/news-room/fact-sheets/detail/schistosomiasis
+        quote: >-
+          People become infected when larval forms of the parasite – released by freshwater snails – penetrate the skin during contact with
+          infested water.
+      - title: World Health Organization, Schistosomiasis (blood vessels)
+        url: https://www.who.int/news-room/fact-sheets/detail/schistosomiasis
+        quote: Adult worms live in the blood vessels where the females release eggs.
+    tags:
+      - biology
+      - schistosomiasis
+      - parasite
+      - africa
+  - id: pressure-tea-second-visit
+    type: flaw
+    prompt: >-
+      Imagine that a clinic measures the blood pressure of 500 people once. The 50 with the highest readings then drink a herbal tea every
+      day. A month later, the average of these 50 is clearly lower. The clinic says that the tea works.
+    image:
+      src: img/s6-q6.webp
+      alt: A finger presses a button on a small white blood pressure monitor
+      credit: Photo by Shixart1985, via Wikimedia Commons. CC BY 2.0. Resized, metadata removed.
+      illustrates: true
+    answer: regression_to_mean
+    explanation: >-
+      Blood pressure goes up and down from day to day. Many of the 50 were caught on a high day, so their next reading tends to be lower,
+      tea or no tea. A fair test gives the tea to only half of them, chosen by chance, and compares the two halves.
+    references:
+      - title: Martin Bland, University of York, Regression towards the mean
+        url: https://www-users.york.ac.uk/~mb55/talks/regmean.htm
+        quote: >-
+          However, even if subjects are not treated the mean blood pressure will go down, due to regression towards the mean.
+      - title: Martin Bland, University of York (the mistake)
+        url: https://www-users.york.ac.uk/~mb55/talks/regmean.htm
+        quote: This is often interpreted as showing the effect of the treatment.
+      - title: Morton and Torgerson (2003), Effect of regression to the mean on decision making in health care, BMJ
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1125994/
+        quote: >-
+          It occurs whenever a group is selected with extreme values for one variable and another variable is then measured.
+      - title: Morton and Torgerson (2003) (the example)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1125994/
+        quote: >-
+          two imperfectly correlated variables are measured, such as two consecutive blood pressure measurements.
+    tags:
+      - biology
+      - blood-pressure
+      - statistics
+  - id: two-water-companies-bars
+    type: chart
+    prompt: >-
+      In the 1850s, two rival companies sold river water to homes in the same parts of London. One had moved its intake up the Thames,
+      above the city’s sewage. Then cholera came. Which bar shows the company that had moved?
+    kind: bar
+    mode: read
+    series:
+      - label: Deaths
+        points:
+          - - Company A
+            - 315
+          - - Company B
+            - 37
+          - - Rest of London
+            - 59
+    x_title: Who supplied the water
+    y_title: Cholera deaths per 10,000 houses
+    source: John Snow, On the Mode of Communication of Cholera (1855), Table IX. Seven weeks in 1854.
+    options:
+      - Company A
+      - Company B
+      - Rest of London
+    answer: Company B
+    explanation: >-
+      Company B is Lambeth, which took cleaner water from upstream; A is Southwark and Vauxhall. The doctor John Snow saw that both served
+      rich and poor alike, so the water was the main difference between their customers. It was strong evidence that cholera travels in
+      dirty water, not in bad air.
+    references:
+      - title: Tulchinsky (2018), John Snow, Cholera, the Broad Street Pump (Table 5.1 gives the three rates)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7150208/
+        quote: >-
+          the Lambeth Company—moved its water intake to a less polluted part upstream of the Thames River, while the Southwark and Vauxhall
+          company left its intake in a part of the Thames heavily polluted with sewage.
+      - title: Cornell University, Snow’s Grand Experiment (its table gives the three rates)
+        url: https://www.cs.cornell.edu/courses/cs1380/2018sp/textbook/chapters/02/2/snow-s-grand-experiment.html
+        quote: >-
+          The death rate from cholera in the S&V houses was almost ten times the rate in the houses supplied by Lambeth.
+      - title: Cornell University, Snow’s Grand Experiment (Snow’s own words)
+        url: https://www.cs.cornell.edu/courses/cs1380/2018sp/textbook/chapters/02/2/snow-s-grand-experiment.html
+        quote: Each company supplies both rich and poor, both large houses and small
+      - title: Tulchinsky and Varavikova, A History of Public Health
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7170188/
+        quote: >-
+          Homes supplied by the Southwark and Vauxhall Water Company were affected by high cholera death rates while adjacent homes supplied
+          by the Lambeth Company had rates lower than the rest of London.
+    tags:
+      - history
+      - cholera
+      - water
+      - london
+  - id: playground-sight-loss
+    type: compare
+    prompt: >-
+      A is normal sight. B is the same view with a common eye disease of old age, which harms the centre of
+      the retina. Which marker shows the main loss?
+    mode: flicker
+    images:
+      - src: img/s6-q8-a.webp
+        alt: Two smiling boys hold a yellow ball and a football in front of a wooden fence, all sharp
+        credit: >-
+          National Eye Institute, US National Institutes of Health, via Wikimedia Commons. Public domain. Cropped to match B, metadata
+          removed.
+        label: normal sight
+      - src: img/s6-q8-b.webp
+        alt: The same scene, blurred, with a dark grey smudge over the middle
+        credit: >-
+          National Eye Institute, US National Institutes of Health, via Wikimedia Commons. Public domain. Cropped to match A, metadata
+          removed.
+        label: with the disease
+    markers:
+      - x: 0.9
+        'y': 0.26
+        note: The fence. It is blurred, but you can still tell what it is.
+      - x: 0.49
+        'y': 0.27
+        note: 'The faces are gone: the centre of the retina gives us sharp sight for faces and print'
+      - x: 0.3
+        'y': 0.62
+        note: The yellow ball. It is softer and paler, but still easy to see.
+      - x: 0.045
+        'y': 0.17
+        note: The leaves at the edge. The sides of the view stay.
+      - x: 0.67
+        'y': 0.62
+        note: The football. Its pattern is blurred, but you can still see it.
+    answer: 2
+    explanation: >-
+      This is age-related macular degeneration, the biggest cause of sight loss in the UK. The macula is the small part of the retina that
+      we aim at faces, print and the road. The edges of the view stay, so people do not go completely blind.
+    references:
+      - title: US National Eye Institute, Age-related macular degeneration
+        url: https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/age-related-macular-degeneration
+        quote: >-
+          It happens when aging causes damage to the macula — the part of the eye that controls sharp, straight-ahead vision.
+      - title: US National Eye Institute (faces)
+        url: https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/age-related-macular-degeneration
+        quote: >-
+          AMD doesn’t cause complete blindness, but losing your central vision can make it harder to see faces, read, drive, or do close-up
+          work like cooking or fixing things around the house.
+      - title: NHS, Age-related macular degeneration
+        url: https://www.nhs.uk/conditions/age-related-macular-degeneration-amd/
+        quote: >-
+          It does not cause total blindness, but it can make things like reading and recognising faces difficult.
+      - title: Macular Society, Age-related macular degeneration
+        url: https://www.macularsociety.org/macular-disease/macular-conditions/age-related-macular-degeneration/
+        quote: >-
+          It usually affects people over 50 and is the biggest cause of sight loss in the UK, affecting around 700,000 people.
+    tags:
+      - biology
+      - eyes
+      - ageing
+  - id: ancient-epidemics-place
+    type: timeline
+    prompt: Put these three outbreaks from the ancient world on the timeline.
+    events:
+      - year: -2550
+        label: The Great Pyramid is begun in Egypt
+      - year: 476
+        label: The last Roman emperor in the West falls
+    events_to_place:
+      - label: Soldiers bring a deadly disease home to the Roman Empire
+        year: 165
+      - label: A pharaoh dies with pox scars on his face
+        year: -1145
+      - label: A disease strikes Athens during its war with Sparta
+        year: -430
+    explanation: >-
+      Egypt, Greece, Rome: disease followed the great powers of each age. The pharaoh was Ramesses V, who died in about 1145 BC, perhaps of
+      smallpox. From 430 BC, disease killed tens of thousands of people in the crowded, walled city of Athens, and its leader Pericles a
+      year later. From AD 165, Roman soldiers carried home what was probably smallpox from a war in the East.
+    references:
+      - title: Why do poxviruses still matter? (2021)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8140567/
+        quote: >-
+          While the lesions found on the mummy of Egyptian Pharaoh Ramesses V (died 1145 BC) suggest that smallpox existed over 3000 years ago
+      - title: PBS Nova, The mummy who would be king (Ramesses V)
+        url: https://www.pbs.org/wgbh/nova/mummy/ikra-02.html
+        quote: >-
+          a possible reason for his premature death is evident on his mummy, which is scarred on the face, neck, and chest by smallpox.
+      - title: Egypt Museum, Mummy of Ramesses V
+        url: https://egypt-museum.com/mummy-of-ramesses-v/
+        quote: New Kingdom, 20th Dynasty, reign of Ramesses V, ca. 1149-1145 BC.
+      - title: Brief History of Pandemics (Athens)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7123574/
+        quote: >-
+          The Athenian plague is a historically documented event that occurred in 430–26 B.C. during the Peloponnesian War, fought between
+          city-states of Athens and Sparta.
+      - title: Brief History of Pandemics (Rome)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7123574/
+        quote: >-
+          The Antonine plague occurred in the Roman Empire during the reign of Marcus Aurelius (161–180 A.D.) and its cause is thought to be
+          smallpox
+      - title: Brief History of Pandemics (the soldiers)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7123574/
+        quote: >-
+          It was brought into the Empire by soldiers returning from Seleucia, and before it abated, it had affected Asia Minor, Egypt,
+          Greece, and Italy.
+      - title: Comparative SIR/SEIR modeling of the Antonine Plague in Rome (2025)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11824979/
+        quote: >-
+          we developed a series of dynamic ordinary differential equation models of the spread of disease in Rome between 165 and 189 CE
+      - title: National Geographic, The pyramids of Giza
+        url: https://www.nationalgeographic.com/history/article/giza-pyramids
+        quote: >-
+          Pharaoh Khufu was the first Egyptian king to commission a pyramid in Giza, a project he began in circa 2550 B.C.
+      - title: History.com, Western Roman Empire falls (September 4, 476)
+        url: https://www.history.com/this-day-in-history/September-4/western-roman-empire-falls
+        quote: >-
+          Romulus Augustus, the last emperor of the Western Roman Empire, is deposed by Odoacer, a German barbarian who proclaims himself
+          king of Italy.
+    tags:
+      - history
+      - ancient-world
+  - id: virus-river-name
+    type: map
+    prompt: >-
+      In 1976 a deadly new virus struck a remote village. Scientists named it after a river, not after the village, so that the people
+      there would not carry the shame. Where was the village?
+    region:
+      - -20
+      - -15
+      - 45
+      - 25
+    pins:
+      - name: Yambuku, now DR Congo
+        lat: 2.82
+        lon: 22.22
+      - name: Guéckédou, Guinea
+        lat: 8.57
+        lon: -10.13
+      - name: Lassa, Nigeria
+        lat: 10.69
+        lon: 13.27
+      - name: Zika Forest, Uganda
+        lat: 0.12
+        lon: 32.53
+    answer: Yambuku, now DR Congo
+    explanation: >-
+      The virus is Ebola, named after a river near Yambuku. The scientists remembered Lassa in Nigeria, which got a bad name when a virus
+      was named after it in 1969. The other two pins are real too: the Zika virus was found in the Zika Forest in 1947, and the largest
+      Ebola outbreak of all, in 2014–2016, began in Guinea.
+    references:
+      - title: World Health Organization, Ebola disease
+        url: https://www.who.int/news-room/fact-sheets/detail/ebola-disease
+        quote: >-
+          the other outbreak was of Ebola virus disease in Yambuku, in what is now the Democratic Republic of the Congo. The latter occurred
+          in a village near the Ebola River, from which the disease takes its name.
+      - title: CDC, Emerging Infectious Diseases, Etymologia, Ebola (2015)
+        url: https://wwwnc.cdc.gov/eid/article/21/11/et-2111_article
+        quote: >-
+          Karl Johnson and Joel Breman noted that naming the Lassa virus after the Nigerian village where it was discovered brought stigma to
+          the community.
+      - title: NBC News, How Ebola got its name (from Peter Piot’s memoir)
+        url: https://www.nbcnews.com/news/amp/wbna56210423
+        quote: But naming the virus Yambuku would run the risk of stigmatizing the village
+      - title: World Health Organization, Lassa fever
+        url: https://www.who.int/news-room/fact-sheets/detail/lassa-fever
+        quote: Lassa fever is an acute viral illness caused by Lassa virus that was first identified in 1969 in Nigeria.
+      - title: World Health Organization, The history of Zika virus
+        url: https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus
+        quote: >-
+          Scientists conducting routine surveillance for yellow fever in the Zika forest of Uganda isolate the Zika virus in samples taken
+          from a captive, sentinel rhesus monkey.
+      - title: World Health Organization, Ebola outbreak 2014–2016, West Africa
+        url: https://www.who.int/emergencies/situations/ebola-outbreak-2014-2016-West-Africa
+        quote: >-
+          There were more cases and deaths in this outbreak than all others combined. It started in Guinea then quickly spread to
+          neighbouring countries Sierra Leone and Liberia.
+    tags:
+      - history
+      - ebola
+      - africa
+  - id: body-worm-length-order
+    type: order
+    prompt: All four of these live on or in people. Put them in order of the length of the adult, shortest first.
+    image:
+      src: img/s6-q11.webp
+      show: reveal
+      alt: A glass jar with a pale, folded ribbon in liquid, on a sheet of squared paper
+      credit: A beef tapeworm (Taenia saginata) in a jar. RockSkaPunkMetal, via Wikimedia Commons. CC BY-SA 4.0. Resized, metadata removed.
+    items:
+      - Head louse
+      - Hookworm
+      - Ascaris roundworm
+      - Beef tapeworm
+    labels:
+      - up to 3 mm
+      - about 1 cm
+      - 15–50 cm
+      - often several metres
+    explanation: >-
+      A beef tapeworm (in the picture) often reaches a few metres, and some reach over 10. It has no mouth and no gut: it lies in our
+      intestine and soaks up digested food through its skin. The louse is the only one of the four that lives on the outside.
+    references:
+      - title: NHS, Head lice and nits
+        url: https://www.nhs.uk/conditions/head-lice-and-nits/
+        quote: Head lice are small insects, up to 3mm long.
+      - title: University of Michigan, Animal Diversity Web, Pediculus humanus (louse)
+        url: https://animaldiversity.org/accounts/Pediculus_humanus/
+        quote: The head louse, Pediculus humanus capitis, is normally 1-2 mm long
+      - title: University of Michigan, Animal Diversity Web, Ancylostoma duodenale (hookworm)
+        url: https://animaldiversity.org/accounts/Ancylostoma_duodenale/
+        quote: >-
+          Adult male hookworms range in size from 8-11 mm long, whereas adult females range in size from 10-13 mm long.
+      - title: Open University of Sri Lanka, Hookworm disease
+        url: https://parasitology.ou.ac.lk/?p=151
+        quote: 'Size: 9-11 mm x 0.4 mm'
+      - title: University of Queensland and others, ParaSite, Ascaris roundworm
+        url: https://parasite.org.au/para-site/text/ascaris-text.html
+        quote: >-
+          Large adult worms develop in the gut, female worms measuring 20-50cm long by 3-6mm wide, while males are smaller, measuring
+          15-30cm long
+      - title: University of Michigan, Animal Diversity Web, Ascaris lumbricoides
+        url: https://animaldiversity.org/accounts/Ascaris_lumbricoides/
+        quote: >-
+          Ascaris lumbricoides is the largest intestinal nematode infecting humans, with females averaging 30 cm in length (ranging from
+          20-49 cm)
+      - title: University of Michigan, Animal Diversity Web, Taenia saginata (beef tapeworm)
+        url: https://animaldiversity.org/accounts/Taenia_saginata/
+        quote: >-
+          one of the largest human parasites; generally this species is less than five meters long, but has been observed to grow to 25
+          meters.
+      - title: ParaSite, Taenia (length)
+        url: https://parasite.org.au/para-site/text/taenia-text.html
+        quote: surmounting a long (up to 10m) strobila (tape) made up of numerous (as many as 2,000) proglottids (segments).
+      - title: ParaSite, Taenia (no gut)
+        url: https://parasite.org.au/para-site/text/taenia-text.html
+        quote: Adult worms lack a gut (they absorb nutrients)
+    tags:
+      - biology
+      - parasites
+      - worms
+      - lice
+  - id: hospital-bloodsucker-zoom
+    type: mystery
+    prompt: What is this animal?
+    image:
+      src: img/s6-q12.webp
+      alt: Three dark, shiny, ringed animals with yellow edges on pale, hairy skin
+      credit: Photo by آرمین, via Wikimedia Commons. CC BY-SA 4.0. Resized, metadata removed.
+    zoom_steps:
+      - x: 0.62
+        'y': 0.5
+        scale: 6
+      - x: 0.6
+        'y': 0.52
+        scale: 3.2
+      - x: 0.35
+        'y': 0.78
+        scale: 1.8
+    answer: Leech
+    explanation: >-
+      Doctors once put leeches on patients for almost every illness; France imported over fifty million in one year, and wild leeches grew
+      scarce. They are back in hospitals. When surgeons sew a finger back on, blood can flow in but not out. A leech drains it, and its
+      saliva stops clots while the veins heal.
+    references:
+      - title: Pearls of the nineteenth century, medicinal leeches in the Ottoman Empire
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10404516/
+        quote: leech therapy dominated European medicine; France imported over fifty million leeches in one year.
+      - title: History of the Leech Trade in Ireland, 1750–1915
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3865943/
+        quote: >-
+          The demand for leeches in western Europe soon led to the exhaustion of local sources, resulting in importation from increasingly
+          further afield
+      - title: Tampa General Hospital, Leech therapy
+        url: https://www.tgh.org/institutes-and-services/treatments/leech-therapy
+        quote: >-
+          Leech therapy is a rarely used, yet valuable, tool for use in orthopaedic surgery—especially in the reattachment of fingers.
+      - title: Sydney Children’s Hospitals Network, Leech therapy
+        url: https://www.schn.health.nsw.gov.au/fact-sheets/leech-therapy
+        quote: >-
+          Leech saliva contains substances that stop blood from clotting and help improve blood flow, called anti-coagulants.
+      - title: Sydney Children’s Hospitals Network, Leech therapy (the problem)
+        url: https://www.schn.health.nsw.gov.au/fact-sheets/leech-therapy
+        quote: >-
+          Sometimes, the veins in a reattached body part are damaged and don’t work properly after surgery. Blood can flow in, but not out.
+    tags:
+      - biology
+      - leech
+      - medicine
