@@ -28,6 +28,7 @@ assert.ok(!leaky({ round: 'number', prompt: 'How many died in 1665?', answer: 16
 // Timeline and map.
 const ev = [{ year: 1347, label: 'Black Death' }, { year: 1918, label: 'Flu' }];
 assert.deepEqual(check({ round: 'timeline', prompt: 'When?', events: ev, options: [1400, 1600, 1800], answer: 1600 }), []);
+assert.ok(check({ round: 'timeline', prompt: 'When?', events: ev, options: [1400, 1600, 1800], answer: 1600, image: { src: 'img/x.webp', alt: 'A ship', credit: 'c', show: 'reveal' } }).some((e) => e.includes('draws its own figure')), 'a picture on a timeline');
 assert.ok(check({ round: 'timeline', prompt: 'When?', events: ev, options: [1600, 1610, 1800], answer: 1600 }).some((e) => e.includes('too close')), 'close positions');
 assert.ok(check({ round: 'timeline', prompt: 'When?', events: [{ year: 1600, label: 'x' }, ...ev], options: [1400, 1600, 1800], answer: 1600 }).some((e) => e.includes('leak')), 'answer year on the axis');
 const pins = [{ name: 'London', lat: 51.5, lon: -0.1 }, { name: 'Paris', lat: 48.9, lon: 2.35 }];

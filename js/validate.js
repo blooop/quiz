@@ -66,6 +66,8 @@ export function validateQuiz(quiz) {
       if (img.show != null && (img.show !== 'reveal' || name !== 'image')) err(where, `${name}: show can only be "reveal", on the question's own image`);
     }
     const type = TYPES[typeName];
+    // The app draws these figures; a second picture would land on top of them.
+    if (q.image && ['timeline', 'map', 'chart'].includes(typeName)) err(where, `a ${typeName} draws its own figure: leave image out`);
     if (type) {
       const typeErrors = type.validate(q);
       for (const m of typeErrors) err(where, m);
