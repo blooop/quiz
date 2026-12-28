@@ -20,7 +20,10 @@ For each question:
    place names on a map's pins, a compare marker's `note`, a chart's `source`, and the
    clues, zoom steps and hints after the first (each shows only at its own step).
 5. **Check fairness.** Would a person who does not know the answer still have a sensible
-   guess? Is any word unexplained jargon?
+   guess? Is any word unexplained jargon? An estimate's hints (`steps`) must each state a
+   fact that helps, never ask a question; check each fact like an answer. In `compare`,
+   look at both pictures: marker n must sit on the same thing in both (`a` and `b` are its
+   places on A and B), never on empty background.
 
 Give one verdict for each question:
 

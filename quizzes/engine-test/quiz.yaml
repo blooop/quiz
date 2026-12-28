@@ -1642,9 +1642,9 @@ questions:
   unit: buttons
   answer: 40000
   steps:
-  - About how many people live in a fake small town?
-  - How many fake coats does one person buy in a year?
-  - How many buttons does a fake coat have?
+  - About 8,000 people live in the fake town.
+  - Each of them buys one fake coat a year.
+  - A fake coat has five buttons.
   explanation: FAKE. 8,000 fake people × 1 coat × 5 buttons = 40,000 fake buttons.
   references: &id004
   - title: Fake reference A
@@ -1978,6 +1978,7 @@ questions:
     alt: A plan of the same town with three roads
     credit: Fake test picture drawn by code for this repo. CC0.
     label: '1950'
+  aligned: true
   markers:
   - {x: 0.45, y: 0.5, note: the fake river moved south}
   - {x: 0.73, y: 0.4}
@@ -2005,6 +2006,7 @@ questions:
     alt: The same plank, box and ball, drawn again
     credit: Fake test picture drawn by code for this repo. CC0.
     label: Version 2
+  aligned: true
   markers:
   - {x: 0.21, y: 0.41}
   - {x: 0.82, y: 0.42}

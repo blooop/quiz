@@ -409,3 +409,37 @@
     - https://doi.org/10.1641/B580611
     - https://academic.oup.com/bioscience/article/58/6/549/236039/Using-Anecdotal-Occurrence-Data-for-Rare-or
     - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179152
+- id: trees-on-earth-count
+  hash: 37e5e076ad78
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    The answer and all hints are supported: 4.06 billion hectares (31% of land), an older estimate of 400 billion,
+    Russia 641 billion. The hints alone give a floor of 640 billion and no way to a single number; a sensible guess is
+    roughly 1 to 5 trillion, so it is not sure to be within 2 times. Optional: add Russia's share of the world's forest
+    to hint 3 (about a fifth, from memory: source it first); then 640 billion x 5 is about 3.2 trillion. Optional: the
+    750 trees per hectare in the explanation has no source and is worked back from the answer. The PubMed page asked for
+    cookies, so the abstract was read through the NCBI E-utilities service.
+  opened:
+    - https://pubmed.ncbi.nlm.nih.gov/26331545/
+    - https://www.pbs.org/newshour/science/many-trees-earth
+    - https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them
+    - >-
+      https://www.fao.org/newsroom/detail/World's-most-comprehensive-analysis-of-forest-resources-launched-today-in-an-innovative-format/en
+- id: trees-on-earth-count
+  hash: df78a4654f58
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    Optional: add the paper as a reference for the trunk size (10 cm at breast height); no listed page that was opened
+    states it, but the paper does. All hints are true and supported (4.06 billion hectares, 31% of land; 400 billion;
+    Russia 641 billion and one fifth of the forest). Hints alone lead to about 3.2 trillion (640 billion x 5), within 2
+    times.
+  opened:
+    - https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26331545
+    - https://cdanfort.w3.uvm.edu/csc-reading-group/crowther-nature-2015.pdf
+    - https://www.pbs.org/newshour/science/many-trees-earth
+    - https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them
+    - >-
+      https://www.fao.org/newsroom/detail/World's-most-comprehensive-analysis-of-forest-resources-launched-today-in-an-innovative-format/en
+    - https://ourworldindata.org/forest-area

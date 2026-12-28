@@ -2,7 +2,7 @@ import { h } from '../dom.js';
 
 // Fermi estimate: a quantity nobody knows but anyone can reason out. Players write one
 // number; it scores by how many times off it is, not by how many units. Optional hints
-// break the estimate down, one at a time, like mystery clues (no penalty for using them).
+// each give a fact to reason with, one at a time, like mystery clues (no penalty for using them).
 
 // Round to 2 significant figures, so the bands read as plain numbers.
 const sig2 = (x) => Number(x.toPrecision(2));
@@ -51,7 +51,8 @@ export default {
     const e = [];
     if (!(typeof q.answer === 'number' && q.answer > 0)) e.push('answer must be a number above 0');
     if (q.steps != null && !(Array.isArray(q.steps) && q.steps.length >= 2 && q.steps.length <= 4 && q.steps.every((s) => typeof s === 'string' && s)))
-      e.push('steps (hints) must be a list of 2 to 4 questions');
+      e.push('steps (hints) must be a list of 2 to 4 facts');
+    else if (q.steps?.some((s) => s.includes('?'))) e.push('a hint must state a fact that helps the estimate, not ask another question');
     return e;
   },
   steps: (q) => 1 + hints(q).length,

@@ -294,31 +294,38 @@ questions:
 - id: trees-on-earth-count
   type: fermi
   prompt: >-
-    In 2015 a team of scientists combined satellite pictures with tree counts made on the ground in hundreds of
-    thousands of forest plots around the world. They counted every woody plant with a trunk at least as thick as a
-    big mug at chest height. About how many trees grow on Earth?
+    In 2015 a team of scientists combined satellite pictures with tree counts made on the ground in hundreds of thousands of forest plots
+    around the world. They counted every woody plant with a trunk at least as thick as a big mug at chest height. About how many trees grow
+    on Earth?
   unit: trees
   answer: 3040000000000
   steps:
-  - What share of the world's land is covered by forest?
-  - How many hectares of land does the world have? (A hectare is a square 100 metres by 100 metres, a bit bigger than a football pitch.)
-  - How many trees with a trunk that thick stand on one hectare of forest?
+    - >-
+      Forests cover about 4 billion hectares, nearly a third of all land. (A hectare is a square 100 metres by 100 metres, a bit bigger than
+      a football pitch.)
+    - An older estimate, made from satellite pictures alone, was 400 billion trees. It was much too low.
+    - Russia has about 640 billion trees, the most of any country. It also has about one fifth of the forest on Earth.
   explanation: >-
-    About 3 trillion (3.04 trillion), roughly 400 for every person and about seven and a half times the previous estimate. A rough
-    estimate: the world has about 4 billion hectares of forest, about a third of its land, and a hectare of forest holds
-    several hundred trees, so 4 billion × 750 ≈ 3 trillion. The same study found that the number of trees has fallen by
-    almost half since the start of human civilisation, and that over 15 billion are cut down every year.
+    About 3 trillion (3.04 trillion), roughly 400 for every person and about seven and a half times the previous estimate. A rough estimate:
+    the world has about 4 billion hectares of forest, about a third of its land, and a hectare of forest holds several hundred trees, so 4
+    billion × 750 ≈ 3 trillion. The same study found that the number of trees has fallen by almost half since the start of human
+    civilisation, and that over 15 billion are cut down every year.
   references:
-  - title: Crowther et al. (2015), Nature — Mapping tree density at a global scale (abstract, PubMed)
-    url: https://pubmed.ncbi.nlm.nih.gov/26331545/
-  - title: PBS NewsHour — How many trees are on Earth? (2015)
-    url: https://www.pbs.org/newshour/science/many-trees-earth
-  - title: Yale News — Seeing the forest and the trees, all 3 trillion of them
-    url: https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them
-  - title: FAO — Global Forest Resources Assessment 2020, world forest area of 4.06 billion hectares
-    url: https://www.fao.org/newsroom/detail/World's-most-comprehensive-analysis-of-forest-resources-launched-today-in-an-innovative-format/en
-  tags: [life, trees-count]
-
+    - title: Crowther et al. (2015), Nature — Mapping tree density at a global scale (abstract, PubMed)
+      url: https://pubmed.ncbi.nlm.nih.gov/26331545/
+    - title: PBS NewsHour — How many trees are on Earth? (2015)
+      url: https://www.pbs.org/newshour/science/many-trees-earth
+    - title: Yale News — Seeing the forest and the trees, all 3 trillion of them
+      url: https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them
+    - title: FAO — Global Forest Resources Assessment 2020, world forest area of 4.06 billion hectares
+      url: >-
+        https://www.fao.org/newsroom/detail/World's-most-comprehensive-analysis-of-forest-resources-launched-today-in-an-innovative-format/en
+    - title: Our World in Data, Forest area (share by country)
+      url: https://ourworldindata.org/forest-area
+      quote: which has the largest forest area – is home to one-fifth of global forest area.
+  tags:
+    - life
+    - trees-count
 - id: rare-bird-sightings
   type: bayes
   prompt: >-

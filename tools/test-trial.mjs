@@ -54,7 +54,7 @@ assert.match(out, /benchmark \(3 questions/, 'compares with human results');
 // New formats: fermi, bayes, flaw, place three, grid map.
 {
   const nq = { title: 'n', rounds: [{ id: 'r', title: 'r', mix: ['fermi', 'bayes', 'flaw', 'timeline', 'map'].map((kind) => ({ kind, count: 1 })) }], questions: [
-    { id: 'f', type: 'fermi', prompt: 'How many?', answer: 10000, unit: 'things', steps: ['Hint one?', 'Hint two?'], explanation: 'x', references: refs },
+    { id: 'f', type: 'fermi', prompt: 'How many?', answer: 10000, unit: 'things', steps: ['Hint one.', 'Hint two.'], explanation: 'x', references: refs },
     { id: 'b', type: 'bayes', prompt: 'Imagine a test.', ask: 'How many really have it?', population: 1000, base_rate: 0.01, sensitivity: 0.9, false_positive_rate: 0.05, explanation: 'x', references: refs },
     { id: 'w', type: 'flaw', prompt: 'Storks bring babies.', answer: 'confounding', explanation: 'x', references: refs },
     { id: 't', type: 'timeline', prompt: 'Place them.', events: [{ year: 1200, label: 'Known' }], events_to_place: [{ label: 'Pa', year: 1400 }, { label: 'Pb', year: 1600 }, { label: 'Pc', year: 1800 }], explanation: 'x', references: refs },
@@ -97,7 +97,7 @@ assert.match(out, /benchmark \(3 questions/, 'compares with human results');
     { id: 'blur', type: 'mystery', prompt: 'Which flower?', answer: 'Sunpetal', options: ['Moonbell', 'Sunpetal', 'Starweed'], image: img(2, 'A yellow flower'), reveal: 'blur', reveal_steps: 4 },
     { id: 'picopts', type: 'choice', prompt: 'Which leaf?', image_options: [1, 2, 3, 4].map((n) => ({ ...img(n, `Leaf shape ${n}`), caption: `SECRETCAP${n}` })), answer: 'img/p3.webp' },
     { id: 'porder', type: 'order', prompt: 'Oldest first.', items: [1, 2, 3].map((n) => ({ ...img(n, `Device look ${n}`), caption: `Device ${n}` })), labels: ['SECRETYEAR1', 'SECRETYEAR2', 'SECRETYEAR3'] },
-    { id: 'cmp', type: 'compare', prompt: 'Which marker?', images: [{ ...img(1, 'Town plan'), label: 'Then' }, { ...img(2, 'Same town later'), label: 'Now' }], markers: [{ x: 0.2, y: 0.5, note: 'SECRETNOTE' }, { x: 0.5, y: 0.5 }, { x: 0.8, y: 0.5 }], answer: 1 },
+    { id: 'cmp', type: 'compare', prompt: 'Which marker?', images: [{ ...img(1, 'Town plan'), label: 'Then' }, { ...img(2, 'Same town later'), label: 'Now' }], aligned: true, markers: [{ x: 0.2, y: 0.5, note: 'SECRETNOTE' }, { x: 0.5, y: 0.5 }, { x: 0.8, y: 0.5 }], answer: 1 },
     { id: 'read', type: 'chart', prompt: 'How many in 1950?', ...line, answer: 30, unit: 'million', range: [28, 32] },
     { id: 'myst', type: 'chart', prompt: 'What does it measure?', ...line, mode: 'mystery', options: ['Widgets', 'Gadgets', 'Gizmos'], answer: 'Widgets' },
     { id: 'next', type: 'chart', prompt: 'What comes next?', ...line, mode: 'next', series: [{ label: 'W', points: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]] }], cut: 2, decoys: [[[3, 2], [4, 1]], [[3, 6], [4, 9]], [[3, 3], [4, 3]]] },

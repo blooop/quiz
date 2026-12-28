@@ -276,26 +276,26 @@ questions:
 - id: domesday-population-estimate
   type: fermi
   prompt: >-
-    In 1086 William the Conqueror's officials surveyed his kingdom and wrote the results in Domesday Book.
-    Historians use the survey to estimate how many people lived in England at the time. About how many people
-    was it?
+    In 1086 William the Conqueror's officials surveyed his kingdom and wrote the results in Domesday Book. Historians use the survey to
+    estimate how many people lived in England at the time. About how many people was it?
   answer: 2000000
   unit: people
   steps:
-  - Domesday Book records the heads of about a quarter of a million households. How many people lived in a typical household?
-  - The survey cared about who held land. What share of people, such as the landless and servants, might it leave out?
+    - The book records about 270,000 heads of households.
+    - A household of that time held about 5 people.
+    - The book left out many people, such as those with no land. Some historians think it missed as many as 1 in 4.
   explanation: >-
-    Domesday records about 268,000 heads of households; times about 5 people each is about 1.3 million, and adding
-    the many people it did not record gives about 2 million. Estimates run from about 1.1 to 2.5 million,
-    because historians disagree on family size and on how many people were missed, so 2 million is a middle
-    value. The book also counts about 28,000 slaves.
+    Domesday records about 268,000 heads of households; times about 5 people each is about 1.3 million, and adding the many people it did
+    not record gives about 2 million. Estimates run from about 1.1 to 2.5 million, because historians disagree on family size and on how
+    many people were missed, so 2 million is a middle value. The book also counts about 28,000 slaves.
   references:
-  - title: Broadberry, Campbell and van Leeuwen — English Medieval Population (University of Warwick paper, 2011)
-    url: https://warwick.ac.uk/fac/soc/economics/seminars/seminars/conferences/venice3/programme/english_medieval_population.pdf
-  - title: Records of Buckinghamshire 43 — The population of Buckinghamshire in 1086 (Archaeology Data Service)
-    url: https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-6172-1/dissemination/Records_43/rob_43_0_209.pdf
-  tags: [after, population]
-
+    - title: Broadberry, Campbell and van Leeuwen — English Medieval Population (University of Warwick paper, 2011)
+      url: https://warwick.ac.uk/fac/soc/economics/seminars/seminars/conferences/venice3/programme/english_medieval_population.pdf
+    - title: Records of Buckinghamshire 43 — The population of Buckinghamshire in 1086 (Archaeology Data Service)
+      url: https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-6172-1/dissemination/Records_43/rob_43_0_209.pdf
+  tags:
+    - after
+    - population
 - id: forged-charters-test
   type: bayes
   prompt: >-

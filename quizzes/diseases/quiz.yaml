@@ -229,21 +229,41 @@ questions:
         credit: Aedes aegypti, James Gathany, CDC Public Health Image Library, via Wikimedia Commons. Public domain. Cropped.
         label: dengue kind
     markers:
-      - x: 0.68
-        'y': 0.09
-        note: 'The tail end, high in the air: A''s group rests with its body tilted'
-      - x: 0.36
-        'y': 0.6
-        note: The head end. Both have feelers and a long mouthpart here.
-      - x: 0.56
-        'y': 0.38
+      - a:
+          x: 0.69
+          'y': 0.09
+        b:
+          x: 0.775
+          'y': 0.525
+        note: The tail end. In A it points up in the air; in B it is level with the body.
+      - a:
+          x: 0.38
+          'y': 0.68
+        b:
+          x: 0.365
+          'y': 0.53
+        note: The head. Both have feelers and a long mouthpart here.
+      - a:
+          x: 0.57
+          'y': 0.38
+        b:
+          x: 0.64
+          'y': 0.5
         note: The belly, red with fresh blood. Both have just fed.
-      - x: 0.614
-        'y': 0.52
-        note: A long, thin leg. Both have them.
-      - x: 0.3
-        'y': 0.86
-        note: The spot where the mosquito feeds. Both are on human skin.
+      - a:
+          x: 0.639
+          'y': 0.55
+        b:
+          x: 0.588
+          'y': 0.8
+        note: A long, thin leg. Both have them, though B has white bands.
+      - a:
+          x: 0.338
+          'y': 0.88
+        b:
+          x: 0.363
+          'y': 0.84
+        note: The point where the mouthpart goes into the skin. Both feed the same way.
     answer: 1
     explanation: >-
       Anopheles mosquitoes, the malaria group, keep head, body and tail in one straight line and rest at a slant, like a tiny dart stuck in
@@ -253,8 +273,8 @@ questions:
       - title: Arizona State University, Ask A Biologist, Mosquito species
         url: https://askabiologist.asu.edu/mosquito-species
         quote: >-
-          They are easy to identify when they sit on the wall, as they rest at an angle to the wall. They look a little like a miniature
-          dart arrow that has been thrown into the wall! Most other mosquitoes rest parallel to the surfaces they rest on.
+          They are easy to identify when they sit on the wall, as they rest at an angle to the wall. They look a little like a miniature dart
+          arrow that has been thrown into the wall! Most other mosquitoes rest parallel to the surfaces they rest on.
       - title: University of Texas at El Paso, Mosquito slides
         url: https://utep.edu/leb/mosquito/adslide27.htm
         quote: Note that Anopheles rest with the head, thorax, and abdomen in a straight line.
@@ -290,18 +310,34 @@ questions:
         credit: Photo by Ed Uthman, via Wikimedia Commons. CC BY 2.0. Cropped, enlarged and turned upside down.
         label: inherited illness
     markers:
-      - x: 0.185
-        'y': 0.61
-        note: A white blood cell, stained purple. A has one here too.
-      - x: 0.535
-        'y': 0.545
-        note: A round cell that took up a more purple stain. Its colour is not the harm.
-      - x: 0.75
-        'y': 0.23
-        note: A long, pointed red blood cell
-      - x: 0.26
-        'y': 0.18
-        note: A round red blood cell with a pale centre, like the cells in A
+      - a:
+          x: 0.188
+          'y': 0.62
+        b:
+          x: 0.185
+          'y': 0.61
+        note: A white blood cell, stained purple. Both have one.
+      - a:
+          x: 0.321
+          'y': 0.414
+        b:
+          x: 0.535
+          'y': 0.545
+        note: A round red cell. In B it took up a more purple stain; its colour is not the harm.
+      - a:
+          x: 0.678
+          'y': 0.382
+        b:
+          x: 0.75
+          'y': 0.23
+        note: A red blood cell. In A it is round; in B it is long and pointed.
+      - a:
+          x: 0.181
+          'y': 0.172
+        b:
+          x: 0.26
+          'y': 0.18
+        note: A round red blood cell with a pale centre. Both have many of them.
     answer: 3
     explanation: >-
       This is sickle cell disease. The changed cells, often bent like a sickle, block small blood vessels, while normal discs slide through.
@@ -340,23 +376,39 @@ questions:
         alt: A honey bee seen from above on dark honeycomb, wings half open, with a small shiny red-brown disc behind its head
         credit: Photo by Piscisgate, via Wikimedia Commons. CC BY-SA 4.0. Cropped.
     markers:
-      - x: 0.6
-        'y': 0.105
-        note: The dark head and its big eyes. This is normal.
-      - x: 0.45
-        'y': 0.19
-        note: 'The red-brown disc beside this marker: a mite that rides on the bee and feeds on it'
-      - x: 0.8
-        'y': 0.42
-        note: An open wing. Its folds and shine are normal, and its shape is good.
-      - x: 0.58
-        'y': 0.62
-        note: Dark and pale bands on the belly. These are normal.
+      - a:
+          x: 0.65
+          'y': 0.2
+        b:
+          x: 0.7
+          'y': 0.12
+        note: The dark head and its big eyes. Both are normal.
+      - a:
+          x: 0.5
+          'y': 0.296
+        b:
+          x: 0.54
+          'y': 0.207
+        note: 'The back, behind the head. In A it is only hairy; in B a red-brown disc sits on it: a mite that rides on the bee and feeds on it.'
+      - a:
+          x: 0.28
+          'y': 0.49
+        b:
+          x: 0.8
+          'y': 0.42
+        note: A wing. Both are normal; B holds its wings open.
+      - a:
+          x: 0.42
+          'y': 0.7
+        b:
+          x: 0.58
+          'y': 0.62
+        note: Dark and pale bands on the belly. Both are normal.
     answer: 2
     explanation: >-
       The disc is a Varroa mite, the most destructive pest of European honey bees. In 2019 a study showed that on adult bees it mostly eats
-      the fat body, an organ that works a little like our liver; a 2024 study found that on young bees in the comb it drinks mostly blood.
-      It also spreads viruses, such as one that deforms the wings.
+      the fat body, an organ that works a little like our liver; a 2024 study found that on young bees in the comb it drinks mostly blood. It
+      also spreads viruses, such as one that deforms the wings.
     references:
       - title: Virginia Tech Extension, Varroa mite biology and feeding damage
         url: https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/ENTO/ENTO-331/ENTO-331.html
@@ -364,13 +416,13 @@ questions:
       - title: Virginia Tech Extension, Varroa mite biology (importance)
         url: https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/ENTO/ENTO-331/ENTO-331.html
         quote: >-
-          Varroa mites are the most destructive pest of European honey bees (Apis mellifera L.), and they have become increasingly abundant
-          in the United States since 1987.
+          Varroa mites are the most destructive pest of European honey bees (Apis mellifera L.), and they have become increasingly abundant in
+          the United States since 1987.
       - title: PNAS (2019), Varroa destructor feeds primarily on honey bee fat body tissue
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6358713/
         quote: >-
-          Our work shows that this parasite is not consuming hemolymph, as has been the accepted view, but damages host bees by consuming
-          fat body, a tissue roughly analogous to the mammalian liver.
+          Our work shows that this parasite is not consuming hemolymph, as has been the accepted view, but damages host bees by consuming fat
+          body, a tissue roughly analogous to the mammalian liver.
       - title: PNAS (2019), Varroa destructor feeds primarily on fat body tissue (losses)
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6358713/
         quote: >-
@@ -1355,9 +1407,12 @@ questions:
     unit: people
     answer: 1000000
     steps:
-      - About how many people lived in Ireland before the famine?
-      - 'What share of them died: closer to 1 in 100, 1 in 10, or 1 in 2?'
-    explanation: 'About 8 million people × nearly 1 in 8 ≈ 1 million deaths. Even more people left: some 2 million emigrated in about ten years.'
+      - About 8 million people lived in Ireland before the famine.
+      - In 1851, just after the famine, the census counted over 1.5 million fewer people than ten years before.
+      - 'That drop has two main causes: people died, and people left for other countries.'
+    explanation: >-
+      About 8 million people × nearly 1 in 8 ≈ 1 million deaths. Even more people left: some 2 million emigrated in about ten years. The
+      census shows only part of the loss, because babies were born in those years too, and many people left after 1851.
     references:
       - title: BBC History, The Irish Famine (Jim Donnelly)
         url: https://www.bbc.co.uk/history/british/victorians/famine_01.shtml
@@ -1371,12 +1426,13 @@ questions:
           destructive of human life than the vast majority of famines in modern times.
       - title: RTÉ, The Great Irish Famine (John Crowley)
         url: https://www.rte.ie/history/the-great-irish-famine/
-        quote: >-
-          In 1845, a potato blight arrived in Ireland that would lead to the deaths of over a million people and the emigration of even
-          more.
+        quote: In 1845, a potato blight arrived in Ireland that would lead to the deaths of over a million people and the emigration of even more.
       - title: Encyclopædia Britannica 1911, Ireland (census figures)
         url: https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ireland
         quote: The census commissioners returned the population in 1821 as 6,801,827, in 1831 as 7,767,401, and in 1841 as 8,196,597.
+      - title: Encyclopædia Britannica 1911, Ireland (the census of 1851)
+        url: https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ireland
+        quote: the census returns of 1851 showed a remarkable alteration—a decrease during the previous decade of over 1,500,000
     tags:
       - history
       - irish-famine
@@ -1393,9 +1449,9 @@ questions:
     unit: nets
     answer: 3000000000
     steps:
-      - About how many people live where malaria is a danger? Most of these nets went to Africa south of the Sahara.
-      - How many people can sleep under one net?
-      - A net wears out. How many times must it be replaced in 20 years?
+      - Most of the nets went to Africa south of the Sahara. About 1 billion people lived there in those years.
+      - One net protects about two people.
+      - A net lasts only 3 to 4 years, and then the family needs a new one.
     explanation: >-
       If about 1 billion people need one: 1 billion ÷ 2 for each net = 500 million nets. A net lasts 3 to 4 years, so that is about 6 rounds
       in 20 years: 500 million × 6 = 3 billion. Most of them went to Africa south of the Sahara.
@@ -1414,6 +1470,8 @@ questions:
       - title: WHO, Malaria
         url: https://www.who.int/health-topics/malaria
         quote: In 2025, nearly half of the world's population was at risk of malaria.
+      - title: World Bank, Population, Sub-Saharan Africa (758 million in 2004, 1.26 billion in 2023)
+        url: https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZG
     tags:
       - biology
       - mosquito-nets
@@ -2003,9 +2061,9 @@ questions:
       countries. About how many children did it paralyse each year, worldwide?
     unit: children a year
     steps:
-      - How many babies are born in the world each year?
-      - In 1988, what share of children had not yet had the polio vaccine?
-      - Most children who catch polio never feel ill. What share of infections might end in paralysis?
+      - About 140 million babies were born in the world in 1988.
+      - By the reports of the time, about 2 in 3 babies got the full polio vaccine in their first year.
+      - Most children who catch polio do not even feel ill. About 1 infection in 200 paralyses for life.
     answer: 350000
     image:
       src: img/d9.webp
@@ -2013,9 +2071,9 @@ questions:
       credit: An iron lung, a breathing machine for polio patients, about 1950. Wellcome Collection. CC BY 4.0, via Wikimedia Commons.
       illustrates: true
     explanation: >-
-      WHO and the eradication campaign put it at about 350,000 children in 125 countries, nearly 1,000 a day. A rough estimate: about 130
-      million babies a year, perhaps half of them unprotected, gives about 65 million infections; about 1 in 200 infections paralyses, so
-      about 300,000. Wild polio cases have since fallen by more than 99%.
+      WHO and the eradication campaign put it at about 350,000 children in 125 countries, nearly 1,000 a day. A rough estimate: about 140
+      million babies a year, 1 in 3 without the full vaccine, gives about 47 million at risk; 1 in 200 of them is about 230,000. A WHO paper
+      from 1990 put it lower, at 200,000 to 250,000. Wild polio cases have since fallen by more than 99%.
     references:
       - title: WHO — Poliomyelitis fact sheet
         url: https://www.who.int/news-room/fact-sheets/detail/poliomyelitis
@@ -2028,6 +2086,17 @@ questions:
       - title: Global Polio Eradication Initiative — General factsheet (September 2025)
         url: https://polioeradication.org/wp-content/uploads/2025/09/GPEI-general-factsheet-20250918.pdf
         quote: In 1988, polio paralyzed 350,000 children annually across 125 countries.
+      - title: Our World in Data (UN), Number of births per year, world (141 million in 1988)
+        url: https://ourworldindata.org/grapher/annual-number-of-births-by-world-region
+      - title: Robertson and others (1990), Worldwide status of poliomyelitis in 1986, 1987 and 1988, World Health Statistics Quarterly
+        url: https://pubmed.ncbi.nlm.nih.gov/2375131/
+        quote: 67% of children worldwide received a full course of polio vaccine before 12 months of age.
+      - title: Our World in Data, Polio
+        url: https://ourworldindata.org/polio
+        quote: The majority of infections (72%) do not lead to any symptoms.
+      - title: Robertson and others (1990), Worldwide status of poliomyelitis (the lower estimate)
+        url: https://pubmed.ncbi.nlm.nih.gov/2375131/
+        quote: 200,000-250,000 cases of paralytic poliomyelitis occurred each year.
     tags:
       - history
       - polio
@@ -2409,9 +2478,9 @@ questions:
     unit: people
     answer: 50000000
     steps:
-      - About how many people lived on Earth in 1918? Today it is about 8 billion.
-      - 'What share of them caught it: closer to 1 in 100, 1 in 3, or nearly all?'
-      - 'What share of the sick died: closer to 1 in 1,000, 1 in 10, or 1 in 2?'
+      - About 1.8 billion people lived on Earth in 1918.
+      - About 1 person in 3 caught this flu and fell ill.
+      - In the USA it killed fewer than 1 in 100 of all the people. In India, which it hit very hard, it killed about 1 in 20.
     explanation: >-
       About 1.8 billion people × 1 in 3 ill = 600 million; × nearly 1 in 10 dead ≈ 50 million. Nobody counted well, so estimates run from 17
       million to 100 million. In recent years, flu kills about 400,000 people a year.
@@ -2423,21 +2492,25 @@ questions:
           health.
       - title: Taubenberger and Morens (2006), 1918 Influenza (share who were infected and fell ill)
         url: https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
-        quote: >-
-          An estimated one third of the world's population
+        quote: An estimated one third of the world's population
       - title: Our World in Data, The Spanish flu
         url: https://ourworldindata.org/spanish-flu-largest-influenza-pandemic-in-history
-        quote: >-
-          The estimate of 50 million deaths published by Johnson and Mueller implies that the Spanish flu killed 2.7% of the world
-          population.
+        quote: The estimate of 50 million deaths published by Johnson and Mueller implies that the Spanish flu killed 2.7% of the world population.
       - title: Our World in Data, The Spanish flu (low estimate and today)
         url: https://ourworldindata.org/spanish-flu-largest-influenza-pandemic-in-history
-        quote: >-
-          Current estimates for the annual number of deaths from influenza are around 400,000 deaths per year.
+        quote: Current estimates for the annual number of deaths from influenza are around 400,000 deaths per year.
       - title: Spreeuwenberg and others (2018), Reassessing the global mortality burden of the 1918 influenza pandemic
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7314216/
-        quote: >-
-          recent estimates have suggested that there were 50 million to 100 million deaths worldwide
+        quote: recent estimates have suggested that there were 50 million to 100 million deaths worldwide
+      - title: Our World in Data, The Spanish flu (world population)
+        url: https://ourworldindata.org/spanish-flu-largest-influenza-pandemic-in-history
+        quote: Estimates suggest that the world population in 1918 was 1.8 billion.
+      - title: NBER Digest (2020), Social and Economic Impacts of the 1918 Influenza Epidemic (USA)
+        url: https://www.nber.org/digest/may20/social-and-economic-impacts-1918-influenza-epidemic
+        quote: The flu killed 550,000 in the United States, or 0.5 percent of the population.
+      - title: NBER Digest (2020), Social and Economic Impacts of the 1918 Influenza Epidemic (India)
+        url: https://www.nber.org/digest/may20/social-and-economic-impacts-1918-influenza-epidemic
+        quote: 5.2 percent in India, which lost 16.7 million people over the three years of the pandemic.
     tags:
       - history
       - flu-1918
@@ -2561,37 +2634,57 @@ questions:
       - whooping-cough
   - id: bat-hibernation-pair
     type: compare
-    prompt: >-
-      Two bats sleep through the winter. Bat B has a deadly disease. Which marker shows a sign of it?
+    prompt: Two bats sleep through the winter. Bat B has a deadly disease. Which marker shows a sign of it?
     images:
       - src: img/s4-q8-a.webp
-        alt: A brown bat hangs head down on a pale rock wall, its face to the lower right. It has dry fur, a dark nose, dark ears, and a small metal band on its folded wing
+        alt: >-
+          A brown bat hangs head down on a pale rock wall, its face to the lower right. It has dry fur, a dark nose, dark ears, and a small
+          metal band on its folded wing
         credit: NABat, US Geological Survey, via Wikimedia Commons. Public domain. Mirrored, turned and cropped.
       - src: img/s4-q8-b.webp
-        alt: A brown bat hangs head down on a rock wall, its face to the lower right. It has shiny drops of water on its fur, a pale nose, dark ears, and a folded wing
-        credit: Jonathan Mays, Maine Department of Inland Fisheries and Wildlife, from the US Fish and Wildlife Service, via Wikimedia Commons. Public domain. Cropped.
+        alt: >-
+          A brown bat hangs head down on a rock wall, its face to the lower right. It has shiny drops of water on its fur, a pale nose, dark
+          ears, and a folded wing
+        credit: >-
+          Jonathan Mays, Maine Department of Inland Fisheries and Wildlife, from the US Fish and Wildlife Service, via Wikimedia Commons.
+          Public domain. Cropped.
     markers:
-      - x: 0.279
-        'y': 0.304
-        note: 'Drops of water on the fur. They look strange, but they are only water.'
-      - x: 0.622
-        'y': 0.64
-        note: 'White fuzz around the nose: a fungus that grows on the skin'
-      - x: 0.483
-        'y': 0.821
+      - a:
+          x: 0.279
+          'y': 0.304
+        b:
+          x: 0.279
+          'y': 0.304
+        note: The fur. In B it is covered in drops of water. They look strange, but they are only water.
+      - a:
+          x: 0.622
+          'y': 0.64
+        b:
+          x: 0.622
+          'y': 0.64
+        note: 'The nose. In A it is dark skin; in B it has white fuzz: a fungus that grows on the skin.'
+      - a:
+          x: 0.483
+          'y': 0.79
+        b:
+          x: 0.483
+          'y': 0.84
         note: An ear. Both bats have dark ears.
-      - x: 0.82
-        'y': 0.212
+      - a:
+          x: 0.82
+          'y': 0.212
+        b:
+          x: 0.864
+          'y': 0.15
         note: The claw on the thumb. Both bats have one on each wing.
     answer: 2
     explanation: >-
-      Bat B has white-nose syndrome, which has killed millions of North American bats since 2006. The fungus makes bats wake up more often, so they burn
-      their store of fat and often starve before spring. It probably came from Europe or Asia.
+      Bat B has white-nose syndrome, which has killed millions of North American bats since 2006. The fungus makes bats wake up more often, so
+      they burn their store of fat and often starve before spring. It probably came from Europe or Asia.
     references:
       - title: US National Park Service, What is white-nose syndrome? (the sign)
         url: https://www.nps.gov/articles/what-is-white-nose-syndrome.htm
-        quote: >-
-          The disease is called “white-nose syndrome” (WNS) because of the visible white fungal growth on infected bats’ muzzles and wings.
+        quote: The disease is called “white-nose syndrome” (WNS) because of the visible white fungal growth on infected bats’ muzzles and wings.
       - title: US National Park Service, What is white-nose syndrome? (starvation)
         url: https://www.nps.gov/articles/what-is-white-nose-syndrome.htm
         quote: >-
@@ -2604,13 +2697,12 @@ questions:
           states and Canadian provinces, leaving millions of dead bats in its path.
       - title: US National Park Service, What is white-nose syndrome? (origin)
         url: https://www.nps.gov/articles/what-is-white-nose-syndrome.htm
-        quote: >-
-          The fungus, named Pseudogymnoascus destructans (or Pd for short) likely originated in Europe or Asia.
+        quote: The fungus, named Pseudogymnoascus destructans (or Pd for short) likely originated in Europe or Asia.
       - title: Survival of hibernating little brown bats unaffected by white-nose syndrome (2024)
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10846716/
         quote: >-
-          which grows on the exposed skin of hibernating bats, often resulting in a characteristic fuzzy white muzzle, which gives the
-          disease its name
+          which grows on the exposed skin of hibernating bats, often resulting in a characteristic fuzzy white muzzle, which gives the disease
+          its name
     tags:
       - biology
       - bats
@@ -2951,19 +3043,19 @@ questions:
   - id: gut-worms-people
     type: fermi
     prompt: >-
-      Some worms live in the human gut. People catch them from soil that holds human waste. About how many people have them now, by the estimate
-      of the World Health Organization?
+      Some worms live in the human gut. People catch them from soil that holds human waste. About how many people have them now, by the
+      estimate of the World Health Organization?
     image:
       src: img/s5-q4.webp
-      alt: Twelve long, pale worms laid out on a stone beside scissors and tweezers
+      alt: More than a dozen long, pale worms laid out on a stone beside scissors and tweezers
       credit: National Museum of Health and Medicine (US), via Wikimedia Commons. CC BY 2.0. Resized, metadata removed.
       illustrates: true
     unit: people
     answer: 1500000000
     steps:
-      - How many people live on Earth?
-      - >-
-        Many live in warm countries, and many of those have no safe toilet. Is the share with worms nearer 1 in 100, 1 in 5 or 4 in 5?
+      - About 8 billion people live on Earth.
+      - About 3.4 billion people have no toilet, or have one whose waste is not made safe.
+      - More than 900 million children live in places where these worms spread a lot. Adults catch them too.
     explanation: >-
       8 billion people × about 1 in 5 = 1.6 billion. The WHO figure is 1.5 billion, though some newer studies give a lower number. Most cases
       are mild, and a cheap tablet clears the worms, but toilets stop them for good.
@@ -2971,11 +3063,25 @@ questions:
       - title: World Health Organization, Soil-transmitted helminth infections
         url: https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections
         quote: >-
-          Soil-transmitted helminth (STH) infections are among the most common infections worldwide with an estimated 1.5 billion infected people
-          or 24% of the world’s population.
+          Soil-transmitted helminth (STH) infections are among the most common infections worldwide with an estimated 1.5 billion infected
+          people or 24% of the world’s population.
       - title: Pullan and others (2014), Global numbers of infection in 2010, Parasites & Vectors
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3905661/
         quote: The proportion of the global population infected (1.45 billion)
+      - title: United Nations, Population
+        url: https://www.un.org/en/global-issues/population
+        quote: On 15 November 2022, the world’s population reached 8 billion people
+      - title: World Health Organization, Sanitation
+        url: https://www.who.int/news-room/fact-sheets/detail/sanitation
+        quote: 3.4 billion people still lacked safely managed
+      - title: World Health Organization, Soil-transmitted helminth infections (children at risk)
+        url: https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections
+        quote: >-
+          Over 260 million preschool-age children, 654 million school-age children,108 million adolescent girls and 138.8 million pregnant and
+          lactating women live in areas where these parasites are intensively transmitted
+      - title: Global burden of soil-transmitted helminth infections, 1990–2021 (a lower number)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11515461/
+        quote: In 2021, there were an estimated 642.72 million cases
     tags:
       - biology
       - gut-worms
@@ -3531,19 +3637,17 @@ questions:
     image:
       src: img/s6-q4.webp
       alt: A health worker in a white coat squeezes drops into the open mouth of a small boy
-      credit: >-
-        Polio vaccine drops in Cameroon. CDC Global, via Wikimedia Commons. CC BY 2.0. Resized, metadata removed.
+      credit: Polio vaccine drops in Cameroon. CDC Global, via Wikimedia Commons. CC BY 2.0. Resized, metadata removed.
       illustrates: true
     unit: lives
     answer: 154000000
     steps:
-      - About how many babies are born in the world each year? (The UK has well under 1 million.)
-      - How many children is that in 50 years?
-      - 'What share of them did vaccines save: closer to 1 in 4, 1 in 40, or 1 in 4,000?'
+      - About 130 million babies were born in the world in each of those years.
+      - When the drive began, fewer than 1 baby in 20 got routine vaccines. Now more than 4 in 5 do.
+      - Before its vaccine, measles alone killed over 2 million people a year.
     explanation: >-
-      About 130 million births a year × 50 years = 6.5 billion children, and 1 in 40 of them is about 160 million. The study says 154
-      million: six lives every minute for 50 years. Nearly all were children under five, and the measles vaccine alone saved about 94
-      million.
+      About 130 million births a year × 50 years = 6.5 billion children, and 1 in 40 of them is about 160 million. The study says 154 million:
+      six lives every minute for 50 years. Nearly all were children under five, and the measles vaccine alone saved about 94 million.
     references:
       - title: World Health Organization, Global immunization efforts have saved at least 154 million lives (2024)
         url: https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-saved-at-least-154-million-lives-over-the-past-50-years
@@ -3552,20 +3656,29 @@ questions:
           over the past 50 years.
       - title: World Health Organization (measles)
         url: https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-saved-at-least-154-million-lives-over-the-past-50-years
-        quote: >-
-          Nearly 94 million of the estimated 154 million lives saved since 1974, were a result of protection by measles vaccines.
+        quote: Nearly 94 million of the estimated 154 million lives saved since 1974, were a result of protection by measles vaccines.
       - title: Shattock and others (2024), Contribution of vaccination to improved survival, The Lancet
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11140691/
-        quote: >-
-          Since 1974, vaccination has averted 154 million deaths, including 146 million among children younger than 5 years
+        quote: Since 1974, vaccination has averted 154 million deaths, including 146 million among children younger than 5 years
       - title: Li and others (2021), Estimating the health impact of vaccination, The Lancet (a separate study of 20 of the years, in 98 countries)
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7846814/
         quote: >-
-          We estimate that vaccination of the ten selected pathogens will have averted 69 million (95% credible interval 52–88) deaths
-          between 2000 and 2030, of which 37 million (30–48) were averted between 2000 and 2019.
+          We estimate that vaccination of the ten selected pathogens will have averted 69 million (95% credible interval 52–88) deaths between
+          2000 and 2030, of which 37 million (30–48) were averted between 2000 and 2019.
       - title: Our World in Data, Births and deaths
         url: https://ourworldindata.org/births-and-deaths
         quote: 132 million babies were born in 2025.
+      - title: Our World in Data (UN), Number of births per year, world (123 million in 1974, 141 million in 1988, 132 million in 2023)
+        url: https://ourworldindata.org/grapher/annual-number-of-births-by-world-region
+      - title: World Health Organization, Global immunization efforts (1974)
+        url: https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-saved-at-least-154-million-lives-over-the-past-50-years
+        quote: fewer than 5% of infants globally had access to routine immunization when EPI was launched.
+      - title: World Health Organization, Global immunization efforts (today)
+        url: https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-saved-at-least-154-million-lives-over-the-past-50-years
+        quote: Today, 84% of infants are protected with 3 doses of the vaccine against diphtheria, tetanus and pertussis (DTP)
+      - title: World Health Organization, History of measles vaccination
+        url: https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-measles-vaccination
+        quote: approximately 30 million cases and over 2 million deaths occurring each year.
     tags:
       - history
       - vaccines

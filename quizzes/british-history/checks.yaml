@@ -172,3 +172,16 @@
   note: >-
     Maths right (about a third of flagged are genuine); Exeter 1060s and Westminster 12th-century forgeries supported;
     no leak.
+- id: domesday-population-estimate
+  hash: 8f1f51b5a21d
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    The hints alone lead to about 1.8 million (270,000 x 5 = 1.35 million, divided by 0.75), within 2 times of the
+    answer. The Warwick paper has 268,300 households, multipliers of 3.5 to 5, a 25% omissions case and 28,100 slaves.
+    The Buckinghamshire paper says most scholars favour 2.0 to 2.5 million, and reports one who thinks up to a third
+    were left out. Optional: say "about 4 or 5 people" in hint 2, because the size of a household is disputed.
+  opened:
+    - >-
+      https://warwick.ac.uk/fac/soc/economics/seminars/seminars/conferences/venice3/programme/english_medieval_population.pdf
+    - https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-6172-1/dissemination/Records_43/rob_43_0_209.pdf

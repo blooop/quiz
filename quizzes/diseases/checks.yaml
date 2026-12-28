@@ -1449,3 +1449,186 @@
     All quotes are on the cited pages, and the picture is the plate for Observation 53. The library gives 17 inches (43
     cm) and the 2023 paper supports both the 1897 and the 1898 claim; search results give 43 to 44 cm for this plate.
     The zoom steps go from legs to body to head without a leak, and the alt text does not name the animal.
+- id: malaria-mosquito-pose
+  hash: b418eb4dd11b
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    All five markers sit on the same thing in both pictures and every note is true. All quotes are on their pages. Only
+    marker 1 fits.
+  opened:
+    - https://askabiologist.asu.edu/mosquito-species
+    - https://utep.edu/leb/mosquito/adslide27.htm
+    - https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-aegypti
+- id: blood-cell-shape
+  hash: f60351cee627
+  verdict: pass
+  date: '2026-12-28'
+  note: All four markers sit on matching cells and every note is true. All quotes are on their pages. Only marker 3 fits.
+  opened:
+    - https://www.nhlbi.nih.gov/health/sickle-cell-disease
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3847285/
+- id: bee-passenger
+  hash: 8805b134cfcf
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    Checked with marker 1 on picture B at its final place (x 0.7, y 0.12): it sits on the right side of the head, on the
+    dark eye. The other markers match too, every note is true, and all quotes are on their pages. Only marker 2 fits.
+  opened:
+    - https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/ENTO/ENTO-331/ENTO-331.html
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC6358713/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC10811344/
+- id: bat-hibernation-pair
+  hash: 663664ce465b
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    All four markers sit on the same body part in both pictures and every note is true. All quotes are on their pages.
+    Only marker 2 fits.
+  opened:
+    - https://www.nps.gov/articles/what-is-white-nose-syndrome.htm
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC10846716/
+- id: irish-famine-deaths
+  hash: 0fb3d2d53df1
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    All five quotes are on their pages; other historians (Ó Gráda, Mokyr) also give about 1 million excess deaths. Hints
+    only: a drop of 1.5 million with two causes, split in half, gives about 0.75 million: inside 2 times. Optional: the
+    drop of 1.5 million and the explanation's 1 million dead plus 2 million emigrated do not add up at sight; say that
+    births, and a longer count for emigration (1845-55), make the difference.
+  opened:
+    - https://www.bbc.co.uk/history/british/victorians/famine_01.shtml
+    - https://www.rte.ie/history/the-great-irish-famine/
+    - https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ireland
+- id: mosquito-nets-shipped
+  hash: 8f874782300d
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    All quotes are on their pages; the AMP page is dated 30 Nov 2023. The World Bank web page refused curl (403), but
+    its API gives 758 million (2004) and 1.259 billion (2023), so 'about 1 billion' holds. Hints only: 1 billion / 2 x
+    20/3.5 = about 3 billion.
+  opened:
+    - https://reliefweb.int/report/world/3-billion-mosquito-nets-shipped-prevent-malaria
+    - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279143
+    - https://www.againstmalaria.com/WhyNets.aspx
+    - https://www.who.int/health-topics/malaria
+    - https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZG
+    - https://api.worldbank.org/v2/country/ZG/indicator/SP.POP.TOTL?format=json&date=2004:2023
+- id: polio-1988-paralysed
+  hash: 3d4ca4c929c8
+  verdict: fix
+  date: '2026-12-28'
+  note: >-
+    (1) Hint 3, 'Most children who catch polio do not even feel ill', is true but no reference supports it. Add Our
+    World in Data, Polio (https://ourworldindata.org/polio), quote: 'The majority of infections (72%) do not lead to any
+    symptoms.' (2) The cited 1990 paper gives its own, lower estimate: '200,000-250,000 cases of paralytic poliomyelitis
+    occurred each year' in 1986-1988. The explanation hides this. Add: 'A WHO paper from 1990 put it lower, at 200,000
+    to 250,000.' Keep the answer: WHO and GPEI both give 350,000 today. Births (141 million) and 67% check out. Hints
+    only: 140 million x 1/3 / 200 = about 230,000, inside 2 times.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/poliomyelitis
+    - https://polioeradication.org/wp-content/uploads/2025/09/GPEI-general-factsheet-20250918.pdf
+    - https://ourworldindata.org/grapher/annual-number-of-births-by-world-region
+    - https://pubmed.ncbi.nlm.nih.gov/2375131/
+    - https://ourworldindata.org/polio
+    - https://ourworldindata.org/grapher/annual-number-of-births-by-world-region.csv
+    - https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2375131&rettype=abstract&retmode=text
+- id: flu-1918-total-deaths
+  hash: dd5e350ef829
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    All quotes are on their pages, and the explanation states the dispute (17 to 100 million). Hints only: between 1%
+    and 5% of 1.8 billion is 18 to 90 million; a middle of 2 to 3% gives 36 to 54 million: inside 2 times. Optional: the
+    explanation uses 'nearly 1 in 10 dead', which no hint gives and no reference states (it is 50 million / 500-600
+    million worked backwards); '1.8 billion x nearly 3 in 100 = 50 million' uses the hints and the 2.7% quote. Optional:
+    add the 17.4 million sentence as the quote for the low estimate.
+  opened:
+    - https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article
+    - https://ourworldindata.org/spanish-flu-largest-influenza-pandemic-in-history
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC7314216/
+    - https://www.nber.org/digest/may20/social-and-economic-impacts-1918-influenza-epidemic
+- id: gut-worms-people
+  hash: 56a75b70eeb9
+  verdict: fix
+  date: '2026-12-28'
+  note: >-
+    (1) Hint 2 is wrong as worded: the 3.4 billion lack 'safely managed' sanitation, and the same WHO sentence says 1.9
+    billion of them use basic services, that is, a clean toilet of their own whose waste is not safely treated. Change
+    to: 'About 3.4 billion people have no toilet, or have one whose waste is not made safe.' (2) The alt text says
+    twelve worms; the picture shows about 14. Change to 'More than a dozen long, pale worms'. (3) 'Some newer studies
+    give a lower number' has no reference. Add Global burden of soil-transmitted helminth infections, 1990-2021
+    (https://pmc.ncbi.nlm.nih.gov/articles/PMC11515461/), quote: 'In 2021, there were an estimated 642.72 million
+    cases'. Hints only: over 0.9 billion children plus adults, under 3.4 billion, gives 1.5 to 2 billion: inside 2
+    times. Children sum is 914 million, correct.
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3905661/
+    - https://www.un.org/en/global-issues/population
+    - https://www.who.int/news-room/fact-sheets/detail/sanitation
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC11515461/
+    - >-
+      https://www.who.int/data/gho/data/indicators/indicator-details/GHO/population-using-safely-managed-sanitation-services-(-)
+- id: vaccine-lives-fifty-years
+  hash: c4ac22ee7280
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    All quotes are on their pages; births run from 123 to 146 million a year, so 'about 130 million' holds. Hints only:
+    measles 2 million x 50 = 100 million at most, less for slow coverage, plus other diseases, gives 100 to 150 million:
+    inside 2 times. Optional: '1 in 40 of them' in the explanation comes from the answer, not from a hint; the measles
+    route (2 million a year x 50 years = up to 100 million, plus other diseases) would teach more.
+  opened:
+    - >-
+      https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-saved-at-least-154-million-lives-over-the-past-50-years
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC11140691/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC7846814/
+    - https://ourworldindata.org/births-and-deaths
+    - https://ourworldindata.org/grapher/annual-number-of-births-by-world-region
+    - https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-measles-vaccination
+    - https://ourworldindata.org/grapher/annual-number-of-births-by-world-region.csv
+- id: irish-famine-deaths
+  hash: 0a8b87aa7cfd
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    All quotes are on their pages; historians (Mokyr, O Grada) also give about one million. All three hints are true and
+    supported. Hints alone lead to about 750,000 to 1 million (a loss of over 1.5 million, split between deaths and
+    emigration), within 2 times of the answer. The image credit was not checked again (Commons search was down).
+  opened:
+    - https://www.bbc.co.uk/history/british/victorians/famine_01.shtml
+    - https://www.rte.ie/history/the-great-irish-famine/
+    - https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ireland
+- id: polio-1988-paralysed
+  hash: 8cb30cf7bcf5
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    All quotes are on their pages; the birth data give 141 million for 1988. Hints alone lead to about 230,000 (140
+    million x 1/3 / 200), 1.5 times below the answer, so within 2 times. The lower 1990 estimate (200,000 to 250,000) is
+    stated in the explanation. The image credit was not checked again (Commons search was down).
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/poliomyelitis
+    - https://polioeradication.org/wp-content/uploads/2025/09/GPEI-general-factsheet-20250918.pdf
+    - https://ourworldindata.org/grapher/annual-number-of-births-by-world-region.csv
+    - https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2375131
+    - https://ourworldindata.org/polio
+- id: gut-worms-people
+  hash: f7c27de94662
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    Optional: the last hint could give a share, because the hints set limits and not a sum. All quotes are on their
+    pages; 260 + 654 million = 914 million children. Hints alone lead to about 1 to 2 billion (some of the 900 million
+    children plus adults, and well below 3.4 billion), within 2 times; a player who simply answers 3.4 billion is 2.3
+    times too high. The lower 2021 estimate (643 million) is covered by the prompt's "by the estimate of the World
+    Health Organization" and by the explanation. The image credit was not checked again (Commons search was down).
+  opened:
+    - https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3905661/
+    - https://www.un.org/en/global-issues/population
+    - https://www.who.int/news-room/fact-sheets/detail/sanitation
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC11515461/

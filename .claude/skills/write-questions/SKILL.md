@@ -172,8 +172,16 @@ in use; its questions need a single settled value and mixed scales.
   chain. A disputed figure takes a mid value, and the explanation says so.
 - The explanation holds the worked estimate: 3–5 rough steps that reach the right
   power of ten ("8,000 people × 1 coat × 5 buttons = 40,000").
-- Hints (`steps`) are 2–4 questions that break the estimate down. They hold no number
-  near the answer; the check refuses the answer itself.
+- Hints (`steps`) are 2–4 facts, easiest to use first. Each hint **gives** the player
+  something they did not have: a number for one step of the estimate, or a comparison
+  that sets a limit. It never asks a question: a question is only more work for a player
+  who is stuck. Test each hint: "Can a player who knows nothing about this now make a
+  better guess?"
+  - Not a hint: "How many people lived there before?"
+  - A hint: "About 8 million people lived there before."
+- After the last hint, a player who multiplies or compares the facts lands within
+  2 times of the answer. The hints leave that last step to the player, and no hint states
+  the answer. Every fact in a hint needs a reference with a quote or a data source.
 - Rough multiplication only: no step needs a calculator.
 
 ## Test results (`bayes`)
@@ -262,9 +270,19 @@ chart or scan), the question shows that picture, on any question type.
 - **Picture order** (`order` with picture items): 3 to 6 pictures. A caption is a name,
   never a date or a value; put dates in `labels`, which show only on the reveal.
 - **Spot the difference** (`compare`): two pictures of one subject (`mode: flicker` fades
-  between them), or one picture with `find: error`. Give 3 to 6 markers, and make each
-  wrong marker sit on a real but minor difference. The right difference must matter and
-  teach something: say why in the explanation. Use two real pictures (two photos of one
+  between them), or one picture with `find: error`. The player compares marker n in A
+  with marker n in B, 3 to 6 times, and finds the one pair that differs in the way that matters.
+  - **One number, one thing.** Marker n sits on the same thing in both pictures (the head
+    in A and the head in B). Give it a place on each: `a: {x, y}` and `b: {x, y}`. When
+    the thing is missing in one picture, mark the place where it would be.
+  - No marker sits on empty background. Each wrong marker is a pair worth a look: a real
+    but minor difference, or a part that is normal in both.
+  - One place for both (`{x, y}`) is only for pictures that line up point by point: two
+    editions of a map, `mode: flicker`. Side by side, state it with `aligned: true`.
+  - The `note` says what the pair shows in A and in B.
+  - Look at the finished screen, and name what each circle holds in each picture. If you
+    cannot, move the circle.
+  The right difference must matter and teach something: say why in the explanation. Use two real pictures (two photos of one
   machine, two patent drawings, two editions of a map or a print); for `find: error`,
   a real published picture that holds a known mistake.
 - **Charts** (`chart`): use real data only, from 2 sources, and put the data in the

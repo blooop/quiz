@@ -39,10 +39,11 @@ assert.deepEqual(check({ round: 'map', prompt: 'Where?', pins, answer: 'Paris', 
 
 // Fermi: answer above 0, 2-4 hints, and the answer may not show in the prompt or a hint.
 const has = (q, re) => check(q).some((e) => re.test(e));
-assert.deepEqual(check({ round: 'fermi', prompt: 'How many heartbeats in a life?', answer: 3000000000, unit: 'beats', steps: ['Beats a minute?', 'Minutes in a year?'] }), []);
+assert.deepEqual(check({ round: 'fermi', prompt: 'How many heartbeats in a life?', answer: 3000000000, unit: 'beats', steps: ['A heart beats about 70 times a minute.', 'A year has about half a million minutes.'] }), []);
+assert.ok(has({ round: 'fermi', prompt: 'How many heartbeats?', answer: 3000000000, steps: ['A heart beats about 70 times a minute.', 'How many minutes are in a year?'] }, /not ask another question/), 'fermi: a hint that is a question');
 assert.ok(has({ round: 'fermi', prompt: 'How many?', answer: 0 }, /above 0/), 'fermi: answer 0');
-assert.ok(has({ round: 'fermi', prompt: 'How many?', answer: 5, steps: ['Only one?'] }, /2 to 4/), 'fermi: one hint');
-assert.ok(leaky({ round: 'fermi', prompt: 'How many?', answer: 40000, steps: ['Is it 40,000?', 'Or more?'] }), 'fermi: answer in a hint');
+assert.ok(has({ round: 'fermi', prompt: 'How many?', answer: 5, steps: ['Only one.'] }, /2 to 4/), 'fermi: one hint');
+assert.ok(leaky({ round: 'fermi', prompt: 'How many?', answer: 40000, steps: ['It is 40,000.', 'It is not more.'] }), 'fermi: answer in a hint');
 assert.ok(leaky({ round: 'fermi', prompt: 'Is it 40000 or so?', answer: 40000 }), 'fermi: answer in the prompt');
 
 // Bayes: probabilities, whole people, computed answer not in the prompt or the ask.
@@ -135,9 +136,16 @@ assert.ok(leaky({ ...gq, prompt: 'Where is Glimpton?' }), 'grid: place named in 
 
   // Compare: two pictures (one with find: error), 3-6 markers apart and inside, answer a marker number.
   const markers = [{ x: 0.2, y: 0.5, note: 'the river moved' }, { x: 0.5, y: 0.5 }, { x: 0.8, y: 0.5 }];
-  const cmp = { round: 'compare', prompt: 'Which marker shows the change that matters?', images: [{ ...img(1), label: '1900' }, { ...img(2), label: '1950' }], markers, answer: 1 };
+  const cmp = { round: 'compare', prompt: 'Which marker shows the change that matters?', images: [{ ...img(1), label: '1900' }, { ...img(2), label: '1950' }], aligned: true, markers, answer: 1 };
+  const own = markers.map((m, i) => ({ note: m.note, a: { x: m.x, y: m.y }, b: { x: m.x, y: 0.2 + i * 0.2 } }));
   assert.deepEqual(vcheck(cmp), [], 'a clean compare passes');
   assert.deepEqual(vcheck({ ...cmp, mode: 'flicker' }), [], 'a clean flicker passes');
+  assert.deepEqual(vcheck({ ...cmp, aligned: undefined, markers: own }), [], 'a place on each picture passes');
+  assert.ok(vhas({ ...cmp, aligned: undefined }, /a place on each picture/), 'one place for two pictures that are not aligned');
+  assert.ok(vhas({ ...cmp, markers: [own[0], ...markers.slice(1)] }, /every marker its own places/), 'mixed marker forms');
+  assert.ok(vhas({ ...cmp, markers: own.map((m, i) => (i ? m : { ...m, b: undefined })) }, /marker 1 on picture B/), 'no place on B');
+  assert.ok(vhas({ ...cmp, mode: 'flicker', markers: own }, /one place/), 'flicker takes one place');
+  assert.ok(vhas({ ...cmp, markers: own.map((m) => ({ ...m, b: { x: 0.5, y: 0.5 } })) }, /too close/), 'markers on one spot in B');
   assert.ok(vhas({ ...cmp, answer: 4 }, /marker number, 1 to 3/), 'answer past the last marker');
   assert.ok(vhas({ ...cmp, markers: markers.slice(0, 2) }, /3 to 6 markers/), 'two markers');
   assert.ok(vhas({ ...cmp, markers: [{ x: 0.01, y: 0.5 }, ...markers.slice(1)] }, /0.03 to 0.97/), 'a marker on the edge');

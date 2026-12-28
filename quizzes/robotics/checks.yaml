@@ -205,3 +205,52 @@
   note: >-
     RAND 77 injuries per 100M miles (2013) and 275M miles, UMTRI 1.2M miles confirmed; independent; no leak. Optional:
     some players may pick base_rate.
+- id: industrial-robots-2024
+  hash: bc846b3f382b
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    The answer (4,664,000) and all hints match the IFR pages: China over 2 million, Japan 450,500, world density 132.
+    Hints 1 and 2 give a floor of 2.45 million, already within 2 times of the answer; hint 3 gives about 4.6 million
+    only to a player who knows there are about 350 million factory workers. Optional: no listed reference states that
+    350 million; it follows from the answer, so say so or source it. Optional: the Economy Insights reference gives a
+    density of 177, not 132; IFR's own April 2026 release gives 132, so remove that reference to avoid the conflict.
+    Optional: the IFR estimates the total, so "which counts them" could be "which estimates the total".
+  opened:
+    - https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years
+    - https://ifr.org/ifr-press-releases/news/robot-density-surges-in-europe-asia-and-americas
+    - https://www.economyinsights.com/p/4-66-million-industrial-robots-were-in-operation-worldwide-in-2024
+    - https://gcn.com/global-factory-floors-now-host-million/20860/
+- id: industrial-robots-2024
+  hash: 7004b8425ed4
+  verdict: fix
+  date: '2026-12-28'
+  note: >-
+    The answer and hints are right (China 2,027,190; Japan 450,500; the rest about 2.19 million); hints alone lead to
+    about 4.5 million, within 2 times. The explanation's "about 350 million factory workers" is in no reference and
+    conflicts with UN data (14.1% of world employment in 2022, which is more than 450 million). Replace the rough
+    estimate with "A rough estimate: 2 million in China + 0.45 million in Japan + 2 million everywhere else is about 4.5
+    million." Optional: "which counts them every year" could be "which estimates the number every year", because the
+    stock is calculated from sales.
+  opened:
+    - https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years
+    - https://ifr.org/ifr-press-releases/news/robot-density-surges-in-europe-asia-and-americas
+    - https://www.economyinsights.com/p/4-66-million-industrial-robots-were-in-operation-worldwide-in-2024
+    - https://gcn.com/global-factory-floors-now-host-million/20860/
+    - https://unstats.un.org/sdgs/report/2024/Goal-09/
+    - https://api.worldbank.org/v2/country/WLD/indicator/SL.TLF.TOTL.IN?format=json&date=2022:2024
+- id: industrial-robots-2024
+  hash: 9f8a31199915
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    Optional: the robot density reference no longer supports anything in the text and can go. The answer (4,664,000),
+    the 542,000 new robots in 2024 and all three hints (China 2,027,190; Japan 450,500, second; the rest about 2.19
+    million) are on the pages. Hints alone lead to about 4.5 million, within 2 times of the answer. The explanation's
+    sum is right and the unsupported worker number is gone. Pages were opened in the check just before this one, not
+    again.
+  opened:
+    - https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years
+    - https://ifr.org/ifr-press-releases/news/robot-density-surges-in-europe-asia-and-americas
+    - https://www.economyinsights.com/p/4-66-million-industrial-robots-were-in-operation-worldwide-in-2024
+    - https://gcn.com/global-factory-floors-now-host-million/20860/

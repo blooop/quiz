@@ -45,7 +45,10 @@ function options(q, type) {
   switch (type) {
     case 'choice': return q.image_options ? shuffled(q.image_options, `trial|${q.id}`).map(pic) : shuffled(q.options, `trial|${q.id}`);
     case 'mystery': return q.options ? shuffled(q.options, `trial|${q.id}`) : null; // written guess, or pick
-    case 'compare': return q.markers.map((m) => `marker at ${Math.round(m.x * 100)}% across, ${Math.round(m.y * 100)}% down`);
+    case 'compare': {
+      const at = (p) => `${Math.round(p.x * 100)}% across, ${Math.round(p.y * 100)}% down`;
+      return q.markers.map((m) => (m.a ? `marker on A at ${at(m.a)}; on B at ${at(m.b)}` : `marker at ${at(m)}`));
+    }
     case 'chart':
       if (chart.mode(q) === 'next') return chart.shapes(q, TRIAL_SEED).map((sh) => `the line goes on through ${pts(sh.points)}`);
       return q.options ? chart.order(q, TRIAL_SEED).map(String) : null;
