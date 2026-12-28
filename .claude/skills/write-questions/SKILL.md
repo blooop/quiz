@@ -186,16 +186,25 @@ in use; its questions need a single settled value and mixed scales.
 
 ## Test results (`bayes`)
 
+The surprise is the point (most alarms can be false), never the sum. Players pick one of
+five fixed shares: nearly all, most, about half, about 1 in 4, about 1 in 10.
+
+- **No calculator, no paper.** A player compares two groups in the head: the right alarms
+  and the false alarms. Give the number who have it as a count ("40 of the 1,000"), and
+  each rate as "9 in 10", "nearly all" or "about 1 in 20". Never a percentage or a rate
+  such as "11 in 100" in the prompt.
+  - Too hard: "4% have it; it flags 95 in 100 of them and 11 in 100 of the others."
+  - Right: "40 have it. It flags nearly all of them, and about 1 in 10 of the others."
+- The fields hold the exact rates; the rounded words must lead to the same answer.
+- The `ask` is about the positives: "Of the people the test flags, how many really have
+  it?" The check refuses a share that falls between two answers: change a rate.
 - Use real published error rates (sensitivity, false-positive rate) and a real base
   rate, each from 2 sources, and give the setting ("in a 2019 UK screening study").
-  Or write a clearly hypothetical scenario: start the prompt with "Imagine".
-- Whole numbers of people: `population × base_rate` must be whole (the check enforces
-  it); pick rates so that the true and false positives are close to whole too.
-- The prompt gives the three rates in words; the `ask` asks for a count ("how many",
-  not "what share"), so no player answers with a percentage. The legend speaks of
-  "has it" and "tests positive", so keep the scenario a test or a detector of some kind.
-  The engine computes the answer, and the check refuses it in the prompt or the ask
-  (even one digit).
+  Or write a clearly hypothetical scenario: start the prompt with "Imagine". The
+  explanation gives the exact real rates when the prompt rounds them.
+- Whole numbers of people: `population × base_rate` must be whole (the check enforces it).
+  The legend speaks of "has it" and "tests positive", so keep the scenario a test or a
+  detector of some kind.
 
 ## Spot the flaw (`flaw`)
 
@@ -220,7 +229,8 @@ so the first clue must be fair but hard.
 ## Maps and timelines
 
 The tablet draws `map` and `timeline` questions from data, so they need no image licence.
-A country or world map uses the built-in outline; its region spans at least 4° of
+A country or world map uses the built-in outline, with the country borders of today (never
+place names); when borders have moved since the event, the prompt must not depend on them. Its region spans at least 4° of
 longitude by 3° of latitude. A city or street map sets
 `basemap: streets`; then run `node tools/fetch-streets.mjs <question-id>` to save its OpenStreetMap data
 (the public servers are often busy: run it again for the ones that failed). A historical

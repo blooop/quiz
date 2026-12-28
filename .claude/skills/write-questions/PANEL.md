@@ -18,8 +18,8 @@ Read the sheet you were given. Each item has an `id`, a `mode` and the question.
   see. Reply with `predicted_correct` instead of
   `answer` and `confidence`.
 
-Answer formats beyond the options: `number`, `fermi` and `bayes` take one number;
-`flaw` takes the option number (1–6); a timeline with three events to place takes
+Answer formats beyond the options: `number` and `fermi` take one number;
+`flaw` (1–6) and `bayes` (1–5) take the option number; a timeline with three events to place takes
 the letters in pin order, such as `B, A, C`; a grid map takes a square, such as `C4`.
 
 For every item, give your answer and your confidence that it is right, from the chance

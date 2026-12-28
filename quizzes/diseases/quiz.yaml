@@ -1478,8 +1478,8 @@ questions:
   - id: mammogram-gynaecologists
     type: bayes
     prompt: >-
-      In 2007, 160 gynaecologists got a puzzle like this. Of 1,000 women, 10 have breast cancer. An X-ray test finds 90% of the cancers. It
-      also gives a false alarm to about 1 in 11 of the healthy women.
+      In 2007, 160 gynaecologists got a puzzle like this. Of 1,000 women, 10 have breast cancer. An X-ray test finds 9 of the 10 cancers. It
+      also gives a false alarm to nearly 1 in 10 of the healthy women.
     image:
       src: img/c5.webp
       alt: A woman seen from behind at a breast X-ray machine, with a technologist in a white coat
@@ -1492,8 +1492,8 @@ questions:
     false_positive_rate: 0.09
     explanation: >-
       Ten women have cancer and the test finds 9, but about 89 healthy women also test positive. So only about 1 in 10 positives is cancer,
-      yet just 21% of the doctors chose that answer; most chose 81% or 90%. After they learned to count people instead of percentages, 87%
-      got it right.
+      yet just 21% of the doctors chose that answer; most chose 81% or 90%. After they learned to count people instead of percentages, 87% got
+      it right.
     references:
       - title: Gigerenzer and others 2007, Helping doctors and patients make sense of health statistics (doctors’ answers)
         url: https://www.stat.berkeley.edu/~aldous/157/Papers/health_stats.pdf
@@ -1518,8 +1518,8 @@ questions:
   - id: tb-xray-prison
     type: bayes
     prompt: >-
-      Imagine a prison with 1,000 people, where 40 have tuberculosis (TB). Everyone gets a chest X-ray. It flags 95 in 100 of the people who
-      have TB, and 11 in 100 of the people who do not.
+      Imagine a prison with 1,000 people, where 40 have tuberculosis (TB). Everyone gets a chest X-ray. It flags nearly all of the people who
+      have TB. By mistake, it also flags about 1 in 10 of the people who do not.
     image:
       src: img/c6.webp
       alt: Black-and-white chest X-ray with cloudy patches in the lungs; small arrows and triangles point at them
@@ -1531,9 +1531,9 @@ questions:
     sensitivity: 0.95
     false_positive_rate: 0.11
     explanation: >-
-      The X-ray finds 38 of the 40 people with TB, but it also flags about 106 of the 960 without it. So nearly 3 in 4 alarms are false, and
-      a flagged person needs a second test. The rates are real: a Cochrane review gives them for X-rays, and about 4% of prisoners studied
-      in sub-Saharan Africa had TB.
+      The X-ray finds 38 of the 40 people with TB, but it also flags about 106 of the 960 without it. So nearly 3 in 4 alarms are false, and a
+      flagged person needs a second test. The rates are real: a Cochrane review found that X-rays flag 95 in 100 people with TB and 11 in 100
+      without it, and about 4% of prisoners studied in sub-Saharan Africa had TB.
     references:
       - title: Cochrane review, Symptom and chest-radiography screening for tuberculosis (finds)
         url: https://www.cochrane.org/CD010890
@@ -2104,8 +2104,8 @@ questions:
   - id: malaria-sniffer-dogs
     type: bayes
     prompt: >-
-      Imagine 400 schoolchildren. 20 of them carry malaria parasites without feeling ill. A trained dog sniffs a sock from each child. As in
-      a real study, it picks about 7 in 10 socks from carriers, and wrongly picks about 1 in 10 from the others.
+      Imagine 400 schoolchildren. 20 of them carry malaria parasites without feeling ill. A trained dog sniffs a sock from each child. As in a
+      real study, it picks about 7 in 10 socks from carriers, and wrongly picks about 1 in 10 from the others.
     population: 400
     base_rate: 0.05
     sensitivity: 0.7
@@ -2117,9 +2117,9 @@ questions:
       credit: A malaria mosquito. CDC / Jim Gathany, 2004. Public domain, via Wikimedia Commons.
       illustrates: true
     explanation: >-
-      In the real study, two dogs in the UK sniffed socks worn overnight by Gambian schoolchildren: they picked out about 70% of the
-      infected children and cleared about 90% of the rest. That sounds good, but when few children carry parasites, the healthy majority
-      makes most of the picks: here 38 false alarms against 14 real cases.
+      In the real study, two dogs in the UK sniffed socks worn overnight by Gambian schoolchildren: they picked out about 70% of the infected
+      children and cleared about 90% of the rest. That sounds good, but when few children carry parasites, the healthy majority makes most of
+      the picks: here 38 false alarms against 14 real cases.
     references:
       - title: Inside Science (AIP) — These dogs have a nose for malaria
         url: https://www.aip.org/inside-science/these-dogs-have-a-nose-for-malaria
@@ -2524,7 +2524,7 @@ questions:
       alt: Close-up of a wide open mouth with a red throat and a pale tongue with red dots
       credit: Photo by Whispyhistory, via Wikimedia Commons. CC BY-SA 4.0. Cropped, metadata removed.
       illustrates: true
-    ask: How many children have strep throat and also test positive?
+    ask: Of the children who test positive, how many really have strep throat?
     population: 100
     base_rate: 0.3
     sensitivity: 0.9
@@ -3105,17 +3105,16 @@ questions:
       rates are close to the average in a 2014 review of such kits; a real programme can set its kit to give fewer false alarms but miss more
       cancers. The NHS in England posts a kit every 2 years to people aged 50 to 74.
     references:
-      - title: >-
-          Lee and others (2014), Accuracy of fecal immunochemical tests for colorectal cancer, Annals of Internal Medicine
+      - title: Lee and others (2014), Accuracy of fecal immunochemical tests for colorectal cancer, Annals of Internal Medicine
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4189821/
         quote: >-
-          The pooled sensitivity, specificity, positive likelihood ratio, and negative likelihood ratio of FITs for CRC were 0.79 (95% CI, 0.69
-          to 0.86), 0.94 (CI, 0.92 to 0.95)
+          The pooled sensitivity, specificity, positive likelihood ratio, and negative likelihood ratio of FITs for CRC were 0.79 (95% CI,
+          0.69 to 0.86), 0.94 (CI, 0.92 to 0.95)
       - title: Lee and others (2014), a higher cutoff finds fewer of the cancers
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4189821/
         quote: >-
-          Sensitivity decreased with increasing cutoff values, from 0.86 (CI, 0.75 to 0.92) at cutoff values less than 20 μg/g to 0.67 (CI, 0.59
-          to 0.74) at cutoff values greater than 50 μg/g
+          Sensitivity decreased with increasing cutoff values, from 0.86 (CI, 0.75 to 0.92) at cutoff values less than 20 μg/g to 0.67 (CI,
+          0.59 to 0.74) at cutoff values greater than 50 μg/g
       - title: Lee and others (2014), a higher cutoff gives fewer false alarms
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4189821/
         quote: >-
@@ -3123,8 +3122,7 @@ questions:
           greater than 50 μg/g.
       - title: Study of the screening kit in England (2020), the cutoff of a real programme
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8366184/
-        quote: >-
-          The current programme threshold used in England of 120 μg/g was estimated to identify 47.8% of CRC and 25.0% of HRA.
+        quote: The current programme threshold used in England of 120 μg/g was estimated to identify 47.8% of CRC and 25.0% of HRA.
       - title: NHS, Bowel cancer screening
         url: https://www.nhs.uk/conditions/bowel-cancer-screening/
         quote: >-
@@ -3687,7 +3685,7 @@ questions:
     type: bayes
     prompt: >-
       Imagine a school of 100 pupils beside a lake in Africa. 40 of them have a worm that lives in blood vessels. A paper strip looks for
-      blood in urine. It turns positive for 3 in 4 pupils with the worm, and for 13 in 100 pupils without it.
+      blood in urine. It turns positive for 3 in 4 pupils with the worm, and for about 1 in 8 pupils without it.
     image:
       src: img/s6-q5.webp
       alt: Blue lake water with a green bank of reeds, and wooded hills behind it
@@ -3699,9 +3697,9 @@ questions:
     sensitivity: 0.75
     false_positive_rate: 0.13
     explanation: >-
-      Three in four of 40 is 30, and only about 8 of the 60 healthy pupils test positive too. So most positives are right: a cheap test
-      does well where an illness is common. The disease is schistosomiasis, or snail fever; the young worms leave water snails and go in
-      through the skin of people who wade or swim.
+      Three in four of 40 is 30, and only about 8 of the 60 healthy pupils test positive too. So most positives are right: a cheap test does
+      well where an illness is common. The disease is schistosomiasis, or snail fever; the young worms leave water snails and go in through
+      the skin of people who wade or swim.
     references:
       - title: Cochrane review (2015), Urine tests for schistosomiasis (how good the strip is)
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4455231/
@@ -3710,8 +3708,7 @@ questions:
           specificity 87%, 95% CI 84% to 90%; 74 studies, 102,447 participants)
       - title: Cochrane review (2015) (how common it was in the places studied)
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4455231/
-        quote: >-
-          We included 90 studies; 88 from field settings in Africa. The median S. haematobium infection prevalence was 41% (range 1% to 89%)
+        quote: We included 90 studies; 88 from field settings in Africa. The median S. haematobium infection prevalence was 41% (range 1% to 89%)
       - title: World Health Organization, Schistosomiasis (the sign)
         url: https://www.who.int/news-room/fact-sheets/detail/schistosomiasis
         quote: The classic sign of urogenital schistosomiasis is haematuria (blood in urine).

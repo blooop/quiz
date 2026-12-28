@@ -329,29 +329,31 @@ questions:
 - id: rare-bird-sightings
   type: bayes
   prompt: >-
-    Imagine a wood where 1,000 birds live. They belong to two kinds that look almost the same, and 2% of the birds are
-    the rare kind. A keen birdwatcher looks once at every bird. The birdwatcher names 90% of the rare birds correctly,
-    but also mistakes 5% of the common birds for the rare kind.
+    Imagine a wood where 1,000 birds live. They belong to two kinds that look almost the same, and only 20 of the birds are the rare kind. A
+    keen birdwatcher looks once at every bird. The birdwatcher names 9 in 10 of the rare birds correctly, but also mistakes 1 in 20 of the
+    common birds for the rare kind.
   population: 1000
   base_rate: 0.02
   sensitivity: 0.9
   false_positive_rate: 0.05
   ask: Of all the birds the birdwatcher calls the rare kind, how many really are the rare kind?
   explanation: >-
-    Only about a quarter of the "rare" birds are real: the common kind is so much more numerous that a few small
-    mistakes among it outnumber the true finds. In a test with recorded bird calls, between 6% and 22% of the birds
-    that volunteer observers reported were mistakes, and even experts made more of these mistakes on rare kinds. This is
-    why wildlife scientists ask for physical evidence, such as a photo or a sound recording, before they accept a sighting of a rare
-    animal.
+    Only about a quarter of the "rare" birds are real: the common kind is so much more numerous that a few small mistakes among it outnumber
+    the true finds. In a test with recorded bird calls, between 6% and 22% of the birds that volunteer observers reported were mistakes, and
+    even experts made more of these mistakes on rare kinds. This is why some wildlife scientists want physical evidence, such as a photo,
+    before they accept a sighting of a rare animal.
   references:
-  - title: Farmer, Leonard and Horn (2012), The Auk — Observer effects and avian-call-count survey quality, rare-species biases and overconfidence
-    url: https://doi.org/10.1525/auk.2012.11129
-  - title: McKelvey, Aubry and Schwartz (2008), BioScience — Using anecdotal occurrence data for rare or elusive species
-    url: https://doi.org/10.1641/B580611
-  - title: Aubry, Raley and McKelvey (2017), PLoS ONE — Data quality for distribution models of rare, elusive and cryptic species
-    url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179152
-  tags: [life, species-identification]
-
+    - title: >-
+        Farmer, Leonard and Horn (2012), The Auk — Observer effects and avian-call-count survey quality, rare-species biases and
+        overconfidence
+      url: https://doi.org/10.1525/auk.2012.11129
+    - title: McKelvey, Aubry and Schwartz (2008), BioScience — Using anecdotal occurrence data for rare or elusive species
+      url: https://doi.org/10.1641/B580611
+    - title: Aubry, Raley and McKelvey (2017), PLoS ONE — Data quality for distribution models of rare, elusive and cryptic species
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179152
+  tags:
+    - life
+    - species-identification
 - id: galton-tall-parents
   type: flaw
   prompt: >-

@@ -185,3 +185,14 @@
     - >-
       https://warwick.ac.uk/fac/soc/economics/seminars/seminars/conferences/venice3/programme/english_medieval_population.pdf
     - https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-6172-1/dissemination/Records_43/rob_43_0_209.pdf
+- id: forged-charters-test
+  hash: 603b71f42502
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    36 of 52 = 69%, option 'most'; about a third false agrees. Both sources support the Exeter and Westminster claims.
+    Optional: say '1 in 10 of the 160 genuine ones, or 16,' instead of '10% ... is a big extra group', and open with
+    'Most are forgeries'.
+  opened:
+    - https://news-archive.exeter.ac.uk/2019/may/title_718194_en.html
+    - https://www.british-history.ac.uk/london-record-soc/vol25/pp321-322

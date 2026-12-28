@@ -104,21 +104,31 @@ questions:
   tags: [how, engineering]
 - id: airport-scanner-flags
   type: bayes
-  prompt: Imagine an airport scanner that looks for banned items in bags. Of 100 bags, 1 in 5 holds a banned item. The scanner flags 9 in 10 of the bags that hold one, and 1 in 10 of the bags that do not.
-  ask: How many bags with a banned item does the scanner flag?
+  prompt: >-
+    Imagine an airport scanner that looks for banned items in bags. Of 100 bags, 20 hold a banned item. The scanner flags 9 in 10 of the
+    bags that hold one, and 1 in 10 of the bags that do not.
+  ask: Of the bags the scanner flags, how many really hold a banned item?
   population: 100
   base_rate: 0.2
   sensitivity: 0.9
   false_positive_rate: 0.1
-  explanation: 20 bags hold an item, and the scanner flags 18 of them. It also flags 8 of the 80 clean bags, so nearly 1 in 3 of the 26 flagged bags is a false alarm. When the thing you look for is rare, even a good detector raises many false alarms.
+  explanation: >-
+    20 bags hold an item, and the scanner flags 18 of them. It also flags 8 of the 80 clean bags, so nearly 1 in 3 of the 26 flagged bags is
+    a false alarm. If only 1 bag in 100 held a banned item, about 9 in 10 flags would be false alarms, even with the same scanner.
   references:
-  - title: Scientific American, The false positive paradox explains why you misjudge risk
-    url: https://www.scientificamerican.com/article/the-false-positive-paradox-explains-why-you-misjudge-risk/
-    quote: "When a disease has a small-enough base rate in the population, even highly accurate tests will produce more false positives than true positives."
-  - title: 'Plus Magazine (University of Cambridge), Maths in a minute: false positives'
-    url: https://plus.maths.org/content/comment/7909
-    quote: "Continuing on, the 10 women with breast cancer split into 9 women (or 90%) who correctly test positive, and 1 woman (or 10%) who incorrectly tests negative."
-  tags: [how, detectors]
+    - title: Scientific American, The false positive paradox explains why you misjudge risk
+      url: https://www.scientificamerican.com/article/the-false-positive-paradox-explains-why-you-misjudge-risk/
+      quote: >-
+        When a disease has a small-enough base rate in the population, even highly accurate tests will produce more false positives than
+        true positives.
+    - title: 'Plus Magazine (University of Cambridge), Maths in a minute: false positives'
+      url: https://plus.maths.org/content/comment/7909
+      quote: >-
+        Continuing on, the 10 women with breast cancer split into 9 women (or 90%) who correctly test positive, and 1 woman (or 10%) who
+        incorrectly tests negative.
+  tags:
+    - how
+    - detectors
 - id: wald-bomber-armour
   type: flaw
   prompt: In a famous story about the Second World War, analysts studied bombers that came back from missions. Bullet holes clustered on the wings and the body, and there were few on the engines. They proposed adding armour where the holes clustered.

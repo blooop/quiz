@@ -1,11 +1,11 @@
-import { h } from '../dom.js';
+import { h, pickState } from '../dom.js';
 import { s } from '../svg.js';
 
 // Natural-frequency Bayes (research §9): a test with known error rates and a population.
-// Of the people who test positive, how many really have it? The engine computes the
-// answer from the inputs, so an arithmetic slip by a writer cannot reach the table.
+// Of the people who test positive, how many really have it? Players pick one of five rough
+// shares, so nobody needs a calculator or paper. The engine computes the right one from the
+// inputs, so an arithmetic slip by a writer cannot reach the table.
 const fmt = (n) => Number(n).toLocaleString('en-GB');
-const pct = (p) => `${Number((p * 100).toPrecision(3))}%`;
 
 // The four groups of people, rounded to whole people.
 export function bayesCounts(q) {
@@ -17,24 +17,19 @@ export function bayesCounts(q) {
   return { sick, well, tp, fn, fp, tn: well - fp };
 }
 
-// The answer: the true positives, the people among the positives who really have it.
-export const bayesAnswer = (q) => bayesCounts(q).tp;
-
-// Bands in whole people: 3 points within 10% of the answer, 1 point within 25%.
-// The answer itself always scores 3.
-export function bayesBands(answer) {
-  const band = (f) => [Math.min(answer, Math.ceil(answer * (1 - f) - 1e-9)), Math.max(answer, Math.floor(answer * (1 + f) + 1e-9))];
-  return [{ points: 3, range: band(0.1) }, { points: 1, range: band(0.25) }];
-}
-
-export function bayesPoints(guess, answer) {
-  const g = Number(guess);
-  if (!Number.isFinite(g)) return 0;
-  return bayesBands(answer).find((b) => g >= b.range[0] && g <= b.range[1])?.points ?? 0;
-}
+// The share of the positives that are right, and the fixed menu of answers with the range
+// that each one covers. A share in a gap between two ranges would be a trick question.
+export const bayesShare = (q) => { const c = bayesCounts(q); return c.tp / (c.tp + c.fp); };
+export const SHARES = [
+  ['Nearly all of them', 0.92, 1],
+  ['Most of them', 0.65, 0.82],
+  ['About half of them', 0.44, 0.56],
+  ['About 1 in 4', 0.2, 0.3],
+  ['About 1 in 10', 0, 0.14],
+];
+export const shareIndex = (q) => SHARES.findIndex(([, lo, hi]) => bayesShare(q) >= lo && bayesShare(q) <= hi);
 
 const isProb = (p) => typeof p === 'number' && p >= 0 && p <= 1;
-const rangeText = ([lo, hi]) => (lo === hi ? fmt(lo) : `${fmt(lo)} to ${fmt(hi)}`);
 
 // The population as an icon array: one square per person, grouped by result.
 const GROUPS = [
@@ -64,26 +59,18 @@ function iconArray(q) {
   return h('div.figure', svg, legend);
 }
 
-// One line of arithmetic, in words.
+// The counts behind the answer, in words.
 function arithmetic(q) {
   const c = bayesCounts(q);
-  return `Of ${fmt(q.population)}, ${pct(q.base_rate)} have it: ${fmt(c.sick)}. The test finds ${pct(q.sensitivity)} of them: ${fmt(c.tp)}. ` +
-    `Of the ${fmt(c.well)} who do not have it, ${pct(q.false_positive_rate)} test positive: ${fmt(c.fp)}. ` +
-    `So ${fmt(c.tp)} of the ${fmt(c.tp + c.fp)} who test positive really have it.`;
-}
-
-function bandTable(answer) {
-  return h('table.calib.bands',
-    h('thead', h('tr', h('th', 'Points'), h('th', 'Your number'))),
-    h('tbody', bayesBands(answer).map((b) =>
-      h('tr' + (b.points === 3 ? '.best' : ''), h('td', String(b.points)), h('td', rangeText(b.range)))),
-      h('tr', h('td', '0'), h('td', 'anything else'))));
+  return `${fmt(c.sick)} of the ${fmt(q.population)} have it, and the test finds ${fmt(c.tp)} of them. ` +
+    `It also flags ${fmt(c.fp)} of the ${fmt(c.well)} who do not have it. ` +
+    `So ${fmt(c.tp)} of the ${fmt(c.tp + c.fp)} positives are right.`;
 }
 
 export default {
   revealFigure: true, // every person as a square
   label: 'Test results',
-  how: 'Write one whole number. Within 10% of the answer scores 3 points, within 25% scores 1.',
+  how: 'No sums needed: a rough idea is enough. Hold up the number of fingers for your answer.',
   validate(q) {
     const e = [];
     if (!(Number.isInteger(q.population) && q.population >= 10 && q.population <= 1000)) e.push('population must be a whole number from 10 to 1000');
@@ -93,31 +80,25 @@ export default {
     if (!e.length) {
       const sick = q.population * q.base_rate;
       if (Math.abs(sick - Math.round(sick)) > 1e-6) e.push(`population × base_rate must be a whole number of people (it is ${sick})`);
-      else if (bayesAnswer(q) < 1) e.push('no one tests positive who has it: raise the population, base_rate or sensitivity');
+      else if (bayesCounts(q).tp < 1) e.push('no one tests positive who has it: raise the population, base_rate or sensitivity');
+      else if (shareIndex(q) < 0) e.push(`the share of positives that are right (${bayesShare(q).toFixed(2)}) falls between two of the answers: change a rate (${SHARES.map(([t, lo, hi]) => `${t}: ${lo} to ${hi}`).join('; ')})`);
     }
     return e;
   },
-  shortNumbers: true,
-  hidden: (q) => (validRates(q) ? [bayesAnswer(q)] : []),
   shown: (q) => [q.ask],
   render(q, ctx) {
-    if (!ctx.revealed) return h('div', h('p.ask', q.ask), h('p.hint', 'Write one whole number.'));
-    const answer = bayesAnswer(q);
-    return h('div',
-      h('p.ask.muted', q.ask),
-      h('p.big.right', `${fmt(answer)} of the ${fmt(bayesCounts(q).tp + bayesCounts(q).fp)} positives`),
-      bandTable(answer),
-      h('p.hint', 'Right for the pass mark: 3 points. The other point is bonus.'),
-      iconArray(q),
-      h('p.arith', arithmetic(q)));
+    const right = shareIndex(q);
+    const options = h('ol.options.shares', SHARES.map(([text], i) => {
+      const st = pickState(ctx, i, i === right);
+      return h('li.option' + st.cls, st.attrs, h('span.letter', i + 1), h('span', text));
+    }));
+    if (!ctx.revealed) return h('div', h('p.ask', q.ask), options);
+    return h('div', h('p.ask.muted', q.ask), options, iconArray(q), h('p.arith', arithmetic(q)));
   },
-  answerText: (q) => {
+  pick: (q) => ({ n: SHARES.length, answer: shareIndex(q) }),
+  answerText(q) {
     const c = bayesCounts(q);
-    return `${fmt(c.tp)} (of ${fmt(c.tp + c.fp)} positives; 3 points: ${rangeText(bayesBands(c.tp)[0].range)})`;
+    return `${shareIndex(q) + 1}. ${SHARES[shareIndex(q)][0]} (${fmt(c.tp)} of ${fmt(c.tp + c.fp)})`;
   },
-  speech: (q) => `${q.prompt} ${q.ask} Write one whole number.`,
+  speech: (q) => [q.prompt, q.ask, ...SHARES.map(([text], i) => `${i + 1}: ${text}.`)].join(' '),
 };
-
-function validRates(q) {
-  return Number.isInteger(q.population) && ['base_rate', 'sensitivity', 'false_positive_rate'].every((k) => isProb(q[k]));
-}

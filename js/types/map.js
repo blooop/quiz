@@ -8,7 +8,8 @@ import { shuffled } from '../rng.js';
 // view; players write a square such as C4. 3 points for the square, 2 for one next to it
 // (diagonals count), 1 for two away. A grid map needs a `region`, so the view does not
 // centre on the answer.
-// basemap 'outline' (default): Natural Earth 1:50m land, public domain, works offline.
+// basemap 'outline' (default): Natural Earth 1:50m land with the country borders of today,
+//   public domain, works offline. A silhouette shows no borders.
 // basemap 'streets': OpenStreetMap streets, water and parks for this question, fetched once
 //   by tools/fetch-streets.mjs into <quiz>/maps/<question id>.json; drawn here with no labels.
 const ASPECT = 16 / 9;
@@ -16,7 +17,11 @@ const streetCache = new Map(); // url -> data or promise
 
 let land = null;     // { rings: [[[lon, lat], ...], ...] } once loaded
 let loading = null;  // the pending download
-const loadLand = () => (loading ??= fetch('assets/land.json').then((r) => r.json()).then((d) => { land = d; }));
+let borders = null;  // { lines: [[[lon, lat], ...], ...] }: the country borders of today
+const getJson = (url) => fetch(url).then((r) => r.json());
+// A map without its borders is still usable, so a failed border file does not stop the land.
+const loadLand = () => (loading ??= Promise.all([getJson('assets/land.json'), getJson('assets/borders.json').catch(() => null)])
+  .then(([l, b]) => { borders = b; land = l; }));
 // node (tools/check.mjs, tools/trial.mjs) hands the land data in, so validate can find a silhouette's shape.
 export const setLand = (d) => { land = d; };
 
@@ -251,6 +256,14 @@ function draw(q, ctx, svg, base) {
       d += 'M' + ring.map(([lon, lat]) => proj.fwd(lon, lat).map((v) => v.toFixed(3)).join(' ')).join('L') + 'Z';
     }
     body.append(s('path', { d, class: 'land' }));
+    let b = '';
+    for (const line of borders?.lines ?? []) {
+      const pts = line.map(([lon, lat]) => proj.fwd(lon, lat));
+      const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+      if (Math.max(...xs) < vx || Math.min(...xs) > vx + vw || Math.max(...ys) < vy || Math.min(...ys) > vy + vh) continue;
+      b += 'M' + pts.map((p) => p.map((v) => v.toFixed(3)).join(' ')).join('L');
+    }
+    if (b) body.append(s('path', { d: b, class: 'border' }));
   }
 
   if (isGrid(q)) return drawGrid(q, ctx, body, [vx, vy, vw, vh]);
@@ -304,7 +317,7 @@ export default {
       const got = streetCache.get(url);
       if (got instanceof Promise) got.then((d) => { streetCache.set(url, d); draw(q, ctx, svg, base); });
     } else if (!land) loadLand().then(() => draw(q, ctx, svg, base));
-    const credit = q.basemap === 'streets' ? 'Map: © OpenStreetMap contributors (ODbL).' : 'Map: Natural Earth, public domain.';
+    const credit = q.basemap === 'streets' ? 'Map: © OpenStreetMap contributors (ODbL).' : 'Map: Natural Earth, public domain. Country borders are those of today.';
     if (isGrid(q)) {
       const sq = gridAnswer(q);
       return h('div',

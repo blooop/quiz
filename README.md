@@ -9,7 +9,12 @@ build step, so any fork can host its own quizzes on GitHub Pages.
 
 **Play it:** <https://blooop.github.io/quiz/>
 
-![A multiple-choice question from the engine-test quiz, as it shows on the TV](docs/screenshot.png)
+A real question from set 1 of the diseases quiz, as it shows on the TV, and its answer screen
+(spoiler: the answer is below too):
+
+![The question: a 1639 painting of striped tulips, and four numbered answers to what made the stripes](docs/question.webp)
+
+![The lower part of the answer screen: the explanation and the sources, with the words that support it](docs/answer.webp)
 
 ## Play
 
@@ -86,8 +91,49 @@ rounds:
   - id: r1
     title: Round 1
     mix: [{kind: choice, count: 2}, {kind: mythfact, count: 2}, {kind: picture, count: 1}]
-questions:
-  - {id: q1, type: choice, prompt: ..., options: [...], answer: ..., explanation: ..., references: [...]}
+questions: [...]
+```
+
+This is the question from the screenshots at the top, as it stands in
+`quizzes/diseases/quiz.yaml` (it has more references there). It has an `image`, so it counts as
+the `picture` kind:
+
+```yaml
+- id: striped-tulip-cause
+  type: choice
+  prompt: >-
+    This Dutch bouquet was painted in 1639, soon after the great tulip price crash. What gave the
+    most prized tulips of the time their flame-like stripes?
+  image:
+    src: img/a1.webp
+    alt: >-
+      A dark oil painting of a tall bouquet in a glass vase, with many white tulips striped in red
+      and purple
+    credit: >-
+      Hans Bollongier, 1639, Rijksmuseum, via Google Art Project and Wikimedia Commons. Public
+      domain. Scaled down.
+  options:
+    - Cross-breeding of colours
+    - A virus in the plants
+    - Salt in the soil
+    - Dye in the water
+  answer: A virus in the plants
+  explanation: >-
+    Aphids carry the tulip breaking virus, which breaks up the solid colour of the petals. It also
+    weakens the bulb, so the most wanted flowers were sick ones, and nobody could be sure of the
+    same pattern next year. Several striped tulips on sale today only copy the look.
+  references:
+    - title: Communications Biology (2025), How the tulip breaking virus creates striped tulips
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11772565/
+      quote: >-
+        It has been known since 1928 that these patterned tulips suffer from a viral infection by
+        the tulip breaking virus.
+    - title: Royal Horticultural Society, Tulip viruses
+      url: https://www.rhs.org.uk/disease/tulip-viruses
+      quote: >-
+        Unfortunately, the effect was often not stable and affected bulbs did not repeat the
+        patterns reliably in future years.
+  tags: [history, plant-virus, tulips]
 ```
 
 | Type | Fields |
@@ -99,11 +145,11 @@ questions:
 | `mystery` | `clues`, hardest first; `answer`. Falling points: at clue n of N a right answer scores N − n + 1. Anyone may say stop; the points at the reveal count. 1 counts to the pass mark; the rest is bonus. |
 | `bluff` | `answer` (the real one), `bluffs` |
 | `timeline` | `events: [{year, label}]` (shown on the axis), `options` (years, shown as numbered positions with no year), `answer`, optional `label` for the reveal. Negative years are BC. |
-| `map` | `pins: [{name, lat, lon}]` (shown as numbers, names only on the reveal), `answer` (a pin name), optional `region: [lonMin, latMin, lonMax, latMax]`. `basemap: outline` (default) draws Natural Earth land, offline. `basemap: streets` draws OpenStreetMap streets: run `node tools/fetch-streets.mjs` once to save them in `maps/`. |
+| `map` | `pins: [{name, lat, lon}]` (shown as numbers, names only on the reveal), `answer` (a pin name), optional `region: [lonMin, latMin, lonMax, latMax]`. `basemap: outline` (default) draws Natural Earth land and the country borders of today, offline. `basemap: streets` draws OpenStreetMap streets: run `node tools/fetch-streets.mjs` once to save them in `maps/`. |
 | `timeline` (place three) | `events` as above, and `events_to_place: [{label, year}]` (three, no `options` or `answer`). The axis shows three numbered pins at those years, with no labels; players write which event (A, B, C) goes at each pin. 1 point each, so 3 for all three. Labels must not name their years. |
 | `map` (grid square) | `grid: [cols, rows]` (3–10 each), `region` (required), `answer: {lat, lon}` with an optional `name`, and no `pins`. Players write a square such as C4: 3 points for the square, 2 next to it (diagonals count), 1 two away. The answer may not sit on a grid line. |
 | `fermi` | `answer` (a number above 0), optional `unit`, optional `steps` (2–4 hints, shown one at a time with "Next hint"; each states a fact, and the check refuses a question). Scored by factor: within ×2 = 3 points, ×10 = 2, ×100 = 1; the reveal shows the bands as plain numbers. Put the worked estimate in the `explanation`. |
-| `bayes` | `population` (10–1000), `base_rate`, `sensitivity`, `false_positive_rate` (probabilities), `ask`. The engine computes the answer: the true positives. `population × base_rate` must be a whole number. 3 points within 10%, 1 within 25%; the reveal draws every person as a square. |
+| `bayes` | `population` (10–1000), `base_rate`, `sensitivity`, `false_positive_rate` (probabilities), `ask`. Players pick one of five fixed shares of the positives that are right: nearly all, most, about half, about 1 in 4, about 1 in 10. The engine computes the right one, and the check refuses a share that falls between two of them. `population × base_rate` must be a whole number. 1 point; the reveal draws every person as a square. |
 | `flaw` | `answer`: one of `confounding`, `reverse_cause`, `selection`, `regression_to_mean`, `chance`, `base_rate`. The six flaws always show in that order, with a one-line definition each. |
 | `confidence` | Legacy: new packs use `mythfact`, which carries the "how sure" part. `answer: true` or `false`. In its own round (not a mix). Players write True or False and how sure they are (50–100%); the reveal shows a points table (0 at 50%; +5 right, −15 wrong at 100%), and the round end explains calibration. Its points are separate from the pass mark. |
 | `range` | `answer`, optional `unit`. The round sets `confidence` (default 0.9). Players write a low–high range; the round ends with a points table that rewards hitting about the expected share, so it scores calibration, not accuracy. Its points are separate from the pass mark. |
@@ -113,7 +159,7 @@ questions:
 | `order` (pictures) | `items` as pictures `{src, alt, credit, caption}` (3–6) in the correct order; `labels` (dates, values) show on the reveal, which lays the pictures out in order. A caption is a name, never a date. |
 | `compare` | `images`: two pictures `{src, alt, credit, label}` (A then B; the label, such as a year, shows), `markers: [{a: {x, y}, b: {x, y}, note}]` (3–6; the place on A and on B, as fractions of each picture, so that a number marks the same thing in both; the note shows on the reveal). One place, `{x, y, note}`, is for `find: error`, `mode: flicker`, and two pictures that line up point by point (`aligned: true`), `answer` (a marker number). `mode: flicker` fades A and B in one place on a loop (side by side when the device asks for reduced motion). `find: error` takes one picture: which marker shows the mistake. 1 point. |
 | `chart` | `kind: line`, `bar` or `scatter`; `series: [{label, points: [[x, y], ...]}]` (a bar's x may be a name); `x_title`, `y_title` (with units); optional `log_y` (not on bars, which always start at zero), `hide_x_ticks`, `source`. `mode: read` (default): `options` and `answer`, or a number `answer` with `unit` and `range` (scored as `number`). `mode: mystery`: titles and series names show as "?"; `options` name the quantity. `mode: next`: one line, `cut` (the x where it stops) and `decoys` (three point lists after the cut); players pick one of four numbered shapes, and the reveal draws the real one. `mode: correlation`: a scatter of 8 or more points; the engine computes r. With `options` (values of r) the nearest is right (it must be within 0.1, the others 0.2 or more away); with none, players write r: 3 points within 0.1, 1 within 0.2. |
-| `map` (silhouette) | `outline: {lat, lon}`, a point inside one Natural Earth land mass (an island or a continent; the data has no country borders), optional `rotate` (degrees), `answer`, optional `options`. The shape shows alone on a plain background; the reveal turns it north-up and shows its neighbours. |
+| `map` (silhouette) | `outline: {lat, lon}`, a point inside one Natural Earth land mass (an island or a continent, never one country of a larger land mass), optional `rotate` (degrees), `answer`, optional `options`. The shape shows alone on a plain background; the reveal turns it north-up and shows its neighbours. |
 
 Images need `src`, `alt` and `credit`. Add `graphic: true` to hide a picture behind
 "tap to show". Use only public-domain or freely licensed images, and credit them.
@@ -128,7 +174,7 @@ Write a module in `js/types/` with `label`, `how`, `validate`, `render`, `answer
 check, `pick` for tap-to-select), then register it in `js/types/index.js`. `label` and `how`
 can be functions of the question, for a variant of one type.
 
-A question that scores more than 1 point (`fermi`, `bayes`, grid map, place three,
+A question that scores more than 1 point (`fermi`, grid map, place three,
 mystery) counts as 1 right answer for the pass mark when it reaches the top score
 (mystery: any right answer); the reveal says so, and the other points are bonus.
 

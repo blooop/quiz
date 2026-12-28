@@ -311,26 +311,25 @@ questions:
 - id: crack-camera-false-alarms
   type: bayes
   prompt: >-
-    Imagine a factory robot with a camera that checks 1,000 metal parts for hidden cracks. In this batch, 2% of the
-    parts really have a crack. The camera spots 90% of the cracked parts, but it also wrongly flags 5% of the good
-    parts as cracked.
+    Imagine a factory robot with a camera that checks 1,000 metal parts for hidden cracks. In this batch, 20 of the parts really have a
+    crack. The camera spots 9 in 10 of the cracked parts, but it also wrongly flags 1 in 20 of the good parts.
   population: 1000
   base_rate: 0.02
   sensitivity: 0.9
   false_positive_rate: 0.05
   ask: Of all the parts that the camera flags, how many really have a crack?
   explanation: >-
-    Cracks are rare, so the small share of false alarms among the many good parts adds up to more flags than the
-    real cracks: only about a quarter of the flagged parts are cracked. Real camera inspection machines in factories
-    have this problem, and makers say they raise so many false alarms that the people who re-check the flagged parts
-    grow tired and start to wave real faults through.
+    Cracks are rare, so the small share of false alarms among the many good parts adds up to more flags than the real cracks: only about a
+    quarter of the flagged parts are cracked. Real camera inspection machines in factories have this problem, and makers say they raise so
+    many false alarms that the people who re-check the flagged parts grow tired and start to wave real faults through.
   references:
-  - title: Siemens — Opcenter AOI false call reduction (camera inspection raises many false alarms)
-    url: https://www.siemens.com/en-gb/products/opcenter/manufacturing-intelligence/aoi-fcr/
-  - title: Roboflow blog (Erik Kokalj, 2026) — How to reduce false rejects in AI visual inspection
-    url: https://roboflow.com/blog/reduce-false-rejects
-  tags: [how, inspection]
-
+    - title: Siemens — Opcenter AOI false call reduction (camera inspection raises many false alarms)
+      url: https://www.siemens.com/en-gb/products/opcenter/manufacturing-intelligence/aoi-fcr/
+    - title: Roboflow blog (Erik Kokalj, 2026) — How to reduce false rejects in AI visual inspection
+      url: https://roboflow.com/blog/reduce-false-rejects
+  tags:
+    - how
+    - inspection
 - id: robot-taxi-safe-claim
   type: flaw
   prompt: >-

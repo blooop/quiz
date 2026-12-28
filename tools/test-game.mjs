@@ -52,16 +52,14 @@ assert.equal(fermiPoints(0, 10000), 0, 'zero scores nothing');
 assert.equal(fermiPoints(1.6e9, 3e9), 3, 'big numbers');
 assert.deepEqual(fermiBands(37500)[0], { points: 3, lo: 19000, hi: 75000 }, 'band edges round to 2 significant figures');
 
-const { bayesAnswer, bayesCounts, bayesPoints, bayesBands } = await import('../js/types/bayes.js');
+const { bayesCounts, bayesShare, shareIndex, SHARES } = await import('../js/types/bayes.js');
 const bq = { population: 1000, base_rate: 0.01, sensitivity: 0.9, false_positive_rate: 0.05 };
-assert.equal(bayesAnswer(bq), 9, '9 true positives');
 assert.deepEqual(bayesCounts(bq), { sick: 10, well: 990, tp: 9, fn: 1, fp: 50, tn: 940 });
-assert.equal(bayesAnswer({ population: 1000, base_rate: 0.2, sensitivity: 0.8, false_positive_rate: 0.1 }), 160);
-assert.deepEqual(bayesBands(160).map((b) => b.range), [[144, 176], [120, 200]], 'bands in whole people');
-assert.deepEqual(bayesBands(9).map((b) => b.range), [[9, 9], [7, 11]]);
-assert.equal(bayesPoints(176, 160), 3); assert.equal(bayesPoints(177, 160), 1);
-assert.equal(bayesPoints(120, 160), 1); assert.equal(bayesPoints(119, 160), 0);
-assert.equal(bayesPoints(50, 9), 0, 'the base-rate-neglect answer scores 0');
+assert.equal(shareIndex(bq), -1, '9 of 59 falls between "1 in 4" and "1 in 10"');
+assert.equal(SHARES[shareIndex({ ...bq, false_positive_rate: 0.1 })][0], 'About 1 in 10');
+assert.equal(SHARES[shareIndex({ ...bq, base_rate: 0.2, sensitivity: 0.8, false_positive_rate: 0.1 })][0], 'Most of them');
+assert.equal(SHARES[shareIndex({ ...bq, false_positive_rate: 0 })][0], 'Nearly all of them');
+assert.equal(bayesShare({ ...bq, false_positive_rate: 0 }), 1);
 
 const { gridPoints, parseSquare } = await import('../js/types/map.js');
 assert.deepEqual(parseSquare('c4'), [2, 3]);

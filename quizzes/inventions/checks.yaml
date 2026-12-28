@@ -781,3 +781,25 @@
   opened:
     - http://www.pennyreds.co.uk/
     - https://www.paleophilatelie.eu/articles/1840s_p5.html
+- id: airport-scanner-flags
+  hash: 9c900e640c0c
+  verdict: fix
+  date: '2026-12-28'
+  note: >-
+    18 of 26 = 69%, option 'most': prompt and fields are right. The last sentence of the explanation teaches the
+    opposite case: 1 bag in 5 is not rare, and here most flags are right. Replace it with: 'If only 1 bag in 100 held a
+    banned item, about 9 in 10 flags would be false alarms, even with the same scanner.' (0.9 right against 9.9 false.)
+    The quotes are on the pages and support that sentence.
+  opened:
+    - https://www.scientificamerican.com/article/the-false-positive-paradox-explains-why-you-misjudge-risk/
+    - https://plus.maths.org/content/comment/7909
+- id: airport-scanner-flags
+  hash: ac325aa0e445
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    18 of 26 = 69%, option 'most'. The new last sentence is right: at 1 bag in 100, 9.9 of 10.8 flags (92%) are false.
+    It now agrees with the answer. References were opened in the part 12 check and have not changed.
+  opened:
+    - https://www.scientificamerican.com/article/the-false-positive-paradox-explains-why-you-misjudge-risk/
+    - https://plus.maths.org/content/comment/7909

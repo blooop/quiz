@@ -55,7 +55,7 @@ assert.match(out, /benchmark \(3 questions/, 'compares with human results');
 {
   const nq = { title: 'n', rounds: [{ id: 'r', title: 'r', mix: ['fermi', 'bayes', 'flaw', 'timeline', 'map'].map((kind) => ({ kind, count: 1 })) }], questions: [
     { id: 'f', type: 'fermi', prompt: 'How many?', answer: 10000, unit: 'things', steps: ['Hint one.', 'Hint two.'], explanation: 'x', references: refs },
-    { id: 'b', type: 'bayes', prompt: 'Imagine a test.', ask: 'How many really have it?', population: 1000, base_rate: 0.01, sensitivity: 0.9, false_positive_rate: 0.05, explanation: 'x', references: refs },
+    { id: 'b', type: 'bayes', prompt: 'Imagine a test.', ask: 'How many really have it?', population: 1000, base_rate: 0.01, sensitivity: 0.9, false_positive_rate: 0.1, explanation: 'x', references: refs },
     { id: 'w', type: 'flaw', prompt: 'Storks bring babies.', answer: 'confounding', explanation: 'x', references: refs },
     { id: 't', type: 'timeline', prompt: 'Place them.', events: [{ year: 1200, label: 'Known' }], events_to_place: [{ label: 'Pa', year: 1400 }, { label: 'Pb', year: 1600 }, { label: 'Pc', year: 1800 }], explanation: 'x', references: refs },
     { id: 'g', type: 'map', prompt: 'Which square?', grid: [8, 5], region: [-10, 36, 30, 60], answer: { lat: 48.3, lon: 6.2 }, explanation: 'x', references: refs },
@@ -70,8 +70,8 @@ assert.match(out, /benchmark \(3 questions/, 'compares with human results');
   assert.match(items[4].grid, /8 equal columns, A to H/, 'grid: the panel gets the grid');
   const pred = load(run('sheet', np, '--predict')).items;
   assert.equal(pred[0].counts_as_right, 'any answer from 5000 to 20000', 'fermi: the 3-point band');
-  assert.equal(pred[1].counts_as_right, 'any answer from 9 to 9', 'bayes: the 3-point band');
-  assert.equal(pred[1].correct_answer, '9');
+  assert.equal(items[1].options.length, 5, 'bayes: the five shares');
+  assert.equal(pred[1].correct_answer, '5: About 1 in 10');
   assert.equal(pred[2].correct_answer, '1: Confounding');
   const placeRight = pred[3].correct_answer.replace(/[^A-C]/g, '');
   const rightSquare = pred[4].correct_answer;
@@ -79,7 +79,7 @@ assert.match(out, /benchmark \(3 questions/, 'compares with human results');
   const swap = placeRight[1] + placeRight[0] + placeRight[2];
   const ans = (good) => [
     { id: 'q1', answer: good ? '12,000' : 100000, confidence: 60 },
-    { id: 'q2', answer: good ? 9 : 50, confidence: 60 },
+    { id: 'q2', answer: good ? 5 : 1, confidence: 60 },
     { id: 'q3', answer: good ? 1 : 2, confidence: 60 },
     { id: 'q4', answer: good ? placeRight.split('').join(' ') : swap, confidence: 60 },
     { id: 'q5', answer: good ? rightSquare.toLowerCase() : 'A1', confidence: 60 }];

@@ -16,7 +16,7 @@ import { load, dump } from '../vendor/js-yaml.mjs';
 import { shuffled } from '../js/rng.js';
 import { typeOf as questionType } from '../js/game.js';
 import { fermiBands, fermiPoints } from '../js/types/fermi.js';
-import { bayesAnswer, bayesBands, bayesPoints } from '../js/types/bayes.js';
+import { SHARES, shareIndex } from '../js/types/bayes.js';
 import { FLAWS } from '../js/types/flaw.js';
 import { placeAnswer, placePoints } from '../js/types/timeline.js';
 import { gridAnswer, gridPoints, view, setLand, ringAt, ringSize } from '../js/types/map.js';
@@ -57,6 +57,7 @@ function options(q, type) {
     case 'map': if (isSil(q)) return q.options ? shuffled(q.options, `trial|${q.id}`) : null;
       return q.pins?.map((p) => `${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}`) ?? null; // grid: written square
     case 'flaw': return FLAWS.map(([, name, def]) => `${name}: ${def}`);
+    case 'bayes': return SHARES.map(([text]) => text);
     default: return null;
   }
 }
@@ -71,6 +72,7 @@ const rightOption = (q, type) => {
   if (type === 'timeline') return q.options.indexOf(q.answer) + 1;
   if (type === 'map') return q.pins.findIndex((p) => p.name === q.answer) + 1;
   if (type === 'flaw') return FLAWS.findIndex(([k]) => k === q.answer) + 1;
+  if (type === 'bayes') return shareIndex(q) + 1;
 };
 // The lon/lat bounds of a grid map's view (outline: equirectangular; streets: mercator).
 function gridBounds(q) {
@@ -92,7 +94,7 @@ function answerText(q, type) {
   if (type === 'confidence') return String(q.answer);
   if (type === 'order') return q.items.join(' → ');
   if (type === 'map') return q.grid ? gridAnswer(q) : q.answer;
-  if (type === 'bayes') return String(bayesAnswer(q));
+  if (type === 'bayes') return `${rightOption(q, type)}: ${SHARES[shareIndex(q)][0]}`;
   if (type === 'flaw') return `${rightOption(q, type)}: ${FLAWS[rightOption(q, type) - 1][1]}`;
   if (type === 'timeline' && q.events_to_place) return placeAnswer(q, TRIAL_SEED).split('').map((l, i) => `${i + 1} ${l}`).join(', ');
   return String(q.answer);
@@ -152,8 +154,7 @@ function sheetItem(q, blind, predict) {
   }
   if (type === 'bayes') {
     item.ask = q.ask;
-    item.how = 'Write one whole number (a count, not a percentage). Within 10% of the answer scores 3 points; within 25% scores 1.';
-    if (predict) { const [lo, hi] = bayesBands(bayesAnswer(q))[0].range; item.counts_as_right = `any answer from ${lo} to ${hi}`; }
+    item.how = 'Pick the option number. No calculator and no paper: a rough idea, as a player at the table would.';
   }
   if (type === 'timeline' && q.events_to_place) {
     const pins = [...q.events_to_place].sort((a, b) => a.year - b.year);
@@ -200,7 +201,6 @@ function isRight(q, type, answer) {
   if (type === 'chart' && chart.mode(q) === 'correlation') return chart.rPoints(answer, chart.chartR(q)) === 3;
   if (type === 'map' && isSil(q)) return a.length > 2 && (q.answer.toLowerCase().includes(a) || a.includes(q.answer.toLowerCase()));
   if (type === 'fermi') return fermiPoints(String(answer).replace(/[, ]/g, ''), q.answer) === 3;
-  if (type === 'bayes') return bayesPoints(String(answer).replace(/[, ]/g, ''), bayesAnswer(q)) === 3;
   if (type === 'timeline' && q.events_to_place) return placePoints(answer, placeAnswer(q, TRIAL_SEED)) === 3;
   if (type === 'map' && q.grid) return gridPoints(answer, gridAnswer(q)) === 3;
   if (type === 'mystery') return a.length > 2 && (q.answer.toLowerCase().includes(a) || a.includes(q.answer.toLowerCase()));

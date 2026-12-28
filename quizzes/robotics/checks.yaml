@@ -254,3 +254,14 @@
     - https://ifr.org/ifr-press-releases/news/robot-density-surges-in-europe-asia-and-americas
     - https://www.economyinsights.com/p/4-66-million-industrial-robots-were-in-operation-worldwide-in-2024
     - https://gcn.com/global-factory-floors-now-host-million/20860/
+- id: crack-camera-false-alarms
+  hash: e9d687d347f5
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    18 of 67 = 27%, option 'about 1 in 4'; 18 against about 50 in the head. Siemens states many false alarms and
+    operator alarm fatigue; Roboflow states that operators then approve real defects. Optional: 'tiny cracks' instead of
+    'hidden cracks', because a camera cannot see a hidden crack. Same numbers as rare-bird-sightings.
+  opened:
+    - https://www.siemens.com/en-gb/products/opcenter/manufacturing-intelligence/aoi-fcr/
+    - https://roboflow.com/blog/reduce-false-rejects

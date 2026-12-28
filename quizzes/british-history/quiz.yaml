@@ -299,27 +299,26 @@ questions:
 - id: forged-charters-test
   type: bayes
   prompt: >-
-    Imagine an abbey that keeps 200 old charters, the documents that prove its right to its lands. Each one claims
-    to date from before 1066, but one in five is really a forgery made by monks later. A modern expert checks the
-    handwriting and wording. The check catches nine in ten of the forgeries, and it also wrongly marks one in ten
-    of the genuine charters as forged.
+    Imagine an abbey that keeps 200 old charters, the documents that prove its right to its lands. Each one claims to date from before 1066,
+    but 40 of them are really forgeries made by monks later. A modern expert checks the handwriting and wording. The check catches nine in
+    ten of the forgeries, and it also wrongly marks one in ten of the genuine charters as forged.
   population: 200
   base_rate: 0.2
   sensitivity: 0.9
   false_positive_rate: 0.1
-  ask: Of the charters that the expert marks as forged, how many charters really are forgeries? Give a count, not a percentage.
+  ask: Of the charters that the expert marks as forged, how many really are forgeries?
   explanation: >-
-    40 charters are forged and the check catches most of them, but 10% of the 160 genuine ones is a big extra
-    group, so about a third of the charters marked as forged are in fact genuine. Forgery was real and common:
-    in the 11th and 12th centuries, churches such as Exeter and Westminster made or reworked charters that
-    claimed to be older, and Exeter's were made to protect lands it could not prove on paper.
+    40 charters are forged and the check catches most of them, but 10% of the 160 genuine ones is a big extra group, so about a third of the
+    charters marked as forged are in fact genuine. Forgery was real and common: in the 11th and 12th centuries, churches such as Exeter and
+    Westminster made or reworked charters that claimed to be older, and Exeter's were made to protect lands it could not prove on paper.
   references:
-  - title: University of Exeter — Exeter Cathedral forged Anglo-Saxon charters in the 1060s
-    url: https://news-archive.exeter.ac.uk/2019/may/title_718194_en.html
-  - title: British History Online — Westminster Abbey Charters 1066–c.1214, appendix on post-conquest forgeries of charters
-    url: https://www.british-history.ac.uk/london-record-soc/vol25/pp321-322
-  tags: [after, forgery]
-
+    - title: University of Exeter — Exeter Cathedral forged Anglo-Saxon charters in the 1060s
+      url: https://news-archive.exeter.ac.uk/2019/may/title_718194_en.html
+    - title: British History Online — Westminster Abbey Charters 1066–c.1214, appendix on post-conquest forgeries of charters
+      url: https://www.british-history.ac.uk/london-record-soc/vol25/pp321-322
+  tags:
+    - after
+    - forgery
 - id: bishops-lifespan-flaw
   type: flaw
   prompt: >-

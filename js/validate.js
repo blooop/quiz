@@ -112,7 +112,7 @@ export function imagesOf(q) {
 // name, mystery clues, order items). Whole-word, case-insensitive.
 export function leaks(q, type) {
   // Secrets shorter than 2 characters are skipped, except a one-digit number of a type that
-  // sets shortNumbers (fermi, bayes: an answer of 9 people must not show in the prompt).
+  // sets shortNumbers (fermi: an answer of 9 people must not show in the prompt).
   const hidden = (type.hidden?.(q) ?? []).map(String).filter((t) => t.trim().length >= 2 || (type.shortNumbers && /^\d$/.test(t.trim())));
   if (!hidden.length) return [];
   const shown = [

@@ -269,6 +269,7 @@ main.setup label { display: inline-flex; align-items: center; gap: 0.5rem; font-
 .pinbtn.dim { opacity: 0.35; }
 .map .sea { fill: #b9cfdf; }
 .map .land { fill: #f1eee6; stroke: #8a8577; stroke-width: 0.9; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.map .border { fill: none; stroke: #8a6d8f; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 .map .placelabel { fill: #111; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 4; vector-effect: non-scaling-stroke; pointer-events: none; }
 .figure svg.map { display: block; margin: 0 auto; width: min(100%, calc(52vh * 16 / 9)); aspect-ratio: 16 / 9; max-height: none; }
 .map .tilebg { fill: #f4f1ea; }
@@ -550,6 +551,9 @@ p.credit { color: var(--faint); font-size: 0.875rem; text-align: center; }
   .stage:has(> figure.image) .options.flaws .option { padding-block: 0.25rem; min-height: max(44px, 2.2rem); }
   .stage:has(> figure.image) .options.flaws .flaw { gap: 0; line-height: 1.2; }
   .stage:has(> figure.image) .options.flaws .flaw small { font-size: 0.9rem; }
+  /* Test results beside a picture: a smaller question, so all five shares fit the column. */
+  .stage:has(> figure.image) p.ask:not(.muted) { font-size: 1.4rem; margin: 0 0 0.5rem; }
+  .stage:has(> figure.image) .options.shares { gap: 0.35rem; margin: 0; }
   main.revealed .stage:has(svg.icons) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
   .stage p.arith, .stage p.ask.muted { font-size: 1.05rem; line-height: 1.35; margin: 0; }
   main.revealed .stage .calib.bands { margin: 0; }

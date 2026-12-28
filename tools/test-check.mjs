@@ -47,15 +47,14 @@ assert.ok(leaky({ round: 'fermi', prompt: 'How many?', answer: 40000, steps: ['I
 assert.ok(leaky({ round: 'fermi', prompt: 'Is it 40000 or so?', answer: 40000 }), 'fermi: answer in the prompt');
 
 // Bayes: probabilities, whole people, computed answer not in the prompt or the ask.
-const by = { round: 'bayes', prompt: 'Imagine 1,000 people; 1 in 100 have it; the test finds 90%; 5% of the rest test positive.', ask: 'How many of the positives have it?', population: 1000, base_rate: 0.01, sensitivity: 0.9, false_positive_rate: 0.05 };
+const by = { round: 'bayes', prompt: 'Imagine 1,000 people; 1 in 100 have it; the test finds 90%; 10% of the rest test positive.', ask: 'How many of the positives have it?', population: 1000, base_rate: 0.01, sensitivity: 0.9, false_positive_rate: 0.1 };
 assert.deepEqual(check(by), []);
 assert.ok(has({ ...by, sensitivity: 90 }, /sensitivity must be a probability/), 'bayes: 90 is not a probability');
 assert.ok(has({ ...by, false_positive_rate: -0.1 }, /false_positive_rate must be a probability/), 'bayes: negative rate');
 assert.ok(has({ ...by, base_rate: 0.0123 }, /whole number of people/), 'bayes: 12.3 people');
 assert.ok(has({ ...by, population: 5000 }, /population/), 'bayes: population too big for the icon array');
+assert.ok(has({ ...by, false_positive_rate: 0.05 }, /falls between two of the answers/), 'bayes: a share between two answers');
 assert.ok(has({ ...by, ask: undefined }, /ask must be/), 'bayes: no ask');
-assert.ok(leaky({ ...by, ask: 'Is it 9 of the positives?' }), 'bayes: the answer (9) in the ask');
-assert.ok(leaky({ ...by, prompt: 'Imagine 1,000 people. 9 of the sick test positive.' }), 'bayes: the answer in the prompt');
 
 // Flaw: answer from the fixed menu.
 assert.deepEqual(check({ round: 'flaw', prompt: 'Storks bring babies.', answer: 'confounding' }), []);

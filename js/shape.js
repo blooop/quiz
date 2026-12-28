@@ -59,7 +59,7 @@ export function shapeFacts(q, type) {
   const options = {
     choice: len(q.image_options ?? q.options), mythfact: 2, order: len(q.items), mystery: len(q.options),
     bluff: len(q.bluffs) + 1, timeline: len(q.options) || len(q.events_to_place), map: len(q.pins) || len(q.options),
-    flaw: 6, chart: q.mode === 'next' ? 4 : len(q.options), compare: len(q.markers),
+    flaw: 6, bayes: 5, chart: q.mode === 'next' ? 4 : len(q.options), compare: len(q.markers),
   }[type] ?? 0;
   let steps = 0, stepWord = '';
   if (type === 'mystery') {

@@ -1660,20 +1660,20 @@ questions:
   references: *id004
 - id: fake-bayes-1
   type: bayes
-  prompt: 'FAKE test 1: imagine 1,000 fake Mibbletonians. 1 in 100 have Plonk Pox. The fake test finds 90% of the people
-    who have it, and 5% of the people who do not have it also test positive.'
+  prompt: 'FAKE test 1: imagine 1,000 fake Mibbletonians. 10 have Plonk Pox. The fake test finds 9 in 10 of the people
+    who have it, and 1 in 10 of the people who do not have it also test positive.'
   ask: Of the people who test positive, how many really have Plonk Pox?
   population: 1000
   base_rate: 0.01
   sensitivity: 0.9
-  false_positive_rate: 0.05
-  explanation: FAKE. Of 1,000 fake people, 10 have it and 9 of them test positive; about 50 of the other 990 test positive
+  false_positive_rate: 0.1
+  explanation: FAKE. Of 1,000 fake people, 10 have it and 9 of them test positive; about 99 of the other 990 test positive
     too.
   references: *id004
 - id: fake-bayes-2
   type: bayes
-  prompt: 'FAKE test 2: imagine 1,000 fake robots. 20% have a fake Glimp fault. The fake sensor flags 80% of the faulty
-    robots, and 10% of the good ones.'
+  prompt: 'FAKE test 2: imagine 1,000 fake robots. 200 have a fake Glimp fault. The fake sensor flags 8 in 10 of the faulty
+    robots, and 1 in 10 of the good ones.'
   ask: Of the robots the sensor flags, how many really have the fault?
   population: 1000
   base_rate: 0.2

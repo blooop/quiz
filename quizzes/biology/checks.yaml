@@ -443,3 +443,29 @@
     - >-
       https://www.fao.org/newsroom/detail/World's-most-comprehensive-analysis-of-forest-resources-launched-today-in-an-innovative-format/en
     - https://ourworldindata.org/forest-area
+- id: rare-bird-sightings
+  hash: f4870f658bb3
+  verdict: fix
+  date: '2026-12-28'
+  note: >-
+    18 of 67 = 27%, option 'about 1 in 4': prompt and fields are right, and the abstract supports 6% to 22% and the
+    point on experts. No text I could read supports 'or a sound recording' as evidence: the PLoS paper lists photos,
+    track plates, captures and road-kills, and counts heard-only reports as lacking physical evidence. Change the last
+    sentence to: 'This is why some wildlife scientists want physical evidence, such as a photo, before they accept a
+    sighting of a rare animal.' The Auk and BioScience pages returned 403; I read only their abstracts (OpenAlex).
+  opened:
+    - https://api.openalex.org/works/doi:10.1525/auk.2012.11129
+    - https://api.openalex.org/works/doi:10.1641/B580611
+    - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179152
+- id: rare-bird-sightings
+  hash: e4a1f8e563e3
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    18 of 67 = 27%, option 'about 1 in 4'. The new last sentence agrees with the BioScience abstract and the PLoS paper.
+    References were opened in the part 12 check and have not changed; The Auk and BioScience were read as abstracts
+    only. Optional: 'the mistakes among it (49) outnumber the true finds (18)' is clearer than 'a few small mistakes'.
+  opened:
+    - https://api.openalex.org/works/doi:10.1525/auk.2012.11129
+    - https://api.openalex.org/works/doi:10.1641/B580611
+    - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179152

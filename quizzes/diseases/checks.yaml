@@ -1632,3 +1632,44 @@
     - https://www.un.org/en/global-issues/population
     - https://www.who.int/news-room/fact-sheets/detail/sanitation
     - https://pmc.ncbi.nlm.nih.gov/articles/PMC11515461/
+- id: mammogram-gynaecologists
+  hash: 859f7a7b1512
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    9 of 98 = 9%, option 'about 1 in 10'; the prompt words lead there. All figures (160 doctors, 2007, 21%, 81%/90%,
+    87%) are in the paper; its page breaks split the quotes, but the wording matches.
+  opened:
+    - https://www.stat.berkeley.edu/~aldous/157/Papers/health_stats.pdf
+    - https://abstracts.cochrane.org/2008-freiburg/helping-doctors-understand-screening-tests
+- id: tb-xray-prison
+  hash: 887cb2afbc3b
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    38 of 144 = 26%, option 'about 1 in 4'; in the head, 40 against about 100 gives the same option. Quotes confirmed
+    (94.7%, 89.1%, 4.02%).
+  opened:
+    - https://www.cochrane.org/CD010890
+    - https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1235180/full
+- id: strep-swab-children
+  hash: e9a264069233
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    27 of 34 = 79%, option 'most'. Quotes confirmed. The explanation states that the numbers are rounded and gives the
+    real ones; those (about 26 of 29 or 30, near 9 in 10) would be higher still.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC6457926/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC7355404/
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC13372285/
+- id: dipstick-river-school
+  hash: 37bc7f40e9a4
+  verdict: pass
+  date: '2026-12-28'
+  note: >-
+    30 of 38 = 79%, option 'most'; 30 against about 8 in the head. Quotes confirmed (75%, 87%, 41%). Optional: 'about 1
+    in 10 pupils without it' is easier than '1 in 8' and leads to the same option, but is a less exact rounding of 13%.
+  opened:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC4455231/
+    - https://www.who.int/news-room/fact-sheets/detail/schistosomiasis
